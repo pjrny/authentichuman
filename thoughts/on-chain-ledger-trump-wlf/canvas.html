@@ -1,0 +1,2319 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>On-Chain Ledger & Ownership Map: Trump / World Liberty Financial, Dolomite & Binance (2024–Dec 2026)</title>
+  <!-- Load Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Load Inter & JetBrains Mono Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace']
+          },
+          colors: {
+            slate950: '#070b14',
+            slate900: '#0d1322',
+            slate850: '#131c31',
+            slate800: '#1b2640'
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Institutional Financial Forensics Custom Styling & Animations */
+    body {
+      background-color: #070b14;
+      color: #e2e8f0;
+      overflow-x: hidden;
+    }
+
+    .forensic-grid-bg {
+      background-image:
+        radial-gradient(circle at 18% 22%, rgba(245, 158, 11, 0.07), transparent 36%),
+        radial-gradient(circle at 82% 24%, rgba(56, 189, 248, 0.07), transparent 36%),
+        radial-gradient(circle at 50% 80%, rgba(234, 179, 8, 0.06), transparent 38%),
+        linear-gradient(to right, rgba(148, 163, 184, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.05) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 100% 100%, 32px 32px, 32px 32px;
+    }
+
+    /* Animated SVG Flow Dashes for Bidirectional Liquidity */
+    @keyframes flowForward {
+      from { stroke-dashoffset: 36; }
+      to { stroke-dashoffset: 0; }
+    }
+
+    @keyframes flowReverse {
+      from { stroke-dashoffset: 0; }
+      to { stroke-dashoffset: 36; }
+    }
+
+    .flow-anim-forward {
+      stroke-dasharray: 8 10;
+      animation: flowForward 1.5s linear infinite;
+    }
+
+    .flow-anim-reverse {
+      stroke-dasharray: 7 11;
+      animation: flowReverse 1.7s linear infinite;
+    }
+
+    .flow-paused {
+      animation-play-state: paused !important;
+    }
+
+    .svg-node-group {
+      cursor: pointer;
+      transition: filter 0.2s ease, opacity 0.2s ease;
+    }
+
+    .svg-node-group:hover {
+      filter: brightness(1.14);
+    }
+
+    .svg-edge-group {
+      cursor: pointer;
+      transition: opacity 0.2s ease, filter 0.2s ease;
+    }
+
+    .svg-edge-group:hover {
+      filter: brightness(1.25);
+    }
+
+    .selected-glow-amber {
+      filter: drop-shadow(0 0 14px rgba(245, 158, 11, 0.55));
+    }
+
+    .selected-glow-sky {
+      filter: drop-shadow(0 0 14px rgba(56, 189, 248, 0.55));
+    }
+
+    .selected-glow-yellow {
+      filter: drop-shadow(0 0 14px rgba(234, 179, 8, 0.55));
+    }
+
+    .selected-glow-violet {
+      filter: drop-shadow(0 0 12px rgba(168, 85, 247, 0.55));
+    }
+
+    /* Custom Scrollbars for Inspector Panel */
+    ::-webkit-scrollbar {
+      width: 7px;
+      height: 7px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0d1322;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #283554;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #3b4f7a;
+    }
+  </style>
+</head>
+<body class="min-h-screen font-sans antialiased selection:bg-amber-500/30 selection:text-amber-200">
+
+  <!-- Toast Notification Container (Replaces alert() per UI engineering standards) -->
+  <div id="toastContainer" class="fixed bottom-5 right-5 z-50 pointer-events-none flex flex-col gap-2"></div>
+
+  <!-- Top Forensic Institutional Header -->
+  <header class="border-b border-slate-800/90 bg-slate900/95 backdrop-blur sticky top-0 z-40">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 py-4">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        <div>
+          <div class="flex flex-wrap items-center gap-2 mb-1.5">
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold tracking-wider uppercase bg-amber-500/15 text-amber-300 border border-amber-500/30">
+              <span class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse"></span>
+              Institutional On-Chain Forensics &amp; Editorial Canvas
+            </span>
+            <span class="text-xs text-slate-400 font-mono">LEDGER SNAPSHOT: 2023 – DEC 7, 2026</span>
+          </div>
+          <h1 class="text-lg sm:text-xl md:text-2xl font-extrabold text-white tracking-tight leading-snug">
+            On-Chain Ledger, Liquidation Math &amp; Retail Psychology: Trump / WLFI, Dolomite, Binance &amp; DJT
+          </h1>
+        </div>
+      </div>
+
+      <!-- Expanded 7-Tab Top Navigation Menu -->
+      <nav aria-label="Primary Views" class="mt-3.5 flex flex-wrap bg-slate950 p-1.5 rounded-xl border border-slate-800 gap-1.5">
+        <button id="tab-network" onclick="switchMainView('network')" class="view-tab px-3 py-2 rounded-lg text-xs font-semibold transition-all bg-amber-500 text-slate-950 shadow">
+          1. Bubble &amp; Flow Map
+        </button>
+        <button id="tab-splits" onclick="switchMainView('splits')" class="view-tab px-3 py-2 rounded-lg text-xs font-semibold transition-all text-slate-300 hover:text-white hover:bg-slate-800/60">
+          2. Contracts &amp; Mint Powers
+        </button>
+        <button id="tab-timeline" onclick="switchMainView('timeline')" class="view-tab px-3 py-2 rounded-lg text-xs font-semibold transition-all text-slate-300 hover:text-white hover:bg-slate-800/60">
+          3. Annotated Timeline (15)
+        </button>
+        <button id="tab-liquidations" onclick="switchMainView('liquidations')" class="view-tab px-3 py-2 rounded-lg text-xs font-semibold transition-all text-slate-300 hover:text-white hover:bg-slate-800/60">
+          4. Liquidations &amp; Stress Lab
+        </button>
+        <button id="tab-fees" onclick="switchMainView('fees')" class="view-tab px-3 py-2 rounded-lg text-xs font-semibold transition-all text-slate-300 hover:text-white hover:bg-slate-800/60">
+          5. Trading Fees &amp; DJT Dilution
+        </button>
+        <button id="tab-psychology" onclick="switchMainView('psychology')" class="view-tab px-3 py-2 rounded-lg text-xs font-semibold transition-all text-slate-300 hover:text-white hover:bg-slate-800/60">
+          6. Stablecoins &amp; Retail Illusion
+        </button>
+        <button id="tab-blog" onclick="switchMainView('blog')" class="view-tab px-3 py-2 rounded-lg text-xs font-semibold transition-all text-emerald-300 bg-emerald-500/10 border border-emerald-500/30 hover:bg-emerald-500/20">
+          7. Blog Post Draft
+        </button>
+      </nav>
+
+      <!-- Top Telemetry KPI Ribbon -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 mt-3.5">
+        <div class="bg-slate950/90 border border-slate-800/90 rounded-xl px-3.5 py-2.5">
+          <div class="text-[11px] uppercase tracking-wider text-slate-400 font-medium">Forced Liquidation Lines</div>
+          <div class="text-base sm:text-lg font-bold text-rose-400 font-mono mt-0.5">$0.0085 WLFI • $33.8K BTC</div>
+          <div class="text-[11px] text-slate-400 truncate">AI Fin 1.667x ratio; DJT full-BTC wall</div>
+        </div>
+        <div class="bg-slate950/90 border border-slate-800/90 rounded-xl px-3.5 py-2.5">
+          <div class="text-[11px] uppercase tracking-wider text-slate-400 font-medium">Dolomite $USD1 Pool Crunch</div>
+          <div class="text-base sm:text-lg font-bold text-sky-400 font-mono mt-0.5">$105M Pool → $0.22 Liquid</div>
+          <div class="text-[11px] text-slate-400 truncate">87% from 2 Gate wallets; $78M–$91M stuck</div>
+        </div>
+        <div class="bg-slate950/90 border border-slate-800/90 rounded-xl px-3.5 py-2.5">
+          <div class="text-[11px] uppercase tracking-wider text-slate-400 font-medium">Memecoin &amp; WLF Fee Extraction</div>
+          <div class="text-base sm:text-lg font-bold text-amber-400 font-mono mt-0.5">$320M+ Fees • 75% WLF Split</div>
+          <div class="text-[11px] text-slate-400 truncate">$TRUMP Meteora fees + DT Marks DEFI cut</div>
+        </div>
+        <div class="bg-slate950/90 border border-slate-800/90 rounded-xl px-3.5 py-2.5">
+          <div class="text-[11px] uppercase tracking-wider text-slate-400 font-medium">Dec 2026 Unwinds &amp; Dilution</div>
+          <div class="text-base sm:text-lg font-bold text-violet-400 font-mono mt-0.5">10.6K ETH • $25M BTC • +293M DJT</div>
+          <div class="text-[11px] text-slate-400 truncate">WLF ETH loss + DJT margin call + TAE vote</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace Container -->
+  <main class="max-w-[1440px] mx-auto px-4 sm:px-6 py-5 space-y-6">
+
+    <!-- ===================================================================== -->
+    <!-- VIEW 1: INTERACTIVE BUBBLE & BIDIRECTIONAL FLOW MAP (DEFAULT)          -->
+    <!-- ===================================================================== -->
+    <section id="view-network" class="space-y-5">
+      <!-- Map Toolbar & Filter Controls -->
+      <div class="bg-slate900 border border-slate-800 rounded-2xl p-3.5 flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="text-xs font-semibold uppercase tracking-wider text-slate-400 mr-1">Filter Layer:</span>
+          <button onclick="setNetworkFilter('all')" id="filter-all" class="net-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-950 transition">
+            All Bubbles &amp; Flows
+          </button>
+          <button onclick="setNetworkFilter('wlf-dolo')" id="filter-wlf-dolo" class="net-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800/80 text-slate-300 hover:bg-slate-700 transition">
+            WLF ↔ Dolomite Loans
+          </button>
+          <button onclick="setNetworkFilter('wlf-binance')" id="filter-wlf-binance" class="net-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800/80 text-slate-300 hover:bg-slate-700 transition">
+            WLF ↔ Binance &amp; USD1
+          </button>
+          <button onclick="setNetworkFilter('outside')" id="filter-outside" class="net-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800/80 text-slate-300 hover:bg-slate-700 transition">
+            Outside Influence Nodes
+          </button>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3">
+          <button id="toggleAnimBtn" onclick="toggleFlowAnimation()" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 hover:bg-emerald-500/25 transition">
+            <span id="animDot" class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+            <span id="animLabel">Live Flow Pulse: ON</span>
+          </button>
+          <span class="text-xs text-slate-400 hidden sm:inline">Click any bubble, node, or arrow to inspect wallets &amp; contracts</span>
+        </div>
+      </div>
+
+      <!-- Dual-Pane Grid: Interactive SVG Map (8 cols) + Inspector Side Panel (4 cols) -->
+      <div class="grid grid-cols-1 xl:grid-cols-12 gap-5 items-start">
+
+        <!-- Left Column: Interactive SVG Forensic Diagram -->
+        <div class="xl:col-span-8 bg-slate900 border border-slate-800 rounded-2xl overflow-hidden shadow-2xl">
+          <!-- Legend Ribbon -->
+          <div class="px-4 py-2.5 border-b border-slate-800/90 bg-slate950/60 flex flex-wrap items-center justify-between gap-2 text-xs">
+            <div class="flex flex-wrap items-center gap-4">
+              <span class="inline-flex items-center gap-1.5 text-amber-300 font-medium">
+                <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span> Trump / WLFI Bubble
+              </span>
+              <span class="inline-flex items-center gap-1.5 text-sky-300 font-medium">
+                <span class="w-2.5 h-2.5 rounded-full bg-sky-400"></span> Dolomite Bubble
+              </span>
+              <span class="inline-flex items-center gap-1.5 text-yellow-300 font-medium">
+                <span class="w-2.5 h-2.5 rounded-full bg-yellow-400"></span> Binance Bubble
+              </span>
+              <span class="inline-flex items-center gap-1.5 text-violet-300 font-medium">
+                <span class="w-2.5 h-2.5 rounded-sm bg-violet-400"></span> Adjacent / Influence Nodes
+              </span>
+            </div>
+            <div class="text-[11px] font-mono text-slate-400">Bidirectional Dashed Arcs = Back-and-Forth On-Chain Flows</div>
+          </div>
+
+          <!-- Responsive SVG Canvas -->
+          <div class="forensic-grid-bg w-full relative p-2 sm:p-3">
+            <svg id="forensicSvg" viewBox="0 0 1120 755" class="w-full h-auto block select-none" role="img" aria-label="Interactive blockchain ownership and bidirectional liquidity flow diagram">
+              <defs>
+                <!-- Directional Arrow Markers -->
+                <marker id="arrow-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#f59e0b" />
+                </marker>
+                <marker id="arrow-sky" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8" />
+                </marker>
+                <marker id="arrow-rose" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#fb7185" />
+                </marker>
+                <marker id="arrow-yellow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#eab308" />
+                </marker>
+                <marker id="arrow-violet" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#a855f7" />
+                </marker>
+                <marker id="arrow-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#2dd4bf" />
+                </marker>
+
+                <!-- Radial Bubble Fills -->
+                <radialGradient id="grad-wlf" cx="50%" cy="40%" r="60%">
+                  <stop offset="0%" stop-color="#451a03" stop-opacity="0.92" />
+                  <stop offset="100%" stop-color="#0f172a" stop-opacity="0.97" />
+                </radialGradient>
+                <radialGradient id="grad-dolo" cx="50%" cy="40%" r="60%">
+                  <stop offset="0%" stop-color="#082f49" stop-opacity="0.92" />
+                  <stop offset="100%" stop-color="#0f172a" stop-opacity="0.97" />
+                </radialGradient>
+                <radialGradient id="grad-binance" cx="50%" cy="40%" r="60%">
+                  <stop offset="0%" stop-color="#422006" stop-opacity="0.92" />
+                  <stop offset="100%" stop-color="#0f172a" stop-opacity="0.97" />
+                </radialGradient>
+              </defs>
+
+              <!-- ============================================================ -->
+              <!-- BIDIRECTIONAL & INFLUENCE EDGES (DRAWN UNDERNEATH BUBBLES)   -->
+              <!-- ============================================================ -->
+
+              <!-- EDGE 1A: WLF Safes -> Dolomite (Deposit 4.99B WLFI & Borrow $75.7M USD1) -->
+              <g id="edge-wlf-dolo-borrow" class="svg-edge-group" data-group="wlf-dolo" onclick="selectEntity('edge-wlf-dolo-borrow')">
+                <path d="M 362 240 Q 560 162 758 240" fill="none" stroke="#f59e0b" stroke-opacity="0.22" stroke-width="9" />
+                <path class="anim-path flow-anim-forward" d="M 362 240 Q 560 162 758 240" fill="none" stroke="#f59e0b" stroke-width="2.8" marker-end="url(#arrow-amber)" />
+                <rect x="424" y="176" width="272" height="38" rx="9" fill="#0d1322" stroke="#f59e0b" stroke-width="1.4" />
+                <text x="560" y="192" text-anchor="middle" fill="#fcd34d" font-size="10.5" font-weight="700">1A. WLF → Dolomite Collateral &amp; Loan</text>
+                <text x="560" y="206" text-anchor="middle" fill="#cbd5e1" font-size="9.5" font-family="JetBrains Mono">4.99B WLFI In → Borrows $75.7M USD1</text>
+              </g>
+
+              <!-- EDGE 1B: Dolomite <-> WLF Safes (Nov 27-Dec 1 ETH Sale, Debt Repay & 4.99B WLFI Retrieval) -->
+              <g id="edge-wlf-dolo-unwind" class="svg-edge-group" data-group="wlf-dolo" onclick="selectEntity('edge-wlf-dolo-unwind')">
+                <path d="M 758 335 Q 560 412 362 335" fill="none" stroke="#38bdf8" stroke-opacity="0.22" stroke-width="9" />
+                <path class="anim-path flow-anim-forward" d="M 758 335 Q 560 412 362 335" fill="none" stroke="#38bdf8" stroke-width="2.8" marker-end="url(#arrow-sky)" />
+                <rect x="404" y="348" width="312" height="40" rx="9" fill="#0d1322" stroke="#38bdf8" stroke-width="1.4" />
+                <text x="560" y="364" text-anchor="middle" fill="#7dd3fc" font-size="10.5" font-weight="700">1B. Nov 27–Dec 1 Unwind &amp; ETH Sale</text>
+                <text x="560" y="379" text-anchor="middle" fill="#cbd5e1" font-size="9.5" font-family="JetBrains Mono">Sells 10,600 ETH → Retrieves 4.99B WLFI</text>
+              </g>
+
+              <!-- EDGE 2A: WLF / MGX -> Binance ($2B USD1 Settlement + $40M WLFI Promo -> 87% USD1 Custody) -->
+              <g id="edge-wlf-bin-inflow" class="svg-edge-group" data-group="wlf-binance" onclick="selectEntity('edge-wlf-bin-inflow')">
+                <path d="M 326 392 Q 445 452 478 518" fill="none" stroke="#eab308" stroke-opacity="0.2" stroke-width="8" />
+                <path class="anim-path flow-anim-forward" d="M 326 392 Q 445 452 478 518" fill="none" stroke="#eab308" stroke-width="2.6" marker-end="url(#arrow-yellow)" />
+                <rect x="292" y="428" width="222" height="36" rx="8" fill="#0d1322" stroke="#eab308" stroke-width="1.3" />
+                <text x="403" y="443" text-anchor="middle" fill="#fde047" font-size="10" font-weight="700">2A. MGX $2B USD1 + $40M WLFI</text>
+                <text x="403" y="456" text-anchor="middle" fill="#cbd5e1" font-size="9" font-family="JetBrains Mono">Binance holds ~87% USD1 (~$4.7B)</text>
+              </g>
+
+              <!-- EDGE 2B: Binance -> WLF / Market (Nov 28 Perp Auto-Close -> >50% WLFI Crash) -->
+              <g id="edge-bin-wlf-crash" class="svg-edge-group" data-group="wlf-binance" onclick="selectEntity('edge-bin-wlf-crash')">
+                <path d="M 442 562 Q 332 512 288 418" fill="none" stroke="#fb7185" stroke-opacity="0.2" stroke-width="8" />
+                <path class="anim-path flow-anim-forward" d="M 442 562 Q 332 512 288 418" fill="none" stroke="#fb7185" stroke-width="2.6" marker-end="url(#arrow-rose)" />
+                <rect x="255" y="492" width="212" height="36" rx="8" fill="#0d1322" stroke="#fb7185" stroke-width="1.3" />
+                <text x="361" y="507" text-anchor="middle" fill="#fda4af" font-size="10" font-weight="700">2B. Nov 28 Perp Auto-Close</text>
+                <text x="361" y="520" text-anchor="middle" fill="#cbd5e1" font-size="9" font-family="JetBrains Mono">WLFI crashes &gt;50% ($0.035→$0.015)</text>
+              </g>
+
+              <!-- EDGE 3: Binance <-> Dolomite Contagion ($39.7M Run, $0.22 Liquid, $0.94 Depeg) -->
+              <g id="edge-bin-dolo-contagion" class="svg-edge-group" data-group="wlf-binance" onclick="selectEntity('edge-bin-dolo-contagion')">
+                <path d="M 664 532 Q 748 455 815 402" fill="none" stroke="#fb7185" stroke-opacity="0.2" stroke-width="8" />
+                <path class="anim-path flow-anim-forward" d="M 664 532 Q 748 455 815 402" fill="none" stroke="#fb7185" stroke-width="2.6" marker-end="url(#arrow-rose)" marker-start="url(#arrow-rose)" />
+                <rect x="615" y="445" width="234" height="38" rx="8" fill="#0d1322" stroke="#fb7185" stroke-width="1.3" />
+                <text x="732" y="460" text-anchor="middle" fill="#fda4af" font-size="10" font-weight="700">3. $39.7M Pool Run &amp; $0.94 Depeg</text>
+                <text x="732" y="474" text-anchor="middle" fill="#cbd5e1" font-size="9" font-family="JetBrains Mono">$0.22 liquid left • $78M–$105M stuck</text>
+              </g>
+
+              <!-- EDGE 4: AI Financial & Concrete <-> WLF & Dolomite -->
+              <g id="edge-aifin-flows" class="svg-edge-group" data-group="outside" onclick="selectEntity('node-aifin')">
+                <!-- $717M WLFI purchase from WLF -->
+                <path class="anim-path flow-anim-reverse" d="M 420 75 Q 315 100 268 164" fill="none" stroke="#a855f7" stroke-width="2.2" marker-start="url(#arrow-violet)" />
+                <!-- 7.28B WLFIcx pledged on Dolomite for $28M USD1 -->
+                <path class="anim-path flow-anim-forward" d="M 700 75 Q 805 100 852 164" fill="none" stroke="#a855f7" stroke-width="2.4" marker-end="url(#arrow-violet)" />
+                <rect x="732" y="102" width="194" height="28" rx="6" fill="#0d1322" stroke="#a855f7" stroke-width="1" />
+                <text x="829" y="120" text-anchor="middle" fill="#d8b4fe" font-size="9.2" font-family="JetBrains Mono">7.28B WLFIcx → $28M USD1</text>
+              </g>
+
+              <!-- EDGE 5: Gate.io & BitGo <-> Dolomite & Binance -->
+              <g id="edge-gate-bitgo" class="svg-edge-group" data-group="outside" onclick="selectEntity('node-gate-bitgo')">
+                <!-- Gate 87% supply to Dolomite -->
+                <path class="anim-path flow-anim-reverse" d="M 948 552 Q 958 485 930 422" fill="none" stroke="#2dd4bf" stroke-width="2.3" marker-end="url(#arrow-teal)" />
+                <!-- BitGo redemptions with Binance -->
+                <path class="anim-path flow-anim-forward" d="M 822 632 L 688 632" fill="none" stroke="#2dd4bf" stroke-width="2.3" marker-end="url(#arrow-teal)" marker-start="url(#arrow-teal)" />
+                <rect x="700" y="642" width="118" height="24" rx="5" fill="#0d1322" stroke="#2dd4bf" stroke-width="1" />
+                <text x="759" y="657" text-anchor="middle" fill="#99f6e4" font-size="8.8" font-family="JetBrains Mono">$1.45B Redemptions</text>
+              </g>
+
+              <!-- EDGE 6: Justin Sun -> WLF ($75M Investment) -->
+              <g id="edge-sun-wlf" class="svg-edge-group" data-group="outside" onclick="selectEntity('node-sun')">
+                <path class="anim-path flow-anim-forward" d="M 140 482 Q 152 435 178 408" fill="none" stroke="#818cf8" stroke-width="2.2" marker-end="url(#arrow-violet)" />
+              </g>
+
+              <!-- EDGE 7: Trump Media (DJT) Parallel BTC Treasury Link -->
+              <g id="edge-djt-parallel" class="svg-edge-group" data-group="outside" onclick="selectEntity('node-djt')">
+                <path d="M 75 605 Q 42 465 112 355" fill="none" stroke="#f97316" stroke-width="2" stroke-dasharray="5 5" />
+              </g>
+
+              <!-- ============================================================ -->
+              <!-- BUBBLE 1: TRUMP & WORLD LIBERTY FINANCIAL (WLFI) ECOSYSTEM   -->
+              <!-- ============================================================ -->
+              <g id="bubble-wlf" class="svg-node-group selected-glow-amber" data-group="wlf-dolo wlf-binance" onclick="selectEntity('bubble-wlf')">
+                <circle cx="235" cy="292" r="138" fill="url(#grad-wlf)" stroke="#f59e0b" stroke-width="2.8" />
+                <circle cx="235" cy="292" r="130" fill="none" stroke="#fbbf24" stroke-opacity="0.25" stroke-width="1" stroke-dasharray="4 4" />
+
+                <rect x="155" y="176" width="160" height="20" rx="10" fill="#f59e0b" fill-opacity="0.2" stroke="#f59e0b" stroke-width="1" />
+                <text x="235" y="190" text-anchor="middle" fill="#fcd34d" font-size="9.5" font-weight="800" letter-spacing="0.6">BUBBLE 1 • ISSUER &amp; TREASURY</text>
+
+                <text x="235" y="213" text-anchor="middle" fill="#ffffff" font-size="13.5" font-weight="800">Trump &amp; World Liberty</text>
+                <text x="235" y="229" text-anchor="middle" fill="#fde68a" font-size="11.5" font-weight="600">Financial (WLFI) Ecosystem</text>
+
+                <!-- Coins Pill Box -->
+                <rect x="125" y="239" width="220" height="36" rx="7" fill="#090d16" fill-opacity="0.82" stroke="#78350f" stroke-width="1" />
+                <text x="235" y="253" text-anchor="middle" fill="#fbbf24" font-size="9.5" font-weight="700">COINS: $WLFI (100B) • $USD1 • ETH/USDC</text>
+                <text x="235" y="267" text-anchor="middle" fill="#cbd5e1" font-size="9" font-family="JetBrains Mono">+ $TRUMP / $MELANIA • 0x9484...22ce</text>
+
+                <!-- Ownership & Smart Contract Splits Inside Bubble -->
+                <rect x="122" y="281" width="226" height="92" rx="8" fill="#090d16" fill-opacity="0.88" stroke="#92400e" stroke-width="1" />
+                <text x="132" y="297" fill="#fde68a" font-size="9.3" font-weight="700">• DT Marks DEFI (Trump Family):</text>
+                <text x="138" y="310" fill="#e2e8f0" font-size="8.8" font-family="JetBrains Mono">75% Net Rev | 22.5B WLFI | ~38% Eq</text>
+                <text x="132" y="324" fill="#fde68a" font-size="9.3" font-weight="700">• WC Digital Fi (Witkoffs): <tspan fill="#e2e8f0" font-family="JetBrains Mono" font-weight="500">12.5% Rev</tspan></text>
+                <text x="132" y="338" fill="#fde68a" font-size="9.3" font-weight="700">• AMG (Herro &amp; Folkman): <tspan fill="#e2e8f0" font-family="JetBrains Mono" font-weight="500">12.5% Rev</tspan></text>
+                <text x="132" y="352" fill="#34d399" font-size="9.2" font-weight="700">• UAE / Sheikh Tahnoon: <tspan fill="#e2e8f0" font-family="JetBrains Mono" font-weight="500">49% Equity</tspan></text>
+                <text x="138" y="365" fill="#94a3b8" font-size="8.5" font-family="JetBrains Mono">Safes: 0x5be9... &amp; 0x44a681... (+$30M Res)</text>
+
+                <text x="235" y="395" text-anchor="middle" fill="#fbbf24" font-size="9.5" font-weight="600">Click to Inspect Wallets &amp; Contracts →</text>
+              </g>
+
+              <!-- ============================================================ -->
+              <!-- BUBBLE 2: DOLOMITE DEFI PROTOCOL (LENDING & MARGIN LEDGER)   -->
+              <!-- ============================================================ -->
+              <g id="bubble-dolo" class="svg-node-group" data-group="wlf-dolo" onclick="selectEntity('bubble-dolo')">
+                <circle cx="885" cy="292" r="138" fill="url(#grad-dolo)" stroke="#38bdf8" stroke-width="2.8" />
+                <circle cx="885" cy="292" r="130" fill="none" stroke="#7dd3fc" stroke-opacity="0.25" stroke-width="1" stroke-dasharray="4 4" />
+
+                <rect x="803" y="176" width="164" height="20" rx="10" fill="#38bdf8" fill-opacity="0.18" stroke="#38bdf8" stroke-width="1" />
+                <text x="885" y="190" text-anchor="middle" fill="#7dd3fc" font-size="9.5" font-weight="800" letter-spacing="0.6">BUBBLE 2 • LENDING LEDGER</text>
+
+                <text x="885" y="213" text-anchor="middle" fill="#ffffff" font-size="13.5" font-weight="800">Dolomite DeFi Protocol</text>
+                <text x="885" y="229" text-anchor="middle" fill="#bae6fd" font-size="11" font-weight="600">Margin &amp; Money Market Vaults</text>
+
+                <!-- Coins & Pools -->
+                <rect x="775" y="239" width="220" height="36" rx="7" fill="#090d16" fill-opacity="0.82" stroke="#0c4a6e" stroke-width="1" />
+                <text x="885" y="253" text-anchor="middle" fill="#38bdf8" font-size="9.5" font-weight="700">$DOLO (1B) • $105M USD1 Pool</text>
+                <text x="885" y="267" text-anchor="middle" fill="#cbd5e1" font-size="9" font-family="JetBrains Mono">Vaults: WLFI, WLFIcx, ETH, USDC</text>
+
+                <!-- People Overlap & Tokenomics -->
+                <rect x="772" y="281" width="226" height="92" rx="8" fill="#090d16" fill-opacity="0.88" stroke="#075985" stroke-width="1" />
+                <text x="782" y="297" fill="#7dd3fc" font-size="9.2" font-weight="700">• Corey Caplan (Overlap):</text>
+                <text x="788" y="310" fill="#fde68a" font-size="8.8" font-weight="600">Dolomite Pres. + WLF CTO/Advisor</text>
+                <text x="782" y="324" fill="#cbd5e1" font-size="8.9">• Co-founder Adam Knuckey (COO)</text>
+                <text x="782" y="338" fill="#38bdf8" font-size="9" font-family="JetBrains Mono">• 48.75% Community &amp; Mining</text>
+                <text x="782" y="351" fill="#e2e8f0" font-size="8.8" font-family="JetBrains Mono">• 20.42% Insiders | 15.65% Found.</text>
+                <text x="782" y="364" fill="#94a3b8" font-size="8.8" font-family="JetBrains Mono">• 15.19% VCs (Coinbase, NGC, DGH)</text>
+
+                <text x="885" y="395" text-anchor="middle" fill="#7dd3fc" font-size="9.5" font-weight="600">Click to Inspect $DOLO &amp; Pool →</text>
+              </g>
+
+              <!-- ============================================================ -->
+              <!-- BUBBLE 3: BINANCE ECOSYSTEM (EXCHANGE, CUSTODY & PERPS)      -->
+              <!-- ============================================================ -->
+              <g id="bubble-binance" class="svg-node-group" data-group="wlf-binance" onclick="selectEntity('bubble-binance')">
+                <circle cx="560" cy="608" r="128" fill="url(#grad-binance)" stroke="#eab308" stroke-width="2.8" />
+                <circle cx="560" cy="608" r="120" fill="none" stroke="#fde047" stroke-opacity="0.25" stroke-width="1" stroke-dasharray="4 4" />
+
+                <rect x="476" y="498" width="168" height="20" rx="10" fill="#eab308" fill-opacity="0.2" stroke="#eab308" stroke-width="1" />
+                <text x="560" y="512" text-anchor="middle" fill="#fde047" font-size="9.5" font-weight="800" letter-spacing="0.6">BUBBLE 3 • CEX &amp; CUSTODY</text>
+
+                <text x="560" y="534" text-anchor="middle" fill="#ffffff" font-size="13.5" font-weight="800">Binance Ecosystem</text>
+                <text x="560" y="549" text-anchor="middle" fill="#fef08a" font-size="10.8" font-weight="600">Custody, Spot &amp; Perpetuals Ledger</text>
+
+                <rect x="452" y="558" width="216" height="34" rx="7" fill="#090d16" fill-opacity="0.84" stroke="#854d0e" stroke-width="1" />
+                <text x="560" y="572" text-anchor="middle" fill="#fde047" font-size="9.3" font-weight="700">$BNB • ~87% of $USD1 (~$4.7B/$5.4B)</text>
+                <text x="560" y="585" text-anchor="middle" fill="#cbd5e1" font-size="8.8" font-family="JetBrains Mono">WLFI Perps • Listed $DOLO (Aug '25)</text>
+
+                <rect x="452" y="598" width="216" height="74" rx="8" fill="#090d16" fill-opacity="0.88" stroke="#713f12" stroke-width="1" />
+                <text x="462" y="614" fill="#fde047" font-size="9.2" font-weight="700">• Changpeng "CZ" Zhao:</text>
+                <text x="468" y="627" fill="#e2e8f0" font-size="8.8" font-family="JetBrains Mono">~90% Equity (~$100B) + Maj. BNB</text>
+                <text x="468" y="639" fill="#94a3b8" font-size="8.5">(Pardoned by Pres. Trump Oct 2025)</text>
+                <text x="462" y="653" fill="#34d399" font-size="9.1" font-weight="700">• MGX (Sheikh Tahnoon):</text>
+                <text x="468" y="665" fill="#e2e8f0" font-size="8.7" font-family="JetBrains Mono">$2B Investment settled in $USD1</text>
+
+                <text x="560" y="692" text-anchor="middle" fill="#fde047" font-size="9.3" font-weight="600">Click to Inspect CEX Ledger →</text>
+              </g>
+
+              <!-- ============================================================ -->
+              <!-- ADJACENT / OUTSIDE INFLUENCE NODES                           -->
+              <!-- ============================================================ -->
+
+              <!-- NODE A: AI Financial (ex-ALT5 Sigma) & Concrete -->
+              <g id="node-aifin" class="svg-node-group" data-group="outside wlf-dolo" onclick="selectEntity('node-aifin')">
+                <rect x="415" y="18" width="290" height="98" rx="14" fill="#131026" stroke="#a855f7" stroke-width="2" />
+                <text x="560" y="38" text-anchor="middle" fill="#d8b4fe" font-size="10" font-weight="800" letter-spacing="0.5">RELATED TREASURY • AI FINANCIAL &amp; CONCRETE</text>
+                <text x="560" y="55" text-anchor="middle" fill="#ffffff" font-size="11.5" font-weight="700">AI Financial (ex-ALT5 Sigma, Chaired by Z. Witkoff)</text>
+                <text x="560" y="71" text-anchor="middle" fill="#cbd5e1" font-size="9.3" font-family="JetBrains Mono">Paid $717M for WLFI • Pledged 7.28B WLFI (84%)</text>
+                <text x="560" y="86" text-anchor="middle" fill="#e9d5ff" font-size="9.2">Via Concrete (<tspan font-family="JetBrains Mono">WLFIcx</tspan>) on Dolomite for $28M USD1 loan</text>
+                <text x="560" y="102" text-anchor="middle" fill="#fbbf24" font-size="8.8">Dolomite raised collateral caps in Nov '26 crash (no liq.)</text>
+              </g>
+
+              <!-- NODE B: Gate.io Wallets & BitGo Bank -->
+              <g id="node-gate-bitgo" class="svg-node-group" data-group="outside wlf-binance wlf-dolo" onclick="selectEntity('node-gate-bitgo')">
+                <rect x="822" y="552" width="274" height="118" rx="14" fill="#0b1f24" stroke="#2dd4bf" stroke-width="2" />
+                <text x="959" y="572" text-anchor="middle" fill="#5eead4" font-size="10" font-weight="800" letter-spacing="0.5">LIQUIDITY &amp; RESERVE CUSTODY</text>
+                <text x="959" y="589" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="700">Gate.io Wallets &amp; BitGo Bank</text>
+                <text x="835" y="608" fill="#99f6e4" font-size="9.2" font-weight="600">• 2 Gate Wallets: <tspan fill="#e2e8f0" font-weight="400">87% of Dolomite's</tspan></text>
+                <text x="842" y="621" fill="#cbd5e1" font-size="8.9" font-family="JetBrains Mono">$105M USD1 pool (stranded at ~100% util)</text>
+                <text x="835" y="638" fill="#99f6e4" font-size="9.2" font-weight="600">• BitGo Bank: <tspan fill="#e2e8f0" font-weight="400">1:1 USD1 Reserve Custodian</tspan></text>
+                <text x="842" y="652" fill="#cbd5e1" font-size="8.9" font-family="JetBrains Mono">$3.88B Oct '26 • $1.45B Nov Redemptions</text>
+              </g>
+
+              <!-- NODE C: Justin Sun (TRON) -->
+              <g id="node-sun" class="svg-node-group" data-group="outside" onclick="selectEntity('node-sun')">
+                <rect x="24" y="482" width="218" height="84" rx="13" fill="#11162d" stroke="#818cf8" stroke-width="1.8" />
+                <text x="133" y="502" text-anchor="middle" fill="#a5b4fc" font-size="9.5" font-weight="800" letter-spacing="0.5">OUTSIDE INVESTOR &amp; ADVISOR</text>
+                <text x="133" y="520" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="700">Justin Sun (TRON)</text>
+                <text x="133" y="537" text-anchor="middle" fill="#e2e8f0" font-size="9.5" font-family="JetBrains Mono">$75M Invested into $WLFI</text>
+                <text x="133" y="553" text-anchor="middle" fill="#94a3b8" font-size="9">Strategic WLF Advisor (Nov 2024)</text>
+              </g>
+
+              <!-- NODE D: Trump Media (DJT / Truth.Fi) -->
+              <g id="node-djt" class="svg-node-group" data-group="outside" onclick="selectEntity('node-djt')">
+                <rect x="24" y="596" width="276" height="122" rx="14" fill="#23120b" stroke="#f97316" stroke-width="2" />
+                <text x="162" y="616" text-anchor="middle" fill="#fdba74" font-size="9.5" font-weight="800" letter-spacing="0.5">PARALLEL TRUMP CORPORATE TREASURY</text>
+                <text x="162" y="634" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="700">Trump Media (DJT / Truth.Fi)</text>
+                <text x="36" y="652" fill="#fed7aa" font-size="9.2" font-family="JetBrains Mono">• Treasury: ~8,773.5 BTC collateral sleeve</text>
+                <text x="36" y="667" fill="#e2e8f0" font-size="9.1">• $450M BTC Credit (Blockchain.com</text>
+                <text x="43" y="680" fill="#cbd5e1" font-size="8.8" font-family="JetBrains Mono">8.15% APR, 74% LTV + Coinbase tranche)</text>
+                <text x="36" y="698" fill="#fb7185" font-size="9.2" font-weight="700">• Dec 4, 2026: Moved 575.5 BTC (~$27.68M</text>
+                <text x="43" y="710" fill="#fda4af" font-size="8.8" font-family="JetBrains Mono">/ $25M) to meet margin call</text>
+              </g>
+            </svg>
+          </div>
+
+          <!-- Quick Entity Selector Bar for Touch / Mobile Convenience -->
+          <div class="px-4 py-3 bg-slate950/90 border-t border-slate-800 flex flex-wrap items-center gap-1.5">
+            <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 mr-1">Quick Inspect:</span>
+            <button onclick="selectEntity('bubble-wlf')" class="px-2.5 py-1 rounded-md text-xs font-medium bg-amber-500/15 text-amber-300 border border-amber-500/30 hover:bg-amber-500/25">Trump / WLFI</button>
+            <button onclick="selectEntity('bubble-dolo')" class="px-2.5 py-1 rounded-md text-xs font-medium bg-sky-500/15 text-sky-300 border border-sky-500/30 hover:bg-sky-500/25">Dolomite</button>
+            <button onclick="selectEntity('bubble-binance')" class="px-2.5 py-1 rounded-md text-xs font-medium bg-yellow-500/15 text-yellow-300 border border-yellow-500/30 hover:bg-yellow-500/25">Binance</button>
+            <button onclick="selectEntity('edge-wlf-dolo-unwind')" class="px-2.5 py-1 rounded-md text-xs font-medium bg-slate-800 text-slate-200 hover:bg-slate-700">Flow 1: WLF↔Dolomite</button>
+            <button onclick="selectEntity('edge-bin-wlf-crash')" class="px-2.5 py-1 rounded-md text-xs font-medium bg-slate-800 text-slate-200 hover:bg-slate-700">Flow 2: WLF↔Binance</button>
+            <button onclick="selectEntity('node-aifin')" class="px-2.5 py-1 rounded-md text-xs font-medium bg-violet-500/15 text-violet-300 border border-violet-500/30 hover:bg-violet-500/25">AI Financial / Concrete</button>
+            <button onclick="selectEntity('node-gate-bitgo')" class="px-2.5 py-1 rounded-md text-xs font-medium bg-teal-500/15 text-teal-300 border border-teal-500/30 hover:bg-teal-500/25">Gate.io &amp; BitGo</button>
+            <button onclick="selectEntity('node-djt')" class="px-2.5 py-1 rounded-md text-xs font-medium bg-orange-500/15 text-orange-300 border border-orange-500/30 hover:bg-orange-500/25">Trump Media BTC</button>
+          </div>
+        </div>
+
+        <!-- Right Column: Forensic Inspector Side Panel -->
+        <aside id="inspectorPanel" class="xl:col-span-4 bg-slate900 border border-slate-800 rounded-2xl p-5 shadow-2xl xl:sticky xl:top-28 max-h-[820px] overflow-y-auto">
+          <!-- Populated dynamically via JavaScript selectEntity() -->
+        </aside>
+
+      </div>
+
+      <!-- Bidirectional Flow Summary Matrix Below Map -->
+      <div class="bg-slate900 border border-slate-800 rounded-2xl p-5">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-4">
+          <div>
+            <h2 class="text-base font-bold text-white">Verified Bidirectional ("Back-and-Forth") Ledger Corridors</h2>
+            <p class="text-xs text-slate-400">Click any corridor card to highlight its path on the network map and inspect smart-contract mechanics.</p>
+          </div>
+          <span class="text-[11px] font-mono text-slate-400">Sources: Bitquery, Crystal Intelligence, SEC Filings, KPMG/BitGo, Reuters</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <!-- Corridor 1 Card -->
+          <div onclick="selectEntity('edge-wlf-dolo-unwind')" class="cursor-pointer group bg-slate950/90 hover:bg-slate850 border border-slate-800 hover:border-sky-500/50 rounded-xl p-4 transition">
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="px-2.5 py-0.5 rounded-md text-[11px] font-bold bg-sky-500/15 text-sky-300 border border-sky-500/30">CORRIDOR 1 • WLF SAFES ↔ DOLOMITE</span>
+              <span class="text-xs text-sky-400 group-hover:translate-x-0.5 transition font-semibold">Inspect →</span>
+            </div>
+            <ol class="space-y-1.5 text-xs text-slate-300 list-decimal list-inside">
+              <li><strong class="text-white">Outbound Collateral:</strong> WLF Gnosis Safes (<span class="font-mono text-amber-300">0x5be9...</span> &amp; <span class="font-mono text-amber-300">0x44a681...</span>) deposit <span class="font-mono text-white">4.99B WLFI</span> onto Dolomite and borrow <span class="font-mono text-white">$75.7M USD1</span>/stablecoins.</li>
+              <li><strong class="text-white">Nov 27–Dec 1, 2026 Crisis Unwind:</strong> Following internal ledger offsets (<span class="font-mono">$112.4M</span>), WLF withdraws ETH from Dolomite and sells <span class="font-mono text-rose-300">10,600 ETH</span> (<span class="font-mono">~$17.6M–$20M</span> at <span class="font-mono">~$1,655</span> vs <span class="font-mono">$3,244</span> cost basis, plus <span class="font-mono">1,378 mETH</span>).</li>
+              <li><strong class="text-white">Collateral Retrieval:</strong> WLF repays WLFI-backed USD1 debt, retrieves all <span class="font-mono text-emerald-300">4.99B WLFI</span> to its main Safe, leaving <span class="font-mono text-white">$7.43M USD1</span> debt against <span class="font-mono text-white">$9.02M USDC</span> collateral (82.4% LTV).</li>
+            </ol>
+          </div>
+
+          <!-- Corridor 2 Card -->
+          <div onclick="selectEntity('edge-bin-wlf-crash')" class="cursor-pointer group bg-slate950/90 hover:bg-slate850 border border-slate-800 hover:border-yellow-500/50 rounded-xl p-4 transition">
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="px-2.5 py-0.5 rounded-md text-[11px] font-bold bg-yellow-500/15 text-yellow-300 border border-yellow-500/30">CORRIDOR 2 • WLF ↔ BINANCE ↔ DOLOMITE RUN</span>
+              <span class="text-xs text-yellow-400 group-hover:translate-x-0.5 transition font-semibold">Inspect →</span>
+            </div>
+            <ol class="space-y-1.5 text-xs text-slate-300 list-decimal list-inside">
+              <li><strong class="text-white">Supply Seeding:</strong> Abu Dhabi's MGX sends <span class="font-mono text-white">$2B USD1</span> to Binance (May '25); WLF sends <span class="font-mono text-white">$40M WLFI</span> to Binance (Jan '26) for USD1 holder yield promos; Binance holds <span class="font-mono text-yellow-300">~87% of USD1</span> (<span class="font-mono">~$4.7B/$5.4B</span> peak).</li>
+              <li><strong class="text-white">Nov 28, 2026 Shock:</strong> Binance auto-closes WLFI perpetual futures → <span class="font-mono text-rose-300">$WLFI crashes over 50%</span> (<span class="font-mono">$0.035 → $0.015</span>) → triggers <span class="font-mono text-rose-300">$39.7M lender run</span> on Dolomite USD1 pool (leaving <span class="font-mono">$0.22</span> liquid, stranding <span class="font-mono">$78M–$105M</span>).</li>
+              <li><strong class="text-white">Depeg &amp; BitGo Arbitrage:</strong> <span class="font-mono">$USD1</span> briefly depegs to <span class="font-mono text-rose-300">$0.94</span> on Binance; institutional BitGo clients execute 1:1 redemptions (<span class="font-mono">$1.45B</span> Nov total) restoring the <span class="font-mono text-emerald-300">$1.00</span> peg.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- VIEW 2: SMART CONTRACT & CORPORATE OWNERSHIP SPLITS                   -->
+    <!-- ===================================================================== -->
+    <section id="view-splits" class="hidden space-y-6">
+      <div class="bg-slate900 border border-slate-800 rounded-2xl p-5">
+        <h2 class="text-lg sm:text-xl font-bold text-white">Smart Contract Revenue, Equity &amp; Tokenomics Breakdowns</h2>
+        <p class="text-xs sm:text-sm text-slate-400 mt-1">
+          Exact contractual revenue-sharing percentages, corporate holding company stakes, and token supply allocations across World Liberty Financial, Dolomite, and Binance, based on WLF offering disclosures, SEC filings, and protocol documentation.
+        </p>
+      </div>
+
+      <!-- 3-Column Platform Breakdown Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+
+        <!-- CARD 1: WORLD LIBERTY FINANCIAL SPLITS -->
+        <div class="bg-slate900 border border-amber-500/30 rounded-2xl p-5 flex flex-col justify-between space-y-5">
+          <div class="space-y-4">
+            <div class="flex items-center justify-between">
+              <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-500/15 text-amber-300 border border-amber-500/30">BUBBLE 1 • TRUMP / WLFI</span>
+              <span class="text-xs font-mono text-slate-400">100B $WLFI Max</span>
+            </div>
+            <h3 class="text-base font-extrabold text-white">World Liberty Financial Contractual &amp; Equity Splits</h3>
+
+            <!-- Donut SVG for Net Protocol Revenue -->
+            <div class="bg-slate950 border border-slate-800 rounded-xl p-4 flex items-center gap-4">
+              <svg viewBox="0 0 42 42" class="w-24 h-24 shrink-0 -rotate-90">
+                <circle cx="21" cy="21" r="15.9155" fill="transparent" stroke="#1e293b" stroke-width="6"></circle>
+                <!-- 75% DT Marks DEFI -->
+                <circle cx="21" cy="21" r="15.9155" fill="transparent" stroke="#f59e0b" stroke-width="6" stroke-dasharray="75 25" stroke-dashoffset="0"></circle>
+                <!-- 12.5% WC Digital Fi -->
+                <circle cx="21" cy="21" r="15.9155" fill="transparent" stroke="#38bdf8" stroke-width="6" stroke-dasharray="12.5 87.5" stroke-dashoffset="-75"></circle>
+                <!-- 12.5% AMG -->
+                <circle cx="21" cy="21" r="15.9155" fill="transparent" stroke="#a855f7" stroke-width="6" stroke-dasharray="12.5 87.5" stroke-dashoffset="-87.5"></circle>
+              </svg>
+              <div class="space-y-1.5 text-xs">
+                <div class="font-bold text-slate-200 uppercase tracking-wider text-[11px]">Net Protocol Revenue Split</div>
+                <div class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-sm bg-amber-500 shrink-0"></span><span><strong>75.0%</strong> DT Marks DEFI LLC</span></div>
+                <div class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-sm bg-sky-400 shrink-0"></span><span><strong>12.5%</strong> WC Digital Fi LLC</span></div>
+                <div class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-sm bg-violet-500 shrink-0"></span><span><strong>12.5%</strong> Axiom Mgmt (AMG)</span></div>
+                <div class="text-[11px] text-slate-400 pt-0.5">After $30M Multisig Operating Reserve</div>
+              </div>
+            </div>
+
+            <!-- Corporate Equity Stacked Bar (Post-UAE Jan 2025 Deal) -->
+            <div class="space-y-2">
+              <div class="flex justify-between text-xs">
+                <span class="font-semibold text-slate-200">WLF Holdco Corporate Equity (Post-Jan 2025)</span>
+                <span class="font-mono text-emerald-400">UAE 49% Deal</span>
+              </div>
+              <div class="w-full h-4 rounded-full overflow-hidden flex bg-slate-800">
+                <div style="width: 49%" class="bg-emerald-500 h-full" title="UAE Entity (Sheikh Tahnoon): 49%"></div>
+                <div style="width: 38%" class="bg-amber-500 h-full" title="DT Marks DEFI LLC: ~38%"></div>
+                <div style="width: 13%" class="bg-sky-400 h-full" title="Witkoff & AMG Entities: ~13%"></div>
+              </div>
+              <ul class="space-y-1.5 text-xs text-slate-300 pt-1">
+                <li class="flex justify-between"><span>• <strong>UAE Entity (Sheikh Tahnoon)</strong> — $187M to Trumps:</span><span class="font-mono text-emerald-400 font-semibold">49.0%</span></li>
+                <li class="flex justify-between"><span>• <strong>DT Marks DEFI LLC</strong> (was 60% pre-UAE):</span><span class="font-mono text-amber-400 font-semibold">~38.0%</span></li>
+                <li class="flex justify-between"><span>• <strong>Witkoff / Folkman &amp; Herro Entities:</strong></span><span class="font-mono text-sky-300 font-semibold">~13.0%</span></li>
+              </ul>
+            </div>
+
+            <!-- Insider WLFI Token Grants -->
+            <div class="space-y-2 pt-2 border-t border-slate-800">
+              <div class="text-xs font-semibold text-slate-200">$WLFI Insider Token Grants (100B Supply)</div>
+              <div class="w-full h-3.5 rounded-full overflow-hidden flex bg-slate-800">
+                <div style="width: 22.5%" class="bg-amber-400 h-full"></div>
+                <div style="width: 7.5%" class="bg-violet-400 h-full"></div>
+                <div style="width: 70%" class="bg-slate-600 h-full"></div>
+              </div>
+              <div class="grid grid-cols-1 gap-1 text-xs text-slate-300">
+                <div class="flex justify-between"><span>• <strong>DT Marks DEFI LLC</strong> (Donald, Don Jr., Eric, Barron):</span><span class="font-mono text-amber-300">22.5B (22.5%)</span></div>
+                <div class="flex justify-between"><span>• <strong>WC Digital Fi + AMG</strong> (Witkoffs + Herro/Folkman):</span><span class="font-mono text-violet-300">7.5B (7.5%)</span></div>
+                <div class="flex justify-between"><span>• <strong>Sale, Treasury &amp; Ecosystem</strong> (incl. 4.99B &amp; 7.28B):</span><span class="font-mono text-slate-400">70.0B (70.0%)</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-slate950/80 border border-slate-800 rounded-xl p-3 text-[11px] text-slate-400">
+            <strong class="text-slate-200">People Inside Bubble:</strong> Donald Trump (70% of DT Marks DEFI), Don Jr., Eric &amp; Barron Trump; Steve, Zach (CEO) &amp; Alex Witkoff; Chase Herro &amp; Zak Folkman (COO); Sheikh Tahnoon bin Zayed Al Nahyan.
+          </div>
+        </div>
+
+        <!-- CARD 2: DOLOMITE PROTOCOL SPLITS -->
+        <div class="bg-slate900 border border-sky-500/30 rounded-2xl p-5 flex flex-col justify-between space-y-5">
+          <div class="space-y-4">
+            <div class="flex items-center justify-between">
+              <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-sky-500/15 text-sky-300 border border-sky-500/30">BUBBLE 2 • DOLOMITE DEFI</span>
+              <span class="text-xs font-mono text-slate-400">1B $DOLO Fixed</span>
+            </div>
+            <h3 class="text-base font-extrabold text-white">$DOLO Smart Contract Allocations &amp; Pool Concentration</h3>
+
+            <!-- Donut SVG for $DOLO Tokenomics -->
+            <div class="bg-slate950 border border-slate-800 rounded-xl p-4 flex items-center gap-4">
+              <svg viewBox="0 0 42 42" class="w-24 h-24 shrink-0 -rotate-90">
+                <circle cx="21" cy="21" r="15.9155" fill="transparent" stroke="#1e293b" stroke-width="6"></circle>
+                <!-- 48.75% Community -->
+                <circle cx="21" cy="21" r="15.9155" fill="transparent" stroke="#38bdf8" stroke-width="6" stroke-dasharray="48.75 51.25" stroke-dashoffset="0"></circle>
+                <!-- 20.42% Insiders -->
+                <circle cx="21" cy="21" r="15.9155" fill="transparent" stroke="#f59e0b" stroke-width="6" stroke-dasharray="20.42 79.58" stroke-dashoffset="-48.75"></circle>
+                <!-- 15.65% Foundation -->
+                <circle cx="21" cy="21" r="15.9155" fill="transparent" stroke="#34d399" stroke-width="6" stroke-dasharray="15.65 84.35" stroke-dashoffset="-69.17"></circle>
+                <!-- 15.19% Investors -->
+                <circle cx="21" cy="21" r="15.9155" fill="transparent" stroke="#a855f7" stroke-width="6" stroke-dasharray="15.19 84.81" stroke-dashoffset="-84.82"></circle>
+              </svg>
+              <div class="space-y-1.5 text-xs">
+                <div class="font-bold text-slate-200 uppercase tracking-wider text-[11px]">$DOLO Supply (1.00B)</div>
+                <div class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-sm bg-sky-400 shrink-0"></span><span><strong>48.75%</strong> Community/Mining</span></div>
+                <div class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-sm bg-amber-500 shrink-0"></span><span><strong>20.42%</strong> Insiders (Team/Adv)</span></div>
+                <div class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-sm bg-emerald-400 shrink-0"></span><span><strong>15.65%</strong> Foundation &amp; Ops</span></div>
+                <div class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-sm bg-violet-500 shrink-0"></span><span><strong>15.19%</strong> Private Investors</span></div>
+              </div>
+            </div>
+
+            <!-- Granular Sub-Splits -->
+            <div class="space-y-2 text-xs text-slate-300">
+              <div class="bg-slate950/70 rounded-lg p-2.5 border border-slate-800/80">
+                <div class="font-semibold text-sky-300 mb-1">Community &amp; Liquidity Mining (48.75%):</div>
+                <div class="font-mono text-[11px] text-slate-300">20% Liq. Mining • 10% Minerals • 9% Retroactive • 5.75% Partner • 4% Boyco/Early</div>
+              </div>
+              <div class="bg-slate950/70 rounded-lg p-2.5 border border-slate-800/80">
+                <div class="font-semibold text-amber-300 mb-1">Insiders (20.42%) &amp; Foundation (15.65%):</div>
+                <div class="font-mono text-[11px] text-slate-300">20.21% Core Team (1yr cliff + 3yr vest) • 0.21% Advisors | 10.65% Found. • 3% Svc • 2% POL</div>
+              </div>
+              <div class="bg-slate950/70 rounded-lg p-2.5 border border-slate-800/80">
+                <div class="font-semibold text-violet-300 mb-1">Private VCs (15.19%):</div>
+                <div class="text-[11px] text-slate-300">NGC Ventures, Draper Goren Holm, Coinbase Ventures</div>
+              </div>
+            </div>
+
+            <!-- $105M USD1 Pool Supplier Concentration -->
+            <div class="space-y-1.5 pt-2 border-t border-slate-800">
+              <div class="flex justify-between text-xs">
+                <span class="font-semibold text-slate-200">$105M USD1 Lending Pool Suppliers</span>
+                <span class="font-mono text-rose-400">~100% Utilized</span>
+              </div>
+              <div class="w-full h-3.5 rounded-full overflow-hidden flex bg-slate-800">
+                <div style="width: 87%" class="bg-teal-400 h-full"></div>
+                <div style="width: 13%" class="bg-slate-500 h-full"></div>
+              </div>
+              <div class="text-[11px] text-slate-400 flex justify-between">
+                <span>2 Gate.io-labeled Wallets: <strong class="text-teal-300">87% (~$91.9M)</strong></span>
+                <span>Others: 13%</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-slate950/80 border border-slate-800 rounded-xl p-3 text-[11px] text-slate-400">
+            <strong class="text-slate-200">Executive Overlap:</strong> Co-founded by <strong>Corey Caplan</strong> (Dolomite President, Concrete owner, and simultaneously World Liberty Financial CTO/Advisor) &amp; <strong>Adam Knuckey</strong> (COO).
+          </div>
+        </div>
+
+        <!-- CARD 3: BINANCE ECOSYSTEM SPLITS -->
+        <div class="bg-slate900 border border-yellow-500/30 rounded-2xl p-5 flex flex-col justify-between space-y-5">
+          <div class="space-y-4">
+            <div class="flex items-center justify-between">
+              <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-yellow-500/15 text-yellow-300 border border-yellow-500/30">BUBBLE 3 • BINANCE LEDGER</span>
+              <span class="text-xs font-mono text-slate-400">~$100B Est. Val</span>
+            </div>
+            <h3 class="text-base font-extrabold text-white">Binance Equity Ownership &amp; $USD1 Supply Dominance</h3>
+
+            <!-- Donut SVG for Binance Equity -->
+            <div class="bg-slate950 border border-slate-800 rounded-xl p-4 flex items-center gap-4">
+              <svg viewBox="0 0 42 42" class="w-24 h-24 shrink-0 -rotate-90">
+                <circle cx="21" cy="21" r="15.9155" fill="transparent" stroke="#1e293b" stroke-width="6"></circle>
+                <!-- 90% CZ -->
+                <circle cx="21" cy="21" r="15.9155" fill="transparent" stroke="#eab308" stroke-width="6" stroke-dasharray="90 10" stroke-dashoffset="0"></circle>
+                <!-- 10% Strategic / MGX / Other -->
+                <circle cx="21" cy="21" r="15.9155" fill="transparent" stroke="#34d399" stroke-width="6" stroke-dasharray="10 90" stroke-dashoffset="-90"></circle>
+              </svg>
+              <div class="space-y-1.5 text-xs">
+                <div class="font-bold text-slate-200 uppercase tracking-wider text-[11px]">Binance Equity &amp; BNB</div>
+                <div class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-sm bg-yellow-500 shrink-0"></span><span><strong>~90%</strong> Changpeng "CZ" Zhao</span></div>
+                <div class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-sm bg-emerald-400 shrink-0"></span><span><strong>MGX</strong> $2B USD1 Settlement</span></div>
+                <div class="text-[11px] text-slate-400 pt-0.5">CZ pardoned by Pres. Trump (Oct 2025)</div>
+              </div>
+            </div>
+
+            <!-- $USD1 Supply Custody Concentration -->
+            <div class="space-y-2">
+              <div class="flex justify-between text-xs">
+                <span class="font-semibold text-slate-200">Peak $USD1 Supply Held on Binance</span>
+                <span class="font-mono text-yellow-400">~87% (~$4.7B / $5.4B)</span>
+              </div>
+              <div class="w-full h-4 rounded-full overflow-hidden flex bg-slate-800">
+                <div style="width: 87%" class="bg-yellow-400 h-full"></div>
+                <div style="width: 13%" class="bg-slate-600 h-full"></div>
+              </div>
+              <p class="text-xs text-slate-300 leading-relaxed">
+                Following MGX's <strong>$2 Billion USD1</strong> settlement (May 2025) and WLF's <strong>$40M WLFI</strong> promotional yield transfer (Jan 2026), Binance custodied roughly <strong>87%</strong> of total circulating USD1 (~$4.7B of $5.4B peak; ~$1.85B or 77% on-chain post-Nov 2026 BitGo redemptions).
+              </p>
+            </div>
+
+            <!-- Derivatives & Listing Impact -->
+            <div class="space-y-2 pt-2 border-t border-slate-800 text-xs text-slate-300">
+              <div class="font-semibold text-slate-200">Market Structure &amp; Derivatives Levers:</div>
+              <ul class="space-y-1.5">
+                <li>• <strong>Aug 2025:</strong> Listed Dolomite's <span class="font-mono text-sky-300">$DOLO</span> token on Binance spot markets.</li>
+                <li>• <strong>Nov 28, 2026:</strong> Auto-closed <span class="font-mono text-amber-300">WLFI</span> perpetual futures contracts during high volatility, accelerating WLFI's 50%+ drop ($0.035 to $0.015) and brief <span class="font-mono text-rose-300">$0.94 USD1</span> print.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="bg-slate950/80 border border-slate-800 rounded-xl p-3 text-[11px] text-slate-400">
+            <strong class="text-slate-200">Shared Sovereign Node:</strong> Abu Dhabi's <strong>Sheikh Tahnoon bin Zayed Al Nahyan</strong> chairs MGX ($2B USD1 into Binance) and controls the UAE entity holding 49% of WLF.
+          </div>
+        </div>
+
+      </div>
+
+      <!-- NEW SUB-PANEL INSIDE TAB 2: SMART CONTRACT MINTING, INFLATION & ADMIN SEIZURE AUDIT -->
+      <div class="bg-slate900 border border-slate-800 rounded-2xl p-5 space-y-4">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-2">
+          <div>
+            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-rose-500/15 text-rose-300 border border-rose-500/30">Smart Contract Bytecode &amp; Multisig Audit</span>
+            <h3 class="text-base sm:text-lg font-extrabold text-white mt-1">Can They Issue More Tokens "Willy-Nilly"? Minting, Proxy Upgrades &amp; Locked Dilution</h3>
+            <p class="text-xs text-slate-400">Even when a token advertises a "fixed max supply," upgradeable proxy contracts, Year-4 inflation hooks, and massive locked insider treasuries allow severe circulating float dilution.</p>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead>
+              <tr class="border-b border-slate-800 text-slate-400 uppercase text-[11px]">
+                <th class="py-3 pr-3">Token &amp; Chain</th>
+                <th class="py-3 px-3">Contract Author / Admin</th>
+                <th class="py-3 px-3">Can They Mint Beyond Cap?</th>
+                <th class="py-3 px-3">Hidden Dilution / Locked Overhang</th>
+                <th class="py-3 pl-3">Admin Freeze / Seizure Powers</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-800/80 text-slate-300">
+              <tr>
+                <td class="py-3.5 pr-3 font-mono font-bold text-amber-300">$WLFI<br><span class="text-[10px] text-slate-400 font-sans">Ethereum / BNB / Sol</span></td>
+                <td class="py-3.5 px-3">WLF Multisig (`ProxyAdmin`); audited by BlockSec, Zokyo, PeckShield</td>
+                <td class="py-3.5 px-3"><span class="text-amber-300 font-semibold">Capped at 100B, BUT Upgradeable Proxy:</span> Standard code has no `mint()` above 100B, yet `ERC-1967 TransparentUpgradeableProxy` lets `ProxyAdmin` swap implementation logic.</td>
+                <td class="py-3.5 px-3"><strong class="text-white">~3x–4x Float Dilution Risk:</strong> Only ~25B–30B circulates; ~70B+ sits in `WLFI Vester`, Co-Founder (30B), &amp; Treasury Safes ready to expand float without minting above 100B.</td>
+                <td class="py-3.5 pl-3">`PausableUpgradeable` + `WLFI Registry` whitelist gates controlled transfers for the first 11 months.</td>
+              </tr>
+              <tr>
+                <td class="py-3.5 pr-3 font-mono font-bold text-yellow-300">$USD1<br><span class="text-[10px] text-slate-400 font-sans">BNB Chain / Ethereum</span></td>
+                <td class="py-3.5 px-3"><strong>Code allegedly written by Binance engineers</strong> (Bloomberg, Jul 2025); operated &amp; minted by <strong>BitGo Bank</strong></td>
+                <td class="py-3.5 px-3"><span class="text-emerald-300 font-semibold">YES — Unlimited `mint()` / `burn()`:</span> Supply expands/contracts dynamically (peaked at $5.4B; ~$2.4B Dec 2026) against 1:1 BitGo T-bill/cash deposits.</td>
+                <td class="py-3.5 px-3">Not equity-dilutive when backed 1:1 by T-bills, <em>except</em> only 34 whitelisted BitGo wallets could redeem directly during Nov 2026 stress.</td>
+                <td class="py-3.5 pl-3"><strong class="text-rose-300">Full Freeze &amp; Seize:</strong> On Dec 1, 2026, WLF admin rights moved <strong>27,824,039.94 frozen USD1</strong> out of an Oct 29 Binance hacker wallet without the hacker's key.</td>
+              </tr>
+              <tr>
+                <td class="py-3.5 pr-3 font-mono font-bold text-sky-300">$DOLO<br><span class="text-[10px] text-slate-400 font-sans">Berachain / Ethereum</span></td>
+                <td class="py-3.5 px-3">Dolomite Core Team / DAO Multisig + Chainlink CCIP pools</td>
+                <td class="py-3.5 px-3"><span class="text-rose-300 font-semibold">YES — 3% Annual Inflation in Year 4:</span> Initial 1.00B cap unlocks a built-in <strong>3% annual mint schedule</strong> starting Year 4 for DAO incentives/treasury.</td>
+                <td class="py-3.5 px-3"><strong class="text-white">65.2% Locked Overhang:</strong> As of Dec 2026, only 34.8% (347.95M DOLO) is unlocked; 652M remains locked with recurring cliffs (e.g., 14.25M on Dec 24, 2026).</td>
+                <td class="py-3.5 pl-3">Protocol risk admin repeatedly raised `WLFIcx` collateral caps (5x in 4 days, Nov 25–29) while cutting ordinary `WLFI` caps to near zero.</td>
+              </tr>
+              <tr>
+                <td class="py-3.5 pr-3 font-mono font-bold text-orange-300">$TRUMP &amp; $MELANIA<br><span class="text-[10px] text-slate-400 font-sans">Solana SPL</span></td>
+                <td class="py-3.5 px-3">CIC Digital &amp; Fight Fight Fight LLC (`$TRUMP`); M3M3 / Kelsier Ventures (`$MELANIA`)</td>
+                <td class="py-3.5 px-3"><span class="text-slate-200 font-semibold">No (`mintAuthority: null` at 1B):</span> Solana SPL mint authority disabled after 1,000,000,000 genesis mint on each token.</td>
+                <td class="py-3.5 px-3"><strong class="text-rose-300">5x–6.6x Insider Unlock Dilution:</strong> 80% (800M) of `$TRUMP` &amp; 85% of `$MELANIA` were held by insider wallets on 3-year/13-month unlock schedules, crushing spot prices (-98% / -99%).</td>
+                <td class="py-3.5 pl-3">No token freeze, but insiders controlled custom <strong>Meteora DLMM</strong> liquidity pools, adjusting single-sided liquidity and harvesting $320M+ in swap fees.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- VIEW 3: CHRONOLOGICAL LEDGER REPLAY (2023 – DEC 2026)                 -->
+    <!-- ===================================================================== -->
+    <section id="view-timeline" class="hidden space-y-5">
+      <div class="bg-slate900 border border-slate-800 rounded-2xl p-5 space-y-5">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+          <div>
+            <h2 class="text-lg sm:text-xl font-bold text-white">Source-Annotated Chronological Ledger Replay (2023 – Dec 14, 2026)</h2>
+            <p class="text-xs sm:text-sm text-slate-400">Expanded 15-step forensic sequence with primary citations covering WLFI, the Crypto Ball $TRUMP/$MELANIA launch, Binance $USD1 code, Dolomite runs, and DJT dilution.</p>
+          </div>
+
+          <!-- Playback Controls -->
+          <div class="flex items-center gap-2 shrink-0">
+            <button onclick="stepTimeline(-1)" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-slate-200 transition">
+              ← Prev
+            </button>
+            <button id="playTimelineBtn" onclick="toggleTimelineAutoplay()" class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-xs font-bold text-slate-950 transition shadow">
+              ▶ Play Sequence
+            </button>
+            <button onclick="stepTimeline(1)" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-slate-200 transition">
+              Next →
+            </button>
+          </div>
+        </div>
+
+        <!-- Scrubber Range Input & Step Pills -->
+        <div class="space-y-3">
+          <input id="timelineSlider" type="range" min="0" max="14" value="12" oninput="renderTimelineStep(parseInt(this.value, 10))" class="w-full accent-amber-500 cursor-pointer h-2 bg-slate-800 rounded-lg" aria-label="Chronological ledger step scrubber" />
+          <div id="timelinePills" class="grid grid-cols-3 sm:grid-cols-5 lg:grid-cols-15 gap-1.5">
+            <!-- Populated via JS -->
+          </div>
+        </div>
+
+        <!-- Active Chronological Step Stage -->
+        <div id="timelineStage" class="grid grid-cols-1 lg:grid-cols-12 gap-5 pt-2">
+          <!-- Populated dynamically via JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- VIEW 4: LIQUIDATION THRESHOLDS, CREATIVE FINANCE & STRESS LAB         -->
+    <!-- ===================================================================== -->
+    <section id="view-liquidations" class="hidden space-y-6">
+      <div class="bg-slate900 border border-slate-800 rounded-2xl p-5">
+        <div class="flex flex-wrap items-center gap-2 mb-1">
+          <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-rose-500/15 text-rose-300 border border-rose-500/30">Live Collateral Math &amp; Margin Thresholds</span>
+          <span class="text-xs font-mono text-slate-400">VERIFIED BLOCK-BY-BLOCK: BITQUERY, SEC 8-K &amp; CITATION NEEDED (DEC 2026)</span>
+        </div>
+        <h2 class="text-lg sm:text-xl font-extrabold text-white">Where Do Coins Forcibly Liquidate — And Where Does "Creative Finance" Hit a Brick Wall?</h2>
+        <p class="text-xs sm:text-sm text-slate-400 mt-1">
+          Drag the market price sliders below to stress-test every active loan across <strong>AI Financial (`WLFIcx`)</strong>, <strong>World Liberty (`USDC/USD1`)</strong>, <strong>Concrete (`BTCcx`)</strong>, and <strong>Trump Media (`DJT` Bitcoin Credit Lines)</strong>.
+        </p>
+      </div>
+
+      <!-- Interactive Stress-Test Simulator -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <!-- Sliders Control Box -->
+        <div class="lg:col-span-5 bg-slate900 border border-slate-800 rounded-2xl p-5 space-y-5">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-bold uppercase tracking-wider text-amber-300">Market Downswing / Upswing Controls</h3>
+            <button onclick="resetLiquidationSim()" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-[11px] font-semibold text-slate-300 transition">Reset to Dec 7, 2026</button>
+          </div>
+
+          <!-- Slider 1: WLFI Spot Price -->
+          <div class="space-y-2 bg-slate950 p-3.5 rounded-xl border border-slate-800">
+            <div class="flex justify-between text-xs">
+              <span class="font-semibold text-slate-200">$WLFI Token Price</span>
+              <span id="simWlfiLabel" class="font-mono font-bold text-amber-300">$0.0122</span>
+            </div>
+            <input id="simWlfiInput" type="range" min="0.0030" max="0.0500" step="0.0005" value="0.0122" oninput="updateLiquidationSim()" class="w-full accent-amber-500 cursor-pointer" />
+            <div class="flex justify-between text-[10px] font-mono text-slate-400">
+              <span>$0.0030 (Extreme Crash)</span>
+              <span>$0.0085 (Liq Line)</span>
+              <span>$0.0500 (Rally)</span>
+            </div>
+          </div>
+
+          <!-- Slider 2: Bitcoin Price -->
+          <div class="space-y-2 bg-slate950 p-3.5 rounded-xl border border-slate-800">
+            <div class="flex justify-between text-xs">
+              <span class="font-semibold text-slate-200">Bitcoin ($BTC) Price</span>
+              <span id="simBtcLabel" class="font-mono font-bold text-orange-300">$43,966</span>
+            </div>
+            <input id="simBtcInput" type="range" min="20000" max="90000" step="500" value="43966" oninput="updateLiquidationSim()" class="w-full accent-orange-500 cursor-pointer" />
+            <div class="flex justify-between text-[10px] font-mono text-slate-400">
+              <span>$20K (Capitulation)</span>
+              <span>$44K (Dec 4 Call)</span>
+              <span>$60K (Loan Ref)</span>
+              <span>$90K</span>
+            </div>
+          </div>
+
+          <!-- Slider 3: USDC / USD1 Peg Ratio -->
+          <div class="space-y-2 bg-slate950 p-3.5 rounded-xl border border-slate-800">
+            <div class="flex justify-between text-xs">
+              <span class="font-semibold text-slate-200">$USDC Collateral / $USD1 Debt Ratio</span>
+              <span id="simPegLabel" class="font-mono font-bold text-sky-300">1.000x</span>
+            </div>
+            <input id="simPegInput" type="range" min="0.850" max="1.100" step="0.005" value="1.000" oninput="updateLiquidationSim()" class="w-full accent-sky-500 cursor-pointer" />
+            <div class="flex justify-between text-[10px] font-mono text-slate-400">
+              <span>0.85x (Squeeze/Depeg)</span>
+              <span>0.915x (WLF Liq)</span>
+              <span>1.00x (Par)</span>
+            </div>
+          </div>
+
+          <!-- Quick Stress Presets -->
+          <div class="space-y-2">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Jump to Scenario:</div>
+            <div class="grid grid-cols-2 gap-2">
+              <button onclick="applyStressPreset(0.0084, 41500, 1.00)" class="px-3 py-2 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/30 text-xs font-semibold text-rose-300 transition text-left">
+                1. Break AI Fin ($0.0084 WLFI)
+              </button>
+              <button onclick="applyStressPreset(0.0065, 32500, 0.91)" class="px-3 py-2 rounded-xl bg-rose-600/20 hover:bg-rose-600/30 border border-rose-500/50 text-xs font-semibold text-rose-200 transition text-left">
+                2. Exhaust All Collateral
+              </button>
+              <button onclick="applyStressPreset(0.0122, 43966, 1.00)" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-semibold text-slate-200 transition text-left">
+                3. Live Dec 7, 2026 Baseline
+              </button>
+              <button onclick="applyStressPreset(0.0450, 82000, 1.00)" class="px-3 py-2 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/30 text-xs font-semibold text-emerald-300 transition text-left">
+                4. Bull Upswing Re-Leverage
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Live Liquidation Telemetry Output Cards -->
+        <div id="liquidationCardsContainer" class="lg:col-span-7 grid grid-cols-1 md:grid-cols-2 gap-4">
+          <!-- Populated dynamically via updateLiquidationSim() -->
+        </div>
+      </div>
+
+      <!-- Creative Finance Playbook: Upswing vs. Extreme Downswing Limits -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+        <div class="bg-slate900 border border-emerald-500/30 rounded-2xl p-5 space-y-3">
+          <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">Upswing Reflexivity Loop</span>
+          <h3 class="text-base font-extrabold text-white">How Creative Finance Multiplies Paper Buying Power on the Way Up</h3>
+          <ul class="space-y-2 text-xs text-slate-300 leading-relaxed">
+            <li>• <strong>1. Low-Float Price Marking:</strong> Keep 70%–80% of supply locked in vesting contracts (`$WLFI`, `$TRUMP`). Thin circulating liquidity allows modest buying or exchange yield promos (`$40M WLFI` on Binance) to mark the entire 100B supply to multi-billion valuations.</li>
+            <li>• <strong>2. Tax-Free Insider Borrowing:</strong> Rather than selling governance tokens on spot markets (which crashes price and triggers taxes), pledge treasury tokens (`4.99B WLFI` by WLF; `7.28B WLFIcx` by AI Financial; `~10,457 BTC` by Trump Media) into lending pools like Dolomite or institutional desks to extract real `$USD1`, `$USDC`, or fiat cash.</li>
+            <li>• <strong>3. Reserve Yield Harvesting:</strong> Every `$1B` of `$USD1` parked on Binance or Dolomite generates ~$40M–$48M/yr in U.S. Treasury money-market yield (`FRGXX`), feeding the 75% net protocol revenue split without diluting corporate equity.</li>
+          </ul>
+        </div>
+
+        <div class="bg-slate900 border border-rose-500/30 rounded-2xl p-5 space-y-3">
+          <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-rose-500/15 text-rose-300 border border-rose-500/30">Extreme Downswing Brick Walls</span>
+          <h3 class="text-base font-extrabold text-white">The 4 Defensive Tricks Used in Nov–Dec 2026 — And Where Each Breaks</h3>
+          <ul class="space-y-2 text-xs text-slate-300 leading-relaxed">
+            <li>• <strong>Trick 1 — Raise Protocol Collateral Caps (`Dolomite WLFIcx`):</strong> Dolomite raised `WLFIcx` caps 5 times in 4 days (`2.9B → 6.2B`) so AI Financial avoided liquidation despite spending 8 hours under the `1.667x` ratio. <strong class="text-rose-300">Hard Limit:</strong> AI Financial only owns `7.28B WLFI` total (84%+ already pledged). Below <strong>~$0.0064–$0.0071</strong>, zero unpledged tokens exist.</li>
+            <li>• <strong>Trick 2 — Internal Bookkeeping Offsets (`WLF $112.4M + $8.2M`):</strong> Offset internal USD1 deposits against internal USD1 debt to retrieve `4.99B WLFI`. <strong class="text-rose-300">Hard Limit:</strong> Injects $0 new cash into the pool, leaving third-party suppliers (Gate.io wallets) trapped at 100% utilization &amp; 30% APR.</li>
+            <li>• <strong>Trick 3 — Sell Hard Liquid Assets at a Loss (`10,600 ETH`):</strong> WLF sold ~$20M of ETH at ~$1,655 (half its $3,244 cost basis) to save WLFI. <strong class="text-rose-300">Hard Limit:</strong> Depletes real treasury reserves permanently.</li>
+            <li>• <strong>Trick 4 — Refinance Convertible Debt with BTC Margin Loans (`DJT $450M`):</strong> Replaced 0% 2028 notes with 8.15% / floating BTC loans requiring <strong>12-hour cash/BTC cures</strong> (`$25M` wired Dec 4 at &lt;$44K BTC). <strong class="text-rose-300">Hard Limit:</strong> Below <strong>~$33,800 BTC</strong>, even pledging 100% of DJT's 15,649 BTC breaches 85% LTV while bond/loan creditors hold senior claims over equity holders.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- VIEW 5: TRADING FEES, PLATFORMS, GATE.IO ARBITRAGE & DJT DILUTION     -->
+    <!-- ===================================================================== -->
+    <section id="view-fees" class="hidden space-y-6">
+      <!-- Part A: Trading Platforms, Fee Tiers & Actual Fee Profits -->
+      <div class="bg-slate900 border border-slate-800 rounded-2xl p-5 space-y-4">
+        <div>
+          <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-amber-500/15 text-amber-300 border border-amber-500/30">Fee Forensics &amp; Venue Architecture</span>
+          <h2 class="text-lg sm:text-xl font-extrabold text-white mt-1">Where the Coins Traded (Solana vs. BNB Chain vs. Ethereum) &amp; Who Pocketed the Trading Fees</h2>
+          <p class="text-xs sm:text-sm text-slate-400 mt-1">
+            Why insiders made hundreds of millions even as token prices fell 86%–99%: custom liquidity-pool fee harvesting, exchange perpetuals, and Treasury reserve spreads.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+          <!-- Card 1: $TRUMP & $MELANIA on Solana / Meteora -->
+          <div class="bg-slate950 border border-amber-500/30 rounded-xl p-4 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-amber-300">$TRUMP &amp; $MELANIA</span>
+              <span class="px-2 py-0.5 rounded bg-amber-500/15 text-amber-200 font-mono text-[10px]">Solana • Meteora DLMM</span>
+            </div>
+            <div class="text-2xl font-extrabold text-white font-mono">$320M – $385M+</div>
+            <div class="text-[11px] text-slate-400">Verified cumulative LP fees &amp; token sales (Chainalysis, FT, Reuters, New Yorker)</div>
+            <ul class="space-y-1.5 text-xs text-slate-300 pt-2 border-t border-slate-800">
+              <li>• <strong>Platform (Not BNB):</strong> Launched on <strong>Solana</strong> using <strong>Meteora</strong> Dynamic Liquidity Market Maker (`TRUMP/USDC`) pools + Moonshot/Jupiter routing.</li>
+              <li>• <strong>Dynamic Fee Rate:</strong> Meteora's "surge pricing" charged <strong>0.25% up to 5.0%+ per swap</strong> during launch-weekend volatility.</li>
+              <li>• <strong>Profit Share:</strong> <strong>CIC Digital LLC</strong> (Trump Org affiliate) &amp; <strong>Fight Fight Fight LLC</strong> owned the single-sided LP positions, capturing ~90%+ of LP fees ($86M–$100M in the first 13 days alone!).</li>
+              <li>• <strong>Trade &amp; Wallet Count:</strong> Tens of millions of swaps across <strong>2M+ wallets</strong>; ~990,000 retail wallets lost $3.81B while 58 early whale wallets netted $10M+ each.</li>
+            </ul>
+          </div>
+
+          <!-- Card 2: $USD1 & $WLFI on BNB Chain / Binance / DEXs -->
+          <div class="bg-slate950 border border-yellow-500/30 rounded-xl p-4 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-yellow-300">$USD1 &amp; $WLFI</span>
+              <span class="px-2 py-0.5 rounded bg-yellow-500/15 text-yellow-200 font-mono text-[10px]">BNB Chain • Eth • Binance</span>
+            </div>
+            <div class="text-2xl font-extrabold text-white font-mono">~$800M+ &amp; CEX Fees</div>
+            <div class="text-[11px] text-slate-400">2025 WLF inflows to Trump entities + Binance spot/perp fee capture</div>
+            <ul class="space-y-1.5 text-xs text-slate-300 pt-2 border-t border-slate-800">
+              <li>• <strong>The BNB / Binance Link:</strong> Bloomberg reported <strong>Binance engineers wrote `$USD1`'s code</strong>, and MGX minted $2B of `$USD1` onto <strong>BNB Chain / Binance</strong> (~87% of peak $5.4B supply).</li>
+              <li>• <strong>Trading Fee Tiers:</strong> Binance charges <strong>0.10% spot</strong> and <strong>0.02%–0.05% perpetual futures fees</strong> (100% kept by Binance, ~90% owned by CZ). DEX pools on PancakeSwap (BNB) &amp; Uniswap (Eth) charge <strong>0.01%–0.05%</strong> (`USD1`) and <strong>0.30%–1.00%</strong> (`WLFI`).</li>
+              <li>• <strong>Trump Profit Share:</strong> <strong>DT Marks DEFI LLC gets 75%</strong> of WLF net protocol revenues (token sales + ~4.5% T-bill yield on billions in BitGo `$USD1` reserves); Sept 2025 governance routed 100% of WLF's POL DEX fees to `$WLFI` buyback/burn.</li>
+            </ul>
+          </div>
+
+          <!-- Card 3: Gate.io ("gateway.io") Cross-Chain Market Making -->
+          <div class="bg-slate950 border border-teal-500/30 rounded-xl p-4 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-teal-300">Gate.io &amp; Cross-Chain Desks</span>
+              <span class="px-2 py-0.5 rounded bg-teal-500/15 text-teal-200 font-mono text-[10px]">Eth ↔ BNB ↔ Sol Arbitrage</span>
+            </div>
+            <div class="text-2xl font-extrabold text-white font-mono">87% Pool ($91.9M)</div>
+            <div class="text-[11px] text-slate-400">Supplied by 2 Gate.io wallets chasing up to ~30% Dolomite APR</div>
+            <ul class="space-y-1.5 text-xs text-slate-300 pt-2 border-t border-slate-800">
+              <li>• <strong>How Cross-Chain Swing Trading Works:</strong> Exchanges like <strong>Gate.io</strong> (and market makers bridging Ethereum, BNB Chain, and Solana via CCIP/gateways) profit from cross-chain price gaps, perp funding spikes, and high DeFi lending yields.</li>
+              <li>• <strong>Why Gate Parked $91.9M in Dolomite:</strong> Borrowing demand from WLF, Concrete, and AI Financial pushed Dolomite `$USD1` utilization near 100% and yields toward ~30% APR.</li>
+              <li>• <strong>When the Money-Maker Traps Itself:</strong> Automated Gate-linked bots swept WLF's $14M cash repayment in <strong>24 seconds</strong> on Nov 30, 2026—yet ~$78M–$91M remained frozen behind illiquid `WLFIcx` and `BTCcx` loans.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Part B: Trump Media & Technology Group (DJT) Acquisitions, Dilution & Debt Trap -->
+      <div class="bg-slate900 border border-orange-500/30 rounded-2xl p-5 space-y-4">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-2">
+          <div>
+            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-orange-500/15 text-orange-300 border border-orange-500/30">Corporate Equity &amp; Balance Sheet Forensics</span>
+            <h3 class="text-base sm:text-lg font-extrabold text-white mt-1">Trump Media (`NASDAQ: DJT`): Bitcoin Acquisitions, Stock Dilution &amp; The Dec 2026 Debt Squeeze</h3>
+            <p class="text-xs text-slate-400">How a social media company with $3.0M in quarterly operating revenue became a leveraged 15,649-BTC treasury facing a 50% merger dilution vote on December 14, 2026.</p>
+          </div>
+          <div class="bg-slate950 border border-slate-800 rounded-xl px-3.5 py-2 text-right shrink-0">
+            <div class="text-[10px] uppercase text-slate-400 font-semibold">DJT Share Price (Nov–Dec 2026)</div>
+            <div class="text-base font-extrabold font-mono text-rose-400">$3.37 – $4.10 (-70% YTD)</div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-3.5 text-xs">
+          <div class="bg-slate950 border border-slate-800 rounded-xl p-4 space-y-1.5">
+            <div class="text-orange-300 font-bold">1. 2024–2025 Equity &amp; Note Dilution</div>
+            <p class="text-slate-300 leading-relaxed">Used Yorkville Advisors SEPA standby equity sales plus a massive 2025 <strong>~$2.4B–$2.5B</strong> capital raise (issuing tens of millions of common shares alongside <strong>$883.5M–$1B in 0% 2028 convertible senior secured notes</strong>) to buy <strong>15,649 BTC</strong> and <strong>7M BlackRock IBIT shares</strong>.</p>
+          </div>
+          <div class="bg-slate950 border border-slate-800 rounded-xl p-4 space-y-1.5">
+            <div class="text-orange-300 font-bold">2. Truth.Fi &amp; Crypto Deals</div>
+            <p class="text-slate-300 leading-relaxed">Launched <strong>Truth.Fi</strong> fintech/ETF brand and partnered with Crypto.com on ETF/digital-asset initiatives while core Truth Social ad revenue stagnated at just <strong>~$3.0M in Q3 2026</strong> (virtually all accounting profit/loss driven by BTC mark-to-market swings).</p>
+          </div>
+          <div class="bg-slate950 border border-slate-800 rounded-xl p-4 space-y-1.5">
+            <div class="text-rose-300 font-bold">3. Nov 30 Put &amp; Dec 4 Margin Call</div>
+            <p class="text-slate-300 leading-relaxed">Convertible bondholders exercised their right to demand <strong>$883.5M back on Nov 30, 2026</strong>. To avoid equity issuance at $3.37–$4.10, DJT drained ~$433.5M cash and borrowed <strong>$450M against BTC</strong> (Coinbase $250M + Blockchain.com $200M at 8.15% APR)—getting margin-called for <strong>$25M (575.5 BTC)</strong> four days later when BTC broke $44K.</p>
+          </div>
+          <div class="bg-slate950 border border-violet-500/40 rounded-xl p-4 space-y-1.5">
+            <div class="text-violet-300 font-bold">4. Dec 14, 2026 TAE Merger (~50% Dilution)</div>
+            <p class="text-slate-300 leading-relaxed">Per SEC Form 424B3 proxy filings, shareholders vote <strong>Dec 14, 2026</strong> on an all-stock merger acquiring fusion firm <strong>TAE Technologies</strong>—issuing <strong>~293 million new DJT shares</strong> and cutting existing DJT shareholders' ownership in half to ~50% while management sells unencumbered BTC to fund operations.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- VIEW 6: STABLECOIN FAILURE MATRIX & RETAIL INVESTOR ILLUSION LAB      -->
+    <!-- ===================================================================== -->
+    <section id="view-psychology" class="hidden space-y-6">
+      <!-- Part A: $USD1 vs. $USDT vs. Terra/Luna $UST & Tron $USDD -->
+      <div class="bg-slate900 border border-slate-800 rounded-2xl p-5 space-y-4">
+        <div>
+          <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-sky-500/15 text-sky-300 border border-sky-500/30">Comparative Stablecoin Architecture</span>
+          <h2 class="text-lg sm:text-xl font-extrabold text-white mt-1">Is `$USD1` Like Tether (`$USDT`) or Failed Terra/Luna (`$UST`) &amp; Tron (`$USDD`)?</h2>
+          <p class="text-xs sm:text-sm text-slate-400 mt-1">
+            Crucial distinction: <strong>`$USD1`'s smart contract and BitGo T-bill reserves copy `$USDT`/`$USDC`</strong> (which is why it recovered from $0.94 to $1.00), <strong>whereas borrowing `$USD1` against `$WLFI` on Dolomite recreated Terra/Luna's endogenous collateral trap inside the lending pool</strong>.
+          </p>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead>
+              <tr class="border-b border-slate-800 text-slate-400 uppercase text-[11px]">
+                <th class="py-3 pr-3">Stablecoin</th>
+                <th class="py-3 px-3">Contract Authors &amp; Chain</th>
+                <th class="py-3 px-3">Reserve / Peg Mechanism</th>
+                <th class="py-3 px-3">Admin Controls</th>
+                <th class="py-3 pl-3">Failure Mode &amp; Similarity to $USD1</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-800/80 text-slate-300">
+              <tr>
+                <td class="py-3.5 pr-3 font-mono font-bold text-emerald-300">Tether ($USDT)<br><span class="text-[10px] text-slate-400 font-sans">~$140B+ Benchmark</span></td>
+                <td class="py-3.5 px-3">Tether Ltd engineers (`TetherToken` Solidity 0.4.x on Eth, Tron, etc.)</td>
+                <td class="py-3.5 px-3">100%+ off-chain U.S. Treasuries (custodied at Cantor Fitzgerald), repo, gold &amp; BTC; direct $100k+ KYC redemption gate.</td>
+                <td class="py-3.5 px-3">`issue()`, `redeem()`, `addBlackList()`, `destroyBlackFunds()` (froze $1.5B in 30 mins after Oct 2026 Binance hack).</td>
+                <td class="py-3.5 pl-3"><strong>Closest Structural Model to `$USD1`:</strong> Gated institutional primary redemption + centralized freeze/reissue powers, but vastly deeper multi-exchange liquidity.</td>
+              </tr>
+              <tr>
+                <td class="py-3.5 pr-3 font-mono font-bold text-yellow-300">WLF / BitGo ($USD1)<br><span class="text-[10px] text-slate-400 font-sans">$5.4B Peak → ~$2.4B</span></td>
+                <td class="py-3.5 px-3"><strong>Code reportedly written by Binance</strong> (Bloomberg); operated by <strong>BitGo Bank &amp; Trust</strong> (`ERC-1967` proxy).</td>
+                <td class="py-3.5 px-3">1:1 U.S. Gov Money Market Fund (`FRGXX`, 72%) &amp; bank cash ($3.88B KPMG Oct 2026 audit); gated to 34 BitGo redemption wallets.</td>
+                <td class="py-3.5 px-3">`mint()`, `burn()`, `freeze()`, and <strong>`moveFrozen`</strong> (seized &amp; moved $27.8M frozen hacker USD1 on Dec 1, 2026).</td>
+                <td class="py-3.5 pl-3"><strong>Hybrid Contagion:</strong> Reserves held 1:1 like USDT, <em>but</em> 87% Binance custody + WLF/AI Fin borrowing USD1 against `$WLFI` on Dolomite caused the Nov 28 <strong>$0.94 depeg</strong> &amp; $91M pool freeze.</td>
+              </tr>
+              <tr>
+                <td class="py-3.5 pr-3 font-mono font-bold text-rose-300">TerraClassicUSD ($UST)<br><span class="text-[10px] text-slate-400 font-sans">Collapsed May 2022 ($45B)</span></td>
+                <td class="py-3.5 px-3">Do Kwon &amp; Terraform Labs (`CosmWasm` market module on Terra chain).</td>
+                <td class="py-3.5 px-3"><strong>Purely Algorithmic / Endogenous:</strong> Burn $1 of `$UST` to mint $1 of sister token `$LUNA` (no real-world cash reserves).</td>
+                <td class="py-3.5 px-3">Automated on-chain mint/burn curve; emergency chain halt only after hyperinflation hit trillions of LUNA.</td>
+                <td class="py-3.5 pl-3"><strong>Why Dolomite Echoed Luna:</strong> `$USD1` itself wasn't backed by `$WLFI`, <em>but Dolomite lenders' `$USD1` was backed by `$WLFI`</em>—so when `$WLFI` crashed &gt;50%, lenders faced an endogenous collateral freeze.</td>
+              </tr>
+              <tr>
+                <td class="py-3.5 pr-3 font-mono font-bold text-violet-300">Tron USDD ($USDD)<br><span class="text-[10px] text-slate-400 font-sans">Justin Sun / TRON DAO</span></td>
+                <td class="py-3.5 px-3"><strong>Justin Sun</strong> (the same $75M WLF investor &amp; advisor!) &amp; TRON DAO Reserve (TRC-20 / ERC-20).</td>
+                <td class="py-3.5 px-3">Launched May 2022 copying Terra's `$TRX` burn-and-mint; after repeated <strong>$0.92–$0.97 depegs</strong>, shifted to TRX/BTC/USDT collateral vaults.</td>
+                <td class="py-3.5 px-3">Multisig minting &amp; PSM controlled by TRON DAO Reserve; removed BTC backing unilaterally in 2024.</td>
+                <td class="py-3.5 pl-3"><strong>Direct Persona Overlap:</strong> Demonstrates Justin Sun's playbook of high promotional stablecoin APRs (20%–30%) to attract TVL before yield tapering triggers outflows.</td>
+              </tr>
+              <tr>
+                <td class="py-3.5 pr-3 font-mono font-bold text-slate-300">Iron ($IRON) &amp; Neutrino ($USDN)<br><span class="text-[10px] text-slate-400 font-sans">Failed 2021–2022</span></td>
+                <td class="py-3.5 px-3">Iron Finance (Polygon Solidity); Sasha Ivanov / Waves (`Ride` smart contracts).</td>
+                <td class="py-3.5 px-3">Fractional / endogenous governance collateral (`75% USDC + 25% TITAN`; `WAVES` backing `USDN` leveraged on Vires.Finance).</td>
+                <td class="py-3.5 px-3">Vires.Finance (Waves) froze lender withdrawals &amp; altered liquidation thresholds when `WAVES` crashed!</td>
+                <td class="py-3.5 pl-3"><strong>Uncanny Parallel to Vires.Finance:</strong> Waves insiders borrowed stablecoins from Vires against native tokens, driving utilization to 100% and trapping depositors—nearly identical to Dolomite's USD1 crunch.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Part B: Retail Investor Emotion & "Locked Value" Paper-Wealth Simulator -->
+      <div class="bg-slate900 border border-amber-500/30 rounded-2xl p-5 space-y-5">
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+          <div>
+            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-amber-500/15 text-amber-300 border border-amber-500/30">Behavioral Finance &amp; Tokenomics Psychology</span>
+            <h3 class="text-lg sm:text-xl font-extrabold text-white mt-1">The Retail Hype &amp; "Locked Value" Wealth Illusion Simulator</h3>
+            <p class="text-xs sm:text-sm text-slate-400">
+              Experience how the Jan 17, 2025 <strong>Crypto Ball `$TRUMP` launch</strong> ($40 → $73) and <strong>`$WLFI`'s 20%-liquid / 80%-locked dashboard</strong> made retail buyers feel 3x–6x richer on paper—right before the liquidity trap snapped shut.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-1.5 shrink-0">
+            <button onclick="setRetailPreset('user4k')" class="px-3 py-1.5 rounded-lg bg-amber-500 text-slate-950 text-xs font-bold shadow">Preset 1: $40×100 + 3x Locked ($26K Mirage)</button>
+            <button onclick="setRetailPreset('cryptoball')" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold">Preset 2: Crypto Ball $TRUMP</button>
+            <button onclick="setRetailPreset('wlfi80')" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold">Preset 3: $WLFI 80% Lockbox</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+          <!-- Retail Controls -->
+          <div class="lg:col-span-5 bg-slate950 border border-slate-800 rounded-xl p-4 space-y-4">
+            <div class="space-y-1.5">
+              <div class="flex justify-between text-xs">
+                <span class="text-slate-300 font-semibold">Retail Entry Price per Token</span>
+                <span id="retEntryLabel" class="font-mono font-bold text-white">$40.00</span>
+              </div>
+              <input id="retEntryInput" type="range" min="1" max="60" step="1" value="40" oninput="updateRetailSim()" class="w-full accent-amber-500 cursor-pointer" />
+            </div>
+
+            <div class="space-y-1.5">
+              <div class="flex justify-between text-xs">
+                <span class="text-slate-300 font-semibold">Liquid Tokens Purchased</span>
+                <span id="retQtyLabel" class="font-mono font-bold text-white">100 tokens</span>
+              </div>
+              <input id="retQtyInput" type="range" min="10" max="500" step="10" value="100" oninput="updateRetailSim()" class="w-full accent-amber-500 cursor-pointer" />
+            </div>
+
+            <div class="space-y-1.5">
+              <div class="flex justify-between text-xs">
+                <span class="text-slate-300 font-semibold">Hype Peak Price (Crypto Ball / Listing Spike)</span>
+                <span id="retPeakLabel" class="font-mono font-bold text-emerald-400">$65.00</span>
+              </div>
+              <input id="retPeakInput" type="range" min="10" max="100" step="1" value="65" oninput="updateRetailSim()" class="w-full accent-emerald-500 cursor-pointer" />
+            </div>
+
+            <div class="space-y-1.5">
+              <div class="flex justify-between text-xs">
+                <span class="text-slate-300 font-semibold">Locked Bonus / Vested Multiplier (Cannot Sell!)</span>
+                <span id="retLockMultLabel" class="font-mono font-bold text-violet-300">3.0x Locked</span>
+              </div>
+              <input id="retLockMultInput" type="range" min="0" max="4" step="0.5" value="3" oninput="updateRetailSim()" class="w-full accent-violet-500 cursor-pointer" />
+              <div class="text-[10px] text-slate-400">0x = Pure spot memecoin (`$TRUMP` where insiders hold the 4x locked supply); 3x–4x = Vesting lockbox (`$WLFI` 20% unlocked / 80% locked = 4x).</div>
+            </div>
+
+            <div class="space-y-1.5">
+              <div class="flex justify-between text-xs">
+                <span class="text-slate-300 font-semibold">Post-Dilution / Dec 2026 Crash Retention (%)</span>
+                <span id="retCrashLabel" class="font-mono font-bold text-rose-400">4% of Peak (-96%)</span>
+              </div>
+              <input id="retCrashInput" type="range" min="1" max="50" step="1" value="4" oninput="updateRetailSim()" class="w-full accent-rose-500 cursor-pointer" />
+            </div>
+          </div>
+
+          <!-- Emotional Arc Visual & Perceived vs Real Wealth Readout -->
+          <div id="retailIllusionOutput" class="lg:col-span-7 space-y-4">
+            <!-- Populated dynamically via updateRetailSim() -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- VIEW 7: PUBLICATION-READY INVESTIGATIVE BLOG POST DRAFT               -->
+    <!-- ===================================================================== -->
+    <section id="view-blog" class="hidden space-y-5">
+      <div class="bg-slate900 border border-emerald-500/30 rounded-2xl p-5 sm:p-7 space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-b border-slate-800 pb-5">
+          <div>
+            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">Editorial Longform Draft • Ready to Publish</span>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-white mt-1.5">Paper Billions, Locked Dashboards, and the $0.22 Lending Pool: Inside the 2025–2026 Trump Crypto Machine</h2>
+            <p class="text-xs text-slate-400 mt-1">Synthesizing on-chain Ethereum/BNB/Solana ledgers, smart-contract terms, fee extraction, liquidation thresholds, and retail investor psychology.</p>
+          </div>
+          <button onclick="copyBlogMarkdown()" class="shrink-0 px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-extrabold shadow-lg transition">
+            Copy Blog Post (Markdown)
+          </button>
+        </div>
+
+        <article id="blogArticleContent" class="prose prose-invert max-w-none space-y-5 text-sm text-slate-300 leading-relaxed">
+          <p class="text-base text-slate-200 font-medium">
+            Imagine you are a retail investor on Friday night, January 17, 2025. Inside Washington, D.C.'s glittering inaugural "Crypto Ball," industry titans toast a new golden age of digital assets. On your phone, an official memecoin—<code>$TRUMP</code>—suddenly goes live. You put in <strong>$4,000</strong> to buy 100 tokens at $40. By Sunday morning, the chart hits $65 to $73. Even better, in modern low-float token launches—like World Liberty Financial's <code>$WLFI</code> lockbox, where 80% of tokens remain locked while 20% trade—a portfolio dashboard multiplies that spot price across locked balances four times over. Your $4,000 outlay suddenly flashes <strong>$20,000+ in "total value."</strong> You feel like a genius.
+          </p>
+
+          <p>
+            You aren't looking at realizable cash. You are looking at a <strong>low-float valuation mirage</strong>—the exact financial engine that powered billions in insider collateral loans, nine-figure trading-fee harvests, and ultimately, the November–December 2026 liquidity crunch across <strong>World Liberty Financial (WLF)</strong>, <strong>Dolomite</strong>, <strong>Binance</strong>, and <strong>Trump Media (DJT)</strong>.
+          </p>
+
+          <h3 class="text-lg font-bold text-white pt-2">1. Follow the Fees: Why Insiders Win Even When Coins Drop 95%</h3>
+          <p>
+            Retail buyers make money only if spot prices rise and stay liquid when their tokens unlock. Project insiders play an entirely different game: <strong>fee harvesting and reserve yield</strong>. When <code>$TRUMP</code> and <code>$MELANIA</code> launched on <strong>Solana</strong> (not BNB Chain), they traded inside custom <strong>Meteora</strong> Dynamic Liquidity Market Maker pools whose "surge pricing" charged <strong>0.25% to 5.0%+ per swap</strong>. Even as <code>$TRUMP</code> collapsed from $73 to under $1.00 by late 2026 (leaving ~990,000 retail wallets with $3.81 billion in cumulative losses, per Chainalysis), Trump-affiliated <strong>CIC Digital LLC</strong> and <strong>Fight Fight Fight LLC</strong> collected <strong>$320 million to $385 million+</strong> in trading fees and initial sales.
+          </p>
+          <p>
+            Over on Ethereum and BNB Chain, World Liberty Financial's <em>Gold Paper</em> codified an equally potent split: after a $30 million reserve, <strong>DT Marks DEFI LLC</strong> (70% Donald Trump, alongside family members) receives <strong>75% of net protocol revenues</strong>, while Witkoff family entity <strong>WC Digital Fi</strong> and co-founders Chase Herro and Zak Folkman's <strong>AMG</strong> split 12.5% each. When Abu Dhabi's MGX settled a <strong>$2 billion Binance investment</strong> using WLF's <code>$USD1</code> stablecoin—whose smart contract code was allegedly written by Binance engineers prior to Changpeng "CZ" Zhao's October 2025 pardon, according to Bloomberg—billions in <code>$USD1</code> reserves parked at BitGo Bank began throwing off ~4.5% U.S. Treasury yield.
+          </p>
+
+          <h3 class="text-lg font-bold text-white pt-2">2. Can Smart Contracts Print More Tokens "Willy-Nilly"?</h3>
+          <p>
+            A forensic read of the smart contracts reveals two distinct levers: <strong>admin code privileges</strong> and <strong>locked-supply dilution</strong>.
+          </p>
+          <ul class="list-disc pl-5 space-y-1.5">
+            <li><strong><code>$USD1</code> (Full Mint, Freeze &amp; Seize):</strong> Minted dynamically by BitGo, <code>$USD1</code> grants issuer admins sweeping powers—proven on December 1, 2026, when WLF used an admin function to move <strong>27.82 million frozen <code>$USD1</code></strong> directly out of a Binance hacker's wallet without the hacker's cryptographic signature.</li>
+            <li><strong><code>$WLFI</code> &amp; <code>$TRUMP</code> (The Locked Overhang):</strong> Neither needs to mint past its cap (100B for <code>$WLFI</code> behind an upgradeable <code>ERC-1967</code> proxy; 1B fixed for <code>$TRUMP</code>) to crush buyers. Keeping 70%–80% of tokens locked at launch creates artificial scarcity early on, while scheduled unlocks threaten 3x to 5x float dilution overhead.</li>
+            <li><strong><code>$DOLO</code> (Dolomite's Year-4 Inflation):</strong> Alongside 65.2% of its 1B initial supply still locked in December 2026, Dolomite's tokenomics explicitly build in a <strong>3% annual inflation mint</strong> beginning in Year 4.</li>
+          </ul>
+
+          <h3 class="text-lg font-bold text-white pt-2">3. The Dolomite Liquidity Trap: Luna's Ghost Inside a Fiat Stablecoin Pool</h3>
+          <p>
+            Unlike Terra/Luna's <code>$UST</code> (which died in May 2022 because burning $1 of <code>$UST</code> algorithmically printed hyperinflating <code>$LUNA</code>) or Justin Sun's <code>$USDD</code>, <code>$USD1</code> itself held 1:1 government money-market reserves ($3.88B attested by KPMG in October 2026). Yet inside <strong>Dolomite</strong>—co-founded by WLF CTO Corey Caplan—borrowers recreated an <strong>endogenous collateral loop</strong>. WLF Safes pledged <code>4.99B WLFI</code> and Zach Witkoff-chaired <strong>AI Financial</strong> pledged <code>7.28B WLFI</code> (via Caplan's Concrete <code>WLFIcx</code> wrapper) to borrow tens of millions of <code>$USD1</code> supplied largely (87% / $91.9M) by two <strong>Gate.io-attributed wallets</strong> chasing high yields.
+          </p>
+          <p>
+            When Binance auto-closed <code>WLFI</code> perpetual futures on <strong>November 28, 2026</strong>, spot <code>WLFI</code> plunged over 50%. Panicked Dolomite lenders yanked $39.7 million in under two hours, draining liquid cash in the $105 million pool down to <strong>$0.22</strong>. Secondary-market <code>$USD1</code> briefly fell to <strong>$0.94</strong> on Binance until whitelisted BitGo arbitrageurs redeemed $258 million at par.
+          </p>
+
+          <h3 class="text-lg font-bold text-white pt-2">4. Exact Liquidation Lines &amp; Where Creative Finance Hits the Wall</h3>
+          <p>
+            How did insiders avoid catastrophic on-chain liquidations during the crash—and where are the mathematical breaking points now?
+          </p>
+          <ul class="list-disc pl-5 space-y-1.5">
+            <li><strong>World Liberty's Costly Exit:</strong> Facing a ~$0.021 <code>WLFI</code> liquidation threshold, WLF executed $120M+ in internal Dolomite offsets (which freed its <code>4.99B WLFI</code> without adding new cash for stranded Gate.io lenders) and sold <strong>10,600 ETH (~$20M)</strong> at ~$1,655—roughly half its $3,244 cost basis—leaving a residual $7.43M <code>USD1</code> debt against $9.02M <code>USDC</code> (82.4% LTV).</li>
+            <li><strong>AI Financial's <code>$0.0085</code> Cliff:</strong> While 19 ordinary <code>WLFI</code> borrowers were liquidated, AI Financial spent nearly eight hours below Dolomite's required <code>1.667x</code> collateral ratio without being liquidated as Dolomite raised <code>WLFIcx</code> collateral caps <strong>five times in four days</strong> (from 2.9B to 6.2B). Per Bitquery, the topped-up loan breaks again at <strong><code>$0.0085</code> per <code>WLFI</code></strong>—and because AI Financial only owns <code>7.28B WLFI</code> total, below <strong><code>~$0.0064–$0.0071</code></strong> it runs out of tokens to pledge altogether.</li>
+            <li><strong>Trump Media's (<code>DJT</code>) Bitcoin Vice &amp; 293M-Share Dilution:</strong> On November 30, 2026, bondholders forced DJT to repay all <strong>$883.5 million</strong> of its 2028 convertible notes. Draining ~$433.5M in cash and borrowing <strong>$450 million against Bitcoin</strong> from Coinbase ($250M, 70% LTV with option collar) and Blockchain.com ($200M, 8.15% APR, 74% LTV, 12-hour cure), DJT lasted just four days before Bitcoin's drop below <strong>$44,000</strong> triggered a <strong>$25 million (575.5 BTC) margin call</strong> on December 4. Below <strong>~$33,800 BTC</strong>, even DJT's entire 15,649-BTC treasury hits an 85% LTV wall—just days before a <strong>December 14, 2026</strong> merger vote with TAE Technologies set to issue <strong>~293 million new shares</strong> and dilute existing DJT stockholders by 50%.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- Institutional Source Attribution & Balanced Context Footer -->
+    <footer class="bg-slate900/70 border border-slate-800/80 rounded-2xl p-4 sm:p-5 text-xs text-slate-400 space-y-2">
+      <div class="font-semibold text-slate-200 uppercase tracking-wider text-[11px]">Primary Sources, Methodology &amp; Institutional Context</div>
+      <p class="leading-relaxed">
+        On-chain wallet traces, pool utilization snapshots, and token flows are compiled from public Ethereum/BNB/Solana ledgers, <strong>Bitquery</strong>, <strong>Crystal Intelligence</strong>, <strong>SEC Form 10-Q and Form 8-K filings</strong> (AI Financial / ALT5 Sigma &amp; Trump Media), <strong>BitGo Bank &amp; Trust / KPMG LLP</strong> monthly reserve examination reports, and investigative reporting by <strong>Reuters</strong>, <strong>The Block</strong>, and <strong>Citation Needed</strong> (Molly White).
+      </p>
+      <p class="leading-relaxed">
+        <strong>Documented Viewpoints:</strong> Lawmakers on the House Financial Services and Senate Banking Committees (Dec 2026) and independent researchers raised regulatory concerns regarding circular WLFI-collateralized borrowing, overlapping executive roles (Corey Caplan across WLF, Dolomite, and Concrete), and stranded lender liquidity on Dolomite. Conversely, <strong>World Liberty Financial</strong> stated that its treasury cleared WLFI-backed Dolomite debt without selling WLFI tokens and that lending markets did not affect USD1 reserves; <strong>BitGo</strong> and KPMG attestations reported 1:1 government money-market backing ($3.88B reserves vs. 3.85B tokens as of Oct 31, 2026); and <strong>AI Financial</strong> stated in amended SEC disclosures that Dolomite is an independent protocol rather than a corporate related party.
+      </p>
+    </footer>
+
+  </main>
+
+  <script>
+    // =========================================================================
+    // CHRONOLOGICAL TIMELINE STEPS (2023 – DEC 14, 2026) — 15 ANNOTATED EVENTS
+    // =========================================================================
+    const TIMELINE_EVENTS = [
+      {
+        date: '2023 – Mid 2024',
+        shortLabel: '23–24 NFTs',
+        phase: 'Pre-WLF Personal On-Chain Footprint',
+        sources: 'OGE Financial Disclosures • Arkham / Etherscan (0x9484...22ce)',
+        title: 'Trump Personal ETH Wallet Accumulates ~$2.8M–$5M NFT Royalties; Caplan Joins Architect Team',
+        fromTo: 'NFT Licensing Contracts → 0x9484...22ce',
+        metrics: { wlfi: 'Pre-Launch', usd1: 'Pre-Launch', doloPool: 'Active DeFi', djtBtc: 'SPAC Merger (DJT)' },
+        summary: 'Donald Trump’s personal Ethereum wallet (0x94845333028B1204Fbe14E1278Fd4Adde46B22ce) accumulates ~$2.8M–$5M in ETH, wETH, and USDC from NFT licensing royalties. Chase Herro and Zak Folkman (AMG) partner with the Trump and Witkoff families, bringing in Dolomite co-founder Corey Caplan as technical architect.',
+        highlights: [
+          'Establishes verified personal Ethereum wallet baseline in federal ethics disclosures.',
+          'Corey Caplan simultaneously leads Dolomite, owns Concrete, and becomes WLF CTO/Advisor.'
+        ]
+      },
+      {
+        date: 'Sep – Nov 2024',
+        shortLabel: 'Oct \'24 WLFI',
+        phase: '100B Proxy Launch & Justin Sun $75M Injection',
+        sources: 'WLF Gold Paper • Ethereum Proxy 0xda5e...bef6 • SEC Form D',
+        title: 'WLF Deploys 100B Non-Transferable $WLFI Proxy & Secures $75M from TRON’s Justin Sun',
+        fromTo: 'Accredited/Reg-S Buyers & Justin Sun ($75M) → WLF Multisig & 75/12.5/12.5 Split',
+        metrics: { wlfi: '$0.015 Sale (100% Locked)', usd1: 'In Dev', doloPool: 'Standard Vaults', djtBtc: 'Yorkville SEPA Dilution' },
+        summary: 'WLF deploys $WLFI behind an OpenZeppelin TransparentUpgradeableProxy (100B cap, transfers locked, 5% voting cap, zero equity rights). After a $30M operating reserve, DT Marks DEFI LLC gets 75% of net revenues + 22.5B WLFI; WC Digital Fi (Witkoffs) and AMG get 12.5% each (sharing 7.5B WLFI). TRON’s Justin Sun (creator of $USDD) invests $75M.',
+        highlights: [
+          'Justin Sun’s $75M injection crosses the $30M threshold, activating the 75% Trump revenue waterfall.',
+          'Retail/accredited buyers receive 100% non-transferable tokens locked in WLFI Registry gates.'
+        ]
+      },
+      {
+        date: 'Jan 16, 2025',
+        shortLabel: 'Jan 16 UAE',
+        phase: 'Sovereign 49% Equity Deal',
+        sources: 'Corporate Filings • Reuters / WSJ Sovereign Investment Disclosures',
+        title: 'Sheikh Tahnoon’s UAE Entity Acquires 49% of WLF Holdco ($187M Directed to Trump Entities)',
+        fromTo: 'Abu Dhabi / Sheikh Tahnoon Entity ($250M Tranche) → DT Marks DEFI ($187M) & Co-Founders',
+        metrics: { wlfi: '$0.05 Tranche Opens', usd1: 'Code Dev', doloPool: 'Pre-DOLO TGE', djtBtc: 'Truth.Fi Announced' },
+        summary: 'Four days before the presidential inauguration, an Abu Dhabi entity backed by Sheikh Tahnoon bin Zayed Al Nahyan acquires 49% corporate equity in WLF, directing $187M to Trump family entities (adjusting DT Marks DEFI equity from 60% to ~38%) and ~$31M each toward Witkoff and AMG entities.',
+        highlights: [
+          'Creates direct sovereign ownership bridge between WLF (49% UAE equity) and Abu Dhabi’s MGX fund.',
+          'Total 2025 WLF inflows to Trump-owned entities eventually reach ~$800M.'
+        ]
+      },
+      {
+        date: 'Jan 17 – Jan 19, 2025',
+        shortLabel: 'Jan 17 Ball',
+        phase: 'Crypto Ball Memecoin Frenzy & $320M+ Fee Harvest',
+        sources: 'Chainalysis • Financial Times • Reuters • Solana / Meteora DLMM Ledgers',
+        title: '$TRUMP Launches During D.C. Crypto Ball ($73 Peak / $73B FDV), Followed by $MELANIA Crash',
+        fromTo: '2M+ Retail Solana Wallets → Meteora DLMM Surge Fees ($320M+) → CIC Digital & Fight Fight Fight',
+        metrics: { wlfi: '$0.05 Presale', usd1: 'Pre-Launch', doloPool: 'N/A', djtBtc: 'DJT ~$35–$40' },
+        summary: 'While the inaugural Crypto Ball is underway in Washington on Jan 17, $TRUMP launches on Solana (200M liquid, 800M / 80% locked by CIC Digital & Fight Fight Fight LLC), surging past $40 to ~$73.40 ($14.5B cap / $73B FDV). On Jan 19, $MELANIA launches (85% insider-held), crashing $TRUMP >45% in minutes. Custom Meteora pools (0.25%–5%+ dynamic fees) harvest $86M–$100M in 13 days and $320M–$385M+ overall.',
+        highlights: [
+          '~990,000 retail buyers lose $3.81B cumulatively as $TRUMP falls below $1 by late 2026 (-98%) and $MELANIA drops 99%.',
+          'Demonstrates how 80% locked supply inflates headline FDV while insiders monetize via DEX swap fees.'
+        ]
+      },
+      {
+        date: 'Mar – May 2025',
+        shortLabel: 'May \'25 $2B',
+        phase: '$USD1 Launch, MGX-Binance $2B Deal & DJT $2.5B BTC Raise',
+        sources: 'BitGo Docs • MGX / Binance Announcements • DJT May 2025 SEC S-3 / 8-K',
+        title: 'MGX Settles $2B Binance Deal in $USD1; Trump Media Raises ~$2.5B (Shares + Notes) to Buy BTC',
+        fromTo: 'MGX → $2B $USD1 → Binance | DJT Stock & $1B Convertible Notes → 15,649 BTC Treasury',
+        metrics: { wlfi: 'Pre-Unlock', usd1: '$2.1B+ Circulating', doloPool: '$DOLO TGE (1B)', djtBtc: 'Buying 15,649 BTC' },
+        summary: 'WLF launches $USD1 custodied 1:1 by BitGo Bank. In May 2025, Sheikh Tahnoon’s MGX settles a $2B investment in Binance entirely in $USD1 on BNB Chain. Parallelly, Trump Media (DJT) dilutes equity and issues ~$1B ($883.5M net) in 0% 2028 convertible senior secured notes to amass ~15,649 BTC and 7M IBIT shares.',
+        highlights: [
+          'Anchors ~87% of $USD1 supply inside Binance and seeds multi-billion T-bill yield revenue for WLF.',
+          'Plants the Nov 30, 2026 investor put-option timebomb inside Trump Media’s convertible notes.'
+        ]
+      },
+      {
+        date: 'Jul – Sep 2025',
+        shortLabel: 'Aug \'25 $717M',
+        phase: 'Binance $USD1 Code Report, ALT5 $717M Buy & 20% WLFI Unlock',
+        sources: 'Bloomberg (Jul 11, 2025) • SEC Filings (ALT5 Sigma) • The Block (Sep 1, 2025)',
+        title: 'Bloomberg Reports Binance Wrote $USD1 Code; ALT5 Pays $717M for WLFI; 20% Lockbox Unlocks',
+        fromTo: 'ALT5 Sigma ($717M) → WLF (7.28B WLFI) | WLFI Vester Unlocks 20% (80% Stays Locked)',
+        metrics: { wlfi: '$0.33 Peak → Sliding', usd1: '~$4.8B', doloPool: '$DOLO Listed on Bin', djtBtc: '15,649 BTC Held' },
+        summary: 'Bloomberg reports (Jul 11) that Binance engineers wrote the smart contract code for WLF’s $USD1 stablecoin. In August, Nasdaq-listed ALT5 Sigma (later AI Financial, chaired by Zach Witkoff) pays $717M for 7.28B WLFI, and Binance lists Dolomite’s $DOLO. On Sept 1, early WLFI buyers unlock 20% of tokens (~$0.33 peak) while 80% remain locked (4x locked-to-liquid dashboard mirage).',
+        highlights: [
+          'Over $500M from ALT5 Sigma’s $717M WLFI purchase flows to Trump-affiliated entities.',
+          'Retail holders see 5x their liquid cash value on portfolio trackers due to the 80% locked balance.'
+        ]
+      },
+      {
+        date: 'Oct 2025',
+        shortLabel: 'Oct \'25 Pardon',
+        phase: 'Presidential Clemency & Exchange Alignment',
+        sources: 'White House Clemency Record • Reuters / Bloomberg (Oct 2025)',
+        title: 'President Trump Pardons Binance Co-Founder Changpeng "CZ" Zhao (~90% Binance Owner)',
+        fromTo: 'Executive Clemency → Changpeng "CZ" Zhao (~90% Binance Equity / Majority BNB)',
+        metrics: { wlfi: '~$0.14', usd1: '~$5.0B (~87% Bin)', doloPool: 'USD1 Markets Live', djtBtc: 'DJT ~$16' },
+        summary: 'President Trump pardons Binance co-founder Changpeng "CZ" Zhao, who owns ~90% of Binance corporate equity (~$100B valuation) and majority BNB, after Binance allegedly coded $USD1, accepted MGX’s $2B in $USD1, and listed Dolomite’s $DOLO.',
+        highlights: [
+          'Cements the institutional triangle linking WLF, Abu Dhabi’s MGX, and Binance.',
+          'Becomes a central focus of congressional ethics inquiries in late 2026.'
+        ]
+      },
+      {
+        date: 'Jan – Apr 2026',
+        shortLabel: 'Q1 \'26 Loans',
+        phase: 'Binance $40M Promo & Leveraged Dolomite Borrowing',
+        sources: 'Bitquery • Crystal Intelligence • SEC Form 10-Q (AI Financial)',
+        title: 'WLF Sends $40M WLFI to Binance; WLF (4.99B) & AI Fin (7.28B WLFIcx) Borrow $100M+ on Dolomite',
+        fromTo: '2 Gate.io Wallets ($91.9M USD1) → Dolomite Pool → WLF ($75.7M) & AI Fin ($31M) Loans',
+        metrics: { wlfi: '~$0.06–$0.10', usd1: '$5.4B Peak', doloPool: '$105M (87% Gate.io)', djtBtc: 'DJT $13.24 → Falling' },
+        summary: 'WLF sends $40M WLFI to Binance to subsidize USD1 yield promos (pushing USD1 to $5.4B peak, ~87% on Binance). On Dolomite, two Gate.io-attributed wallets supply 87% ($91.9M) of the $105M USD1 pool, which is >99% borrowed by Concrete BTCcx, WLF Safes (4.99B WLFI pledged for $75.7M), and AI Financial (7.28B WLFIcx pledged for $28M USD1 + $3M USDC).',
+        highlights: [
+          'Recreates an endogenous collateral loop: Dolomite suppliers’ USD1 is backed by volatile WLFI.',
+          'May 2026 governance assigns remaining 80% locked retail WLFI a 2-year cliff + 2-year linear vest.'
+        ]
+      },
+      {
+        date: 'Oct 29 – Oct 31, 2026',
+        shortLabel: 'Oct \'26 Hack/Audit',
+        phase: 'Binance Hack Freeze & KPMG Reserve Attestation',
+        sources: 'KPMG / BitGo Oct 31 Report • Etherscan Freeze Logs • ADGM Court Filings',
+        title: 'WLF Freezes $27.8M Stolen USD1 from Binance Hack; KPMG Attests $3.88B BitGo Reserves',
+        fromTo: 'WLF Admin Freeze on Hacker Wallet | BitGo FRGXX Fund ($3.88B) Backs 3.85B USD1',
+        metrics: { wlfi: '~$0.042', usd1: '3.85B ($3.88B Res)', doloPool: '$105M (~95% Util)', djtBtc: 'DJT $5.59' },
+        summary: 'Following an Oct 29 security exploit at Binance, WLF uses smart-contract admin powers to freeze 27,824,039.94 USD1 in a hacker wallet (alongside Tether freezing $1.5B). On Oct 31, KPMG attests BitGo holds $3.88B (72% in Fidelity FRGXX money market) for 3.85B USD1 as post-promo institutional redemptions accelerate.',
+        highlights: [
+          'Proves 1:1 underlying fiat/T-bill backing at BitGo even as Binance USD1 outflows hit $1.45B in Nov.',
+          'Sets up the Dec 1 admin seizure of the frozen $27.8M USD1.'
+        ]
+      },
+      {
+        date: 'Nov 25 – Nov 27, 2026',
+        shortLabel: 'Nov 27 ETH Loss',
+        phase: 'Pre-Crash Cap Hikes, DJT $3.37 Low & WLF $20M ETH Sale',
+        sources: 'TradingView • Bitquery • The Defiant / Cryptopolitan On-Chain Traces',
+        title: 'DJT Hits $3.37 All-Time Low; WLF Sells ~10,600 ETH (~$20M) at Half Cost Basis to Defend Debt',
+        fromTo: 'Dolomite ETH Vault → 10,600 ETH Sold (~$1,655 vs $3,244 Basis) → USD1 Debt Defense',
+        metrics: { wlfi: '~$0.035', usd1: '~2.7B Circulating', doloPool: 'WLFIcx Cap Raised', djtBtc: 'DJT $3.37 ATL' },
+        summary: 'DJT stock touches an all-time low of $3.37 (-74% YTD) ahead of its convertible bond put date. On Nov 25, Dolomite begins raising WLFIcx collateral caps; on Nov 27, WLF withdraws ETH from Dolomite (draining pool ETH from 2,363 to 13 ETH) and sells ~10,600 ETH (~$17.6M–$20M) plus 1,378 mETH at ~50% realized loss to defend its WLFI loan.',
+        highlights: [
+          'Sacrifices hard ETH reserves to avoid dumping or liquidating 4.99B treasury WLFI.',
+          'Signals severe collateral stress 24 hours before the Binance perpetuals shock.'
+        ]
+      },
+      {
+        date: 'Nov 28 – Nov 29, 2026',
+        shortLabel: 'Nov 28 $0.22 Run',
+        phase: 'Binance Perp Auto-Close, $0.22 Pool Drain & 5x Cap Hikes',
+        sources: 'Bitquery Block-by-Block Study • Citation Needed (Molly White) • AMBCrypto',
+        title: 'Binance Auto-Closes WLFI Perps → WLFI Crashes >50% → Dolomite Drops to $0.22 Liquid & Raises Caps 5x',
+        fromTo: 'Binance Perps → $39.7M Dolomite Run ($0.22 Left) → $0.94 USD1 Depeg → $258M BitGo Burn',
+        metrics: { wlfi: '$0.035 → $0.015', usd1: '$0.94 Low → $0.998', doloPool: '$0.22 Cash / $105M Stuck', djtBtc: 'BTC ~$60K Ref' },
+        summary: 'Binance auto-closes WLFI perps; WLFI crashes >50% ($0.035 to $0.015). Lenders pull $39.7M from Dolomite in <2 hours, leaving $0.22 liquid and stranding $105M (87% Gate.io). At 05:39 UTC, AI Financial’s loan breaches its 1.667x liquidation line—2 minutes later, Dolomite raises WLFIcx caps (5 hikes in 4 days: 2.9B → 6.2B), sparing AI Financial while 19 ordinary WLFI wallets (47.7M WLFI) are liquidated!',
+        highlights: [
+          'AI Financial spends ~8 hours below 1.667x without liquidation despite a 15% reward; new break line sits at $0.0085 WLFI.',
+          'USD1 hits $0.94 on Binance (1¢ above WLF’s $0.93 stable liquidation line) before 34 BitGo wallets arbitrage $258M.'
+        ]
+      },
+      {
+        date: 'Nov 29 – Nov 30, 2026',
+        shortLabel: 'Nov 30 $450M DJT',
+        phase: 'DJT $883.5M Bond Put & $450M BTC Bailout Loans',
+        sources: 'SEC Form 8-K (DJT, Nov 29/30) • CoinDesk • Cryptopolitan',
+        title: 'DJT Borrows $450M Against BTC (Coinbase & Blockchain.com) to Retire $883.5M Notes; 24-Sec Bot Sweep',
+        fromTo: 'Coinbase ($250M) + Blockchain.com ($200M) + $433.5M Cash → $883.5M DJT Note Repurchase',
+        metrics: { wlfi: '~$0.012', usd1: '$1.85B on Binance', doloPool: '$14M Swept in 24s', djtBtc: '~10,457 BTC Pledged' },
+        summary: 'Every DJT 2028 convertible noteholder demands repayment on Nov 30 ($883.5M). DJT drains ~$433.5M cash and borrows $450M against BTC (~$60K ref price): $250M from Coinbase (70% LTV, floating Fed funds + 1.50%, option collar) and $200M from Blockchain.com (74% LTV, 8.15% APR, 12-hr margin cure). Same day, WLF repays $14M cash USD1 on Dolomite—swept by 2 wallets in 24 seconds.',
+        highlights: [
+          'Replaces 0% 2028 convertible notes with hair-trigger BTC margin debt from political crypto donors.',
+          'Dolomite slashes ordinary WLFI collateral caps to near zero while preserving AI Financial’s 6.2B WLFIcx cap.'
+        ]
+      },
+      {
+        date: 'Dec 1, 2026',
+        shortLabel: 'Dec 1 Offsets/Seize',
+        phase: 'WLF Retrieves 4.99B WLFI & Seizes $27.8M Frozen Hacker USD1',
+        sources: 'Whale Alert / Zach Witkoff • SEC Amended 10-Q (AI Fin) • Etherscan Admin Tx',
+        title: 'WLF Uses $8.2M Internal Offset to Recover 4.99B WLFI & Admin-Moves $27.8M Frozen USD1 to Binance',
+        fromTo: 'Internal Offset → 4.99B WLFI to Safe 0x5be9... | Admin Seize → 27.82M USD1 to Binance',
+        metrics: { wlfi: '$0.015 (+33% Bounce)', usd1: '$1.00 Pegged', doloPool: '$78M–$91M Still Stuck', djtBtc: 'DJT $4.10' },
+        summary: 'WLF settles its remaining WLFI-backed Dolomite debt via an ~$8.2M internal USD1 transfer (adding $0 withdrawable cash for stranded lenders), retrieving 4.99B WLFI to Safe 0x5be9... (still owing $7.43M USD1 on $9.02M USDC). That afternoon, WLF uses admin contract powers to transfer 27,824,039.94 frozen USD1 from the Oct 29 Binance hacker wallet to Binance. AI Financial amends its 10-Q to disclose Dolomite.',
+        highlights: [
+          'Dolomite total TVL collapses from ~$178M to $23.14M externally as $78M–$91M USD1 stays locked.',
+          'Demonstrates unilateral issuer admin control over any wallet holding $USD1.'
+        ]
+      },
+      {
+        date: 'Dec 4 – Dec 6, 2026',
+        shortLabel: 'Dec 4 BTC Call',
+        phase: 'BTC Drops Below $44K → DJT $25M Margin Call & Congressional Probes',
+        sources: 'Reuters (Dec 4–5, 2026) • Citation Needed (Dec 6) • House/Senate Letters',
+        title: 'Bitcoin Plunges Below $44,000 → Trump Media Transfers $25M (575.5 BTC) to Cover Blockchain.com Margin Call',
+        fromTo: 'Trump Media Treasury → $25M / 575.5 BTC → Blockchain.com (12-Hour Margin Cure)',
+        metrics: { wlfi: '$0.011–$0.0122 (-96%)', usd1: '~2.4B Circulating', doloPool: '~$78M Stuck (30% APR)', djtBtc: '$43,966 BTC (Fear: 8)' },
+        summary: 'Just four days after DJT closed its $450M BTC loans at ~$60K BTC, Bitcoin drops >25% below $44,000 ($43,966 on Dec 6; Crypto Fear & Greed Index hits 8/100). Blockchain.com issues a 12-hour margin call on its unhedged $200M tranche, forcing DJT to transfer $25M (~575.5 BTC). Incoming congressional committee leaders announce January subpoena plans into WLF, Dolomite, and DJT loans.',
+        highlights: [
+          'Concrete’s investments backing AI Financial’s $28M–$31M loan returned ~2% vs. a ~30% Dolomite borrow APR.',
+          'DJT announces plans to sell remaining unencumbered BTC for cash to fund operating losses.'
+        ]
+      },
+      {
+        date: 'Dec 14, 2026 (Scheduled)',
+        shortLabel: 'Dec 14 DJT Vote',
+        phase: '293M-Share TAE Merger Dilution & Year-End Cliffs',
+        sources: 'SEC Form 424B3 Proxy Statement (TMTG / TAE Technologies) • Tokenomist',
+        title: 'DJT Shareholders Vote on Issuing ~293M New Shares for TAE Merger (~50% Dilution); DOLO Cliff Ahead',
+        fromTo: '~293,000,000 New DJT Shares → TAE Technologies Stockholders (50/50 Ownership Split)',
+        metrics: { wlfi: '80% Locked till 2028', usd1: 'GENIUS Act Review', doloPool: '+14.25M DOLO Dec 24', djtBtc: '~50% Equity Dilution' },
+        summary: 'At a Dec 14, 2026 virtual special meeting (SEC Form 424B3), DJT shareholders vote on an all-stock merger with fusion company TAE Technologies—issuing ~293M new DJT shares (cutting existing shareholders to ~50% ownership, with a $90M termination fee and Dec 18 outside date), followed on Dec 24 by Dolomite’s next 14.25M DOLO insider/investor cliff unlock.',
+        highlights: [
+          'Caps a full cycle of token lockups, collateralized borrowing, emergency margin calls, and 50% equity dilution.',
+          'Leaves retail DJT, WLFI, and $TRUMP holders absorbing massive dilution while creditors hold senior BTC/cash claims.'
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // APPLICATION UI STATE
+    // =========================================================================
+    let currentEntityKey = 'bubble-wlf';
+    let currentNetworkFilter = 'all';
+    let isFlowAnimating = true;
+    let currentTimelineIndex = 12;
+    let timelineAutoplayTimer = null;
+
+    // Color theme helper for inspector badges and highlights
+    const BADGE_THEMES = {
+      amber: {
+        pill: 'bg-amber-500/15 text-amber-300 border-amber-500/30',
+        accent: 'text-amber-300',
+        border: 'border-amber-500/30',
+        glow: 'selected-glow-amber'
+      },
+      sky: {
+        pill: 'bg-sky-500/15 text-sky-300 border-sky-500/30',
+        accent: 'text-sky-300',
+        border: 'border-sky-500/30',
+        glow: 'selected-glow-sky'
+      },
+      yellow: {
+        pill: 'bg-yellow-500/15 text-yellow-300 border-yellow-500/30',
+        accent: 'text-yellow-300',
+        border: 'border-yellow-500/30',
+        glow: 'selected-glow-yellow'
+      },
+      rose: {
+        pill: 'bg-rose-500/15 text-rose-300 border-rose-500/30',
+        accent: 'text-rose-300',
+        border: 'border-rose-500/30',
+        glow: 'selected-glow-amber'
+      },
+      violet: {
+        pill: 'bg-violet-500/15 text-violet-300 border-violet-500/30',
+        accent: 'text-violet-300',
+        border: 'border-violet-500/30',
+        glow: 'selected-glow-violet'
+      },
+      teal: {
+        pill: 'bg-teal-500/15 text-teal-300 border-teal-500/30',
+        accent: 'text-teal-300',
+        border: 'border-teal-500/30',
+        glow: 'selected-glow-sky'
+      }
+    };
+
+    // Safe HTML escaping utility
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    // =========================================================================
+    // VIEW SWITCHER (ALL 7 TOP-MENU TABS)
+    // =========================================================================
+    function switchMainView(viewName) {
+      try {
+        const views = ['network', 'splits', 'timeline', 'liquidations', 'fees', 'psychology', 'blog'];
+        views.forEach(function (v) {
+          const section = document.getElementById('view-' + v);
+          const tab = document.getElementById('tab-' + v);
+          if (section) {
+            if (v === viewName) {
+              section.classList.remove('hidden');
+            } else {
+              section.classList.add('hidden');
+            }
+          }
+          if (tab) {
+            if (v === viewName) {
+              tab.className = 'view-tab px-3 py-2 rounded-lg text-xs font-semibold transition-all bg-amber-500 text-slate-950 shadow';
+            } else if (v === 'blog') {
+              tab.className = 'view-tab px-3 py-2 rounded-lg text-xs font-semibold transition-all text-emerald-300 bg-emerald-500/10 border border-emerald-500/30 hover:bg-emerald-500/20';
+            } else {
+              tab.className = 'view-tab px-3 py-2 rounded-lg text-xs font-semibold transition-all text-slate-300 hover:text-white hover:bg-slate-800/60';
+            }
+          }
+        });
+
+        // Pause timeline autoplay if leaving the timeline tab
+        if (viewName !== 'timeline' && timelineAutoplayTimer) {
+          toggleTimelineAutoplay();
+        }
+      } catch (err) {
+        console.error('Error switching main view:', err);
+      }
+    }
+
+    // =========================================================================
+    // NETWORK LAYER FILTERING & LIVE PULSE ANIMATION TOGGLE
+    // =========================================================================
+    function setNetworkFilter(filterKey) {
+      try {
+        currentNetworkFilter = filterKey;
+        const filterButtons = ['all', 'wlf-dolo', 'wlf-binance', 'outside'];
+        filterButtons.forEach(function (key) {
+          const btn = document.getElementById('filter-' + key);
+          if (!btn) return;
+          if (key === filterKey) {
+            btn.className = 'net-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-950 transition';
+          } else {
+            btn.className = 'net-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800/80 text-slate-300 hover:bg-slate-700 transition';
+          }
+        });
+
+        const svg = document.getElementById('forensicSvg');
+        if (!svg) return;
+        const elements = svg.querySelectorAll('[data-group]');
+        elements.forEach(function (el) {
+          if (filterKey === 'all') {
+            el.style.opacity = '1';
+            return;
+          }
+          const groups = (el.getAttribute('data-group') || '').split(/\s+/);
+          const matches = groups.indexOf(filterKey) !== -1;
+          const isCoreBubble = el.id && el.id.indexOf('bubble-') === 0;
+          if (matches) {
+            el.style.opacity = '1';
+          } else if (filterKey === 'outside' && isCoreBubble) {
+            // Keep core bubbles softly visible as spatial anchors for outside influence flows
+            el.style.opacity = '0.38';
+          } else {
+            el.style.opacity = '0.16';
+          }
+        });
+      } catch (err) {
+        console.error('Error applying network filter:', err);
+      }
+    }
+
+    function toggleFlowAnimation() {
+      try {
+        isFlowAnimating = !isFlowAnimating;
+        const paths = document.querySelectorAll('.anim-path');
+        paths.forEach(function (p) {
+          if (isFlowAnimating) {
+            p.classList.remove('flow-paused');
+          } else {
+            p.classList.add('flow-paused');
+          }
+        });
+
+        const dot = document.getElementById('animDot');
+        const label = document.getElementById('animLabel');
+        const btn = document.getElementById('toggleAnimBtn');
+        if (isFlowAnimating) {
+          if (dot) dot.className = 'w-2 h-2 rounded-full bg-emerald-400 animate-ping';
+          if (label) label.textContent = 'Live Flow Pulse: ON';
+          if (btn) btn.className = 'inline-flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 hover:bg-emerald-500/25 transition';
+        } else {
+          if (dot) dot.className = 'w-2 h-2 rounded-full bg-slate-400';
+          if (label) label.textContent = 'Live Flow Pulse: PAUSED';
+          if (btn) btn.className = 'inline-flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 text-slate-300 border border-slate-700 hover:bg-slate-700 transition';
+        }
+      } catch (err) {
+        console.error('Error toggling flow animation:', err);
+      }
+    }
+
+    // =========================================================================
+    // ENTITY & CORRIDOR INSPECTOR PANEL RENDERER
+    // =========================================================================
+    function selectEntity(entityKey) {
+      try {
+        const entity = FORENSIC_ENTITIES[entityKey];
+        if (!entity) return;
+        currentEntityKey = entityKey;
+
+        // Ensure network view is active if user clicked a corridor card
+        const networkSection = document.getElementById('view-network');
+        if (networkSection && networkSection.classList.contains('hidden')) {
+          switchMainView('network');
+        }
+
+        const theme = BADGE_THEMES[entity.badgeColor] || BADGE_THEMES.amber;
+
+        // Update active glow highlight on SVG elements
+        const allInteractive = document.querySelectorAll('#forensicSvg .svg-node-group, #forensicSvg .svg-edge-group');
+        allInteractive.forEach(function (el) {
+          el.classList.remove('selected-glow-amber', 'selected-glow-sky', 'selected-glow-yellow', 'selected-glow-violet');
+        });
+
+        const targetSvgEl = document.getElementById(entityKey);
+        if (targetSvgEl) {
+          targetSvgEl.classList.add(theme.glow);
+        }
+
+        // Build Wallets HTML
+        const walletsHtml = (entity.wallets || []).map(function (w, idx) {
+          const safeAddr = escapeHtml(w.address);
+          return (
+            '<div class="bg-slate950/90 border border-slate-800 rounded-xl p-3 space-y-1.5">' +
+              '<div class="flex items-center justify-between gap-2">' +
+                '<span class="text-[11px] font-semibold text-slate-300">' + escapeHtml(w.label) + '</span>' +
+                '<button type="button" data-copy-idx="' + idx + '" class="copy-addr-btn shrink-0 px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-[10px] font-mono text-amber-300 border border-slate-700 transition">' +
+                  'Copy' +
+                '</button>' +
+              '</div>' +
+              '<div class="font-mono text-[11px] text-white break-all bg-slate900/90 px-2.5 py-1.5 rounded-lg border border-slate-800/80">' +
+                safeAddr +
+              '</div>' +
+              '<p class="text-[11px] text-slate-400 leading-relaxed">' + escapeHtml(w.note) + '</p>' +
+            '</div>'
+          );
+        }).join('');
+
+        // Build Coins Pills HTML
+        const coinsHtml = (entity.coins || []).map(function (coin) {
+          return (
+            '<span class="inline-flex items-center px-2.5 py-1 rounded-lg bg-slate950 border border-slate-800 text-[11px] font-mono text-slate-200">' +
+              escapeHtml(coin) +
+            '</span>'
+          );
+        }).join('');
+
+        // Build Contractual Splits & Ownership HTML
+        const splitsHtml = (entity.splits || []).map(function (s) {
+          return (
+            '<div class="bg-slate950/90 border border-slate-800 rounded-xl p-3 space-y-1">' +
+              '<div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1">' +
+                '<span class="text-xs font-bold text-white">' + escapeHtml(s.entity) + '</span>' +
+                '<span class="inline-block font-mono text-[11px] font-semibold ' + theme.accent + '">' + escapeHtml(s.share) + '</span>' +
+              '</div>' +
+              '<p class="text-[11px] text-slate-300 leading-relaxed">' + escapeHtml(s.detail) + '</p>' +
+            '</div>'
+          );
+        }).join('');
+
+        // Build Ledger Forensic Notes HTML
+        const notesHtml = (entity.ledgerNotes || []).map(function (n) {
+          return (
+            '<li class="flex items-start gap-2 text-xs text-slate-300 leading-relaxed">' +
+              '<span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-amber-400 shrink-0"></span>' +
+              '<span>' + escapeHtml(n) + '</span>' +
+            '</li>'
+          );
+        }).join('');
+
+        const panel = document.getElementById('inspectorPanel');
+        if (!panel) return;
+
+        panel.innerHTML =
+          '<div class="space-y-4">' +
+            '<div class="border-b border-slate-800 pb-3.5 space-y-1.5">' +
+              '<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-bold tracking-wider uppercase border ' + theme.pill + '">' +
+                escapeHtml(entity.badge) +
+              '</span>' +
+              '<h2 class="text-base sm:text-lg font-extrabold text-white leading-snug">' + escapeHtml(entity.title) + '</h2>' +
+              '<p class="text-xs text-slate-400">' + escapeHtml(entity.subtitle) + '</p>' +
+            '</div>' +
+
+            '<div class="space-y-2">' +
+              '<h3 class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Wallets, Vaults &amp; On-Chain Identifiers</h3>' +
+              '<div class="space-y-2">' + walletsHtml + '</div>' +
+            '</div>' +
+
+            '<div class="space-y-2">' +
+              '<h3 class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Coins, Wrappers &amp; Credit Instruments</h3>' +
+              '<div class="flex flex-wrap gap-1.5">' + coinsHtml + '</div>' +
+            '</div>' +
+
+            '<div class="space-y-2">' +
+              '<h3 class="text-[11px] font-bold uppercase tracking-wider text-slate-400">People, Corporate Owners &amp; Smart Contract Splits</h3>' +
+              '<div class="space-y-2">' + splitsHtml + '</div>' +
+            '</div>' +
+
+            '<div class="space-y-2 pt-1 border-t border-slate-800">' +
+              '<h3 class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Verified On-Chain Ledger Findings</h3>' +
+              '<ul class="space-y-2">' + notesHtml + '</ul>' +
+            '</div>' +
+          '</div>';
+
+        // Wire copy buttons cleanly without inline string escaping issues
+        const copyBtns = panel.querySelectorAll('.copy-addr-btn');
+        copyBtns.forEach(function (btn) {
+          btn.addEventListener('click', function (e) {
+            e.stopPropagation();
+            const idx = parseInt(btn.getAttribute('data-copy-idx'), 10);
+            if (entity.wallets && entity.wallets[idx]) {
+              copyWalletAddress(entity.wallets[idx].address);
+            }
+          });
+        });
+      } catch (err) {
+        console.error('Error rendering selected entity:', err);
+      }
+    }
+
+    // =========================================================================
+    // CHRONOLOGICAL LEDGER REPLAY (2023 – DEC 4, 2026)
+    // =========================================================================
+    function renderTimelinePills() {
+      try {
+        const container = document.getElementById('timelinePills');
+        if (!container) return;
+        container.innerHTML = TIMELINE_EVENTS.map(function (ev, idx) {
+          const isActive = idx === currentTimelineIndex;
+          const btnClass = isActive
+            ? 'px-2 py-1.5 rounded-lg text-[10px] font-bold bg-amber-500 text-slate-950 shadow transition truncate'
+            : 'px-2 py-1.5 rounded-lg text-[10px] font-medium bg-slate950 text-slate-400 border border-slate-800 hover:border-slate-600 hover:text-slate-200 transition truncate';
+          return (
+            '<button type="button" data-step-idx="' + idx + '" class="timeline-pill-btn ' + btnClass + '" title="' + escapeHtml(ev.date + ': ' + ev.title) + '">' +
+              escapeHtml((idx + 1) + '. ' + ev.shortLabel) +
+            '</button>'
+          );
+        }).join('');
+
+        const pillButtons = container.querySelectorAll('.timeline-pill-btn');
+        pillButtons.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const idx = parseInt(btn.getAttribute('data-step-idx'), 10);
+            renderTimelineStep(idx);
+          });
+        });
+      } catch (err) {
+        console.error('Error rendering timeline pills:', err);
+      }
+    }
+
+    function renderTimelineStep(index) {
+      try {
+        const maxIdx = TIMELINE_EVENTS.length - 1;
+        const clamped = Math.max(0, Math.min(maxIdx, index));
+        currentTimelineIndex = clamped;
+
+        const slider = document.getElementById('timelineSlider');
+        if (slider) {
+          slider.max = String(maxIdx);
+          slider.value = String(clamped);
+        }
+
+        renderTimelinePills();
+
+        const ev = TIMELINE_EVENTS[clamped];
+        const stage = document.getElementById('timelineStage');
+        if (!stage || !ev) return;
+
+        const bulletsHtml = (ev.highlights || []).map(function (item) {
+          return (
+            '<li class="flex items-start gap-2.5 text-xs sm:text-sm text-slate-200 leading-relaxed">' +
+              '<span class="mt-1.5 w-2 h-2 rounded-full bg-amber-400 shrink-0"></span>' +
+              '<span>' + escapeHtml(item) + '</span>' +
+            '</li>'
+          );
+        }).join('');
+
+        stage.innerHTML =
+          '<div class="lg:col-span-8 bg-slate950 border border-slate-800 rounded-2xl p-5 space-y-4">' +
+            '<div class="flex flex-wrap items-center justify-between gap-2">' +
+              '<span class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold bg-amber-500/15 text-amber-300 border border-amber-500/30 font-mono">' +
+                'STEP ' + (clamped + 1) + ' OF ' + TIMELINE_EVENTS.length + ' • ' + escapeHtml(ev.date) +
+              '</span>' +
+              '<span class="text-xs font-semibold uppercase tracking-wider text-sky-300">' + escapeHtml(ev.phase) + '</span>' +
+            '</div>' +
+
+            '<h3 class="text-lg sm:text-xl font-extrabold text-white leading-snug">' + escapeHtml(ev.title) + '</h3>' +
+
+            '<div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">' +
+              '<div class="bg-slate900 border border-slate-800 rounded-xl px-3.5 py-2.5">' +
+                '<div class="text-[10px] uppercase tracking-wider text-slate-400 font-semibold">Primary Ledger Vector</div>' +
+                '<div class="text-xs font-mono text-amber-200 mt-0.5">' + escapeHtml(ev.fromTo) + '</div>' +
+              '</div>' +
+              '<div class="bg-slate900 border border-slate-800 rounded-xl px-3.5 py-2.5">' +
+                '<div class="text-[10px] uppercase tracking-wider text-slate-400 font-semibold">Verified Citations &amp; Filings</div>' +
+                '<div class="text-xs font-mono text-emerald-300 mt-0.5">' + escapeHtml(ev.sources || 'Public On-Chain Ledgers & SEC Filings') + '</div>' +
+              '</div>' +
+            '</div>' +
+
+            '<p class="text-xs sm:text-sm text-slate-300 leading-relaxed">' + escapeHtml(ev.summary) + '</p>' +
+
+            '<div class="pt-2 border-t border-slate-800/90 space-y-2">' +
+              '<div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Key Forensic Takeaways</div>' +
+              '<ul class="space-y-2">' + bulletsHtml + '</ul>' +
+            '</div>' +
+          '</div>' +
+
+          '<div class="lg:col-span-4 bg-slate950 border border-slate-800 rounded-2xl p-5 flex flex-col justify-between space-y-4">' +
+            '<div class="space-y-3">' +
+              '<div class="text-xs font-bold uppercase tracking-wider text-slate-400">Ledger Telemetry at This Timestamp</div>' +
+
+              '<div class="bg-slate900 border border-slate-800 rounded-xl p-3">' +
+                '<div class="text-[11px] text-slate-400">$WLFI Governance Token</div>' +
+                '<div class="text-sm font-bold font-mono text-amber-300 mt-0.5">' + escapeHtml(ev.metrics.wlfi) + '</div>' +
+              '</div>' +
+
+              '<div class="bg-slate900 border border-slate-800 rounded-xl p-3">' +
+                '<div class="text-[11px] text-slate-400">$USD1 Supply &amp; Peg Status</div>' +
+                '<div class="text-sm font-bold font-mono text-yellow-300 mt-0.5">' + escapeHtml(ev.metrics.usd1) + '</div>' +
+              '</div>' +
+
+              '<div class="bg-slate900 border border-slate-800 rounded-xl p-3">' +
+                '<div class="text-[11px] text-slate-400">Dolomite USD1 Pool State</div>' +
+                '<div class="text-sm font-bold font-mono text-sky-300 mt-0.5">' + escapeHtml(ev.metrics.doloPool) + '</div>' +
+              '</div>' +
+
+              '<div class="bg-slate900 border border-slate-800 rounded-xl p-3">' +
+                '<div class="text-[11px] text-slate-400">Trump Media (DJT) BTC Sleeve</div>' +
+                '<div class="text-sm font-bold font-mono text-orange-300 mt-0.5">' + escapeHtml(ev.metrics.djtBtc) + '</div>' +
+              '</div>' +
+            '</div>' +
+
+            '<div class="pt-3 border-t border-slate-800 flex items-center justify-between text-[11px] text-slate-400">' +
+              '<span>Use slider or Next/Prev to step</span>' +
+              '<button type="button" onclick="switchMainView(\'network\')" class="text-amber-300 hover:text-amber-200 font-semibold">View on Map →</button>' +
+            '</div>' +
+          '</div>';
+      } catch (err) {
+        console.error('Error rendering timeline step:', err);
+      }
+    }
+
+    function stepTimeline(delta) {
+      const nextIdx = (currentTimelineIndex + delta + TIMELINE_EVENTS.length) % TIMELINE_EVENTS.length;
+      renderTimelineStep(nextIdx);
+    }
+
+    function toggleTimelineAutoplay() {
+      try {
+        const btn = document.getElementById('playTimelineBtn');
+        if (timelineAutoplayTimer) {
+          clearInterval(timelineAutoplayTimer);
+          timelineAutoplayTimer = null;
+          if (btn) {
+            btn.textContent = '▶ Play Sequence';
+            btn.className = 'px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-xs font-bold text-slate-950 transition shadow';
+          }
+        } else {
+          if (currentTimelineIndex >= TIMELINE_EVENTS.length - 1) {
+            renderTimelineStep(0);
+          }
+          if (btn) {
+            btn.textContent = '⏸ Pause Replay';
+            btn.className = 'px-4 py-2 rounded-xl bg-rose-500 hover:bg-rose-400 text-xs font-bold text-white transition shadow';
+          }
+          timelineAutoplayTimer = setInterval(function () {
+            if (currentTimelineIndex < TIMELINE_EVENTS.length - 1) {
+              renderTimelineStep(currentTimelineIndex + 1);
+            } else {
+              toggleTimelineAutoplay();
+            }
+          }, 3200);
+        }
+      } catch (err) {
+        console.error('Error toggling timeline autoplay:', err);
+      }
+    }
+
+    // =========================================================================
+    // TAB 4: INTERACTIVE LIQUIDATION & CREATIVE FINANCE STRESS SIMULATOR
+    // =========================================================================
+    function applyStressPreset(wlfiVal, btcVal, pegVal) {
+      const wIn = document.getElementById('simWlfiInput');
+      const bIn = document.getElementById('simBtcInput');
+      const pIn = document.getElementById('simPegInput');
+      if (wIn) wIn.value = String(wlfiVal);
+      if (bIn) bIn.value = String(btcVal);
+      if (pIn) pIn.value = String(pegVal);
+      updateLiquidationSim();
+    }
+
+    function resetLiquidationSim() {
+      applyStressPreset(0.0122, 43966, 1.000);
+    }
+
+    function updateLiquidationSim() {
+      try {
+        const wlfiPrice = parseFloat((document.getElementById('simWlfiInput') || {}).value || '0.0122');
+        const btcPrice = parseFloat((document.getElementById('simBtcInput') || {}).value || '43966');
+        const pegRatio = parseFloat((document.getElementById('simPegInput') || {}).value || '1.000');
+
+        const wLbl = document.getElementById('simWlfiLabel');
+        const bLbl = document.getElementById('simBtcLabel');
+        const pLbl = document.getElementById('simPegLabel');
+        if (wLbl) wLbl.textContent = '$' + wlfiPrice.toFixed(4);
+        if (bLbl) bLbl.textContent = '$' + Math.round(btcPrice).toLocaleString();
+        if (pLbl) pLbl.textContent = pegRatio.toFixed(3) + 'x';
+
+        // 1. AI Financial WLFIcx Loan on Dolomite
+        // ~6.12B WLFIcx currently pledged against ~$31.0M debt (breaks at $0.0085 at Dolomite's 1.667x min collateralization / 60% max LTV)
+        // Absolute max treasury = 7.28B WLFI (breaks permanently at ~$0.0071)
+        const aiDebtM = 31.0;
+        const aiPledgedB = 6.12;
+        const aiMaxTreasuryB = 7.28;
+        const aiCollatM = aiPledgedB * 1000 * wlfiPrice; // in $M
+        const aiMaxCollatM = aiMaxTreasuryB * 1000 * wlfiPrice;
+        const aiRatio = aiCollatM / aiDebtM; // Liquidation below 1.667
+        const aiLtv = (aiDebtM / Math.max(aiCollatM, 0.01)) * 100;
+        let aiStatus = 'HEALTHY ABOVE 1.667x';
+        let aiBadge = 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30';
+        if (aiMaxCollatM / aiDebtM < 1.667) {
+          aiStatus = 'TOTAL TREASURY EXHAUSTED (<$0.0071)';
+          aiBadge = 'bg-rose-600/30 text-rose-200 border-rose-500';
+        } else if (aiRatio < 1.667) {
+          aiStatus = 'LIQUIDATABLE (<$0.0085) • NEEDS CAP HIKE';
+          aiBadge = 'bg-rose-500/20 text-rose-300 border-rose-500/40';
+        } else if (aiRatio < 2.0) {
+          aiStatus = 'THIN BUFFER • NEAR $0.0085 LINE';
+          aiBadge = 'bg-amber-500/15 text-amber-300 border-amber-500/30';
+        }
+
+        // 2. Trump Media (DJT) $200M Blockchain.com Unhedged Tranche + Full 15,649 BTC Fleet Wall
+        // Initial: 4,504.5 BTC at $60k ($270.27M -> 74% LTV). Plus Dec 4 575.5 BTC cure = 5,080 BTC collateral (or $175M net debt).
+        const djtBcCollatBtc = 5080;
+        const djtBcDebtM = 200.0;
+        const djtBcCollatM = (djtBcCollatBtc * btcPrice) / 1e6;
+        const djtBcLtv = (djtBcDebtM / Math.max(djtBcCollatM, 0.01)) * 100;
+        // Full fleet check: 15,649 total BTC vs $450M combined Coinbase + Blockchain.com debt
+        const djtTotalCollatM = (15649 * btcPrice) / 1e6;
+        const djtFleetLtv = (450.0 / Math.max(djtTotalCollatM, 0.01)) * 100;
+        let djtStatus = 'PERFORMING (<80% LTV)';
+        let djtBadge = 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30';
+        if (djtFleetLtv >= 85) {
+          djtStatus = 'ALL 15,649 BTC EXHAUSTED (<$33.8K)';
+          djtBadge = 'bg-rose-600/30 text-rose-200 border-rose-500';
+        } else if (djtBcLtv >= 85) {
+          djtStatus = '12-HR MARGIN CALL / FORCED SALE';
+          djtBadge = 'bg-rose-500/20 text-rose-300 border-rose-500/40';
+        } else if (djtBcLtv >= 78) {
+          djtStatus = 'WATCH ZONE (POST-DEC 4 CURE)';
+          djtBadge = 'bg-amber-500/15 text-amber-300 border-amber-500/30';
+        }
+
+        // 3. WLF Residual Dolomite Position ($7.43M USD1 debt vs $9.02M USDC collateral)
+        const wlfDebtM = 7.43;
+        const wlfCollatM = 9.02 * pegRatio;
+        const wlfLtv = (wlfDebtM / Math.max(wlfCollatM, 0.01)) * 100;
+        let wlfStatus = 'STABLE (4.99B WLFI RETRIEVED)';
+        let wlfBadge = 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30';
+        if (wlfLtv >= 90) {
+          wlfStatus = 'STABLECOIN LIQUIDATION (>=90% LTV)';
+          wlfBadge = 'bg-rose-500/20 text-rose-300 border-rose-500/40';
+        } else if (wlfLtv >= 85) {
+          wlfStatus = 'NARROW SPREAD BUFFER';
+          wlfBadge = 'bg-amber-500/15 text-amber-300 border-amber-500/30';
+        }
+
+        // 4. Concrete BTCcx Dolomite Cluster (~$45.3M core / ~$72M across 5 vaults; ~1,050 BTC equivalent sleeve)
+        const concDebtM = 45.3;
+        const concBtc = 1280;
+        const concCollatM = (concBtc * btcPrice) / 1e6;
+        const concLtv = (concDebtM / Math.max(concCollatM, 0.01)) * 100;
+        let concStatus = 'ACTIVE • BLOCKING POOL EXIT';
+        let concBadge = 'bg-sky-500/15 text-sky-300 border-sky-500/30';
+        if (concLtv >= 85) {
+          concStatus = 'BTCcx VAULT LIQUIDATION RISK';
+          concBadge = 'bg-rose-500/20 text-rose-300 border-rose-500/40';
+        }
+
+        const container = document.getElementById('liquidationCardsContainer');
+        if (!container) return;
+
+        container.innerHTML =
+          '<div class="bg-slate900 border border-slate-800 rounded-2xl p-4 space-y-2.5">' +
+            '<div class="flex items-center justify-between gap-2">' +
+              '<span class="text-xs font-bold text-violet-300">1. AI Financial (WLFIcx on Dolomite)</span>' +
+              '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold border ' + aiBadge + '">' + aiStatus + '</span>' +
+            '</div>' +
+            '<div class="grid grid-cols-2 gap-2 bg-slate950 p-2.5 rounded-xl border border-slate-800/80 font-mono text-xs">' +
+              '<div><div class="text-[10px] text-slate-400">Collat / Debt Ratio</div><div class="font-bold text-white">' + aiRatio.toFixed(2) + 'x <span class="text-[10px] text-slate-400">(Min 1.67x)</span></div></div>' +
+              '<div><div class="text-[10px] text-slate-400">Current LTV</div><div class="font-bold text-amber-300">' + Math.min(aiLtv, 999).toFixed(1) + '% <span class="text-[10px] text-slate-400">(Max 60%)</span></div></div>' +
+            '</div>' +
+            '<p class="text-[11px] text-slate-300 leading-relaxed"><strong>Break Lines:</strong> Forcibly eligible below <strong>$0.0085</strong> (current ~6.12B pledged). Absolute wall at <strong>$0.0071</strong> when all 7.28B WLFI (100% of treasury) is pledged.</p>' +
+          '</div>' +
+
+          '<div class="bg-slate900 border border-slate-800 rounded-2xl p-4 space-y-2.5">' +
+            '<div class="flex items-center justify-between gap-2">' +
+              '<span class="text-xs font-bold text-orange-300">2. Trump Media ($450M BTC Loans)</span>' +
+              '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold border ' + djtBadge + '">' + djtStatus + '</span>' +
+            '</div>' +
+            '<div class="grid grid-cols-2 gap-2 bg-slate950 p-2.5 rounded-xl border border-slate-800/80 font-mono text-xs">' +
+              '<div><div class="text-[10px] text-slate-400">Blockchain.com LTV</div><div class="font-bold text-white">' + Math.min(djtBcLtv, 999).toFixed(1) + '% <span class="text-[10px] text-slate-400">($200M)</span></div></div>' +
+              '<div><div class="text-[10px] text-slate-400">Full 15,649 BTC LTV</div><div class="font-bold text-orange-300">' + Math.min(djtFleetLtv, 999).toFixed(1) + '% <span class="text-[10px] text-slate-400">($450M)</span></div></div>' +
+            '</div>' +
+            '<p class="text-[11px] text-slate-300 leading-relaxed"><strong>Break Lines:</strong> Dec 4 margin call triggered at <strong>&lt;$44,000 BTC</strong> ($25M / 575.5 BTC posted). Coinbase $250M leg has an option collar; below <strong>~$33,800 BTC</strong>, DJT’s entire 15,649 BTC treasury exceeds 85% LTV.</p>' +
+          '</div>' +
+
+          '<div class="bg-slate900 border border-slate-800 rounded-2xl p-4 space-y-2.5">' +
+            '<div class="flex items-center justify-between gap-2">' +
+              '<span class="text-xs font-bold text-amber-300">3. WLF Safe Residual Dolomite Loan</span>' +
+              '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold border ' + wlfBadge + '">' + wlfStatus + '</span>' +
+            '</div>' +
+            '<div class="grid grid-cols-2 gap-2 bg-slate950 p-2.5 rounded-xl border border-slate-800/80 font-mono text-xs">' +
+              '<div><div class="text-[10px] text-slate-400">Remaining Debt</div><div class="font-bold text-white">$7.43M USD1</div></div>' +
+              '<div><div class="text-[10px] text-slate-400">USDC Collat LTV</div><div class="font-bold text-sky-300">' + wlfLtv.toFixed(1) + '% <span class="text-[10px] text-slate-400">(Liq ~90%)</span></div></div>' +
+            '</div>' +
+            '<p class="text-[11px] text-slate-300 leading-relaxed"><strong>Break Lines:</strong> Pre-unwind 4.99B WLFI loan nearly broke at <strong>$0.021 WLFI</strong> and <strong>$0.93 USD1</strong> on Nov 28. Now backed by $9.02M USDC; breaks only if USDC/USD1 ratio drops below <strong>0.915x</strong>.</p>' +
+          '</div>' +
+
+          '<div class="bg-slate900 border border-slate-800 rounded-2xl p-4 space-y-2.5">' +
+            '<div class="flex items-center justify-between gap-2">' +
+              '<span class="text-xs font-bold text-sky-300">4. Concrete BTCcx Vaults (Dolomite)</span>' +
+              '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold border ' + concBadge + '">' + concStatus + '</span>' +
+            '</div>' +
+            '<div class="grid grid-cols-2 gap-2 bg-slate950 p-2.5 rounded-xl border border-slate-800/80 font-mono text-xs">' +
+              '<div><div class="text-[10px] text-slate-400">Pool USD1 Borrowed</div><div class="font-bold text-white">~$45.3M–$72M</div></div>' +
+              '<div><div class="text-[10px] text-slate-400">Est. Vault LTV</div><div class="font-bold text-sky-300">' + Math.min(concLtv, 999).toFixed(1) + '%</div></div>' +
+            '</div>' +
+            '<p class="text-[11px] text-slate-300 leading-relaxed"><strong>Impact on Gate.io Lenders:</strong> Until Concrete unwinds off-chain BTCcx/WLFIcx strategies and repays USD1, ~$78M–$91M of supplier deposits remain stranded on Dolomite.</p>' +
+          '</div>';
+      } catch (err) {
+        console.error('Error updating liquidation simulator:', err);
+      }
+    }
+
+    // =========================================================================
+    // TAB 6: RETAIL INVESTOR EMOTION & LOCKED-VALUE WEALTH ILLUSION SIMULATOR
+    // =========================================================================
+    function setRetailPreset(key) {
+      const eIn = document.getElementById('retEntryInput');
+      const qIn = document.getElementById('retQtyInput');
+      const pIn = document.getElementById('retPeakInput');
+      const lIn = document.getElementById('retLockMultInput');
+      const cIn = document.getElementById('retCrashInput');
+      if (!eIn || !qIn || !pIn || !lIn || !cIn) return;
+
+      if (key === 'user4k') {
+        // User's exact $40 x 100 = $4,000 -> $65 peak + 3x locked value illusion
+        eIn.value = '40';
+        qIn.value = '100';
+        pIn.value = '65';
+        lIn.value = '3';
+        cIn.value = '6';
+      } else if (key === 'cryptoball') {
+        // Jan 17, 2025 Crypto Ball $TRUMP buyer at $40 -> $73 Sunday peak -> $0.81 Dec 2026 (~1.1% of peak)
+        eIn.value = '40';
+        qIn.value = '100';
+        pIn.value = '73';
+        lIn.value = '0';
+        cIn.value = '2';
+      } else if (key === 'wlfi80') {
+        // $WLFI 20% unlocked / 80% locked (4x locked-to-liquid ratio!) scaled to $4,000 cash invested
+        eIn.value = '20';
+        qIn.value = '200';
+        pIn.value = '66';
+        lIn.value = '4';
+        cIn.value = '4';
+      }
+      updateRetailSim();
+    }
+
+    function updateRetailSim() {
+      try {
+        const entry = parseFloat((document.getElementById('retEntryInput') || {}).value || '40');
+        const qty = parseFloat((document.getElementById('retQtyInput') || {}).value || '100');
+        const peak = parseFloat((document.getElementById('retPeakInput') || {}).value || '65');
+        const lockMult = parseFloat((document.getElementById('retLockMultInput') || {}).value || '3');
+        const crashPct = parseFloat((document.getElementById('retCrashInput') || {}).value || '4');
+
+        document.getElementById('retEntryLabel').textContent = '$' + entry.toFixed(2);
+        document.getElementById('retQtyLabel').textContent = Math.round(qty) + ' tokens';
+        document.getElementById('retPeakLabel').textContent = '$' + peak.toFixed(2);
+        document.getElementById('retLockMultLabel').textContent = lockMult.toFixed(1) + 'x Locked';
+        document.getElementById('retCrashLabel').textContent = crashPct + '% of Peak (-' + (100 - crashPct) + '%)';
+
+        const cashInvested = entry * qty;
+        const peakLiquidVal = peak * qty;
+        const peakLockedVal = peakLiquidVal * lockMult;
+        const peakPerceivedTotal = peakLiquidVal + peakLockedVal;
+
+        const crashPrice = peak * (crashPct / 100);
+        const finalLiquidVal = crashPrice * qty;
+        const finalLockedVal = finalLiquidVal * lockMult;
+        const finalTotalVal = finalLiquidVal + finalLockedVal;
+        const netRealizablePnl = finalLiquidVal - cashInvested;
+
+        // Bar widths scaled to peakPerceivedTotal
+        const maxRef = Math.max(peakPerceivedTotal, cashInvested, 1);
+        const wInvested = Math.min(100, Math.max(4, (cashInvested / maxRef) * 100));
+        const wPeakLiquid = Math.min(100, Math.max(4, (peakLiquidVal / maxRef) * 100));
+        const wPeakTotal = Math.min(100, Math.max(6, (peakPerceivedTotal / maxRef) * 100));
+        const wFinal = Math.min(100, Math.max(2, (finalLiquidVal / maxRef) * 100));
+
+        const out = document.getElementById('retailIllusionOutput');
+        if (!out) return;
+
+        out.innerHTML =
+          '<div class="grid grid-cols-1 sm:grid-cols-3 gap-3">' +
+            '<div class="bg-slate950 border border-slate-800 rounded-xl p-3.5">' +
+              '<div class="text-[10px] uppercase font-bold text-slate-400">Stage 1 • Cash Put In</div>' +
+              '<div class="text-lg font-extrabold font-mono text-white mt-1">$' + Math.round(cashInvested).toLocaleString() + '</div>' +
+              '<div class="text-[11px] text-slate-400 mt-0.5">FOMO entry during event hype</div>' +
+            '</div>' +
+            '<div class="bg-slate950 border border-emerald-500/40 rounded-xl p-3.5">' +
+              '<div class="text-[10px] uppercase font-bold text-emerald-300">Stage 2 • Dashboard Mirage</div>' +
+              '<div class="text-lg font-extrabold font-mono text-emerald-400 mt-1">$' + Math.round(peakPerceivedTotal).toLocaleString() + '</div>' +
+              '<div class="text-[11px] text-slate-300 mt-0.5">$' + Math.round(peakLiquidVal).toLocaleString() + ' liquid + <strong>$' + Math.round(peakLockedVal).toLocaleString() + ' locked</strong></div>' +
+            '</div>' +
+            '<div class="bg-slate950 border border-rose-500/40 rounded-xl p-3.5">' +
+              '<div class="text-[10px] uppercase font-bold text-rose-300">Stage 3 • Post-Crash Cash</div>' +
+              '<div class="text-lg font-extrabold font-mono text-rose-400 mt-1">$' + Math.round(finalLiquidVal).toLocaleString() + '</div>' +
+              '<div class="text-[11px] text-rose-300 mt-0.5">Net Cash P&amp;L: ' + (netRealizablePnl >= 0 ? '+' : '-') + '$' + Math.abs(Math.round(netRealizablePnl)).toLocaleString() + '</div>' +
+            '</div>' +
+          '</div>' +
+
+          '<div class="bg-slate950 border border-slate-800 rounded-xl p-4 space-y-3">' +
+            '<div class="text-xs font-bold text-white">Visualizing the Emotional Wealth Illusion vs. Realizable Exit Liquidity</div>' +
+
+            '<div class="space-y-2 text-xs">' +
+              '<div>' +
+                '<div class="flex justify-between mb-1"><span class="text-slate-400">1. Out-of-Pocket Retail Cash Invested</span><span class="font-mono text-white">$' + Math.round(cashInvested).toLocaleString() + '</span></div>' +
+                '<div class="w-full h-3 bg-slate-900 rounded-full overflow-hidden"><div style="width:' + wInvested.toFixed(1) + '%" class="h-full bg-slate-400 rounded-full"></div></div>' +
+              '</div>' +
+
+              '<div>' +
+                '<div class="flex justify-between mb-1"><span class="text-emerald-300 font-semibold">2. What Your Brain Sees at Peak ("Liquid + Locked Paper Wealth")</span><span class="font-mono font-bold text-emerald-300">$' + Math.round(peakPerceivedTotal).toLocaleString() + ' (' + (peakPerceivedTotal / Math.max(cashInvested, 1)).toFixed(1) + 'x!)</span></div>' +
+                '<div class="w-full h-4 bg-slate-900 rounded-full overflow-hidden flex">' +
+                  '<div style="width:' + wPeakLiquid.toFixed(1) + '%" class="h-full bg-emerald-400" title="Sellable Liquid Portion"></div>' +
+                  '<div style="width:' + Math.max(0, wPeakTotal - wPeakLiquid).toFixed(1) + '%" class="h-full bg-violet-500/80" title="Frozen/Locked Portion Creating Scarcity Mirage"></div>' +
+                '</div>' +
+                '<div class="flex justify-between text-[10px] text-slate-400 mt-0.5"><span>Green = Actually Sellable ($' + Math.round(peakLiquidVal).toLocaleString() + ')</span><span>Purple = Locked Mirage ($' + Math.round(peakLockedVal).toLocaleString() + ' — Unsellable!)</span></div>' +
+              '</div>' +
+
+              '<div>' +
+                '<div class="flex justify-between mb-1"><span class="text-rose-300 font-semibold">3. Realizable Cash After Unlocks / Perp Auto-Close Crash</span><span class="font-mono font-bold text-rose-400">$' + Math.round(finalLiquidVal).toLocaleString() + ' (+ $' + Math.round(finalLockedVal).toLocaleString() + ' still locked)</span></div>' +
+                '<div class="w-full h-3 bg-slate-900 rounded-full overflow-hidden"><div style="width:' + wFinal.toFixed(1) + '%" class="h-full bg-rose-500 rounded-full"></div></div>' +
+              '</div>' +
+            '</div>' +
+
+            '<div class="bg-slate900 border border-amber-500/20 rounded-lg p-3 text-xs text-slate-300 leading-relaxed">' +
+              '<strong class="text-amber-300">Why This Psychological Mechanism Works Every Time:</strong> Locking 75%–80% of tokens accomplishes two things simultaneously: (1) it starves the open market of supply so small buy orders pump the spot price from $40 to $65+, and (2) it multiplies that artificially high spot price across every locked token in your wallet app—making a $' + Math.round(cashInvested).toLocaleString() + ' buyer feel worth <strong>$' + Math.round(peakPerceivedTotal).toLocaleString() + '</strong> so they hold ("diamond-hand") instead of taking profits while insiders extract trading fees and borrow stablecoins against treasury tokens.' +
+            '</div>' +
+          '</div>';
+      } catch (err) {
+        console.error('Error updating retail psychology simulator:', err);
+      }
+    }
+
+    // =========================================================================
+    // TAB 7: COPY INVESTIGATIVE BLOG POST AS MARKDOWN
+    // =========================================================================
+    function copyBlogMarkdown() {
+      const md = [
+        '# Paper Billions, Locked Dashboards, and the $0.22 Lending Pool: Inside the 2025–2026 Trump Crypto Machine',
+        '',
+        'Imagine you are a retail investor on Friday night, January 17, 2025. Inside Washington, D.C.\'s inaugural "Crypto Ball," industry titans toast a new golden age of digital assets. On your phone, `$TRUMP` goes live on Solana. You invest **$4,000** for 100 tokens at $40. By Sunday morning, it hits $65–$73. In low-float launches with locked vesting schedules—like World Liberty Financial\'s `$WLFI`, where 80% stayed locked while 20% traded—your portfolio tracker multiplies that thin-float price across your locked tokens, flashing **$20,000+ in "total value."**',
+        '',
+        'You aren\'t looking at realizable cash. You are looking at a **low-float valuation mirage**—the engine behind nine-figure swap fees, insider collateralized loans, and the November–December 2026 liquidity crunch across World Liberty Financial (WLF), Dolomite, Binance, and Trump Media (DJT).',
+        '',
+        '## 1. Follow the Fees: How Insiders Harvested $320M+ While Retail Lost 95%',
+        '- **$TRUMP & $MELANIA (Solana / Meteora DLMM):** Traded on Solana (not BNB) inside custom Meteora pools charging **0.25% to 5.0%+ surge fees**. Even as `$TRUMP` fell from $73 to <$1.00 by late 2026 (~990,000 wallets lost $3.81B, per Chainalysis), Trump-affiliated **CIC Digital LLC** and **Fight Fight Fight LLC** harvested **$320M–$385M+** in fees and sales.',
+        '- **World Liberty Financial & Binance ($USD1 / $WLFI):** Under the WLF *Gold Paper*, **DT Marks DEFI LLC** receives **75% of net protocol revenues** after a $30M reserve. Bloomberg reported (July 2025) that **Binance engineers wrote `$USD1`\'s underlying smart contract code** before CZ\'s October 2025 pardon, while Abu Dhabi\'s MGX settled a $2B Binance investment in `$USD1`, anchoring ~87% of `$USD1` on Binance and generating T-bill reserve yield via BitGo.',
+        '',
+        '## 2. Smart Contract Powers: Minting, Proxy Upgrades & Admin Seizures',
+        '- **`$USD1`:** Unlimited `mint()`/`burn()` by BitGo plus `freeze()` and `moveFrozen` admin powers—proven Dec 1, 2026, when WLF moved **27.82M frozen `$USD1`** out of a Binance hacker wallet without the hacker\'s signature.',
+        '- **`$WLFI` & `$TRUMP`:** Capped at 100B (`ERC-1967` upgradeable proxy) and 1B (SPL), respectively, but carrying **70%–80% locked supply overhangs** capable of diluting circulating float 3x–5x.',
+        '- **`$DOLO`:** 1B initial cap (65.2% still locked in Dec 2026) plus a **3% annual inflation mint** starting in Year 4.',
+        '',
+        '## 3. Exact Liquidation Thresholds & Creative Finance Limits (Dec 2026)',
+        '- **Dolomite\'s $0.22 Crunch:** Unlike Terra/Luna\'s algorithmic `$UST`, `$USD1` held 1:1 BitGo reserves ($3.88B KPMG Oct 2026 audit). Yet borrowing `$USD1` (87% supplied by two Gate.io wallets) against `$WLFI` on Dolomite recreated an endogenous collateral trap. When Binance auto-closed `WLFI` perps on Nov 28, 2026, `WLFI` crashed >50%, a $39.7M run drained liquid Dolomite cash to **$0.22**, and `$USD1` briefly hit **$0.94**.',
+        '- **WLF\'s 10,600 ETH Loss:** WLF sold ~10,600 ETH (~$20M at ~$1,655 vs $3,244 cost basis) and used $120M+ in internal offsets to recover `4.99B WLFI`, leaving $7.43M `USD1` debt on $9.02M `USDC` (82.4% LTV).',
+        '- **AI Financial\'s `$0.0085` Cliff:** Dolomite raised `WLFIcx` caps 5 times in 4 days (2.9B → 6.2B) so Zach Witkoff-chaired AI Financial avoided liquidation during 8 hours under the `1.667x` threshold (while 19 ordinary `WLFI` borrowers were liquidated). Its loan breaks again at **`$0.0085` WLFI**, and runs out of unpledged treasury tokens (`7.28B` max) below **`~$0.0064–$0.0071`**.',
+        '- **Trump Media (`DJT`) BTC Margin Call & 293M-Share Dilution:** Forced to pay off **$883.5M** in 2028 convertible notes on Nov 30, 2026, DJT borrowed **$450M against BTC** from Coinbase ($250M, 70% LTV + collar) and Blockchain.com ($200M, 8.15% APR, 74% LTV, 12-hr cure). When BTC fell below **$44,000** on Dec 4, DJT wired **$25M (575.5 BTC)** to meet a margin call—ahead of a **Dec 14, 2026** TAE Technologies merger vote issuing **~293M new DJT shares** (~50% shareholder dilution).'
+      ].join('\n');
+      copyWalletAddress(md);
+      showToast('Full Markdown blog post copied to clipboard!');
+    }
+
+    // Expose handlers explicitly on window for inline HTML attributes
+    window.switchMainView = switchMainView;
+    window.setNetworkFilter = setNetworkFilter;
+    window.toggleFlowAnimation = toggleFlowAnimation;
+    window.selectEntity = selectEntity;
+    window.renderTimelineStep = renderTimelineStep;
+    window.stepTimeline = stepTimeline;
+    window.toggleTimelineAutoplay = toggleTimelineAutoplay;
+    window.copyWalletAddress = copyWalletAddress;
+    window.updateLiquidationSim = updateLiquidationSim;
+    window.applyStressPreset = applyStressPreset;
+    window.resetLiquidationSim = resetLiquidationSim;
+    window.setRetailPreset = setRetailPreset;
+    window.updateRetailSim = updateRetailSim;
+    window.copyBlogMarkdown = copyBlogMarkdown;
+
+    // Initialize application state once DOM is ready
+    function initForensicApp() {
+      selectEntity('bubble-wlf');
+      setNetworkFilter('all');
+      renderTimelineStep(12);
+      updateLiquidationSim();
+      setRetailPreset('user4k');
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initForensicApp);
+    } else {
+      initForensicApp();
+    }
+  </script>
+</body>
+</html>
