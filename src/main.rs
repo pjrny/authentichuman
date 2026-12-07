@@ -11,6 +11,9 @@
 //! * Governance page: edit `governance_body()`.
 //! * Themes ("17 Realities" + TempleOS): edit the `THEMES` table — one CSS
 //!   file per theme is generated into `dist/assets/themes/`.
+//! * The Observatory (research catalog): edit `data/observatory.tsv` — one
+//!   tab-separated row per finding; it is parsed at build time by
+//!   `observatory_body()` and rendered to `dist/observatory/`.
 //! * Logos: drop original files into `assets/logo/` (same filenames) — they
 //!   are copied to `dist/assets/logo/` untouched. See assets/logo/README.md.
 //!
@@ -182,6 +185,17 @@ footer.site a{color:var(--fg)}
 .texture{font-family:var(--font-mono);font-size:12px;opacity:0.7}
 ul.tight{margin:0.4em 0;padding-left:1.15em}
 ul.tight li{margin:0.28em 0}
+.obs-tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:18px 0}
+.obs-tools label{font-family:var(--font-mono);font-size:12px;text-transform:uppercase;letter-spacing:0.08em}
+.obs-tools input,.obs-tools select{background:var(--surface);color:var(--fg);border:1px solid var(--line);border-radius:999px;padding:8px 12px;font-family:var(--font-mono);font-size:13px;max-width:230px}
+.obs-tools input[type="search"]{min-width:min(320px,100%)}
+.obs-count{font-family:var(--font-mono);font-size:13px;margin:10px 0}
+.obs-row{border-top:1px solid var(--line);padding:12px 0}
+.obs-row h3{font-size:17px;margin:2px 0 4px}
+.obs-row p{margin:0 0 4px}
+.obs-badge{display:inline-block;border:1px solid var(--line);border-radius:4px;padding:0 6px;font-family:var(--font-mono);font-size:11px;background:var(--surface);white-space:nowrap}
+.obs-fact{font-family:var(--font-mono);font-size:13px}
+.obs-meta{font-family:var(--font-mono);font-size:12px;line-height:1.7;opacity:0.9}
 "##;
 
 const APP_JS: &str = r##"
@@ -654,6 +668,7 @@ fn header(prefix: &str) -> String {
 <a href="{p}#value">Value</a>
 <a href="{p}#diagram">System</a>
 <a href="{p}blog/">Blogs</a>
+<a href="{p}observatory/">Observatory</a>
 <a href="{p}#projects">Projects</a>
 <a href="{p}#services">Services</a>
 <a href="{p}governance/">Governance</a>
@@ -672,7 +687,7 @@ fn footer(prefix: &str) -> String {
         r##"<footer class="site"><div class="wrap">
 <p><strong>Authentic Human</strong> &bull; Houston, TX &bull; authentichuman.co &bull; Since 2018 &bull; Verify. Protect. Monetize.</p>
 <p>The human in the loop. Human-first AI that builds the tools that build you.</p>
-<p><a href="{p}governance/">Governance</a> &bull; <a href="{p}blog/">Blogs by niche</a> &bull; <a href="{p}#services">Services</a> &bull; <a href="https://github.com/pjrny">github.com/pjrny</a></p>
+<p><a href="{p}governance/">Governance</a> &bull; <a href="{p}blog/">Blogs by niche</a> &bull; <a href="{p}observatory/">Observatory</a> &bull; <a href="{p}#services">Services</a> &bull; <a href="https://github.com/pjrny">github.com/pjrny</a></p>
 <p>Projects &amp; partners include Patron Journey (<a href="https://pjrny.com">pjrny.com</a>) — free ticketing, free websites and free event tools.</p>
 </div></footer>
 <a class="sticky-cta" href="{p}services/likeness-agent/">Verify My Likeness &rarr;</a>
@@ -1028,6 +1043,237 @@ fn blog_index_body() -> String {
 }
 
 // ---------------------------------------------------------------------------
+// The Observatory — the research catalog. Data lives in data/observatory.tsv
+// (one tab-separated row per finding; see README for the column contract).
+// The weekly research watch appends rows; nothing here is fetched at runtime.
+// ---------------------------------------------------------------------------
+
+const OBSERVATORY_TSV: &str = include_str!("../data/observatory.tsv");
+
+struct ObsEntry {
+    id: String,
+    date: String,
+    section: String,
+    title: String,
+    claim: String,
+    key_fact: String,
+    stance: String,
+    status: String,
+    source_name: String,
+    source_type: String,
+    peer_reviewed: String,
+    evidence: String,
+    confidence: String,
+    importance: u8,
+    tags: String,
+    url: String,
+    country: String,
+    datasets: String,
+    mission_fit: String,
+    keep_digging: String,
+    analysis: String,
+}
+
+fn obs_parse() -> Vec<ObsEntry> {
+    let mut out = Vec::new();
+    for (i, line) in OBSERVATORY_TSV.lines().enumerate() {
+        if i == 0 || line.trim().is_empty() { continue; }
+        let f: Vec<&str> = line.split('\t').collect();
+        assert!(f.len() == 21, "observatory.tsv line {} has {} fields, expected 21", i + 1, f.len());
+        out.push(ObsEntry {
+            id: f[0].into(), date: f[1].into(), section: f[2].into(), title: f[3].into(),
+            claim: f[4].into(), key_fact: f[5].into(), stance: f[6].into(), status: f[7].into(),
+            source_name: f[8].into(), source_type: f[9].into(), peer_reviewed: f[10].into(),
+            evidence: f[11].into(), confidence: f[12].into(),
+            importance: f[13].parse().unwrap_or(0), tags: f[14].into(), url: f[15].into(),
+            country: f[16].into(), datasets: f[17].into(), mission_fit: f[18].into(),
+            keep_digging: f[19].into(), analysis: f[20].into(),
+        });
+    }
+    out
+}
+
+fn esc(s: &str) -> String {
+    s.replace('&', "&amp;").replace('<', "&lt;").replace('>', "&gt;").replace('"', "&quot;")
+}
+
+fn obs_section_name(code: &str) -> &'static str {
+    match code {
+        "A" => "A — Identification",
+        "B" => "B — Protection / Quantum",
+        "D" => "D — Monetization",
+        "S" => "Storytelling",
+        "E" => "E — Simulation",
+        "F" => "F — Taxonomy",
+        _ => "Other",
+    }
+}
+
+fn obs_status_label(status: &str) -> &'static str {
+    match status {
+        "dossier" => "DOSSIER — BASELINE",
+        "paper" => "IN PAPER v3",
+        "watch-pending" => "WATCH — PENDING REVIEW",
+        "watch-skip" => "RECOMMENDED SKIP",
+        _ => "CATALOGUED",
+    }
+}
+
+fn obs_stance_label(stance: &str) -> String {
+    match stance {
+        "FOR" => "FOR H1".to_string(),
+        "AGAINST" => "AGAINST H1".to_string(),
+        other => other.to_string(),
+    }
+}
+
+const OBS_JS: &str = r##"
+(function () {
+  var q = document.getElementById("obs-q");
+  var count = document.getElementById("obs-count");
+  var rows = Array.prototype.slice.call(document.querySelectorAll(".obs-row"));
+  var sel = {};
+  ["section", "stance", "status", "type", "conf", "imp", "tag", "country", "fit"].forEach(function (k) {
+    sel[k] = document.getElementById("obs-" + k);
+  });
+  function apply() {
+    var query = (q.value || "").toLowerCase();
+    var shown = 0;
+    rows.forEach(function (r) {
+      var ok = true;
+      if (query && r.getAttribute("data-text").indexOf(query) < 0) ok = false;
+      if (sel.section.value && r.getAttribute("data-section") !== sel.section.value) ok = false;
+      if (sel.stance.value && r.getAttribute("data-stance") !== sel.stance.value) ok = false;
+      if (sel.status.value && r.getAttribute("data-status") !== sel.status.value) ok = false;
+      if (sel.type.value && r.getAttribute("data-type") !== sel.type.value) ok = false;
+      if (sel.conf.value && r.getAttribute("data-conf") !== sel.conf.value) ok = false;
+      if (sel.imp.value && parseInt(r.getAttribute("data-imp"), 10) < parseInt(sel.imp.value, 10)) ok = false;
+      if (sel.tag.value && (";" + r.getAttribute("data-tags") + ";").indexOf(";" + sel.tag.value + ";") < 0) ok = false;
+      if (sel.country.value && r.getAttribute("data-country") !== sel.country.value) ok = false;
+      if (sel.fit.value && r.getAttribute("data-fit") !== sel.fit.value) ok = false;
+      r.style.display = ok ? "" : "none";
+      if (ok) shown++;
+    });
+    count.textContent = shown + " of " + rows.length + " entries";
+  }
+  q.addEventListener("input", apply);
+  Object.keys(sel).forEach(function (k) { sel[k].addEventListener("change", apply); });
+  apply();
+})();
+"##;
+
+fn observatory_body() -> String {
+    let mut entries = obs_parse();
+    // Default sort: importance desc, then date desc.
+    entries.sort_by(|a, b| b.importance.cmp(&a.importance).then_with(|| b.date.cmp(&a.date)));
+
+    let total = entries.len();
+    let latest = entries.iter().map(|e| e.date.as_str()).max().unwrap_or("").to_string();
+    let mut counts: Vec<(&str, usize)> = Vec::new();
+    for code in ["A", "B", "D", "S", "E", "F"] {
+        counts.push((code, entries.iter().filter(|e| e.section == code).count()));
+    }
+    let mut count_line = format!("{} entries", total);
+    for (code, n) in &counts {
+        count_line.push_str(&format!(" &bull; {}: {}", obs_section_name(code), n));
+    }
+    count_line.push_str(&format!(" &bull; latest entry {}", latest));
+
+    // Distinct source types + tags + countries for the filter selects (built from data).
+    let mut types: Vec<String> = Vec::new();
+    let mut tags: Vec<String> = Vec::new();
+    let mut countries: Vec<String> = Vec::new();
+    for e in &entries {
+        if !types.contains(&e.source_type) { types.push(e.source_type.clone()); }
+        if !e.country.is_empty() && !countries.contains(&e.country) { countries.push(e.country.clone()); }
+        for t in e.tags.split(';') {
+            let t = t.trim().to_string();
+            if !t.is_empty() && !tags.contains(&t) { tags.push(t); }
+        }
+    }
+    types.sort();
+    tags.sort();
+    countries.sort();
+    let mut type_opts = String::from("<option value=\"\">All source types</option>");
+    for t in &types { type_opts.push_str(&format!("<option value=\"{}\">{}</option>", esc(t), esc(t))); }
+    let mut tag_opts = String::from("<option value=\"\">All tags</option>");
+    for t in &tags { tag_opts.push_str(&format!("<option value=\"{}\">{}</option>", esc(t), esc(t))); }
+    let mut country_opts = String::from("<option value=\"\">All countries</option>");
+    for c in &countries { country_opts.push_str(&format!("<option value=\"{}\">{}</option>", esc(c), esc(c))); }
+
+    let mut rows = String::new();
+    for e in &entries {
+        let text = format!("{} {} {} {} {} {} {} {}", e.title, e.claim, e.key_fact, e.source_name, e.tags, e.id, e.country, e.mission_fit).to_lowercase();
+        let pr = match e.peer_reviewed.as_str() {
+            "yes" => " &bull; peer-reviewed",
+            "no" => " &bull; not peer-reviewed",
+            _ => "",
+        };
+        let source = if e.url.is_empty() {
+            esc(&e.source_name)
+        } else {
+            format!("<a href=\"{}\" target=\"_blank\" rel=\"noopener\">{}</a>", esc(&e.url), esc(&e.source_name))
+        };
+        let analysis = if e.analysis.is_empty() {
+            String::new()
+        } else {
+            format!(" &bull; <a href=\"../{}\">Analysis &rarr;</a>", esc(&e.analysis))
+        };
+        rows.push_str(&format!(
+            r##"<article class="obs-row" data-section="{section}" data-stance="{stance}" data-status="{status}" data-type="{typ}" data-conf="{conf}" data-imp="{imp}" data-tags="{tags}" data-country="{country}" data-fit="{fit}" data-text="{text}">
+<div><span class="mono">{date}</span> <span class="obs-badge">{secname}</span> <span class="obs-badge">{id}</span> <span class="obs-badge">{statuslabel}</span></div>
+<h3>{title}</h3>
+<p>{claim}</p>
+<p class="obs-fact">Key fact: {fact}</p>
+<p class="obs-meta">{stancelabel} &bull; {statuslabel} &bull; {typ}{pr} &bull; evidence: {evidence} &bull; confidence: {conf} &bull; importance: {imp}/5 &bull; country: {country} &bull; datasets: {datasets} &bull; mission fit: {fit} &bull; keep digging: {digging} &bull; tags: {tags} &bull; source: {source}{analysis}</p>
+</article>
+"##,
+            section = esc(&e.section), stance = esc(&e.stance), status = esc(&e.status),
+            typ = esc(&e.source_type), conf = esc(&e.confidence), imp = e.importance,
+            tags = esc(&e.tags), text = esc(&text), date = esc(&e.date),
+            secname = obs_section_name(&e.section), id = esc(&e.id),
+            statuslabel = obs_status_label(&e.status), title = esc(&e.title),
+            claim = esc(&e.claim), fact = esc(&e.key_fact),
+            stancelabel = obs_stance_label(&e.stance), pr = pr,
+            evidence = esc(&e.evidence), source = source,
+            country = esc(&e.country), datasets = esc(&e.datasets),
+            fit = esc(&e.mission_fit), digging = esc(&e.keep_digging),
+            analysis = analysis
+        ));
+    }
+
+    format!(
+        r##"<main><section><div class="wrap">
+<div class="eyebrow">The Observatory &bull; Authentic Human research watch</div>
+<h1 style="font-size:clamp(38px,6vw,60px)">The Observatory</h1>
+<p class="lede">Authentic Human research watch: every finding we track on whether authenticity becomes the most valuable asset. Catalogued, rated, and open.</p>
+<p class="mono" style="font-size:13px">{count_line}</p>
+<p>Six sections, one question per section, every claim tested against its null. Entries marked <strong>WATCH — PENDING REVIEW</strong> are catalogued from the weekly watch and have <em>not</em> been adopted as findings — they sit here, rated, until they are approved, edited, or skipped. <strong>DOSSIER — BASELINE</strong> entries are the six founding research scans (30 Oct 2026). Importance runs 1–5: 5 moves a verdict, 1 is a footnote. Confidence reflects how the source was verified: primary source, measured test, or vendor claim.</p>
+<div class="obs-tools">
+<input type="search" id="obs-q" placeholder="Search titles, claims, facts, tags…" aria-label="Search the Observatory">
+<label>Section <select id="obs-section"><option value="">All sections</option><option value="A">A — Identification</option><option value="B">B — Protection / Quantum</option><option value="D">D — Monetization</option><option value="S">Storytelling</option><option value="E">E — Simulation</option><option value="F">F — Taxonomy</option></select></label>
+<label>Stance <select id="obs-stance"><option value="">Any stance</option><option value="FOR">FOR H1</option><option value="AGAINST">AGAINST H1</option><option value="MIXED">MIXED</option></select></label>
+<label>Status <select id="obs-status"><option value="">Any status</option><option value="dossier">DOSSIER — BASELINE</option><option value="paper">IN PAPER v3</option><option value="watch-pending">WATCH — PENDING REVIEW</option><option value="watch-skip">RECOMMENDED SKIP</option></select></label>
+<label>Source <select id="obs-type">{type_opts}</select></label>
+<label>Confidence <select id="obs-conf"><option value="">Any confidence</option><option value="High">High</option><option value="Medium">Medium</option><option value="Low">Low</option></select></label>
+<label>Importance <select id="obs-imp"><option value="">Any importance</option><option value="2">2+</option><option value="3">3+</option><option value="4">4+</option><option value="5">5 only</option></select></label>
+<label>Tag <select id="obs-tag">{tag_opts}</select></label>
+<label>Country <select id="obs-country">{country_opts}</select></label>
+<label>Mission fit <select id="obs-fit"><option value="">Any fit</option><option value="core">core</option><option value="adjacent">adjacent</option><option value="peripheral">peripheral</option></select></label>
+</div>
+<p class="obs-count" id="obs-count">{total} of {total} entries</p>
+<div id="obs-list">
+{rows}</div>
+</div></section></main>
+<script>{obs_js}</script>
+"##,
+        count_line = count_line, type_opts = type_opts, tag_opts = tag_opts,
+        country_opts = country_opts,
+        total = total, rows = rows, obs_js = OBS_JS
+    )
+}
+
+// ---------------------------------------------------------------------------
 // Generator
 // ---------------------------------------------------------------------------
 
@@ -1070,6 +1316,21 @@ fn main() {
         }
     }
 
+    // Observatory paper digests: copied verbatim so each catalog row's
+    // "Analysis ->" link (../papers/<ID>.md) resolves on the built site.
+    let papers_src = root.join("papers");
+    if papers_src.is_dir() {
+        let papers_dst = dist.join("papers");
+        fs::create_dir_all(&papers_dst).expect("papers dir");
+        for entry in fs::read_dir(&papers_src).expect("read papers") {
+            let entry = entry.expect("papers entry");
+            let name = entry.file_name().to_string_lossy().to_string();
+            if name.ends_with(".md") {
+                fs::copy(entry.path(), papers_dst.join(&name)).expect("copy paper digest");
+            }
+        }
+    }
+
     // Pages
     let mut urls: Vec<String> = Vec::new();
     let add = |urls: &mut Vec<String>, rel: &str, html: String| {
@@ -1094,6 +1355,11 @@ fn main() {
             &format!("https://authentichuman.co/services/{}/", s.slug),
             "../../", false, &service_body(s)));
     }
+
+    add(&mut urls, "observatory/index.html", page(
+        "The Observatory — Authentic Human Research Watch",
+        "The Observatory: Authentic Human's open research catalog — every finding tracked on whether authenticity becomes the most valuable asset, searchable by section, stance, source type, confidence and importance.",
+        "https://authentichuman.co/observatory/", "../", false, &observatory_body()));
 
     add(&mut urls, "blog/index.html", page(
         "Blogs by Niche — Authentic Human",
