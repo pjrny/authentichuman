@@ -117,6 +117,56 @@ sequence), the owner rules approve/edit/skip in chat, approved rows move
 to `paper` when integrated — and the next push to `main` rebuilds and
 redeploys the page with everything else.
 
+## Thoughts
+
+`thoughts/` holds the long-form posts — the author's own pieces (the
+arguments behind the explainer videos, with research, slides and the
+verbatim transcript), distinct from the niche Blogs and from the
+Observatory. One markdown file per post; the generator reads the folder
+at build time (`load_thoughts()` in `src/main.rs`), so adding a post
+needs **no code change**.
+
+**Workflow — package → post:**
+
+1. Start from a source package (argument, transcript, slide breakdown,
+   sources, media inventory) — see `explainer-blog-package` for the
+   format these arrive in.
+2. Author one markdown file into `thoughts/` (any filename; the slug
+   comes from the front matter), body in the supported subset below.
+   Keep the author's first-person voice and closing question; carry the
+   sources over; put the verbatim transcript last, under a
+   `## Transcript` heading. Claims a package lists as checked-and-
+   excluded never appear as facts.
+3. Copy the post's media into `thoughts/<slug>/` (slide images, art,
+   video) and reference images by bare filename.
+4. Rebuild (`cargo run --release`), review the pages under
+   `dist/thoughts/`, then push on the owner's word.
+
+**Front matter** (between `---` lines at the top of the file):
+
+| Field | Meaning |
+|---|---|
+| `title` | Post title |
+| `slug` | URL slug — the page is generated at `thoughts/<slug>/` |
+| `date` | ISO date (`YYYY-MM-DD`); the index sorts newest first |
+| `tags` | Semicolon-separated topic tags |
+| `summary` | 1–2 line summary (index card + page lede + meta description) |
+| `video` | Bare filename of a video in `thoughts/<slug>/`, **or** a full external URL (rendered as a "Watch the video" button); may be blank |
+| `video_note` | Optional note shown under the video (e.g. why it isn't embedded) |
+
+**Supported markdown subset:** `##` / `###` headings, paragraphs,
+`**bold**`, `*italic*`, `[text](url)`, `![alt](image.png)` on its own
+line (an italic-only line directly after an image becomes its
+caption), `- ` list items, `> ` blockquotes, and `---` rules. Anything
+else renders as plain text.
+
+**Video hosting rule:** if the final video file is ≤ 50 MB, copy it
+into `thoughts/<slug>/` and set `video:` to its filename — it is
+embedded on the page. If it is larger (or missing), set `video:` to
+the recorded social publication URL (e.g. the Facebook post) so the
+page links out instead; if neither exists, leave `video:` blank and
+say why in `video_note:`.
+
 ## Logos
 
 `assets/logo/` holds the owner's original logos, chroma-keyed to
@@ -147,6 +197,7 @@ Cargo.toml
 src/main.rs                  # the generator + all content
 data/observatory.tsv         # The Observatory research catalog (see above)
 papers/                      # Per-paper digests linked from the catalog
+thoughts/                    # Long-form posts: one .md per post + thoughts/<slug>/ media
 assets/logo/                 # logo source files (copied into dist)
 .github/workflows/pages.yml  # Pages deployment (branch: main)
 dist/                        # generated output (git-ignored)
