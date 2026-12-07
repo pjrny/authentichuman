@@ -1503,32 +1503,49 @@ fn md_render(md: &str) -> String {
     out
 }
 
-/// A standalone-canvas post (front matter `html_file:`) is served as-is so
-/// its own visualizations and interactions survive untouched; the only
-/// change is a slim Authentic Human strip injected right after <body>,
-/// linking back to the home page, the Thoughts index and the Observatory.
-/// The canvas keeps its own design and does not take the site themes.
+/// A standalone-canvas post (front matter `html_file:`) keeps its own
+/// visualizations and interactions; the generator applies only a thin
+/// site layer on top of the author's file:
+/// 1. A branded Authentic Human header bar injected right after <body>,
+///    so the page reads as part of the site (home / Thoughts /
+///    Observatory / Blogs / Services / Governance).
+/// 2. Two mobile-usability patches: the canvas's own sticky header
+///    (title + tab nav + KPI ribbon) sticks only on xl screens — on a
+///    phone it is tall enough to fill the viewport and trap the page —
+///    and its inspector panel scrolls internally only on xl screens,
+///    so touch-scrolling on mobile always moves the page.
+/// Content, sources, ordering and dynamics are never touched. The canvas
+/// keeps its own design and does not take the site themes.
 fn standalone_thought_page(canvas: &str) -> String {
-    let strip = concat!(
-        "<div style=\"background:#0d1322;border-bottom:1px solid #1b2640;",
-        "padding:10px 16px;font-family:Inter,system-ui,sans-serif;",
-        "font-size:12px;letter-spacing:.08em;display:flex;gap:18px;",
-        "flex-wrap:wrap;align-items:center;position:relative;z-index:50\">",
-        "<a href=\"../../\" style=\"color:#f59e0b;font-weight:800;text-decoration:none\">AUTHENTIC HUMAN</a>",
-        "<a href=\"../\" style=\"color:#cbd5e1;text-decoration:none\">THOUGHTS</a>",
-        "<a href=\"../../observatory/\" style=\"color:#cbd5e1;text-decoration:none\">OBSERVATORY</a>",
-        "<a href=\"../../#services\" style=\"color:#cbd5e1;text-decoration:none\">SERVICES</a>",
-        "</div>\n"
+    let bar = concat!(
+        "<div style=\"background:#070b14;border-bottom:2px solid #f59e0b;",
+        "padding:12px 16px;font-family:Inter,system-ui,sans-serif;",
+        "display:flex;gap:14px 22px;flex-wrap:wrap;align-items:baseline;",
+        "position:relative;z-index:50\">",
+        "<a href=\"../../\" style=\"color:#f59e0b;font-weight:800;font-size:15px;",
+        "letter-spacing:.06em;text-decoration:none\">AUTHENTIC HUMAN</a>",
+        "<span style=\"color:#94a3b8;font-size:11px;letter-spacing:.14em\">VERIFY &middot; PROTECT &middot; MONETIZE</span>",
+        "<span style=\"margin-left:auto;display:flex;gap:16px;flex-wrap:wrap;",
+        "font-size:12px;letter-spacing:.08em\">",
+        "<a href=\"../\" style=\"color:#e2e8f0;text-decoration:none\">THOUGHTS</a>",
+        "<a href=\"../../observatory/\" style=\"color:#e2e8f0;text-decoration:none\">OBSERVATORY</a>",
+        "<a href=\"../../blog/\" style=\"color:#e2e8f0;text-decoration:none\">BLOGS</a>",
+        "<a href=\"../../#services\" style=\"color:#e2e8f0;text-decoration:none\">SERVICES</a>",
+        "<a href=\"../../governance/\" style=\"color:#e2e8f0;text-decoration:none\">GOVERNANCE</a>",
+        "</span></div>\n"
     );
-    match canvas.find("<body") {
-        Some(b) => match canvas[b..].find('>') {
+    let patched = canvas
+        .replace("backdrop-blur sticky top-0 z-40", "backdrop-blur xl:sticky xl:top-0 z-40")
+        .replace("max-h-[820px] overflow-y-auto", "xl:max-h-[820px] xl:overflow-y-auto");
+    match patched.find("<body") {
+        Some(b) => match patched[b..].find('>') {
             Some(e) => {
                 let cut = b + e + 1;
-                format!("{}{}{}", &canvas[..cut], strip, &canvas[cut..])
+                format!("{}{}{}", &patched[..cut], bar, &patched[cut..])
             }
-            None => format!("{}{}", strip, canvas),
+            None => format!("{}{}", bar, patched),
         },
-        None => format!("{}{}", strip, canvas),
+        None => format!("{}{}", bar, patched),
     }
 }
 
