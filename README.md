@@ -158,8 +158,18 @@ needs **no code change**.
 **Supported markdown subset:** `##` / `###` headings, paragraphs,
 `**bold**`, `*italic*`, `[text](url)`, `![alt](image.png)` on its own
 line (an italic-only line directly after an image becomes its
-caption), `- ` list items, `> ` blockquotes, and `---` rules. Anything
-else renders as plain text.
+caption), `- ` list items, `> ` blockquotes, `---` rules, pipe tables
+(`| a | b |` rows with a `|---|---|` separator under the header row),
+and verdict scoreboards. Anything else renders as plain text.
+
+**Scoreboards:** a fenced block — `:::scoreboard` on its own line, one
+claim per line as `Claim | Verdict | Strongest citation`, closed by
+`:::` on its own line — renders as a filterable verdict board (the
+pattern the research dossiers use). The verdict's full wording is
+displayed; its prefix buckets it for the filter (Supported / Mixed /
+Unsupported / Doesn't exist / Documented / Not proven). Introduced
+2026-12-07 when the Education and Male/Female dossiers were ported
+into their posts in full.
 
 **Video hosting rule:** if the final video file is ≤ 50 MB, copy it
 into `thoughts/<slug>/` and set `video:` to its filename — it is
