@@ -17,7 +17,10 @@
 //! * Thoughts (long-form posts): drop one markdown file per post into
 //!   `thoughts/` (front matter + a constrained markdown subset) and its
 //!   media into `thoughts/<slug>/`; `load_thoughts()` reads them at build
-//!   time — no code change needed to add a post.
+//!   time — no code change needed to add a post. A post whose front matter
+//!   names `html_file:` is instead a standalone HTML canvas in
+//!   `thoughts/<slug>/`, served verbatim (plus a slim site nav strip) so
+//!   interactive pieces keep their own visualizations and dynamics.
 //! * Logos: drop original files into `assets/logo/` (same filenames) — they
 //!   are copied to `dist/assets/logo/` untouched. See assets/logo/README.md.
 //!
@@ -1309,6 +1312,9 @@ fn theme_css(t: &Theme) -> String {
 // (## / ### headings, paragraphs, **bold**, *italic*, [text](url),
 // ![alt](src), - lists, > blockquotes, --- rules). Media for a post lives
 // in thoughts/<slug>/ and is copied next to the rendered page in dist.
+// A post may instead name `html_file:` in its front matter — a standalone
+// HTML canvas in thoughts/<slug>/ that is served verbatim (plus a slim
+// site nav strip) so interactive pieces keep their own dynamics.
 // ---------------------------------------------------------------------------
 
 struct Thought {
@@ -1319,6 +1325,7 @@ struct Thought {
     summary: String,
     video: String,
     video_note: String,
+    html_file: String,
     body_md: String,
 }
 
@@ -1346,7 +1353,7 @@ fn load_thoughts(root: &Path) -> Vec<Thought> {
             title: String::new(),
             slug: f.file_stem().map(|s| s.to_string_lossy().to_string()).unwrap_or_default(),
             date: String::new(), tags: Vec::new(), summary: String::new(),
-            video: String::new(), video_note: String::new(),
+            video: String::new(), video_note: String::new(), html_file: String::new(),
             body_md: body.trim_start().to_string(),
         };
         for line in front.lines() {
@@ -1360,6 +1367,7 @@ fn load_thoughts(root: &Path) -> Vec<Thought> {
                     "summary" => t.summary = v,
                     "video" => t.video = v,
                     "video_note" => t.video_note = v,
+                    "html_file" => t.html_file = v,
                     _ => {}
                 }
             }
@@ -1493,6 +1501,35 @@ fn md_render(md: &str) -> String {
         if !para.is_empty() { out.push_str(&format!("<p>{}</p>\n", md_inline(&para))); }
     }
     out
+}
+
+/// A standalone-canvas post (front matter `html_file:`) is served as-is so
+/// its own visualizations and interactions survive untouched; the only
+/// change is a slim Authentic Human strip injected right after <body>,
+/// linking back to the home page, the Thoughts index and the Observatory.
+/// The canvas keeps its own design and does not take the site themes.
+fn standalone_thought_page(canvas: &str) -> String {
+    let strip = concat!(
+        "<div style=\"background:#0d1322;border-bottom:1px solid #1b2640;",
+        "padding:10px 16px;font-family:Inter,system-ui,sans-serif;",
+        "font-size:12px;letter-spacing:.08em;display:flex;gap:18px;",
+        "flex-wrap:wrap;align-items:center;position:relative;z-index:50\">",
+        "<a href=\"../../\" style=\"color:#f59e0b;font-weight:800;text-decoration:none\">AUTHENTIC HUMAN</a>",
+        "<a href=\"../\" style=\"color:#cbd5e1;text-decoration:none\">THOUGHTS</a>",
+        "<a href=\"../../observatory/\" style=\"color:#cbd5e1;text-decoration:none\">OBSERVATORY</a>",
+        "<a href=\"../../#services\" style=\"color:#cbd5e1;text-decoration:none\">SERVICES</a>",
+        "</div>\n"
+    );
+    match canvas.find("<body") {
+        Some(b) => match canvas[b..].find('>') {
+            Some(e) => {
+                let cut = b + e + 1;
+                format!("{}{}{}", &canvas[..cut], strip, &canvas[cut..])
+            }
+            None => format!("{}{}", strip, canvas),
+        },
+        None => format!("{}{}", strip, canvas),
+    }
 }
 
 fn thought_body(t: &Thought) -> String {
@@ -1652,6 +1689,17 @@ fn main() {
         "https://authentichuman.co/thoughts/", "../", false, &thoughts_index_body(&thoughts)));
 
     for t in &thoughts {
+        if !t.html_file.is_empty() {
+            // Standalone interactive canvas: copy verbatim (plus the site
+            // strip) instead of rendering the markdown body.
+            let src = root.join("thoughts").join(&t.slug).join(&t.html_file);
+            let canvas = fs::read_to_string(&src)
+                .unwrap_or_else(|e| panic!("read {:?}: {}", src, e));
+            let rel = format!("thoughts/{}/index.html", t.slug);
+            write(&dist.join(&rel), &standalone_thought_page(&canvas));
+            urls.push(format!("thoughts/{}/", t.slug));
+            continue;
+        }
         add(&mut urls, &format!("thoughts/{}/index.html", t.slug), page(
             &format!("{} — Authentic Human", t.title),
             &t.summary,
