@@ -59,6 +59,33 @@ So who fares best? Not a clean win for anyone. But the work being compressed fir
 
 Many cultures also have institutionalised third-gender roles — hijra in South Asia (legally recognised in *NALSA v. Union of India*, 2014), fa'afafine in Samoa, muxe in Zapotec Oaxaca, Two-Spirit roles in Indigenous North America, Balkan sworn virgins. The dossier verdict: documented and supported, with the caution that the categories are not interchangeable and "third gender" is an analyst's umbrella. Nuance is the point, not a team-sports take.
 
+## Scoreboard — ten claims, ten verdicts
+
+The dossier behind this piece, claim by claim. Filter by verdict:
+
+:::scoreboard
+IQ differs by sex | Mixed | Halpern et al. 2007; Neisser et al. 1996 — means ≈ tied; male variance modestly larger; causes of group gaps disputed
+ADHD is more common in boys | Supported | CDC NSCH 2022–23 (13% boys vs 7% girls); Willcutt 2012 — ≈2:1 in childhood, converging to ~1–1.6:1 in adults
+Women have higher EQ | Supported | Joseph & Newman 2010 — ability EI d≈0.3–0.5; single-task effects smaller; trait EI mixed
+High EQ beats high IQ in the job market | Unsupported | Sackett et al. 2022; Harms & Credé 2010 — EI adds ~0–2% over IQ + personality; the "$29,000 more" figure is TalentSmart vendor marketing, no dataset
+The head-to-head career study: high IQ + low EQ vs high EQ, followed over time | Doesn't exist | No such study found; closest are Joseph & Newman 2010 and MacCann et al. 2020
+Occupations are strongly gender-segregated | Supported | BLS CPS Table A-11 (2025) — nurses 87.3% women; construction & extraction 4.3%
+AI exposure and displacement fall differently by gender | Mixed | ILO Working Paper 140 (2025); Brynjolfsson et al. 2025 — women more exposed via clerical work; men displaced first in entry-level coding
+The service-economy counter-thesis: care grows, clerical shrinks | Mixed | BLS Employment Projections 2024–34 / 2025–35 — projections support it; a quantified "human premium" is not established
+Referral homophily reproduces segregation | Supported | Alfonsi & Ferreira 2026 (−23.4 pp); Swedish field study 2024 — the "gender-equality paradox" framing of this literature is contested
+Institutionalised third-gender roles exist across cultures | Supported | Nanda 1990; NALSA v. Union of India 2014 — documented roles; the categories are not interchangeable
+:::
+
+Two audit notes the scoreboard compresses. First, the maths-programme check: no university maths programme was found that closed *because of AI* — the University of Dundee's 2026 closure was finances and demand, with its MSc in Data Science & AI expanding; treat any "AI killed the maths degree" headline accordingly. Second, the paradox caution: the popular "gender-equality paradox" (Stoet & Geary 2018) drew a 2019 journal correction for an undisclosed propensity measure and a 2020 non-replication (Richardson et al.) — verdict mixed-to-unsupported as popularly stated, which is why it appears above only as a caution, not a finding.
+
+## Open questions — what could not be verified
+
+- The WEF gender-gap disruption figures (~28% vs ~21%) reach this dossier only via secondary summaries — verify against the report before quoting. (The WEF Future of Jobs 2025 totals — 170M created / 92M displaced / net +78M — are from the report itself.)
+- The Stanford "Canaries" numbers may move: it is a working paper, and the headline figure already revised from −13% to ~16%.
+- BLS 2025 occupational averages exclude October 2025 (federal shutdown) and are not strictly comparable to other years.
+- No direct evidence was found for an AI-caused resurgence of salons or bars; the counter-thesis rests on projections, not observed revival.
+- An IMF misattribution circulates: the "9.6% vs 3.2%" figures in aggregator pieces appear to be ILO high-income numbers. The IMF's own 2024 finding is qualitative.
+
 ## Sources
 
 Full dossier: "Gender differences & the AI labour market" research scan (read dates 5–6 Nov 2026; primary studies, meta-analyses and official statistics preferred). Key sources, with what each supports:
