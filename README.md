@@ -49,6 +49,74 @@ Everything lives in `src/main.rs`:
   switcher swaps the stylesheet and persists the choice in `localStorage`
   only; pressing **S** cycles realities.
 
+## The Observatory
+
+`/observatory/` is the public research catalog behind the paper *Your Face
+Is a Bearer Bond*: every finding the weekly research watch tracks on
+whether authenticity becomes the most valuable asset — catalogued, rated,
+and open. It is deliberately plain (TempleOS-tight): compact rows, live
+counts, and client-side search/filtering with no external requests.
+
+- **Data file:** `data/observatory.tsv` — one tab-separated row per entry,
+  parsed at build time via `include_str!` in `src/main.rs`
+  (`observatory_body()`). No database, no runtime fetching.
+- **Columns (21):** `id | date | section | title | claim | key_fact |
+  stance | status | source_name | source_type | peer_reviewed | evidence |
+  confidence | importance | tags | url | country | datasets |
+  mission_fit | keep_digging | analysis`. Sections are short codes
+  (A Identification, B Protection/Quantum, D Monetization, S Storytelling,
+  E Simulation, F Taxonomy), mapped to names in the generator.
+- **Country:** the jurisdiction or population the entry concerns
+  (e.g. `US`, `Denmark`, `EU`, `India`), or `Global` when it is not tied
+  to one place.
+- **Datasets:** `yes — <short name/description>` when the work rests on a
+  named or public dataset or a measured corpus; `no` when it does not;
+  `unknown` when that cannot be told from the source. Never guessed.
+- **Mission fit:** `core` = directly serves identifying, protecting, or
+  monetizing human identity (physical or intellectual), AI governance, or
+  the human-in-the-loop; `adjacent` = supports a pillar (storytelling,
+  simulation) or a sector the company serves; `peripheral` = interesting
+  but off-mission.
+- **Keep digging:** `yes` when the watch should keep tracking that paper
+  or line — importance ≥ 4, a live legal/standards process, or the
+  strongest counter-evidence in its section; `no` otherwise.
+- **Analysis:** relative path `papers/<ID>.md` to a written digest of the
+  paper in this repo (see below), else blank. Rows with a digest show an
+  "Analysis →" link on the page; the generator copies `papers/*.md` into
+  `dist/papers/` at build time so the link resolves.
+- **Status:** `dossier` = one of the six baseline research scans
+  (2026-10-30), shown as DOSSIER — BASELINE; `paper` = integrated into the
+  paper (shown as IN PAPER v3); `watch-pending` = a weekly-watch candidate
+  awaiting the owner's approve/edit/skip, shown honestly as WATCH —
+  PENDING REVIEW (catalogued, **not** an endorsed finding); `watch-skip` =
+  recommended skip.
+- **Stance:** FOR / AGAINST / MIXED relative to the section's hypothesis
+  (H1) vs its null (H0).
+- **Confidence:** High = primary source verified (peer-reviewed paper,
+  official record, court filing, standards body, or a measured test with a
+  stated method); Medium = credible secondary reporting or a preprint;
+  Low = vendor claim or preliminary result.
+- **Importance (1–5):** 5 = verdict-moving (peer-reviewed landmark,
+  enacted law, strongest counter-evidence); 4 = strong primary evidence;
+  3 = solid supporting item; 2 = minor or status update; 1 = weak or
+  preliminary.
+- **Filters on the page:** full-text search plus section, stance, status,
+  source type, confidence, minimum importance, tag, country, and mission
+  fit. Default sort is importance, then date, both descending.
+- **Paper digests:** `papers/<ID>.md` holds one structured digest per
+  major paper (sections: what it does, value to Authentic Human, method &
+  formulas, how it addressed the problem, conclusions, content types &
+  data, and the gates — mission fit, keep-digging, confidence,
+  peer-review — each with its reason). Every digest states its basis at
+  the top: paper abstract + full text, abstract only, or the verified
+  watch summary where the full text was not retrieved.
+
+**Weekly flow:** the Monday research watch appends new rows to
+`data/observatory.tsv` as `watch-pending` (ids `W<nn>`, continuing the
+sequence), the owner rules approve/edit/skip in chat, approved rows move
+to `paper` when integrated — and the next push to `main` rebuilds and
+redeploys the page with everything else.
+
 ## Logos
 
 `assets/logo/` holds the owner's original logos, chroma-keyed to
@@ -77,6 +145,8 @@ the Minimalist mark.
 ```
 Cargo.toml
 src/main.rs                  # the generator + all content
+data/observatory.tsv         # The Observatory research catalog (see above)
+papers/                      # Per-paper digests linked from the catalog
 assets/logo/                 # logo source files (copied into dist)
 .github/workflows/pages.yml  # Pages deployment (branch: main)
 dist/                        # generated output (git-ignored)
