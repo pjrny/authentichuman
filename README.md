@@ -153,7 +153,7 @@ needs **no code change**.
 | `summary` | 1–2 line summary (index card + page lede + meta description) |
 | `video` | Bare filename of a video in `thoughts/<slug>/`, **or** a full external URL (rendered as a "Watch the video" button); may be blank |
 | `video_note` | Optional note shown under the video (e.g. why it isn't embedded) |
-| `html_file` | Optional. Names a standalone HTML canvas in `thoughts/<slug>/`; when set, the generator serves that file verbatim as the post page (injecting only a slim Authentic Human nav strip after `<body>`) instead of rendering the markdown body — for interactive pieces whose own visualizations and dynamics must survive untouched. The canvas keeps its own design and does not take the site themes. The `.md` file then only carries the index metadata. |
+| `html_file` | Optional. Names a standalone HTML canvas in `thoughts/<slug>/`; when set, the generator serves that file as the post page instead of rendering the markdown body — for interactive pieces whose own visualizations and dynamics must survive untouched. The generator applies only a thin site layer: a branded Authentic Human header bar after `<body>`, plus two mobile-usability patches (the canvas's sticky header and its inspector panel's internal scroll apply on xl screens only, so a phone never gets a viewport-filling sticky header or a scroll trap). Content, sources, ordering and dynamics are never altered. The canvas keeps its own design and does not take the site themes. The `.md` file then only carries the index metadata. |
 
 **Supported markdown subset:** `##` / `###` headings, paragraphs,
 `**bold**`, `*italic*`, `[text](url)`, `![alt](image.png)` on its own
