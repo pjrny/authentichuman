@@ -45,18 +45,71 @@ So the definition of a job is changing, and the definition of school has to chan
 ![Slide 3 — What to teach + how to study](v2-slide-3-curriculum.png)
 *Slide 3 — What to teach + how to study. Practice with plain GPT-4: +48% in practice, −17% on the unaided exam. Guarded tutor: no harm. You still have to know things.*
 
+## The German study that wasn't
+
+This whole line of research started from a memory: a famous German experiment, 50 play-based kindergartens against 50 academic ones, the play children ahead by grade 4 — with higher IQ and EQ besides. The dossier went looking for it. It isn't there. The citation chain has exactly three nodes: Peter Gray's 2015 *Psychology Today* piece, "Early Academic Training Produces Long-Term Harm" → its sole citation, a 1992 handbook chapter by Darling-Hammond & Snyder, which is not a study report → nothing behind it. No primary report, no authors, no institute, no sample, no test names, in English or in German. And what was never in any version of the retelling: IQ, EQ, or creativity. The retelling measured reading, maths, and social/emotional adjustment by grade 4. The age-15 misconduct and age-23 arrest figures that travel with popular copies are from High/Scope in Ypsilanti, Michigan — a different study, on a different continent.
+
+What the real German research actually shows is quieter. The actual 1970s trials (the NRW Vorklassenversuch, Karlsruhe, Schwäbisch Gmünd, the Hessian Eingangsstufenversuch; summarised by Dollase 2007) found *keinen nennenswerten Effekt* — no noteworthy effect. LOGIK (Munich, ~200–220 children followed from age 4, with follow-ups at 17 and 23) never compared kindergarten types at all; its durable finding is that early quantity-number skills predict about 25% of grade-4 maths variance. SCHOLASTIK (~1,150 pupils) found achievement stable and increasingly knowledge-driven. NUBBEK (~2,000 children) found fewer than 10% of centres good-to-excellent; BiKS-3-18 found modest, domain-specific preschool effects across ~15 years. The honest German literature supports no one's slogan — which is itself the finding.
+
+## The programmes, side by side
+
+| Programme | Best early result | Replication / long-term | Verdict |
+|---|---|---|---|
+| Tools of the Mind | Diamond et al. 2007 (n=147): executive-function advantage | Farran & Wilson (n=877) null/some negative; Head Start CARES (n≈2,016) null | Mixed → null at scale |
+| Chicago School Readiness Project | Raver et al. 2011: self-regulation effects 0.34–0.63 | Watts et al. 2023 (n=430, ~age 17): nearly all null | Mixed |
+| REDI / PATHS | Bierman et al. 2008 (n=356): SEL d≈0.21–0.35 | Bierman et al. 2025, high school: d=0.41 / 0.27; no GPA or graduation effect | Supported — SEL only |
+| Montessori | Lillard & Else-Quest 2006 (Milwaukee lottery) | Lillard et al. 2025, *PNAS* (n=588): >0.2 SD to end of kindergarten, ~$13,127 less per child over 3 years | Supported to ~age 6 |
+| Perry Preschool (1962–67, n=123) | IQ ~95 vs ~85 at entry | IQ gap gone by ~10; graduation, earnings and crime effects to age 40; 6–10%/yr via non-cognitive channels | Supported, caveated |
+
+The line the story can honestly use, from the meta-analysis (Takacs & Kassai 2019, 90 studies, 8,925 children): training transfers near (g≈0.44), barely far (g≈0.11, not significant), with no convincing evidence of persistence at follow-up.
+
+## Scoreboard — every claim, one verdict
+
+The full audit trail behind this piece, claim by claim. Filter by verdict:
+
+:::scoreboard
+1970s Germany: 50 play-based vs 50 academic kindergartens | Unsupported as documented | Darling-Hammond & Snyder 1992 via Gray 2015; contrast Dollase 2007
+"Play children later had higher IQ and EQ" | Unsupported — distortion | Schneider, Niklas & Schmiedeler 2014 (LOGIK IQ stability)
+LOGIK/SCHOLASTIK show kindergarten type predicts achievement | Unsupported | Krajewski & Schneider 2009 — ~25% of grade-4 maths variance from quantity-number skills
+Recent German preschool quality/SEL → later outcomes | Mixed | Tietze et al. 2013 (NUBBEK); Lehrl et al. 2024 (BiKS-3-18)
+Tools of the Mind produces durable executive-function gains | Mixed → unsupported at scale | Diamond et al. 2007, *Science* (n=147) vs Farran & Wilson 2014 (n=877)
+Chicago School Readiness Project: durable self-regulation | Mixed | Raver et al. 2011 (0.34–0.63) vs Watts et al. 2023 (null at ~17)
+REDI: long-term social-emotional effects | Supported — modest, SEL only | Bierman et al. 2025 (d=0.41 / 0.27, no direct GPA effect)
+Montessori: early outcomes | Supported to end of kindergarten | Lillard et al. 2025, *PNAS* (n=588 lottery RCT)
+Perry Preschool: IQ fades, life outcomes persist | Supported | Heckman, Pinto & Savelyev 2013 (IRR 6–10%, n=123 caveat)
+AI offloads and weakens thinking (MIT "Brain on ChatGPT"; Google effect) | Mixed — weak | Kosmyna et al. 2025 (preprint, n=54); Camerer et al. 2018 failed replication; Risko & Gilbert 2016
+Scaffolded AI tutoring helps; unguarded AI harms unaided performance | Supported — short-term | Kestin et al. 2025; De Simone et al. 2025 (+0.31 SD); Bastani et al. 2025 (−17% unaided)
+"Memorisation is obsolete" | Unsupported | Bastani et al. 2025 — the guardrails condition is the finding
+Physical activity improves executive function | Supported — small | Mao et al. 2024 (23 RCTs, SMD 0.32); Hillman et al. 2014 (FITKids)
+Gymnastics improves cognition | Mixed — preliminary | Zhang et al. 2024 (n=63)
+Bilingualism gives a general executive-function advantage | Unsupported | Lehtonen et al. 2018 (152 studies, effect ~0 after bias correction); de Bruin et al. 2015
+School financial education changes later behaviour | Supported — small | Kaiser et al. 2022 (76 RCTs, >160,000 participants)
+Early civics raises later participation | Mixed to unsupported | Weinschenk & Dawes 2022 (sibling fixed-effects null); UK CELS 2018 (observational)
+Collapsing junior hiring risks an expert shortage | Mixed | Brynjolfsson, Chandar & Chen 2025 — the decline is measured; the shortage is a projection
+Service roles reach competence in weeks–months; licensed roles take years | Supported | Brynjolfsson, Li & Raymond 2025, *QJE*; BLS classifications
+:::
+
+## Open questions — what this pass could not verify
+
+- The German 50/50 primary report: not locatable in English or German. If it exists, nobody in this chain cites it.
+- Creativity outcomes appear in no version of the retelling and were not verified anywhere.
+- Radiology-resident and academic junior-hiring declines attributed to AI: no payroll- or registry-grade study found.
+- REDI's adult (21–22) follow-up, covered in October 2026 reporting: the primary paper was not read for this pass; the scoreboard relies on Bierman et al. 2025 (high school).
+- Exact Kaiser et al. pooled effect sizes are quoted as ranges from secondary summaries, not from the paper's tables.
+- A human-vs-AI referral preference (people choosing human referrers over AI ones) is unmeasured — it is this piece's hypothesis, not a finding.
+
 ## Sources
 
 Full dossier: "Early-childhood self-control & education" research scan (read 2026-11-06). Key sources, with what each supports:
 
 - **Moffitt et al. (2011)**, *PNAS* 108:2693–2698 — Dunedin cohort (N=1,037, birth → 32): childhood self-control gradient predicts adult health, wealth, convictions, controlling IQ and class.
 - **Heckman, Pinto & Savelyev (2013)**, *American Economic Review* 103:2052–2086 — Perry Preschool mechanisms: adult gains (IRR 6–10%) via non-cognitive channels, no lasting IQ gain. **Schweinhart et al. (2005)**, *Lifetime Effects* — Perry follow-up.
-- **Diamond et al. (2007)**, *Science* 318:1387–1388 — Tools of the Mind, small-trial EF gains (n=147). **Farran & Wilson (2014)** — large independent Tools RCT (n=877), null/negative. **Raver et al. (2011)** — CSRP short-term effects 0.34–0.63. **Watts et al. (2023)**, *Developmental Psychology* — CSRP null at ~17 (n=430). **Bierman et al. (2025)**, *Child Development* — REDI high-school follow-up (d=0.41 / 0.27, SEL only).
-- **Lillard et al. (2025)**, *PNAS*, doi:10.1073/pnas.2506130122 — national Montessori lottery RCT (n=588, 24 programmes): ahead by end of kindergarten, ~$13,127 cheaper per child over 3 years.
+- **Diamond et al. (2007)**, *Science* 318:1387–1388 — Tools of the Mind, small-trial EF gains (n=147). [research.policyarchive.org (PDF)](https://research.policyarchive.org/20633.pdf) **Farran & Wilson (2014)** — large independent Tools RCT (n=877), null/negative. **Raver et al. (2011)** — CSRP short-term effects 0.34–0.63. **Watts et al. (2023)**, *Developmental Psychology* — CSRP null at ~17 (n=430). **Bierman et al. (2025)**, *Child Development* — REDI high-school follow-up (d=0.41 / 0.27, SEL only). [pmc.ncbi.nlm.nih.gov](https://pmc.ncbi.nlm.nih.gov/articles/PMC12023813/)
+- **Lillard et al. (2025)**, *PNAS*, doi:10.1073/pnas.2506130122 — national Montessori lottery RCT (n=588, 24 programmes): ahead by end of kindergarten, ~$13,127 cheaper per child over 3 years. [montessoripublic.org](https://montessoripublic.org/2025/10)
 - **Bastani et al. (2025)**, *PNAS* 122(26), e2422633122 — unguarded GPT-4: practice +48%, unaided exam −17%; guarded tutor: +127% practice, no exam harm.
-- **Kestin et al. (2025)**, *Scientific Reports* 15, 17458 — engineered AI tutor beat active learning (≈0.63 SD, 194 Harvard students, immediate post-tests only). **De Simone et al. (2025)**, World Bank Policy Research Working Paper 11125 — Nigeria RCT, ~800 students, teacher-facilitated Copilot, +0.31 SD.
-- **Mao et al. (2024)**, *Frontiers in Psychology* — physical activity → child executive function, 23 RCTs, SMD 0.32. [frontiersin.org](https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2024.1454447/full) · **Hillman et al. (2014)**, *Pediatrics* — FITKids. **Zhang et al. (2024)**, *PsyCh Journal* 13:954–965 — gymnastics RCT, n=63.
-- **Lehtonen et al. (2018)**, *Psychological Bulletin* 144:394–425 — bilingual EF advantage → ~0 after bias correction (152 studies); **de Bruin et al. (2015)** — publication bias in the bilingual-advantage literature.
+- **Kestin et al. (2025)**, *Scientific Reports* 15, 17458 — engineered AI tutor beat active learning (≈0.63 SD, 194 Harvard students, immediate post-tests only). **De Simone et al. (2025)**, World Bank Policy Research Working Paper 11125 — Nigeria RCT, ~800 students, teacher-facilitated Copilot, +0.31 SD. [reproducibility.worldbank.org](https://reproducibility.worldbank.org/catalog/419)
+- **Mao et al. (2024)**, *Frontiers in Psychology* — physical activity → child executive function, 23 RCTs, SMD 0.32. [frontiersin.org](https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2024.1454447/full) · **Hillman et al. (2014)**, *Pediatrics* — FITKids. **Zhang et al. (2024)**, *PsyCh Journal* 13:954–965 — gymnastics RCT, n=63. [pmc.ncbi.nlm.nih.gov](https://pmc.ncbi.nlm.nih.gov/articles/PMC11608796/)
+- **Lehtonen et al. (2018)**, *Psychological Bulletin* 144:394–425 — bilingual EF advantage → ~0 after bias correction (152 studies). [pubmed.ncbi.nlm.nih.gov](https://pubmed.ncbi.nlm.nih.gov/29494195/); **de Bruin et al. (2015)** — publication bias in the bilingual-advantage literature.
 - **Kaiser, Lusardi, Menkhoff & Urban (2022)**, *Journal of Financial Economics* 145:255–272 — financial education, 76 RCTs, >160,000 participants: knowledge gains, small behaviour effects.
 - **Weinschenk & Dawes (2022)**, *British Journal of Political Science* 52:934–948 — civics coursework → turnout: sibling fixed-effects null.
 - **Brynjolfsson, Chandar & Chen (2025)**, Stanford DEL working paper — junior-hiring declines in AI-exposed occupations (see the companion piece, "Who Fares Best in the AI Economy").
