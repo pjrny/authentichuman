@@ -214,6 +214,21 @@ ul.tight li{margin:0.28em 0}
 .post-body video{width:100%;max-width:560px;height:auto;border:1px solid var(--line);border-radius:var(--radius);background:#000}
 .post-body hr{border:none;border-top:1px solid var(--line);margin:34px 0}
 .post-meta{font-family:var(--font-mono);font-size:13px;opacity:0.8}
+.post-body table{margin:18px 0}
+.sb-board{margin:20px 0;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);padding:16px}
+.sb-filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.sb-chip{border:1px solid var(--line);background:var(--bg);color:var(--fg);border-radius:999px;padding:6px 12px;font-family:var(--font-mono);font-size:12px;cursor:pointer}
+.sb-chip.on{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.sb-row{display:grid;grid-template-columns:1fr auto;gap:4px 12px;padding:10px 0;border-top:1px solid var(--line)}
+.sb-claim{font-weight:600}
+.sb-cite{grid-column:1/-1;font-family:var(--font-mono);font-size:12.5px;opacity:0.8}
+.sb-pill{font-family:var(--font-mono);font-size:11px;letter-spacing:0.06em;text-transform:uppercase;border:1px solid var(--line);border-radius:999px;padding:3px 10px;white-space:nowrap;align-self:start}
+.sb-sup{border-color:#3d9970;color:#3d9970}
+.sb-mix{border-color:#c9932b;color:#c9932b}
+.sb-uns{border-color:#d95f4b;color:#d95f4b}
+.sb-dne{border-color:#8a8f98;color:#8a8f98}
+.sb-doc{border-color:#3d9970;color:#3d9970}
+.sb-np{border-color:#d95f4b;color:#d95f4b}
 "##;
 
 const APP_JS: &str = r##"
@@ -1310,7 +1325,8 @@ fn theme_css(t: &Theme) -> String {
 // One .md file per post: front matter (title, slug, date, tags, summary,
 // video, video_note) between --- lines, then a constrained markdown subset
 // (## / ### headings, paragraphs, **bold**, *italic*, [text](url),
-// ![alt](src), - lists, > blockquotes, --- rules). Media for a post lives
+// ![alt](src), - lists, > blockquotes, --- rules, pipe tables, and
+// :::scoreboard verdict blocks). Media for a post lives
 // in thoughts/<slug>/ and is copied next to the rendered page in dist.
 // A post may instead name `html_file:` in its front matter — a standalone
 // HTML canvas in thoughts/<slug>/ that is served verbatim (plus a slim
@@ -1440,6 +1456,33 @@ fn md_inline_e(t: &str) -> String {
 
 fn md_inline(s: &str) -> String { md_inline_e(&esc_html(s)) }
 
+/// Verdict bucket for a scoreboard row: (data-v key, filter-chip label).
+/// The displayed verdict keeps its full wording; the bucket only drives
+/// the filter. Prefix rules cover the dossiers' verdict vocabulary.
+fn sb_bucket(verdict: &str) -> (&'static str, &'static str) {
+    if verdict.starts_with("Supported") { ("sup", "Supported") }
+    else if verdict.starts_with("Mixed") { ("mix", "Mixed") }
+    else if verdict.starts_with("Unsupported") { ("uns", "Unsupported") }
+    else if verdict.starts_with("Doesn't exist") || verdict.starts_with("Does not exist") { ("dne", "Doesn't exist") }
+    else if verdict.starts_with("Documented") { ("doc", "Documented") }
+    else if verdict.starts_with("Not proven") { ("np", "Not proven") }
+    else { ("oth", "Other") }
+}
+
+const SB_SCRIPT: &str = r##"<script>
+document.querySelectorAll('.sb-board').forEach(function(b){
+  b.querySelectorAll('.sb-chip').forEach(function(ch){
+    ch.addEventListener('click',function(){
+      b.querySelectorAll('.sb-chip').forEach(function(c){c.classList.remove('on')});
+      ch.classList.add('on');
+      var f=ch.getAttribute('data-f');
+      b.querySelectorAll('.sb-row').forEach(function(r){r.style.display=(f==='all'||r.getAttribute('data-v')===f)?'':'none'});
+    });
+  });
+});
+</script>
+"##;
+
 fn md_render(md: &str) -> String {
     let lines: Vec<&str> = md.lines().collect();
     let mut out = String::new();
@@ -1469,6 +1512,68 @@ fn md_render(md: &str) -> String {
             }
             continue;
         }
+        if t == ":::scoreboard" {
+            // Verdict scoreboard: one claim per line until ":::",
+            // "Claim | Verdict | Strongest citation" per row. Rendered
+            // with filter chips (see SB_SCRIPT, appended by thought_body).
+            i += 1;
+            let mut rows = String::new();
+            let mut present: Vec<(&'static str, &'static str)> = Vec::new();
+            while i < lines.len() && lines[i].trim() != ":::" {
+                let row = lines[i].trim();
+                i += 1;
+                if row.is_empty() { continue; }
+                let parts: Vec<&str> = row.splitn(3, " | ").collect();
+                if parts.len() < 2 { continue; }
+                let verdict = parts[1].trim();
+                let (key, label) = sb_bucket(verdict);
+                if !present.iter().any(|(k, _)| *k == key) { present.push((key, label)); }
+                let cite = if parts.len() > 2 { parts[2].trim() } else { "" };
+                rows.push_str(&format!(
+                    "<div class=\"sb-row\" data-v=\"{}\"><div class=\"sb-claim\">{}</div><span class=\"sb-pill sb-{}\">{}</span><div class=\"sb-cite\">{}</div></div>\n",
+                    key, md_inline(parts[0].trim()), key, esc_html(verdict), md_inline(cite)));
+            }
+            if i < lines.len() { i += 1; } // consume the closing :::
+            let order = ["sup", "mix", "uns", "dne", "doc", "np", "oth"];
+            let mut chips = String::from("<button type=\"button\" class=\"sb-chip on\" data-f=\"all\">All claims</button>");
+            for k in order {
+                if let Some((_, label)) = present.iter().find(|(pk, _)| *pk == k) {
+                    chips.push_str(&format!("<button type=\"button\" class=\"sb-chip\" data-f=\"{}\">{}</button>", k, label));
+                }
+            }
+            out.push_str(&format!("<div class=\"sb-board\"><div class=\"sb-filters\">{}</div>\n{}</div>\n", chips, rows));
+            continue;
+        }
+        if t.starts_with('|') {
+            // Pipe table: header row, a |---|---| separator row, body rows.
+            let mut raw_rows: Vec<Vec<String>> = Vec::new();
+            while i < lines.len() && lines[i].trim().starts_with('|') {
+                let r = lines[i].trim().trim_matches('|');
+                raw_rows.push(r.split('|').map(|c| c.trim().to_string()).collect());
+                i += 1;
+            }
+            let is_sep = |r: &Vec<String>| !r.is_empty() && r.iter().all(|c| {
+                let c = c.trim().trim_matches(':');
+                !c.is_empty() && c.chars().all(|ch| ch == '-')
+            });
+            out.push_str("<table>\n");
+            let mut body_start = 0;
+            if raw_rows.len() >= 2 && is_sep(&raw_rows[1]) {
+                out.push_str("<thead><tr>");
+                for c in &raw_rows[0] { out.push_str(&format!("<th>{}</th>", md_inline(c))); }
+                out.push_str("</tr></thead>\n");
+                body_start = 2;
+            }
+            out.push_str("<tbody>\n");
+            for r in &raw_rows[body_start..] {
+                if is_sep(r) { continue; }
+                out.push_str("<tr>");
+                for c in r { out.push_str(&format!("<td>{}</td>", md_inline(c))); }
+                out.push_str("</tr>\n");
+            }
+            out.push_str("</tbody></table>\n");
+            continue;
+        }
         if t.starts_with("- ") {
             out.push_str("<ul>\n");
             while i < lines.len() && lines[i].trim().starts_with("- ") {
@@ -1493,7 +1598,8 @@ fn md_render(md: &str) -> String {
         while i < lines.len() {
             let lt = lines[i].trim();
             if lt.is_empty() || lt == "---" || lt.starts_with("## ") || lt.starts_with("### ")
-                || lt.starts_with("# ") || lt.starts_with("- ") || lt.starts_with("> ") || lt.starts_with("![") { break; }
+                || lt.starts_with("# ") || lt.starts_with("- ") || lt.starts_with("> ") || lt.starts_with("![")
+                || lt.starts_with('|') || lt.starts_with(":::") { break; }
             if !para.is_empty() { para.push(' '); }
             para.push_str(lt);
             i += 1;
@@ -1563,6 +1669,8 @@ fn thought_body(t: &Thought) -> String {
     if !t.video_note.is_empty() {
         video_block.push_str(&format!("<p class=\"texture\">{}</p>", esc_html(&t.video_note)));
     }
+    let mut body_html = md_render(&t.body_md);
+    if body_html.contains("sb-board") { body_html.push_str(SB_SCRIPT); }
     format!(
         r##"<main>
 <section style="padding-bottom:24px"><div class="wrap">
@@ -1579,7 +1687,7 @@ fn thought_body(t: &Thought) -> String {
 </main>
 "##,
         title = esc_html(&t.title), date = esc_html(&t.date), tags = tags,
-        summary = esc_html(&t.summary), video_block = video_block, body = md_render(&t.body_md)
+        summary = esc_html(&t.summary), video_block = video_block, body = body_html
     )
 }
 
