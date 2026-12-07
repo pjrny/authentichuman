@@ -14,6 +14,10 @@
 //! * The Observatory (research catalog): edit `data/observatory.tsv` — one
 //!   tab-separated row per finding; it is parsed at build time by
 //!   `observatory_body()` and rendered to `dist/observatory/`.
+//! * Thoughts (long-form posts): drop one markdown file per post into
+//!   `thoughts/` (front matter + a constrained markdown subset) and its
+//!   media into `thoughts/<slug>/`; `load_thoughts()` reads them at build
+//!   time — no code change needed to add a post.
 //! * Logos: drop original files into `assets/logo/` (same filenames) — they
 //!   are copied to `dist/assets/logo/` untouched. See assets/logo/README.md.
 //!
@@ -196,6 +200,17 @@ ul.tight li{margin:0.28em 0}
 .obs-badge{display:inline-block;border:1px solid var(--line);border-radius:4px;padding:0 6px;font-family:var(--font-mono);font-size:11px;background:var(--surface);white-space:nowrap}
 .obs-fact{font-family:var(--font-mono);font-size:13px}
 .obs-meta{font-family:var(--font-mono);font-size:12px;line-height:1.7;opacity:0.9}
+.post-body{max-width:840px}
+.post-body h2{margin-top:1.3em}
+.post-body h3{margin-top:1.1em}
+.post-body img{max-width:min(100%,560px);height:auto;display:block;border:1px solid var(--line);border-radius:var(--radius)}
+.post-body figure{margin:26px 0}
+.post-body figcaption{font-family:var(--font-mono);font-size:12.5px;opacity:0.75;margin-top:8px;max-width:560px}
+.post-body blockquote{border-left:3px solid var(--accent);margin:22px 0;padding:4px 0 4px 18px;font-style:italic}
+.post-body blockquote p{margin:0}
+.post-body video{width:100%;max-width:560px;height:auto;border:1px solid var(--line);border-radius:var(--radius);background:#000}
+.post-body hr{border:none;border-top:1px solid var(--line);margin:34px 0}
+.post-meta{font-family:var(--font-mono);font-size:13px;opacity:0.8}
 "##;
 
 const APP_JS: &str = r##"
@@ -669,6 +684,7 @@ fn header(prefix: &str) -> String {
 <a href="{p}#diagram">System</a>
 <a href="{p}blog/">Blogs</a>
 <a href="{p}observatory/">Observatory</a>
+<a href="{p}thoughts/">Thoughts</a>
 <a href="{p}#projects">Projects</a>
 <a href="{p}#services">Services</a>
 <a href="{p}governance/">Governance</a>
@@ -687,7 +703,7 @@ fn footer(prefix: &str) -> String {
         r##"<footer class="site"><div class="wrap">
 <p><strong>Authentic Human</strong> &bull; Houston, TX &bull; authentichuman.co &bull; Since 2018 &bull; Verify. Protect. Monetize.</p>
 <p>The human in the loop. Human-first AI that builds the tools that build you.</p>
-<p><a href="{p}governance/">Governance</a> &bull; <a href="{p}blog/">Blogs by niche</a> &bull; <a href="{p}observatory/">Observatory</a> &bull; <a href="{p}#services">Services</a> &bull; <a href="https://github.com/pjrny">github.com/pjrny</a></p>
+<p><a href="{p}governance/">Governance</a> &bull; <a href="{p}blog/">Blogs by niche</a> &bull; <a href="{p}observatory/">Observatory</a> &bull; <a href="{p}thoughts/">Thoughts</a> &bull; <a href="{p}#services">Services</a> &bull; <a href="https://github.com/pjrny">github.com/pjrny</a></p>
 <p>Projects &amp; partners include Patron Journey (<a href="https://pjrny.com">pjrny.com</a>) — free ticketing, free websites and free event tools.</p>
 </div></footer>
 <a class="sticky-cta" href="{p}services/likeness-agent/">Verify My Likeness &rarr;</a>
@@ -1286,6 +1302,258 @@ fn theme_css(t: &Theme) -> String {
     )
 }
 
+// ---------------------------------------------------------------------------
+// Thoughts — long-form posts authored as markdown files in thoughts/.
+// One .md file per post: front matter (title, slug, date, tags, summary,
+// video, video_note) between --- lines, then a constrained markdown subset
+// (## / ### headings, paragraphs, **bold**, *italic*, [text](url),
+// ![alt](src), - lists, > blockquotes, --- rules). Media for a post lives
+// in thoughts/<slug>/ and is copied next to the rendered page in dist.
+// ---------------------------------------------------------------------------
+
+struct Thought {
+    title: String,
+    slug: String,
+    date: String,
+    tags: Vec<String>,
+    summary: String,
+    video: String,
+    video_note: String,
+    body_md: String,
+}
+
+fn load_thoughts(root: &Path) -> Vec<Thought> {
+    let dir = root.join("thoughts");
+    let mut out: Vec<Thought> = Vec::new();
+    if !dir.is_dir() { return out; }
+    let mut files: Vec<PathBuf> = Vec::new();
+    for entry in fs::read_dir(&dir).expect("read thoughts") {
+        let entry = entry.expect("thought entry");
+        let p = entry.path();
+        if p.extension().map(|e| e == "md").unwrap_or(false) { files.push(p); }
+    }
+    files.sort();
+    for f in files {
+        let raw = fs::read_to_string(&f).unwrap_or_else(|e| panic!("read {:?}: {}", f, e));
+        let text = raw.replace("\r\n", "\n");
+        if !text.starts_with("---\n") { continue; }
+        let rest = &text[4..];
+        let idx = match rest.find("\n---") { Some(i) => i, None => continue };
+        let front = &rest[..idx];
+        let after = &rest[idx + 4..];
+        let body = after.strip_prefix('\n').unwrap_or(after);
+        let mut t = Thought {
+            title: String::new(),
+            slug: f.file_stem().map(|s| s.to_string_lossy().to_string()).unwrap_or_default(),
+            date: String::new(), tags: Vec::new(), summary: String::new(),
+            video: String::new(), video_note: String::new(),
+            body_md: body.trim_start().to_string(),
+        };
+        for line in front.lines() {
+            if let Some((k, v)) = line.split_once(':') {
+                let v = v.trim().to_string();
+                match k.trim() {
+                    "title" => t.title = v,
+                    "slug" => if !v.is_empty() { t.slug = v },
+                    "date" => t.date = v,
+                    "tags" => t.tags = v.split(';').map(|x| x.trim().to_string()).filter(|x| !x.is_empty()).collect(),
+                    "summary" => t.summary = v,
+                    "video" => t.video = v,
+                    "video_note" => t.video_note = v,
+                    _ => {}
+                }
+            }
+        }
+        out.push(t);
+    }
+    out.sort_by(|a, b| b.date.cmp(&a.date)); // newest first (ISO dates)
+    out
+}
+
+fn esc_html(s: &str) -> String {
+    s.replace('&', "&amp;").replace('<', "&lt;").replace('>', "&gt;")
+}
+
+fn parse_md_link(s: &str, start: usize) -> Option<(String, String, usize)> {
+    // s[start..] begins just after "[" (link) or "![" (image)
+    let close = s[start..].find("](")? + start;
+    let label = s[start..close].to_string();
+    let tstart = close + 2;
+    let tend = s[tstart..].find(')')? + tstart;
+    Some((label, s[tstart..tend].to_string(), tend + 1))
+}
+
+fn md_inline_e(t: &str) -> String {
+    // t is already HTML-escaped; render the inline subset.
+    let b = t.as_bytes();
+    let mut out = String::new();
+    let mut i = 0usize;
+    while i < b.len() {
+        if t[i..].starts_with("![") {
+            if let Some((alt, src, next)) = parse_md_link(t, i + 2) {
+                out.push_str(&format!("<img src=\"{}\" alt=\"{}\">",
+                    src.replace('"', "&quot;"), alt.replace('"', "&quot;")));
+                i = next; continue;
+            }
+        }
+        if b[i] == b'[' {
+            if let Some((label, href, next)) = parse_md_link(t, i + 1) {
+                out.push_str(&format!("<a href=\"{}\">{}</a>",
+                    href.replace('"', "&quot;"), md_inline_e(&label)));
+                i = next; continue;
+            }
+        }
+        if t[i..].starts_with("**") {
+            if let Some(end) = t[i + 2..].find("**") {
+                if end > 0 {
+                    out.push_str("<strong>");
+                    out.push_str(&md_inline_e(&t[i + 2..i + 2 + end]));
+                    out.push_str("</strong>");
+                    i += end + 4; continue;
+                }
+            }
+        }
+        if b[i] == b'*' {
+            if let Some(end) = t[i + 1..].find('*') {
+                if end > 0 {
+                    out.push_str("<em>");
+                    out.push_str(&t[i + 1..i + 1 + end]);
+                    out.push_str("</em>");
+                    i += end + 2; continue;
+                }
+            }
+        }
+        let ch = t[i..].chars().next().unwrap();
+        out.push_str(&t[i..i + ch.len_utf8()]);
+        i += ch.len_utf8();
+    }
+    out
+}
+
+fn md_inline(s: &str) -> String { md_inline_e(&esc_html(s)) }
+
+fn md_render(md: &str) -> String {
+    let lines: Vec<&str> = md.lines().collect();
+    let mut out = String::new();
+    let mut i = 0usize;
+    while i < lines.len() {
+        let t = lines[i].trim();
+        if t.is_empty() { i += 1; continue; }
+        if t == "---" { out.push_str("<hr>\n"); i += 1; continue; }
+        if let Some(h) = t.strip_prefix("### ") { out.push_str(&format!("<h3>{}</h3>\n", md_inline(h.trim()))); i += 1; continue; }
+        if let Some(h) = t.strip_prefix("## ") { out.push_str(&format!("<h2>{}</h2>\n", md_inline(h.trim()))); i += 1; continue; }
+        if let Some(h) = t.strip_prefix("# ") { out.push_str(&format!("<h2>{}</h2>\n", md_inline(h.trim()))); i += 1; continue; }
+        if t.starts_with("![") {
+            // Figure; an italic-only line right after it becomes the caption.
+            let img = md_inline(t);
+            let mut caption: Option<String> = None;
+            let mut j = i + 1;
+            while j < lines.len() && lines[j].trim().is_empty() { j += 1; }
+            if j < lines.len() {
+                let c = lines[j].trim();
+                if c.starts_with('*') && c.ends_with('*') && !c.starts_with("**") && c.len() > 2 {
+                    caption = Some(c[1..c.len() - 1].to_string());
+                }
+            }
+            match caption {
+                Some(c) => { out.push_str(&format!("<figure>{}<figcaption>{}</figcaption></figure>\n", img, md_inline(&c))); i = j + 1; }
+                None => { out.push_str(&format!("<figure>{}</figure>\n", img)); i += 1; }
+            }
+            continue;
+        }
+        if t.starts_with("- ") {
+            out.push_str("<ul>\n");
+            while i < lines.len() && lines[i].trim().starts_with("- ") {
+                out.push_str(&format!("<li>{}</li>\n", md_inline(lines[i].trim()[2..].trim())));
+                i += 1;
+            }
+            out.push_str("</ul>\n");
+            continue;
+        }
+        if t.starts_with("> ") {
+            let mut q = String::new();
+            while i < lines.len() && lines[i].trim().starts_with("> ") {
+                if !q.is_empty() { q.push(' '); }
+                q.push_str(lines[i].trim()[2..].trim());
+                i += 1;
+            }
+            out.push_str(&format!("<blockquote><p>{}</p></blockquote>\n", md_inline(&q)));
+            continue;
+        }
+        // Paragraph: gather until a blank line or another block starts.
+        let mut para = String::new();
+        while i < lines.len() {
+            let lt = lines[i].trim();
+            if lt.is_empty() || lt == "---" || lt.starts_with("## ") || lt.starts_with("### ")
+                || lt.starts_with("# ") || lt.starts_with("- ") || lt.starts_with("> ") || lt.starts_with("![") { break; }
+            if !para.is_empty() { para.push(' '); }
+            para.push_str(lt);
+            i += 1;
+        }
+        if !para.is_empty() { out.push_str(&format!("<p>{}</p>\n", md_inline(&para))); }
+    }
+    out
+}
+
+fn thought_body(t: &Thought) -> String {
+    let mut tags = String::new();
+    for tag in &t.tags { tags.push_str(&format!("<span class=\"chip\">{}</span>", esc_html(tag))); }
+    let mut video_block = String::new();
+    if !t.video.is_empty() {
+        if t.video.starts_with("http") {
+            video_block = format!("<p style=\"margin-top:18px\"><a class=\"btn primary\" href=\"{}\">Watch the video &rarr;</a></p>", esc_html(&t.video));
+        } else {
+            video_block = format!("<p style=\"margin-top:18px\"><video controls preload=\"metadata\" src=\"{}\"></video></p>", esc_html(&t.video));
+        }
+    }
+    if !t.video_note.is_empty() {
+        video_block.push_str(&format!("<p class=\"texture\">{}</p>", esc_html(&t.video_note)));
+    }
+    format!(
+        r##"<main>
+<section style="padding-bottom:24px"><div class="wrap">
+<div class="eyebrow">Thoughts &bull; Authentic Human</div>
+<h1 style="font-size:clamp(34px,5.5vw,56px)">{title}</h1>
+<p class="post-meta">{date}</p>
+<div>{tags}</div>
+<p class="lede">{summary}</p>
+{video_block}
+</div></section>
+<section style="padding-top:8px"><div class="wrap post-body">
+{body}
+</div></section>
+</main>
+"##,
+        title = esc_html(&t.title), date = esc_html(&t.date), tags = tags,
+        summary = esc_html(&t.summary), video_block = video_block, body = md_render(&t.body_md)
+    )
+}
+
+fn thoughts_index_body(thoughts: &[Thought]) -> String {
+    let mut cards = String::new();
+    for t in thoughts {
+        cards.push_str(&format!(
+            r##"<article class="card"><div class="tag">{date}</div><h3>{title}</h3><p>{summary}</p><p class="texture">{tags}</p><a class="more" href="{slug}/">Read the thought &rarr;</a></article>"##,
+            date = esc_html(&t.date), title = esc_html(&t.title), summary = esc_html(&t.summary),
+            tags = esc_html(&t.tags.join(" · ")), slug = t.slug
+        ));
+    }
+    format!(
+        r##"<main>
+<section><div class="wrap">
+<div class="eyebrow">Thoughts &bull; Authentic Human</div>
+<h1 style="font-size:clamp(38px,6vw,60px)">Thoughts</h1>
+<p class="lede">Long-form pieces in the author's own voice — the arguments behind the explainer videos, with the research, the slides, and the receipts. Not company copy. Thoughts.</p>
+<div class="grid c2">
+{cards}
+</div>
+</div></section>
+</main>
+"##,
+        cards = cards
+    )
+}
+
 fn write(path: &Path, content: &str) {
     if let Some(parent) = path.parent() { fs::create_dir_all(parent).expect("create dirs"); }
     fs::write(path, content).unwrap_or_else(|e| panic!("write {:?}: {}", path, e));
@@ -1360,6 +1628,36 @@ fn main() {
         "The Observatory — Authentic Human Research Watch",
         "The Observatory: Authentic Human's open research catalog — every finding tracked on whether authenticity becomes the most valuable asset, searchable by section, stance, source type, confidence and importance.",
         "https://authentichuman.co/observatory/", "../", false, &observatory_body()));
+
+    // Thoughts: posts authored as markdown in thoughts/; media in
+    // thoughts/<slug>/ is copied next to each rendered post page.
+    let thoughts = load_thoughts(&root);
+    for t in &thoughts {
+        let src_dir = root.join("thoughts").join(&t.slug);
+        if src_dir.is_dir() {
+            let dst_dir = dist.join("thoughts").join(&t.slug);
+            fs::create_dir_all(&dst_dir).expect("thought media dir");
+            for entry in fs::read_dir(&src_dir).expect("read thought media") {
+                let entry = entry.expect("thought media entry");
+                let p = entry.path();
+                if p.is_file() {
+                    fs::copy(&p, dst_dir.join(entry.file_name())).expect("copy thought media");
+                }
+            }
+        }
+    }
+    add(&mut urls, "thoughts/index.html", page(
+        "Thoughts — Authentic Human",
+        "Thoughts: long-form pieces in the author's own voice — the arguments behind the explainer videos, with the research, the slides, and the transcripts.",
+        "https://authentichuman.co/thoughts/", "../", false, &thoughts_index_body(&thoughts)));
+
+    for t in &thoughts {
+        add(&mut urls, &format!("thoughts/{}/index.html", t.slug), page(
+            &format!("{} — Authentic Human", t.title),
+            &t.summary,
+            &format!("https://authentichuman.co/thoughts/{}/", t.slug),
+            "../../", false, &thought_body(t)));
+    }
 
     add(&mut urls, "blog/index.html", page(
         "Blogs by Niche — Authentic Human",
