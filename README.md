@@ -117,6 +117,48 @@ sequence), the owner rules approve/edit/skip in chat, approved rows move
 to `paper` when integrated — and the next push to `main` rebuilds and
 redeploys the page with everything else.
 
+## The Bearer Bond workbench (LMA area)
+
+`/services/likeness-agent/bearer-bond/` hosts the interactive workbench
+edition of the paper *Your Face Is a Bearer Bond* — the research behind
+the Likeness Agent service. It follows the same standalone-canvas
+pattern as the on-chain-ledger Thought: the canvas file is served
+byte-identical (never edit it) and the generator adds a thin site layer
+(`bearer_bond_page()` in `src/main.rs`).
+
+- **Canvas:** `services/likeness-agent/bearer-bond/canvas.html` — the
+  workbench edition (v1.0.3): the paper text of that edition, the
+  scenario builder, the adversarial/proof run views, and the audit
+  section, all running in the visitor's browser. The layer adds the
+  branded header bar (Home / Likeness Agent / Observatory / Thoughts),
+  an edition note, and two mobile patches (the canvas's sticky header —
+  title, download buttons and tab nav in one — and the ingestion hub's
+  internally-scrolling resource list apply on xl screens only).
+- **Current paper:** `services/likeness-agent/bearer-bond/paper.pdf`
+  sits next to the page and is the **current** edition of the paper,
+  generated from the canonical draft — the workbench's built-in text is
+  the older workbench edition, so the layer's header button downloads
+  `paper.pdf`, and a small script intercepts the workbench's own
+  "Download Latest Paper (PDF)" button (capture phase, before its
+  handler) and serves `paper.pdf` instead. The edition note on the page
+  says all of this plainly.
+- **Regenerating the PDF:** whenever the canonical draft
+  (`research-paper-draft.md`, v5 as of December 2026) is updated, run
+
+  ```sh
+  tools/build-paper-pdf.sh [--version N] [--version-date "D Month YYYY"]
+  ```
+
+  It renders the draft to styled HTML (`tools/build_paper_pdf.py`:
+  title page + full draft incl. all references) and prints it with a
+  headless Chromium found on the machine — no network, no pandoc. Then
+  rebuild the site (`cargo run --release`) so `dist/` picks up the new
+  `paper.pdf`.
+- **Links in:** the Likeness Agent service page carries a "research
+  behind it" card, and the Observatory links to the workbench and the
+  PDF from the top of its page. The route is in `sitemap.xml` like
+  every other page.
+
 ## Thoughts
 
 `thoughts/` holds the long-form posts — the author's own pieces (the
@@ -209,6 +251,8 @@ src/main.rs                  # the generator + all content
 data/observatory.tsv         # The Observatory research catalog (see above)
 papers/                      # Per-paper digests linked from the catalog
 thoughts/                    # Long-form posts: one .md per post + thoughts/<slug>/ media
+services/likeness-agent/bearer-bond/  # Workbench canvas + current paper.pdf (see above)
+tools/                       # build-paper-pdf.sh + build_paper_pdf.py (paper PDF regeneration)
 assets/logo/                 # logo source files (copied into dist)
 .github/workflows/pages.yml  # Pages deployment (branch: main)
 dist/                        # generated output (git-ignored)
