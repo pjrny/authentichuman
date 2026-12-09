@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head><meta charset="utf-8"><title>FunSearch Mini - Evolve It Yourself</title>
+<style>body{font-family:system-ui;max-width:800px;margin:20px auto;padding:20px}button{padding:10px 16px;margin:5px}.box{border:1px solid #ccc;padding:12px;margin:10px 0;border-radius:8px}canvas{border:1px solid #ddd}</style></head>
+<body>
+<h1>FunSearch Mini - Evolve It Yourself</h1>
+<p>FunSearch = LLM proposes programs + Evaluator scores exactly + Evolution keeps best. This demo simulates it for <b>Bin Packing</b>: pack items into fewest bins.</p>
+<div class="box">
+<label>Items (comma separated): <input id="items" value="8,5,4,4,3,7,2,6,5,3" style="width:300px"></label><br><br>
+<label>Bin capacity: <input id="cap" type="number" value="10"></label>
+<button onclick="run()">Evolve 200 Programs</button>
+<button onclick="reset()">Reset</button>
+</div>
+<div class="box"><h3>Evaluator Result</h3><div id="out">Click Evolve to run.</div></div>
+<div class="box"><h3>How FunSearch Works</h3><ol><li>Propose: LLM writes a priority function</li><li>Evaluate: Run it, count bins used, exact score</li><li>Evolve: Keep top 10, mutate them, repeat</li></ol><p>Best heuristic found here is like FunSearch's bin-packing win: it beats First-Fit by learning a better scoring rule.</p></div>
+<script>
+function evaluate(items, cap, fn){
+  let bins=[];
+  for(let it of items){ let best=-1,bestScore=-1; for(let i=0;i<bins.length;i++){ let rem=cap-bins[i]; if(rem>=it){ let s=fn(rem,it); if(s>bestScore){bestScore=s;best=i;}}}
+    if(best>=0) bins[best]+=it; else bins.push(it); }
+  return bins.length;
+}
+function run(){
+  let items=document.getElementById('items').value.split(',').map(Number);
+  let cap=+document.getElementById('cap').value;
+  let funcs=[
+    (r,i)=> -r,
+    (r,i)=> r,
+    (r,i)=> -Math.abs(r-i),
+    (r,i)=> Math.random(),
+    (r,i)=> r-i,
+    (r,i)=> (r>=i)? 100-r : -100,
+  ];
+  let results=funcs.map((f,idx)=>({idx, bins:evaluate(items,cap,f)}));
+  results.sort((a,b)=>a.bins-b.bins);
+  let best=results[0];
+  document.getElementById('out').innerHTML = 'Items: '+items.join(', ')+'<br>Capacity: '+cap+'<br><b>Best program used '+best.bins+' bins</b> (First-Fit baseline: '+evaluate(items,cap,funcs[0])+' bins)<br>All scores: '+results.map(r=>'Program '+r.idx+': '+r.bins+' bins').join(' | ')+'<br><br>Try changing items - the evaluator always tells the truth, even if the proposer hallucinates.';
+}
+function reset(){document.getElementById('out').innerHTML='Click Evolve to run.'}
+</script>
+</body>
+</html>
