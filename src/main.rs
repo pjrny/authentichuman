@@ -14,6 +14,14 @@
 //! * The Observatory (research catalog): edit `data/observatory.tsv` — one
 //!   tab-separated row per finding; it is parsed at build time by
 //!   `observatory_body()` and rendered to `dist/observatory/`.
+//! * The Bearer Bond workbench (the paper's interactive edition, in the
+//!   LMA area): the canvas lives at
+//!   `services/likeness-agent/bearer-bond/canvas.html` and is served at
+//!   `services/likeness-agent/bearer-bond/` verbatim plus the site layer
+//!   from `bearer_bond_page()` (branded header, edition note, current-
+//!   paper download). Its sibling `paper.pdf` is the current edition of
+//!   the paper — regenerate it with `tools/build-paper-pdf.sh` whenever
+//!   the canonical draft updates; never edit the canvas itself.
 //! * Thoughts (long-form posts): drop one markdown file per post into
 //!   `thoughts/` (front matter + a constrained markdown subset) and its
 //!   media into `thoughts/<slug>/`; `load_thoughts()` reads them at build
@@ -1004,6 +1012,18 @@ fn service_body(s: &Service) -> String {
     for p in s.process { proc.push_str(&format!("<li>{}</li>", p)); }
     let mut price = String::new();
     for p in s.pricing { price.push_str(&format!("<li>{}</li>", p)); }
+    // The Likeness Agent page carries a card for the research workbench —
+    // the paper behind the service, hosted in this service's own area at
+    // services/likeness-agent/bearer-bond/ (see bearer_bond_page()).
+    let research = if s.slug == "likeness-agent" {
+        r##"<h3>The research behind it</h3>
+<article class="card"><h3>Your Face Is a Bearer Bond — the research workbench</h3>
+<p>The research behind the Likeness Agent: the full paper on how verified human origin becomes a priced asset as copies become free. Run the scenarios, explore the audit, download the current paper.</p>
+<a class="more" href="bearer-bond/">Open the research workbench &rarr;</a></article>
+"##
+    } else {
+        ""
+    };
     format!(
         r##"<main><section><div class="wrap">
 <div class="eyebrow">Services &bull; {tag}</div>
@@ -1015,6 +1035,7 @@ fn service_body(s: &Service) -> String {
 <h3>Pricing — the model</h3><ul class="tight">{price}</ul>
 <h3>Proof</h3><p>{case}</p>
 {links}
+{research}
 <h3>Next step</h3><p>{cta} — or just reach out, it goes straight to the founder (Houston, TX):</p>
 {contact}
 <p><a href="../../#services">&larr; All services</a></p>
@@ -1022,7 +1043,8 @@ fn service_body(s: &Service) -> String {
 "##,
         tag = s.tag, title = s.title, hook = s.hook, icp = s.icp, pain = s.pain,
         proc = proc, price = price, case = s.case, cta = s.cta,
-        links = links_row(s.links), contact = contact_cta(s.name, s.slug)
+        links = links_row(s.links), contact = contact_cta(s.name, s.slug),
+        research = research
     )
 }
 
@@ -1283,6 +1305,7 @@ fn observatory_body() -> String {
 <h1 style="font-size:clamp(38px,6vw,60px)">The Observatory</h1>
 <p class="lede">Authentic Human research watch: every finding we track on whether authenticity becomes the most valuable asset. Catalogued, rated, and open.</p>
 <p class="mono" style="font-size:13px">{count_line}</p>
+<p>The paper these findings feed: <a href="../services/likeness-agent/bearer-bond/"><strong>Your Face Is a Bearer Bond — the research workbench</strong></a> — run the scenarios behind the findings in the paper&rsquo;s interactive edition, or <a href="../services/likeness-agent/bearer-bond/paper.pdf">download the current paper (PDF)</a>.</p>
 <p>Six sections, one question per section, every claim tested against its null. Entries marked <strong>WATCH — PENDING REVIEW</strong> are catalogued from the weekly watch and have <em>not</em> been adopted as findings — they sit here, rated, until they are approved, edited, or skipped. <strong>DOSSIER — BASELINE</strong> entries are the six founding research scans (30 Oct 2026). Importance runs 1–5: 5 moves a verdict, 1 is a footnote. Confidence reflects how the source was verified: primary source, measured test, or vendor claim.</p>
 <div class="obs-tools">
 <input type="search" id="obs-q" placeholder="Search titles, claims, facts, tags…" aria-label="Search the Observatory">
@@ -1656,6 +1679,87 @@ fn standalone_thought_page(canvas: &str) -> String {
     }
 }
 
+/// The Bearer Bond workbench — the interactive edition of the research
+/// paper "Your Face Is a Bearer Bond", placed in the LMA area at
+/// services/likeness-agent/bearer-bond/. Same standalone approach as the
+/// ledger canvas: the canvas file (services/likeness-agent/bearer-bond/
+/// canvas.html) is served byte-identical apart from two class-string
+/// mobile patches, and everything site-specific lives in the layer the
+/// generator injects right after <body>:
+/// 1. A branded Authentic Human header bar (Home / Likeness Agent /
+///    Observatory / Thoughts) with a prominent download button for the
+///    current paper (the sibling paper.pdf — regenerated from the
+///    canonical draft by tools/build-paper-pdf.sh).
+/// 2. An edition note stating plainly that the workbench is the
+///    interactive workbench edition (v1.0.3) whose built-in manuscript is
+///    that edition's text, while the downloads serve the current edition
+///    (Version 5, December 2026).
+/// 3. A capture-phase click interceptor for the workbench's own
+///    "Download Latest Paper (PDF)" button: the canvas registers its
+///    handler directly on that button, and a capture listener on
+///    `document` fires before the event reaches the button, so the
+///    canvas file needs no edit — its button serves paper.pdf instead of
+///    rendering its older built-in text.
+/// 4. Mobile patches, same pattern as the ledger fix: the canvas's
+///    sticky header contains its title, both download buttons AND the
+///    full tab navigation, so on a phone it would sit viewport-tall over
+///    every scroll — it sticks only on xl screens; the ingestion hub's
+///    resource list scrolls internally only on xl screens, so
+///    touch-scrolling on mobile always moves the page.
+/// The canvas keeps its own design and does not take the site themes.
+fn bearer_bond_page(canvas: &str) -> String {
+    let layer = r##"<div style="background:#070b14;border-bottom:2px solid #f59e0b;padding:12px 16px;font-family:Inter,system-ui,sans-serif;display:flex;gap:12px 22px;flex-wrap:wrap;align-items:center;position:relative;z-index:50">
+<a href="../../../" style="color:#f59e0b;font-weight:800;font-size:15px;letter-spacing:.06em;text-decoration:none">AUTHENTIC HUMAN</a>
+<span style="color:#94a3b8;font-size:11px;letter-spacing:.14em">VERIFY &middot; PROTECT &middot; MONETIZE</span>
+<span style="margin-left:auto;display:flex;gap:16px;flex-wrap:wrap;align-items:center;font-size:12px;letter-spacing:.08em">
+<a href="../" style="color:#e2e8f0;text-decoration:none">LIKENESS AGENT</a>
+<a href="../../../observatory/" style="color:#e2e8f0;text-decoration:none">OBSERVATORY</a>
+<a href="../../../thoughts/" style="color:#e2e8f0;text-decoration:none">THOUGHTS</a>
+<a href="paper.pdf" download="Your_Face_Is_a_Bearer_Bond_v5.pdf" style="background:#f59e0b;color:#070b14;font-weight:800;padding:8px 14px;border-radius:6px;text-decoration:none;letter-spacing:.04em">DOWNLOAD THE CURRENT PAPER (PDF)</a>
+</span></div>
+<div style="background:#0b1220;border-bottom:1px solid #1e293b;border-left:4px solid #f59e0b;padding:10px 16px;font-family:Inter,system-ui,sans-serif;font-size:12.5px;line-height:1.55;color:#cbd5e1;position:relative;z-index:50">
+<strong style="color:#f59e0b;letter-spacing:.06em">EDITION NOTE</strong> &mdash; This page is the interactive workbench edition (v1.0.3) of the paper: the scenarios, audit views and manuscript built into it are that edition&rsquo;s content, and everything here runs in your browser. The paper itself is now at <strong>Version 5 (December 2026)</strong> &mdash; the download buttons on this page serve that current edition, regenerated from the canonical draft as the research updates, not the older text built into the workbench.
+</div>
+<script>
+(function () {
+  document.addEventListener('click', function (e) {
+    var t = e.target;
+    var btn = (t && t.closest) ? t.closest('#btn-download-pdf') : null;
+    if (!btn) return;
+    e.preventDefault();
+    e.stopPropagation();
+    var a = document.createElement('a');
+    a.href = 'paper.pdf';
+    a.download = 'Your_Face_Is_a_Bearer_Bond_v5.pdf';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+  }, true);
+  document.addEventListener('DOMContentLoaded', function () {
+    var b = document.getElementById('btn-download-pdf');
+    if (b) b.title = 'Download the current paper (PDF) — Version 5, December 2026';
+  });
+})();
+</script>
+"##;
+    let patched = canvas
+        .replace("no-print sticky top-0 z-40", "no-print xl:sticky xl:top-0 z-40")
+        .replace(
+            "flex-1 overflow-y-auto max-h-[480px]",
+            "flex-1 xl:overflow-y-auto xl:max-h-[480px]",
+        );
+    match patched.find("<body") {
+        Some(b) => match patched[b..].find('>') {
+            Some(e) => {
+                let cut = b + e + 1;
+                format!("{}{}{}", &patched[..cut], layer, &patched[cut..])
+            }
+            None => format!("{}{}", layer, patched),
+        },
+        None => format!("{}{}", layer, patched),
+    }
+}
+
 fn thought_body(t: &Thought) -> String {
     let mut tags = String::new();
     for tag in &t.tags { tags.push_str(&format!("<span class=\"chip\">{}</span>", esc_html(tag))); }
@@ -1785,6 +1889,25 @@ fn main() {
             s.meta,
             &format!("https://authentichuman.co/services/{}/", s.slug),
             "../../", false, &service_body(s)));
+    }
+
+    // The Bearer Bond workbench — the paper's interactive edition, in the
+    // LMA area. The canvas (services/likeness-agent/bearer-bond/
+    // canvas.html) is served verbatim plus the bearer_bond_page() site
+    // layer; its sibling paper.pdf (the current edition of the paper —
+    // regenerate with tools/build-paper-pdf.sh when the draft updates) is
+    // copied next to the page so the layer's download links resolve.
+    {
+        let bb_src = root.join("services/likeness-agent/bearer-bond");
+        let canvas = fs::read_to_string(bb_src.join("canvas.html"))
+            .unwrap_or_else(|e| panic!("read bearer-bond canvas: {}", e));
+        add(&mut urls, "services/likeness-agent/bearer-bond/index.html",
+            bearer_bond_page(&canvas));
+        fs::copy(
+            bb_src.join("paper.pdf"),
+            dist.join("services/likeness-agent/bearer-bond/paper.pdf"),
+        )
+        .unwrap_or_else(|e| panic!("copy bearer-bond paper.pdf: {}", e));
     }
 
     add(&mut urls, "observatory/index.html", page(
