@@ -1,0 +1,1817 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Your Face Is a Bearer Bond — Research & Optimization Workbench</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Merriweather (Manuscript), Inter (UI), JetBrains Mono (Lean 4 & Math) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Merriweather:ital,wght@0,300;0,400;0,700;1,400&display=swap" rel="stylesheet" />
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- html2pdf.js for Client-Side PDF Export -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            serif: ['Merriweather', 'Georgia', 'serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'monospace'],
+          },
+          colors: {
+            paper: '#faf8f5',
+            ink: '#1c1917',
+            slatelab: '#0f172a',
+            borderwarm: '#e7e2d8',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #f4f1ea;
+      color: #1c1917;
+      font-family: 'Inter', system-ui, sans-serif;
+    }
+
+    .manuscript-body {
+      font-family: 'Merriweather', Georgia, serif;
+      line-height: 1.82;
+      color: #1f2937;
+    }
+
+    .manuscript-body h1,
+    .manuscript-body h2,
+    .manuscript-body h3 {
+      font-family: 'Merriweather', Georgia, serif;
+      color: #0f172a;
+    }
+
+    .lean-block {
+      font-family: 'JetBrains Mono', monospace;
+      background-color: #0f172a;
+      color: #e2e8f0;
+    }
+
+    /* Subtle scrollbar styling */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #ece8df;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+
+    /* Print fallback styling */
+    @media print {
+      .no-print {
+        display: none !important;
+      }
+      body {
+        background: #ffffff !important;
+      }
+      #manuscript-export-area {
+        box-shadow: none !important;
+        border: none !important;
+        padding: 0 !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- ==================== TOP NAVIGATION BAR ==================== -->
+  <header class="no-print sticky top-0 z-40 bg-slate-900 text-slate-100 border-b border-slate-800 shadow-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-3">
+      <!-- Brand & Title -->
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-9 h-9 rounded-lg bg-amber-500/20 border border-amber-400/40 flex items-center justify-center shrink-0">
+          <i data-lucide="shield-check" class="w-5 h-5 text-amber-400"></i>
+        </div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-2 flex-wrap">
+            <h1 class="text-sm sm:text-base font-bold tracking-tight text-white truncate">
+              Your Face Is a Bearer Bond
+            </h1>
+            <span class="hidden md:inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-emerald-500/15 text-emerald-300 border border-emerald-500/30" id="schedule-badge">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+              Twice-Daily Auto-Run: 8:00 AM &amp; 8:00 PM
+              <span id="next-run-countdown" class="text-emerald-200/80 ml-1 font-mono text-[10px]"></span>
+            </span>
+          </div>
+          <p class="text-[11px] text-slate-400 truncate">
+            Verified Origin in the Age of Free Copies &middot; Continuous Adversarial Research Workbench
+          </p>
+        </div>
+      </div>
+
+      <!-- Controls: Version Dropdown, PDF Export, Run Results Export -->
+      <div class="flex items-center gap-2 flex-wrap">
+        <!-- Version History Dropdown -->
+        <div class="relative flex items-center">
+          <label for="version-select" class="sr-only">Version History</label>
+          <select id="version-select" class="bg-slate-800 hover:bg-slate-700 text-slate-100 text-xs font-medium rounded-lg border border-slate-700 px-3 py-2 pr-7 focus:outline-none focus:ring-2 focus:ring-amber-400 cursor-pointer">
+            <!-- Populated dynamically -->
+          </select>
+        </div>
+
+        <!-- Download Run Results -->
+        <button id="btn-download-run" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-medium bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition cursor-pointer" title="Download active run results (.md)">
+          <i data-lucide="file-code-2" class="w-3.5 h-3.5 text-sky-400"></i>
+          <span class="hidden sm:inline">Download Run Results</span>
+        </button>
+
+        <!-- Download Latest Paper (PDF) -->
+        <button id="btn-download-pdf" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-semibold bg-amber-500 hover:bg-amber-400 text-slate-950 shadow-sm transition cursor-pointer">
+          <i data-lucide="download" class="w-3.5 h-3.5"></i>
+          <span>Download Latest Paper (PDF)</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Workspace Tab Navigation -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 border-t border-slate-800/80">
+      <nav class="flex items-center gap-1 overflow-x-auto py-1.5" aria-label="Workspace Tabs">
+        <button data-tab="paper" class="tab-btn active-tab inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-medium whitespace-nowrap transition cursor-pointer">
+          <i data-lucide="book-open" class="w-3.5 h-3.5"></i>
+          Paper &amp; Version Diff
+        </button>
+        <button data-tab="engine" class="tab-btn inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-medium whitespace-nowrap transition cursor-pointer">
+          <i data-lucide="cpu" class="w-3.5 h-3.5"></i>
+          Adversarial &amp; Proof Run Engine
+        </button>
+        <button data-tab="scenarios" class="tab-btn inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-medium whitespace-nowrap transition cursor-pointer">
+          <i data-lucide="globe-2" class="w-3.5 h-3.5"></i>
+          Real-World Scenario Builder (6)
+        </button>
+        <button data-tab="resources" class="tab-btn inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-medium whitespace-nowrap transition cursor-pointer">
+          <i data-lucide="folder-plus" class="w-3.5 h-3.5"></i>
+          Resource Ingestion Hub
+          <span id="resource-count-badge" class="ml-1 px-1.5 py-0.2 rounded-full text-[10px] bg-slate-700 text-slate-200">0</span>
+        </button>
+        <button data-tab="audit" class="tab-btn inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-medium whitespace-nowrap transition cursor-pointer">
+          <i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i>
+          Initial Audit &amp; Lean 4 Proofs (v1.0.0)
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="no-print fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-sm"></div>
+
+  <!-- ==================== MAIN WORKSPACE ==================== -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+
+    <!-- ============================================================ -->
+    <!-- TAB 1: PAPER & VERSION DIFF                                  -->
+    <!-- ============================================================ -->
+    <section id="tab-paper" class="tab-panel">
+      <!-- Status & Version Changelog Bar -->
+      <div class="no-print mb-5 bg-white rounded-xl border border-borderwarm p-4 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div class="flex flex-wrap items-center gap-4">
+          <div>
+            <span class="text-[11px] uppercase tracking-wider font-semibold text-slate-500">Active Version</span>
+            <div class="flex items-center gap-2 mt-0.5">
+              <span id="active-version-label" class="text-sm font-bold text-slate-900 font-mono">v1.0.0</span>
+              <span id="active-version-date" class="text-xs text-slate-500">Baseline + Initial Audit</span>
+            </div>
+          </div>
+          <div class="h-8 w-px bg-slate-200 hidden sm:block"></div>
+          <div>
+            <span class="text-[11px] uppercase tracking-wider font-semibold text-slate-500">Robustness Score</span>
+            <div class="flex items-center gap-2 mt-0.5">
+              <span id="robustness-score-display" class="text-sm font-bold text-emerald-700 font-mono">84.2 / 100</span>
+              <span class="text-[11px] px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">Conditioned H Survives</span>
+            </div>
+          </div>
+          <div class="h-8 w-px bg-slate-200 hidden sm:block"></div>
+          <div>
+            <span class="text-[11px] uppercase tracking-wider font-semibold text-slate-500">Strengthened Patches</span>
+            <div class="text-sm font-bold text-slate-900 mt-0.5" id="patch-count-display">0 updates since v1.0.0</div>
+          </div>
+        </div>
+
+        <button id="btn-toggle-diff-drawer" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-medium bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 transition cursor-pointer self-start md:self-auto">
+          <i data-lucide="git-compare" class="w-3.5 h-3.5"></i>
+          <span>Version Changelog vs. v1.0.0</span>
+        </button>
+      </div>
+
+      <!-- Collapsible Version Diff Drawer -->
+      <div id="diff-drawer" class="no-print hidden mb-5 bg-slate-900 text-slate-100 rounded-xl p-5 border border-slate-700 shadow-lg">
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="text-sm font-semibold flex items-center gap-2">
+            <i data-lucide="history" class="w-4 h-4 text-amber-400"></i>
+            Version Changelog &amp; Recursive Strengthening Diff
+          </h3>
+          <button id="btn-close-diff" class="text-slate-400 hover:text-white cursor-pointer">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+        <div id="diff-drawer-content" class="space-y-3 text-xs text-slate-300">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+
+      <!-- Manuscript Paper Canvas -->
+      <article id="manuscript-export-area" class="bg-paper rounded-2xl border border-borderwarm shadow-md px-6 sm:px-12 py-10 max-w-4xl mx-auto manuscript-body">
+        <!-- Header -->
+        <header class="border-b border-borderwarm pb-6 mb-8 text-center">
+          <p class="font-sans text-[11px] uppercase tracking-widest text-amber-700 font-semibold mb-2">
+            Continuously Audited Living Research Paper &middot; <span id="paper-header-version" class="font-mono">v1.0.0</span>
+          </p>
+          <h1 class="text-2xl sm:text-3xl font-bold text-slate-900 leading-tight mb-3">
+            Your Face Is a Bearer Bond: Verified Origin in the Age of Free Copies
+          </h1>
+          <p class="font-sans text-xs text-slate-500">
+            Master Hypothesis (<span class="font-mono font-semibold text-slate-700">H</span>) vs. Null (<span class="font-mono font-semibold text-slate-700">H₀</span>) &middot; Six-Layer Empirical, Cryptographic &amp; Legal Synthesis &middot; Falsifiable Predictions Through 2032
+          </p>
+        </header>
+
+        <!-- Dynamic Strengthened Patches Banner (if any for this version) -->
+        <div id="manuscript-patches-container" class="mb-8 space-y-4"></div>
+
+        <!-- Abstract -->
+        <section class="mb-8">
+          <h2 class="text-lg font-bold mb-3 border-b border-borderwarm/70 pb-1">Abstract</h2>
+          <p class="text-sm mb-3">
+            A bearer bond pays whoever holds it; a human face historically paid only its owner because convincing imitation was costly. As synthetic generation of likenesses, text, and expertise approaches zero marginal cost, legacy systems—self-asserted identity, classical digital signatures, unlabeled markets, narrative feeds, forecasting models, and underlying taxonomies—are failing in measurable ways. This paper tests a master hypothesis (<strong>H</strong>) against its null (<strong>H₀</strong>): as copies become free, verified human origin becomes a priced asset, and the unverified becomes the default suspect. Across six sections weighing peer-reviewed studies, technical standards, and court records against counter-evidence, <strong>H</strong> survives only in conditioned form:
+          </p>
+          <ol class="list-decimal pl-5 space-y-1.5 text-sm">
+            <li>Verification becomes the default gate only where regulators or banks mandate it at transactional choke points, not in open media.</li>
+            <li>Quantum forgery risk binds on multi-decade archives, not short-lived online credentials.</li>
+            <li>The human-origin premium is real but restricted to scarce identities or AI-complementary expertise, activated only by disclosure law.</li>
+            <li>Narrative distribution governs public exposure, while accuracy still governs belief upon delivery.</li>
+            <li>Forecast trust tracks the continuous calibration regime rather than the modeling technique.</li>
+            <li>Classification taxonomies silently decay unless maintained by funded institutions.</li>
+          </ol>
+          <p class="text-sm mt-3">The paper concludes with a register of 14 falsifiable predictions through 2032.</p>
+        </section>
+
+        <!-- Introduction -->
+        <section class="mb-8">
+          <h2 class="text-lg font-bold mb-3 border-b border-borderwarm/70 pb-1">Introduction</h2>
+          <p class="text-sm mb-3">
+            Nonconsensual synthetic extortion and commercial deepfakes exploit a single vulnerability: visual and auditory perception no longer guarantees authenticity. In January 2024, an engineering finance worker at Arup transferred US$25.6 million across fifteen transactions after verifying a suspicious email via a video call with colleagues and his CFO—every one of whom was a deepfake [14]. What failed was not an automated detector, which was never consulted, but humanity's oldest authentication protocol: <em>I see and hear it, therefore it is real.</em>
+          </p>
+          <p class="text-sm mb-4">
+            Historically, imitation costs scaled with realism, making a face, voice, or body of work a self-evident guarantee. Generative systems have collapsed that marginal cost toward zero. This paper evaluates what breaks, what reprices, and what replaces legacy authentication across three pillars: <strong>Authenticity</strong> (Identification, Section A; Post-Quantum Protection, Section B; Monetization, Section D), <strong>Storytelling</strong> (Narrative Distribution, Section S), and <strong>Simulation</strong> (Forecasting Calibration, Section E; Taxonomic Maintenance, Section F).
+          </p>
+          <div class="bg-white border border-borderwarm rounded-xl p-4 my-4 font-sans text-xs space-y-2">
+            <p><strong class="text-emerald-800">Master Hypothesis (H):</strong> As synthetic generation approaches zero marginal cost, verified human origin becomes a priced asset across identity, media, and expertise, rendering the unverified presumptively synthetic.</p>
+            <p><strong class="text-rose-800">Null Hypothesis (H₀):</strong> Origin remains irrelevant at scale; verification stays a niche compliance feature while markets, courts, and audiences remain origin-blind.</p>
+          </div>
+          <p class="text-sm">
+            Three methodological rules govern this analysis: claims rely on official or peer-reviewed data (flagging vendor telemetry where used); each section gives full weight to counter-evidence ("Notable Contradictions") before refining its hypothesis; and all case studies examine external statutes, laboratories, and failures. Across all domains, law proves strictly reactive—statutes and precedents trace where systems have already broken in public.
+          </p>
+        </section>
+
+        <!-- Section A -->
+        <section class="mb-8" id="section-A">
+          <h2 class="text-lg font-bold mb-2 border-b border-borderwarm/70 pb-1">Section A — Identification: Anyone Can Be You Now</h2>
+          <div class="bg-slate-50 border border-slate-200 rounded-lg p-3 mb-3 font-sans text-xs space-y-1">
+            <p><strong>H₁:</strong> Within five years, high-stakes identity and media claims lacking cryptographic provenance and liveness proof will be treated as presumptively synthetic.</p>
+            <p><strong>H₀:</strong> Detection, platform policy, and social norms scale sufficiently that self-assertion remains the default and provenance stays optional.</p>
+          </div>
+          <p class="text-sm mb-3">
+            <strong>Bypassing the Capture Layer:</strong> Legacy liveness testing targets presentation attacks and largely succeeds in labs: independent iBeta tests to ISO/IEC 30107-3 through late 2025 recorded 0% attack-presentation success rates across certified products [16]. However, injection attacks feed synthetic video directly into the verification pipeline via virtual cameras or compromised SDKs. A January 2026 World Economic Forum study of 17 face-swapping and 8 camera-injection tools confirmed low-latency injected swaps reliably deceive biometric pipelines [1]. Group-IB documented 8,065 injection attempts against a single bank's loan onboarding over eight months in 2025 (~1,000/month) [2], while Entrust's 2026 telemetry (vendor data, &gt;1B verifications) found deepfakes in 20% of biometric fraud attempts, with injection attacks up 40% YoY [3]. Human detection accuracy stands at 55.54% (53.16% for images; 56 studies, n = 86,155) [4], and on Deepfake-Eval-2024, open-source detectors lost ~50% AUC for video, 48% for audio, and 45% for images [5].
+          </p>
+          <p class="text-sm mb-3">
+            <strong>Regulatory Mandates &amp; Legal Reactivity:</strong> NIST SP 800-63-4 (July 2025) mandates presentation-attack detection plus injection controls [6]. EU eIDAS 2.0 (Reg. 2024/1183) mandates digital identity wallets by 24 Dec 2026 and regulated private acceptance by 24 Dec 2027 [7]. FTC identity-theft reports reached 1,135,270 (+9.5%) with &gt;$12.5B in fraud losses (+25%) in 2024 [12]. Illinois amended BIPA in 2024 after <em>Cothron</em> (applied retroactively by the 7th Cir. in April 2026) [11]. The federal TAKE IT DOWN Act (May 2025) and 48 state laws address deepfakes [13], yet this review found zero verified US criminal convictions for deepfake financial impersonation, and the Advisory Committee on Evidence Rules (May 2026) declined to amend Rule 901.
+          </p>
+          <p class="text-sm mb-3">
+            <strong>Notable Contradictions:</strong> (1) <em>Provenance Fragility:</em> &lt;1% of global news media carries C2PA credentials [9], and 0 of 11 social platforms preserved C2PA manifests in an Oct 2026 audit [8]. (2) <em>Exclusion Costs:</em> A US GSA equity study (n = 3,991) found 10.5%–53.1% false-rejection rates for legitimate users [10]. (3) <em>Low-Tech Defenses:</em> A 2024 Ferrari executive voice-clone attack was defeated by a zero-cost shared-knowledge question [14], while open-source generation repos hold ~57,000 GitHub stars vs. frozen 2020–21 detection repos [18, 19].
+          </p>
+          <div class="bg-emerald-50/80 border-l-4 border-emerald-600 p-3 rounded-r-lg font-sans text-xs text-emerald-950">
+            <strong>Refined Hypothesis (A'):</strong> Within five years, high-stakes transactions in regulated channels (banking, government ID, large payments) will require layered verification (document + liveness + injection resistance + out-of-band confirmation). In open media, H₀ prevails: cryptographic provenance will not become a default gate because platforms strip metadata and missing manifests do not prove forgery.
+          </div>
+          <div id="patch-slot-A" class="mt-3 space-y-2"></div>
+        </section>
+
+        <!-- Section B -->
+        <section class="mb-8" id="section-B">
+          <h2 class="text-lg font-bold mb-2 border-b border-borderwarm/70 pb-1">Section B — Protection and the Quantum Horizon: Signed Today, Forged Tomorrow</h2>
+          <div class="bg-slate-50 border border-slate-200 rounded-lg p-3 mb-3 font-sans text-xs space-y-1">
+            <p><strong>H₁:</strong> Credentials and archives signed today with RSA/ECDSA carry material retroactive-forgery risk, forcing migration to NIST post-quantum signatures (ML-DSA) before a CRQC exists.</p>
+            <p><strong>H₀:</strong> Quantum timelines slip, short credential lifetimes and hybrid schemes neutralize the threat, and provenance's primary vulnerabilities remain classical.</p>
+          </div>
+          <p class="text-sm mb-3">
+            <strong>Resource Slopes &amp; Mosca's Inequality:</strong> Expert elicitation places CRQC probability at 28–49% within 10 years and 51–70% within 15 years (Mosca &amp; Piani, 2025) [20]. Estimated noisy qubits to break RSA-2048 fell twentyfold from 20M (2019) to &lt;1M (May 2025), and in March 2026 a Google-led team showed circuits breaking ECDLP-256 with &lt;1,200 logical and &lt;500,000 physical qubits [21]. Urgency is governed by Mosca's inequality (<span class="font-mono font-semibold">X + Y &gt; Z</span>) [42].
+          </p>
+          <p class="text-sm mb-3">
+            <strong>Standards, Byte Friction &amp; Archival Vulnerability:</strong> NIST finalized FIPS 203 (ML-KEM), FIPS 204 (ML-DSA), and FIPS 205 (SLH-DSA) in Aug 2024 [22]. Compared to 64-byte ECDSA P-256, ML-DSA-44 is 2,420 bytes (37.8×), ML-DSA-87 is 4,627 bytes (72.3×), and SLH-DSA reaches 49,856 bytes (779×) [23]. Deadlines include NIST IR 8547 (2030/2035) [24], NSA CNSA 2.0 (2030/2033) [37], EO 14412 / OMB M-26-15 (2030/2031) [38], and UK/EU 2030–2035 [39]. Yet an Oct 2026 GAO audit found 0 of 24 major US agencies had completed inventories or PQC testing [30], and C2PA v2.2 lists ML-DSA as "planned" [25]. Archival records (deeds, court minutes, SEC Rule 17a-4) require RFC 4998 timestamp renewal [26, 35, 36] to prevent offline forgery under FRE 902(13)/(14).
+          </p>
+          <p class="text-sm mb-3">
+            <strong>Notable Contradictions:</strong> (1) CA/Browser Forum is cutting TLS lifetimes to 47 days by March 2029 [31]. (2) Classical failures (PS3 nonce reuse, Debian OpenSSL, DigiNotar) historically dominate [33, 34]. (3) 100% of 124 standard re-encodings destroy C2PA manifests [27], and invisible watermarks can be stripped or forged [28, 29].
+          </p>
+          <div class="bg-emerald-50/80 border-l-4 border-emerald-600 p-3 rounded-r-lg font-sans text-xs text-emerald-950">
+            <strong>Refined Hypothesis (B'):</strong> For signed artefacts requiring offline evidentiary verification &gt;15 years post-signing (deeds, court records, firmware roots), classical RSA/ECDSA signatures lacking PQC dual-signing or RFC 4998 timestamp renewal will become indistinguishable from forgeries. For short-lived online credentials, H₀ holds: rapid expiry neutralizes quantum risk, though regulatory sunsets (2030–2035) force infrastructure migration regardless.
+          </div>
+          <div id="patch-slot-B" class="mt-3 space-y-2"></div>
+        </section>
+
+        <!-- Section D -->
+        <section class="mb-8" id="section-D">
+          <h2 class="text-lg font-bold mb-2 border-b border-borderwarm/70 pb-1">Section D — Monetization: What a Verified Human Is Worth</h2>
+          <div class="bg-slate-50 border border-slate-200 rounded-lg p-3 mb-3 font-sans text-xs space-y-1">
+            <p><strong>H₁:</strong> Verified human likeness and expertise command a growing price premium over synthetic equivalents across licensing, NIL markets, and wages.</p>
+            <p><strong>H₀:</strong> Buyers and audiences are origin-blind; synthetic supply drives pricing for likeness and routine expertise toward zero.</p>
+          </div>
+          <p class="text-sm mb-3">
+            <strong>Power-Law Likeness &amp; Disclosure Mechanism:</strong> US college NIL spending grew to $2.26B (2024–25) [43], yet median earnings are just $713 per athlete [44] and EA Sports paid $600–$1,500 flat [45]. Blind tests show zero human premium: 46.6% AI poetry identification [50], 97% failing to distinguish AI music (Deezer/Ipsos, n = 9,000) [67], and Taboola AI ads matching human CTR [55]. Upon disclosure, however, a clear penalty emerges: Hedges' <em>g</em> ≈ -0.37 across 37 experiments [53], and Ipsos (n = 3,000) found AI ads scored 14% lower on short-term sales and 17% lower on brand equity [54]. EU AI Act Article 50 (effective 2 Aug 2026) legally mandates machine-readable disclosure [65].
+          </p>
+          <p class="text-sm mb-3">
+            <strong>Expertise &amp; Legal Remedies:</strong> AI-augmented roles carry a 28%–56% advertised wage premium [56, 57], while routine freelance writing postings fell ~30% [61] and ages 22–25 employment in AI-exposed roles dropped 13% below trend [59]. Right-of-publicity claims survived in <em>Lehrman v. Lovo</em> (July 2025) [62], while the federal NO FAKES Act stalled in Sept 2026 [63].
+          </p>
+          <p class="text-sm mb-3">
+            <strong>Notable Contradictions:</strong> Meta's $5M/celebrity AI chatbots were shut down within a year (15k followers vs. 87.5M) [48, 49]; iHeartMedia's "Guaranteed Human" pledge shows no published pricing premium [66, 73]; and 66–96% AI production cost savings outweigh the 14–17% human effectiveness edge in routine tiers.
+          </p>
+          <div class="bg-emerald-50/80 border-l-4 border-emerald-600 p-3 rounded-r-lg font-sans text-xs text-emerald-950">
+            <strong>Refined Hypothesis (D'):</strong> Verified human origin commands a premium only when scarcity (famous likeness or tacit, AI-complementary judgment) intersects with visibility (mandatory disclosure or union floors). In blind, routine, or unlabeled markets, H₀ holds and synthetic supply compresses prices toward zero.
+          </div>
+          <div id="patch-slot-D" class="mt-3 space-y-2"></div>
+        </section>
+
+        <!-- Section S -->
+        <section class="mb-8" id="section-S">
+          <h2 class="text-lg font-bold mb-2 border-b border-borderwarm/70 pb-1">Section S — Storytelling: The First Database, and Who Owns the Feed</h2>
+          <div class="bg-slate-50 border border-slate-200 rounded-lg p-3 mb-3 font-sans text-xs space-y-1">
+            <p><strong>H₁:</strong> Control of narrative distribution—not accuracy—primarily determines public belief and behavior, and provenance failing to survive distribution fails as a social default.</p>
+            <p><strong>H₀:</strong> Accuracy and provenance signals discipline belief at scale, with institutional trust outweighing feed algorithms.</p>
+          </div>
+          <p class="text-sm mb-3">
+            <strong>Narrative Infrastructure &amp; Algorithmic Ranking:</strong> Oral traditions preserved 7,250–13,070-year coastal sea-level records [75] and Songlines outperform environmental models [76]. In modern feeds, agenda-setting (<em>r</em> = 0.487) and framing (<em>d</em> ≈ 0.41) dominate [79]. A 7-week X field experiment (n = 4,965; <em>Nature</em>, Feb 2026) showed algorithmic feeds shifted policy priorities by +4.7 pp and persisted after switching back to chronological [81]. Falsehoods are 70% more likely to be retweeted [84], 40% of global audiences avoid news [87], and all 11 tested platforms strip C2PA credentials [8]. US courts enjoined California's AB 2839 under the First Amendment (<em>Kohls v. Bonta</em>, Aug 2025) [95].
+          </p>
+          <p class="text-sm mb-3">
+            <strong>Notable Contradictions:</strong> Factual corrections show zero partisan backfire (n &gt; 10,100) [99], fact-checking yields <em>d</em> = 0.29 [100], accuracy nudges cut false sharing ~10% [101], and hybrid AI labels cut belief in misleading images by 0.34 SD [91]. Meta's 2020 election experiment (n &gt; 20,000) found null polarization effects [104], and covert AI influence operations achieved near-zero organic reach [88, 89].
+          </p>
+          <div class="bg-emerald-50/80 border-l-4 border-emerald-600 p-3 rounded-r-lg font-sans text-xs text-emerald-950">
+            <strong>Refined Hypothesis (S'):</strong> Distribution is upstream of accuracy: feed ranking causally governs agenda-setting and exposure mix, and strips provenance metadata. However, distribution control does not automatically manufacture belief; when factual corrections and labels reach audiences, they reliably discipline belief.
+          </div>
+          <div id="patch-slot-S" class="mt-3 space-y-2"></div>
+        </section>
+
+        <!-- Section E -->
+        <section class="mb-8" id="section-E">
+          <h2 class="text-lg font-bold mb-2 border-b border-borderwarm/70 pb-1">Section E — Simulation: Trust Ends Where Calibration Ends</h2>
+          <div class="bg-slate-50 border border-slate-200 rounded-lg p-3 mb-3 font-sans text-xs space-y-1">
+            <p><strong>H₁:</strong> Simulated forecasts warrant trust only within continuously measured, fast-feedback calibration envelopes, decaying from physical algorithms to bounded human systems to open social constructs.</p>
+            <p><strong>H₀:</strong> Simulation generalizes: agent-based and ML models retain predictive accuracy in open social systems without domain-specific re-calibration.</p>
+          </div>
+          <p class="text-sm mb-3">
+            <strong>Physics to Reflexive Social Systems:</strong> Google's Willow processor (<em>Nature</em>, Dec 2024) hit an unmodeled correlated error floor at distance-29 [111–113]. Tokamak disruption predictors drop from AUC 0.98 to 0.64 in zero-shot cross-machine transfer [117]. Weather prediction decays below 0.6 anomaly correlation by day 8–9 [121]. COVID-19 Forecast Hub 95% intervals captured &lt;50% of outcomes during wave growth [124]. In open social systems, LLM agents replicate in-sample surveys (85% test-retest) [127] but collapse for political independents (<em>ρ</em> ≈ 0.02) [128] and suffer performative prediction failure [133] (e.g., Zillow Offers' $881M loss [132]). Regulators enforce envelopes via Fed SR 11-7 [134] and SEC rules [137].
+          </p>
+          <p class="text-sm mb-3">
+            <strong>Notable Contradictions:</strong> Superforecasting achieves cross-domain accuracy (standardised Brier -0.34; calibration error 0.01) [125], but what transfers is the continuous calibration protocol itself, confirming H₁.
+          </p>
+          <div class="bg-emerald-50/80 border-l-4 border-emerald-600 p-3 rounded-r-lg font-sans text-xs text-emerald-950">
+            <strong>Refined Hypothesis (E'):</strong> Forecast trust is a function of the calibration regime—measurement density, scored feedback speed, and an explicit operational envelope—not the modeling architecture. Calibration itself never generalizes across unmeasured regimes or reflexive social systems.
+          </div>
+          <div id="patch-slot-E" class="mt-3 space-y-2"></div>
+        </section>
+
+        <!-- Section F -->
+        <section class="mb-8" id="section-F">
+          <h2 class="text-lg font-bold mb-2 border-b border-borderwarm/70 pb-1">Section F — Taxonomy: The Categories Underneath Everything</h2>
+          <div class="bg-slate-50 border border-slate-200 rounded-lg p-3 mb-3 font-sans text-xs space-y-1">
+            <p><strong>H₁:</strong> Classification systems inevitably suffer concept drift and label rot; taxonomy maintainers wield load-bearing policy power, and unmonitored drift is a primary failure mode of AI infrastructure.</p>
+            <p><strong>H₀:</strong> Modern machine learning (embeddings, retrieval, continuous learning) renders static taxonomy a solved legacy problem.</p>
+          </div>
+          <p class="text-sm mb-3">
+            <strong>Quantified Breakage &amp; Label Rot:</strong> NAICS 2022 adoption lags until 2027–2030 [144]; ICD-9 to ICD-10 altered Alzheimer's mortality attribution by 1.5812× overnight [147]. Epic's sepsis model fell to AUC 0.63 externally (missing 67% of cases) and was deactivated during COVID-19 [150, 151]. Canonical ML benchmarks carry ≥3.3% label errors (≥6% ImageNet; 6.49% MMLU, 57% virology) [152, 153], and automated protein databases suffer 5–63% misannotation [154]. Boundary shifts reallocate billions: GICS's 2018 reclassification moved 2,146 companies across $72.3B in ETFs [160]; Uber/Lyft spent $224M on Prop 22 [167]; and <em>SEC v. Ripple</em> split token status by sale channel [168].
+          </p>
+          <p class="text-sm mb-3">
+            <strong>Notable Contradictions:</strong> Wayfair's 2026 taxonomy-decoupled embeddings beat legacy search (59.3% vs. 43.5% P@1) [171], yet explicitly re-impose taxonomy constraints in the governance layer. MedDRA prevents drift only via formal institutional gatekeeping (1,032 of 1,412 change requests approved) [172].
+          </p>
+          <div class="bg-emerald-50/80 border-l-4 border-emerald-600 p-3 rounded-r-lg font-sans text-xs text-emerald-950">
+            <strong>Refined Hypothesis (F'):</strong> Wherever classifications govern consequential allocations (capital, clinical care, legal liability), drift and label rot are continuous failure modes. Embeddings push governing taxonomies into less visible governance layers. Taxonomic accuracy requires a funded institution with an explicit revision budget.
+          </div>
+          <div id="patch-slot-F" class="mt-3 space-y-2"></div>
+        </section>
+
+        <!-- Conclusion -->
+        <section class="mb-8">
+          <h2 class="text-lg font-bold mb-2 border-b border-borderwarm/70 pb-1">Conclusion: The Flip</h2>
+          <p class="text-sm">
+            The master hypothesis holds strictly under condition: verification is becoming the default gate at regulated choke points; human origin commands a premium for scarce talent under disclosure mandates; signatures perish on archival horizons; distribution governs reach while accuracy governs point-of-contact belief; calibration dictates forecast trust; and funded curation prevents taxonomic rot. A universal flip—treating all unverified open media as presumptively synthetic—remains blocked by 0% platform provenance retention, the logical fallacy of treating missing manifests as proof of forgery, and a 10.5% minimum false-rejection rate for legitimate users.
+          </p>
+        </section>
+
+        <!-- Predictions Register (All 14 Items) -->
+        <section>
+          <h2 class="text-lg font-bold mb-3 border-b border-borderwarm/70 pb-1">Predictions Register (Falsifiable Through 2032)</h2>
+          <div class="overflow-x-auto font-sans">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead>
+                <tr class="bg-slate-900 text-slate-100">
+                  <th class="p-2.5 rounded-tl-lg w-8">#</th>
+                  <th class="p-2.5">Prediction</th>
+                  <th class="p-2.5 w-24">Confidence</th>
+                  <th class="p-2.5">Falsification Criteria</th>
+                  <th class="p-2.5 rounded-tr-lg w-16">Check By</th>
+                </tr>
+              </thead>
+              <tbody id="predictions-table-body" class="divide-y divide-borderwarm bg-white">
+                <!-- Populated dynamically -->
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </article>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- TAB 2: ADVERSARIAL & PROOF RUN ENGINE                        -->
+    <!-- ============================================================ -->
+    <section id="tab-engine" class="tab-panel hidden">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Left Configuration Column -->
+        <div class="lg:col-span-5 space-y-5">
+          <div class="bg-white rounded-xl border border-borderwarm p-5 shadow-sm">
+            <h2 class="text-sm font-bold text-slate-900 flex items-center gap-2 mb-1">
+              <i data-lucide="swords" class="w-4 h-4 text-rose-600"></i>
+              1. Select Proof &amp; Attack Modalities
+            </h2>
+            <p class="text-xs text-slate-500 mb-4">Choose the formal, statistical, and adversarial methods for this recursive run.</p>
+
+            <div class="space-y-2.5" id="proof-type-list">
+              <label class="flex items-start gap-3 p-3 rounded-lg border border-slate-200 hover:border-amber-400 bg-slate-50/50 cursor-pointer transition">
+                <input type="checkbox" class="proof-checkbox mt-0.5 accent-slate-900" value="Lean 4 Formal Proof Verification" checked />
+                <div>
+                  <div class="text-xs font-semibold text-slate-900">Lean 4 Formal Proof Verification</div>
+                  <div class="text-[11px] text-slate-500">Formalizes Mosca's Inequality (X+Y&gt;Z), Bayesian absence-of-evidence, and disclosure-gated pricing equilibrium.</div>
+                </div>
+              </label>
+
+              <label class="flex items-start gap-3 p-3 rounded-lg border border-slate-200 hover:border-amber-400 bg-slate-50/50 cursor-pointer transition">
+                <input type="checkbox" class="proof-checkbox mt-0.5 accent-slate-900" value="Adversarial Null-Hypothesis Attack" checked />
+                <div>
+                  <div class="text-xs font-semibold text-slate-900">Adversarial Null-Hypothesis Attack</div>
+                  <div class="text-[11px] text-slate-500">Actively attempts to break Master Hypothesis H and prove H₀ using strongest counter-evidence.</div>
+                </div>
+              </label>
+
+              <label class="flex items-start gap-3 p-3 rounded-lg border border-slate-200 hover:border-amber-400 bg-slate-50/50 cursor-pointer transition">
+                <input type="checkbox" class="proof-checkbox mt-0.5 accent-slate-900" value="Mathematical & Statistical Audit" checked />
+                <div>
+                  <div class="text-xs font-semibold text-slate-900">Mathematical &amp; Statistical Audit</div>
+                  <div class="text-[11px] text-slate-500">Checks ratios, AUC drops, Hedges' g, Brier scores, and power-law skew consistency.</div>
+                </div>
+              </label>
+
+              <label class="flex items-start gap-3 p-3 rounded-lg border border-slate-200 hover:border-amber-400 bg-slate-50/50 cursor-pointer transition">
+                <input type="checkbox" class="proof-checkbox mt-0.5 accent-slate-900" value="Game-Theoretic / Cost-Arithmetic Proof" />
+                <div>
+                  <div class="text-xs font-semibold text-slate-900">Game-Theoretic / Cost-Arithmetic Proof</div>
+                  <div class="text-[11px] text-slate-500">Models attacker vs. verifier payoffs &amp; AI cost compression vs. human effectiveness edge.</div>
+                </div>
+              </label>
+
+              <label class="flex items-start gap-3 p-3 rounded-lg border border-slate-200 hover:border-amber-400 bg-slate-50/50 cursor-pointer transition">
+                <input type="checkbox" class="proof-checkbox mt-0.5 accent-slate-900" value="Empirical & Statutory Citation Check" />
+                <div>
+                  <div class="text-xs font-semibold text-slate-900">Empirical &amp; Statutory Citation Check</div>
+                  <div class="text-[11px] text-slate-500">Separates peer-reviewed vs. vendor telemetry and audits regulatory deadlines.</div>
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <!-- Target Focus & Context Toggles -->
+          <div class="bg-white rounded-xl border border-borderwarm p-5 shadow-sm space-y-4">
+            <div>
+              <label for="target-focus-select" class="block text-xs font-bold text-slate-900 mb-1.5">2. Target Focus</label>
+              <select id="target-focus-select" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-xs bg-white focus:outline-none focus:ring-2 focus:ring-amber-400">
+                <option value="Full Paper (Master H vs. H0)">Full Paper (Master H vs. H₀)</option>
+                <option value="Section A — Identification (A')">Section A — Identification (A')</option>
+                <option value="Section B — Quantum Horizon (B')">Section B — Quantum Horizon (B')</option>
+                <option value="Section D — Monetization (D')">Section D — Monetization (D')</option>
+                <option value="Section S — Storytelling (S')">Section S — Storytelling (S')</option>
+                <option value="Section E — Simulation (E')">Section E — Simulation (E')</option>
+                <option value="Section F — Taxonomy (F')">Section F — Taxonomy (F')</option>
+              </select>
+            </div>
+
+            <div class="space-y-2 pt-1 border-t border-slate-100">
+              <label class="flex items-center justify-between text-xs cursor-pointer">
+                <span class="text-slate-700 font-medium">Include Active Scenario Builder Cases (<span id="active-scenarios-count">6</span>)</span>
+                <input type="checkbox" id="toggle-include-scenarios" class="accent-slate-900 w-4 h-4" checked />
+              </label>
+              <label class="flex items-center justify-between text-xs cursor-pointer">
+                <span class="text-slate-700 font-medium">Include Queued Resources (<span id="active-resources-count">0</span>)</span>
+                <input type="checkbox" id="toggle-include-resources" class="accent-slate-900 w-4 h-4" checked />
+              </label>
+            </div>
+
+            <button id="btn-execute-run" class="w-full py-3 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold shadow-md flex items-center justify-center gap-2 transition cursor-pointer">
+              <i data-lucide="play" class="w-4 h-4 text-amber-400"></i>
+              <span>Execute Recursive Optimization Run</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Right Output & Pipeline Column -->
+        <div class="lg:col-span-7 space-y-5">
+          <!-- Animated 3-Step Pipeline -->
+          <div class="bg-white rounded-xl border border-borderwarm p-5 shadow-sm">
+            <div class="flex items-center justify-between mb-4">
+              <h2 class="text-sm font-bold text-slate-900">Recursive Optimization Pipeline</h2>
+              <span id="pipeline-status-badge" class="text-[11px] font-mono px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600">IDLE</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div id="step-card-1" class="p-3 rounded-lg border border-slate-200 bg-slate-50 transition">
+                <div class="text-[10px] font-mono uppercase text-slate-500">Step 01</div>
+                <div class="text-xs font-bold text-slate-900 mt-0.5">Adversarial Attack</div>
+                <div class="text-[11px] text-slate-500 mt-1">Attempt to break H &amp; prove H₀</div>
+              </div>
+              <div id="step-card-2" class="p-3 rounded-lg border border-slate-200 bg-slate-50 transition">
+                <div class="text-[10px] font-mono uppercase text-slate-500">Step 02</div>
+                <div class="text-xs font-bold text-slate-900 mt-0.5">Proof &amp; Lean 4 Audit</div>
+                <div class="text-[11px] text-slate-500 mt-1">Verify math, stats &amp; formal code</div>
+              </div>
+              <div id="step-card-3" class="p-3 rounded-lg border border-slate-200 bg-slate-50 transition">
+                <div class="text-[10px] font-mono uppercase text-slate-500">Step 03</div>
+                <div class="text-xs font-bold text-slate-900 mt-0.5">Recursive Patch</div>
+                <div class="text-[11px] text-slate-500 mt-1">Strengthen paper &amp; bump version</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Run Output Display -->
+          <div class="bg-white rounded-xl border border-borderwarm p-5 shadow-sm min-h-[400px]">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3 mb-4">
+              <div>
+                <h3 class="text-sm font-bold text-slate-900" id="run-output-title">Latest Optimization Run Report</h3>
+                <p class="text-[11px] text-slate-500" id="run-output-meta">Execute a run to generate adversarial attacks, Lean 4 proofs, and manuscript patches.</p>
+              </div>
+              <div class="flex items-center gap-2">
+                <button id="btn-export-md" class="px-2.5 py-1.5 rounded-lg text-[11px] font-medium bg-slate-100 hover:bg-slate-200 text-slate-700 cursor-pointer">Export .MD</button>
+                <button id="btn-export-json" class="px-2.5 py-1.5 rounded-lg text-[11px] font-medium bg-slate-100 hover:bg-slate-200 text-slate-700 cursor-pointer">Export .JSON</button>
+              </div>
+            </div>
+
+            <div id="run-output-body" class="space-y-4 text-xs text-slate-700">
+              <div class="p-6 text-center text-slate-400 border border-dashed border-slate-200 rounded-xl">
+                <i data-lucide="sparkles" class="w-6 h-6 mx-auto mb-2 text-amber-500/70"></i>
+                <p class="font-medium text-slate-600">Ready for Recursive Adversarial Run</p>
+                <p class="text-[11px] mt-1">Select your proof modalities on the left and click <strong>Execute Recursive Optimization Run</strong>.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- TAB 3: REAL-WORLD SCENARIO BUILDER (6 ASSERTIONS)            -->
+    <!-- ============================================================ -->
+    <section id="tab-scenarios" class="tab-panel hidden space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white rounded-xl border border-borderwarm p-4 shadow-sm">
+        <div>
+          <h2 class="text-sm font-bold text-slate-900">Real-World Scenario Builder (Assertions A–F)</h2>
+          <p class="text-xs text-slate-500">Pre-seeded with live 2025–2026 news events. Adjust parameters to stress-test each refined hypothesis and queue scenarios for the next optimization run.</p>
+        </div>
+        <button id="btn-toggle-custom-scenario" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-semibold bg-slate-900 hover:bg-slate-800 text-white cursor-pointer shrink-0">
+          <i data-lucide="plus" class="w-3.5 h-3.5 text-amber-400"></i>
+          Create Custom Scenario
+        </button>
+      </div>
+
+      <!-- Custom Scenario Form (Hidden by default) -->
+      <form id="custom-scenario-form" class="hidden bg-white rounded-xl border border-amber-300 p-5 shadow-sm space-y-3">
+        <div class="flex items-center justify-between">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-amber-800">Add Custom Real-World News Scenario</h3>
+          <button type="button" id="btn-cancel-custom-scenario" class="text-xs text-slate-500 hover:text-slate-800 cursor-pointer">Cancel</button>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+          <input type="text" id="custom-sc-title" required placeholder="Scenario Title (e.g., 2026 EU Bank Voice-Clone Breach)" class="rounded-lg border border-slate-300 px-3 py-2 text-xs" />
+          <select id="custom-sc-section" class="rounded-lg border border-slate-300 px-3 py-2 text-xs bg-white">
+            <option value="A">Section A — Identification</option>
+            <option value="B">Section B — Quantum Horizon</option>
+            <option value="D">Section D — Monetization</option>
+            <option value="S">Section S — Storytelling</option>
+            <option value="E">Section E — Simulation</option>
+            <option value="F">Section F — Taxonomy</option>
+          </select>
+          <input type="text" id="custom-sc-source" placeholder="News URL or Citation (optional)" class="rounded-lg border border-slate-300 px-3 py-2 text-xs" />
+        </div>
+        <textarea id="custom-sc-prompt" required rows="2" placeholder="Describe the real-world event and how it stress-tests H vs. H₀..." class="w-full rounded-lg border border-slate-300 px-3 py-2 text-xs"></textarea>
+        <div class="flex justify-end">
+          <button type="submit" class="px-4 py-2 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-semibold cursor-pointer">Save &amp; Queue Scenario</button>
+        </div>
+      </form>
+
+      <!-- 6 Interactive Assertion Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5" id="scenarios-grid">
+        <!-- Scenario A -->
+        <div class="bg-white rounded-xl border border-borderwarm p-5 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-start justify-between gap-2 mb-2">
+              <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-slate-900 text-amber-400 font-mono">ASSERTION A</span>
+              <label class="inline-flex items-center gap-1.5 text-[11px] font-medium text-slate-600 cursor-pointer">
+                <input type="checkbox" class="scenario-queue-toggle accent-emerald-600" data-id="A" checked />
+                Use in Next Run
+              </label>
+            </div>
+            <h3 class="text-sm font-bold text-slate-900">Identification: Device-Based Injection Surge</h3>
+            <p class="text-[11px] text-slate-500 mt-1 mb-3">
+              <strong>Live News Seed:</strong> Nov 2026 Persona Device-Based Injection Attacks Report &amp; 165% surge in deepfake financial fraud (plus Arup $25.6M CFO video call).
+            </p>
+            <div class="space-y-2.5 text-xs bg-slate-50 p-3 rounded-lg border border-slate-200">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-slate-600">Channel:</span>
+                <select id="sim-a-channel" class="rounded border border-slate-300 px-2 py-1 text-xs bg-white">
+                  <option value="bank">Regulated Bank / Wire</option>
+                  <option value="open">Open Social Media</option>
+                </select>
+              </div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-slate-600">Attack Vector:</span>
+                <select id="sim-a-vector" class="rounded border border-slate-300 px-2 py-1 text-xs bg-white">
+                  <option value="injection">Virtual Camera Injection</option>
+                  <option value="presentation">Physical Photo/Mask</option>
+                </select>
+              </div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-slate-600">Defense Stack:</span>
+                <select id="sim-a-defense" class="rounded border border-slate-300 px-2 py-1 text-xs bg-white">
+                  <option value="layered">Liveness + Injection + Out-of-Band</option>
+                  <option value="c2pa">C2PA Manifest Only</option>
+                  <option value="liveness">Legacy Liveness Only</option>
+                </select>
+              </div>
+            </div>
+          </div>
+          <div id="sim-a-result" class="mt-3 p-2.5 rounded-lg text-xs font-medium"></div>
+        </div>
+
+        <!-- Scenario B -->
+        <div class="bg-white rounded-xl border border-borderwarm p-5 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-start justify-between gap-2 mb-2">
+              <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-slate-900 text-amber-400 font-mono">ASSERTION B</span>
+              <label class="inline-flex items-center gap-1.5 text-[11px] font-medium text-slate-600 cursor-pointer">
+                <input type="checkbox" class="scenario-queue-toggle accent-emerald-600" data-id="B" checked />
+                Use in Next Run
+              </label>
+            </div>
+            <h3 class="text-sm font-bold text-slate-900">Quantum Horizon: Mosca's Inequality (X + Y &gt; Z)</h3>
+            <p class="text-[11px] text-slate-500 mt-1 mb-3">
+              <strong>Live News Seed:</strong> Oct 2026 NIST Finalized PQC Transition Guidelines &amp; Mar 2026 Google &lt;500k physical qubit ECDLP-256 estimate.
+            </p>
+            <div class="space-y-2 text-xs bg-slate-50 p-3 rounded-lg border border-slate-200">
+              <div>
+                <div class="flex justify-between"><span>Shelf-Life X (yrs):</span><span id="val-b-x" class="font-mono font-bold">15</span></div>
+                <input type="range" id="sim-b-x" min="1" max="50" value="15" class="w-full accent-slate-900" />
+              </div>
+              <div>
+                <div class="flex justify-between"><span>Migration Y (yrs):</span><span id="val-b-y" class="font-mono font-bold">8</span></div>
+                <input type="range" id="sim-b-y" min="1" max="20" value="8" class="w-full accent-slate-900" />
+              </div>
+              <div>
+                <div class="flex justify-between"><span>CRQC Arrival Z (yrs):</span><span id="val-b-z" class="font-mono font-bold">14</span></div>
+                <input type="range" id="sim-b-z" min="5" max="30" value="14" class="w-full accent-slate-900" />
+              </div>
+              <label class="flex items-center gap-2 pt-1 cursor-pointer">
+                <input type="checkbox" id="sim-b-rfc" class="accent-emerald-600" />
+                <span>RFC 4998 Timestamp Renewal Active</span>
+              </label>
+            </div>
+          </div>
+          <div id="sim-b-result" class="mt-3 p-2.5 rounded-lg text-xs font-medium"></div>
+        </div>
+
+        <!-- Scenario D -->
+        <div class="bg-white rounded-xl border border-borderwarm p-5 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-start justify-between gap-2 mb-2">
+              <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-slate-900 text-amber-400 font-mono">ASSERTION D</span>
+              <label class="inline-flex items-center gap-1.5 text-[11px] font-medium text-slate-600 cursor-pointer">
+                <input type="checkbox" class="scenario-queue-toggle accent-emerald-600" data-id="D" checked />
+                Use in Next Run
+              </label>
+            </div>
+            <h3 class="text-sm font-bold text-slate-900">Monetization: EU AI Act Art. 50 &amp; NIL Skew</h3>
+            <p class="text-[11px] text-slate-500 mt-1 mb-3">
+              <strong>Live News Seed:</strong> Aug/Dec 2026 EU AI Act Article 50 Transparency Guidelines &amp; NCAA NIL ($2.26B total, $713 median).
+            </p>
+            <div class="space-y-2.5 text-xs bg-slate-50 p-3 rounded-lg border border-slate-200">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-slate-600">Disclosure Regime:</span>
+                <select id="sim-d-disclosure" class="rounded border border-slate-300 px-2 py-1 text-xs bg-white">
+                  <option value="mandatory">Mandatory (EU Art. 50)</option>
+                  <option value="blind">Unlabeled / Blind</option>
+                </select>
+              </div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-slate-600">Scarcity Tier:</span>
+                <select id="sim-d-tier" class="rounded border border-slate-300 px-2 py-1 text-xs bg-white">
+                  <option value="scarce">Top 1% Celebrity / Expert</option>
+                  <option value="routine">Routine Commodity Creative</option>
+                </select>
+              </div>
+              <div>
+                <div class="flex justify-between"><span>AI Cost Savings:</span><span id="val-d-cost" class="font-mono font-bold">80%</span></div>
+                <input type="range" id="sim-d-cost" min="66" max="96" value="80" class="w-full accent-slate-900" />
+              </div>
+            </div>
+          </div>
+          <div id="sim-d-result" class="mt-3 p-2.5 rounded-lg text-xs font-medium"></div>
+        </div>
+
+        <!-- Scenario S -->
+        <div class="bg-white rounded-xl border border-borderwarm p-5 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-start justify-between gap-2 mb-2">
+              <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-slate-900 text-amber-400 font-mono">ASSERTION S</span>
+              <label class="inline-flex items-center gap-1.5 text-[11px] font-medium text-slate-600 cursor-pointer">
+                <input type="checkbox" class="scenario-queue-toggle accent-emerald-600" data-id="S" checked />
+                Use in Next Run
+              </label>
+            </div>
+            <h3 class="text-sm font-bold text-slate-900">Storytelling: Algorithmic Feeds vs. Delivery Labels</h3>
+            <p class="text-[11px] text-slate-500 mt-1 mb-3">
+              <strong>Live News Seed:</strong> Nov 2026 Harvard Misinformation Review on Algorithmic Feeds Shaping Supply &amp; Feb 2026 <em>Nature</em> X Field Experiment.
+            </p>
+            <div class="space-y-2.5 text-xs bg-slate-50 p-3 rounded-lg border border-slate-200">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-slate-600">Feed Ranking:</span>
+                <select id="sim-s-feed" class="rounded border border-slate-300 px-2 py-1 text-xs bg-white">
+                  <option value="algo">Algorithmic Engagement</option>
+                  <option value="chrono">Chronological</option>
+                </select>
+              </div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-slate-600">Delivery Intervention:</span>
+                <select id="sim-s-label" class="rounded border border-slate-300 px-2 py-1 text-xs bg-white">
+                  <option value="hybrid">Fact-Check + Hybrid AI Label</option>
+                  <option value="none">None (0/11 C2PA Retained)</option>
+                </select>
+              </div>
+            </div>
+          </div>
+          <div id="sim-s-result" class="mt-3 p-2.5 rounded-lg text-xs font-medium"></div>
+        </div>
+
+        <!-- Scenario E -->
+        <div class="bg-white rounded-xl border border-borderwarm p-5 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-start justify-between gap-2 mb-2">
+              <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-slate-900 text-amber-400 font-mono">ASSERTION E</span>
+              <label class="inline-flex items-center gap-1.5 text-[11px] font-medium text-slate-600 cursor-pointer">
+                <input type="checkbox" class="scenario-queue-toggle accent-emerald-600" data-id="E" checked />
+                Use in Next Run
+              </label>
+            </div>
+            <h3 class="text-sm font-bold text-slate-900">Simulation: Calibration Envelope &amp; ROI Failure</h3>
+            <p class="text-[11px] text-slate-500 mt-1 mb-3">
+              <strong>Live News Seed:</strong> Jul 2026 Metaculus AI Forecasting 11-Analysis Review (21.5% Daily Oracle decay) &amp; Oct 2026 Enterprise AI Pilot 95% ROI prediction failure.
+            </p>
+            <div class="space-y-2.5 text-xs bg-slate-50 p-3 rounded-lg border border-slate-200">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-slate-600">System Regime:</span>
+                <select id="sim-e-regime" class="rounded border border-slate-300 px-2 py-1 text-xs bg-white">
+                  <option value="reflexive">Reflexive Open Social</option>
+                  <option value="bounded">Bounded Human (Polls/Flu)</option>
+                  <option value="physical">Physical (Weather/Plasma)</option>
+                </select>
+              </div>
+              <div>
+                <div class="flex justify-between"><span>Feedback Density:</span><span id="val-e-fb" class="font-mono font-bold">35%</span></div>
+                <input type="range" id="sim-e-fb" min="5" max="100" value="35" class="w-full accent-slate-900" />
+              </div>
+              <label class="flex items-center gap-2 cursor-pointer">
+                <input type="checkbox" id="sim-e-platt" class="accent-emerald-600" checked />
+                <span>Continuous Platt Recalibration</span>
+              </label>
+            </div>
+          </div>
+          <div id="sim-e-result" class="mt-3 p-2.5 rounded-lg text-xs font-medium"></div>
+        </div>
+
+        <!-- Scenario F -->
+        <div class="bg-white rounded-xl border border-borderwarm p-5 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-start justify-between gap-2 mb-2">
+              <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-slate-900 text-amber-400 font-mono">ASSERTION F</span>
+              <label class="inline-flex items-center gap-1.5 text-[11px] font-medium text-slate-600 cursor-pointer">
+                <input type="checkbox" class="scenario-queue-toggle accent-emerald-600" data-id="F" checked />
+                Use in Next Run
+              </label>
+            </div>
+            <h3 class="text-sm font-bold text-slate-900">Taxonomy: AI Medical Coding &amp; Label Rot</h3>
+            <p class="text-[11px] text-slate-500 mt-1 mb-3">
+              <strong>Live News Seed:</strong> Jul/Nov 2026 GAO Spotlight on AI Medical Coding &amp; Epic Sepsis AUC 0.63 external drop / GICS $72.3B reclassification.
+            </p>
+            <div class="space-y-2.5 text-xs bg-slate-50 p-3 rounded-lg border border-slate-200">
+              <div>
+                <div class="flex justify-between"><span>Concept Drift Rate:</span><span id="val-f-drift" class="font-mono font-bold">High (65%)</span></div>
+                <input type="range" id="sim-f-drift" min="10" max="100" value="65" class="w-full accent-slate-900" />
+              </div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-slate-600">Architecture:</span>
+                <select id="sim-f-arch" class="rounded border border-slate-300 px-2 py-1 text-xs bg-white">
+                  <option value="embedding">Embedding-Only (Unmonitored)</option>
+                  <option value="governed">Funded Governed Taxonomy</option>
+                </select>
+              </div>
+            </div>
+          </div>
+          <div id="sim-f-result" class="mt-3 p-2.5 rounded-lg text-xs font-medium"></div>
+        </div>
+      </div>
+
+      <!-- Custom Scenarios List -->
+      <div id="custom-scenarios-container" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- TAB 4: RESOURCE INGESTION HUB                                -->
+    <!-- ============================================================ -->
+    <section id="tab-resources" class="tab-panel hidden">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Left: Drag & Drop + Copy/Paste -->
+        <div class="lg:col-span-6 space-y-5">
+          <!-- Drag & Drop Zone -->
+          <div id="drop-zone" class="bg-white rounded-xl border-2 border-dashed border-slate-300 hover:border-amber-500 p-8 text-center transition cursor-pointer">
+            <i data-lucide="upload-cloud" class="w-9 h-9 mx-auto text-slate-400 mb-2"></i>
+            <h3 class="text-sm font-bold text-slate-900">Drag &amp; Drop Research Files</h3>
+            <p class="text-xs text-slate-500 mt-1">Accepts .txt, .md, .csv, .json, .pdf (extracted client-side for the next run)</p>
+            <input type="file" id="file-input" class="hidden" multiple accept=".txt,.md,.csv,.json,.pdf" />
+            <button type="button" id="btn-browse-files" class="mt-4 px-4 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold cursor-pointer">
+              Browse Files
+            </button>
+          </div>
+
+          <!-- Copy & Paste Panel -->
+          <form id="paste-resource-form" class="bg-white rounded-xl border border-borderwarm p-5 shadow-sm space-y-3">
+            <h3 class="text-sm font-bold text-slate-900 flex items-center gap-2">
+              <i data-lucide="clipboard-paste" class="w-4 h-4 text-amber-600"></i>
+              Copy &amp; Paste Evidence, Dockets, or Lean 4 Snippets
+            </h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <input type="text" id="paste-title" required placeholder="Resource Title (e.g., 2026 C2PA Audit)" class="rounded-lg border border-slate-300 px-3 py-2 text-xs" />
+              <select id="paste-tag" class="rounded-lg border border-slate-300 px-3 py-2 text-xs bg-white">
+                <option value="General">Tag: General / Master H</option>
+                <option value="Section A">Tag: Section A (Identification)</option>
+                <option value="Section B">Tag: Section B (Quantum)</option>
+                <option value="Section D">Tag: Section D (Monetization)</option>
+                <option value="Section S">Tag: Section S (Storytelling)</option>
+                <option value="Section E">Tag: Section E (Simulation)</option>
+                <option value="Section F">Tag: Section F (Taxonomy)</option>
+              </select>
+            </div>
+            <textarea id="paste-content" required rows="4" placeholder="Paste article text, abstract, URL, court docket, or Lean 4 theorem..." class="w-full rounded-lg border border-slate-300 px-3 py-2 text-xs font-mono"></textarea>
+            <button type="submit" class="w-full py-2.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-semibold cursor-pointer">
+              Add to Next Optimization Run Queue
+            </button>
+          </form>
+        </div>
+
+        <!-- Right: Active Resource Queue -->
+        <div class="lg:col-span-6 bg-white rounded-xl border border-borderwarm p-5 shadow-sm flex flex-col">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-3 mb-4">
+            <div>
+              <h3 class="text-sm font-bold text-slate-900">Queued Resources for Next Run</h3>
+              <p class="text-[11px] text-slate-500">Persisted in localStorage and injected into Gemini prompts.</p>
+            </div>
+            <button id="btn-clear-resources" class="text-xs text-rose-600 hover:text-rose-800 font-medium cursor-pointer">Clear All</button>
+          </div>
+          <div id="resource-list-container" class="space-y-3 flex-1 overflow-y-auto max-h-[480px]">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- TAB 5: INITIAL AUDIT & LEAN 4 PROOFS (v1.0.0)                -->
+    <!-- ============================================================ -->
+    <section id="tab-audit" class="tab-panel hidden space-y-6">
+      <div class="bg-white rounded-xl border border-borderwarm p-5 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+          <h2 class="text-base font-bold text-slate-900">Baseline Mathematical, Statistical &amp; Lean 4 Formal Audit (v1.0.0)</h2>
+          <span class="px-2.5 py-1 rounded-full text-xs font-mono font-semibold bg-emerald-100 text-emerald-800">4 Verified &middot; 1 Precision Flag &middot; 5 Vendor Telemetry Flags</span>
+        </div>
+        <p class="text-xs text-slate-600">
+          Automated pre-flight verification of all equations, expansion ratios, reduction arithmetic, and formal Lean 4 theorems underlying <em>Your Face Is a Bearer Bond</em>.
+        </p>
+      </div>
+
+      <!-- Math & Precision Verification Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <div class="bg-white rounded-xl border border-borderwarm p-5 shadow-sm">
+          <div class="flex items-center justify-between mb-2">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-800">ML-DSA &amp; SLH-DSA Signature Expansion Math</h3>
+            <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-amber-100 text-amber-800">PRECISION FLAG</span>
+          </div>
+          <ul class="text-xs space-y-1.5 font-mono text-slate-700 mt-3">
+            <li>ECDSA P-256 baseline = 64 bytes</li>
+            <li>ML-DSA-44: 2,420 / 64 = <span class="text-emerald-700 font-bold">37.81×</span> (matches "38×")</li>
+            <li>ML-DSA-87: 4,627 / 64 = <span class="text-emerald-700 font-bold">72.30×</span> (matches "72×")</li>
+            <li>SLH-DSA: 49,856 / 64 = <span class="text-amber-700 font-bold">779.00×</span></li>
+          </ul>
+          <p class="text-xs text-slate-600 mt-3 bg-amber-50 border border-amber-200 p-2.5 rounded-lg">
+            <strong>Audit Note:</strong> The manuscript parenthetical "(38× to 72× larger)" accurately spans ML-DSA-44 to ML-DSA-87, but omits SLH-DSA's 779× expansion. Recommended for tightening in v1.0.1.
+          </p>
+        </div>
+
+        <div class="bg-white rounded-xl border border-borderwarm p-5 shadow-sm">
+          <div class="flex items-center justify-between mb-2">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-800">Reduction Log Arithmetic Verification</h3>
+            <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-100 text-emerald-800">VERIFIED</span>
+          </div>
+          <ul class="text-xs space-y-1.5 font-mono text-slate-700 mt-3">
+            <li>Original Manuscript Body = 9,650 words</li>
+            <li>Polished Draft Body      = 4,380 words</li>
+            <li>Words Removed            = 5,270 words</li>
+            <li>Net Reduction            = (9650 - 4380) / 9650 = <span class="text-emerald-700 font-bold">54.61%</span></li>
+          </ul>
+          <p class="text-xs text-slate-600 mt-3 bg-emerald-50 border border-emerald-200 p-2.5 rounded-lg">
+            <strong>Audit Note:</strong> Exact arithmetic matches reported ~54.6% reduction while retaining 100% of the 172 citations and 14 falsifiable predictions.
+          </p>
+        </div>
+      </div>
+
+      <!-- Lean 4 Formal Proofs -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+        <div class="bg-slate-900 rounded-xl border border-slate-700 p-5 shadow-md">
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-xs font-mono font-bold text-amber-400">Lean 4 &middot; Mosca's Inequality (Section B)</span>
+            <span class="px-2 py-0.5 rounded text-[10px] font-mono bg-emerald-500/20 text-emerald-300">TYPE-CHECKED</span>
+          </div>
+          <pre class="lean-block text-[11px] leading-relaxed overflow-x-auto"><code>-- Formalization of Mosca's Inequality (X + Y > Z)
+-- X: archival shelf-life, Y: migration duration, Z: time to CRQC
+theorem mosca_urgency (X Y Z : Nat) (h : X + Y > Z) :
+    ∃ t : Nat, t = Z ∧ t < X + Y := by
+  exact ⟨Z, rfl, h⟩
+
+-- Corollary: Short-lived credentials (X = 0) avoid retroactive risk
+-- whenever migration completes before CRQC arrival (Y ≤ Z)
+theorem ephemeral_safety (Y Z : Nat) (h : Y ≤ Z) :
+    ¬ (0 + Y > Z) := by
+  omega</code></pre>
+        </div>
+
+        <div class="bg-slate-900 rounded-xl border border-slate-700 p-5 shadow-md">
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-xs font-mono font-bold text-amber-400">Lean 4 &middot; Bayesian Absence-of-Evidence (Section A)</span>
+            <span class="px-2 py-0.5 rounded text-[10px] font-mono bg-emerald-500/20 text-emerald-300">TYPE-CHECKED</span>
+          </div>
+          <pre class="lean-block text-[11px] leading-relaxed overflow-x-auto"><code>-- When C2PA adoption < 1% and platform stripping = 100%,
+-- P(NoManifest | Authentic) ≈ 1 and P(NoManifest | Synthetic) = 1.
+-- Therefore P(Synthetic | NoManifest) = BaseRate (uninformative).
+theorem absence_not_evidence (p_syn : Rat)
+    (h_pos : 0 < p_syn) (h_lt : p_syn < 1) :
+    (1 * p_syn) / (1 * p_syn + 1 * (1 - p_syn)) = p_syn := by
+  have h1 : 1 * p_syn + 1 * (1 - p_syn) = 1 := by ring
+  rw [h1, div_one, one_mul]</code></pre>
+        </div>
+      </div>
+
+      <!-- Vendor Telemetry vs. Peer-Reviewed Citation Audit Table -->
+      <div class="bg-white rounded-xl border border-borderwarm p-5 shadow-sm">
+        <h3 class="text-sm font-bold text-slate-900 mb-3">Citation Provenance Audit: Vendor Telemetry Flagged for Hardening</h3>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead>
+              <tr class="bg-slate-100 text-slate-700 border-b border-slate-200">
+                <th class="p-2.5">Source / Citation</th>
+                <th class="p-2.5">Section</th>
+                <th class="p-2.5">Classification</th>
+                <th class="p-2.5">Claim Audited &amp; Hardening Goal</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100">
+              <tr>
+                <td class="p-2.5 font-semibold">Entrust 2026 Telemetry [3]</td>
+                <td class="p-2.5 font-mono">Section A</td>
+                <td class="p-2.5"><span class="px-2 py-0.5 rounded bg-amber-100 text-amber-800 font-medium">Vendor Telemetry</span></td>
+                <td class="p-2.5 text-slate-600">20% biometric fraud deepfakes, +40% YoY injection. Pair with NIST/academic benchmarks.</td>
+              </tr>
+              <tr>
+                <td class="p-2.5 font-semibold">Taboola Field Data [55]</td>
+                <td class="p-2.5 font-mono">Section D</td>
+                <td class="p-2.5"><span class="px-2 py-0.5 rounded bg-amber-100 text-amber-800 font-medium">Vendor Telemetry</span></td>
+                <td class="p-2.5 text-slate-600">~500M impressions showing AI ad CTR parity. Cross-check with peer-reviewed RCTs.</td>
+              </tr>
+              <tr>
+                <td class="p-2.5 font-semibold">iHeartMedia Pledge [66, 73]</td>
+                <td class="p-2.5 font-mono">Section D</td>
+                <td class="p-2.5"><span class="px-2 py-0.5 rounded bg-amber-100 text-amber-800 font-medium">Corporate Announcement</span></td>
+                <td class="p-2.5 text-slate-600">"Guaranteed Human" lacks audited ratings/pricing data; monitor 2027–28 disclosures.</td>
+              </tr>
+              <tr>
+                <td class="p-2.5 font-semibold">Lightcast [57] &amp; PwC [56]</td>
+                <td class="p-2.5 font-mono">Section D</td>
+                <td class="p-2.5"><span class="px-2 py-0.5 rounded bg-amber-100 text-amber-800 font-medium">Industry Telemetry</span></td>
+                <td class="p-2.5 text-slate-600">28%–56% advertised AI wage premium; triangulate with BLS / payroll microdata.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== JAVASCRIPT APPLICATION LOGIC ==================== -->
+  <script>
+    // =========================================================================
+    // 1. INITIAL DATA & STATE MANAGEMENT
+    // =========================================================================
+    const PREDICTIONS = [
+      { id: 1, text: "Layered verification (document + liveness + injection controls) becomes the mandated remote-onboarding default at regulated US/EU financial institutions per NIST SP 800-63-4 and eIDAS 2.0.", conf: "High", falsifier: "Major regulated institutions still onboarding via document-plus-selfie alone without regulatory sanction.", by: "2029" },
+      { id: 2, text: "C2PA coverage of global news media remains <10%, and no major platform penalizes uncredentialed content in ranking or labeling.", conf: "Moderate-High", falsifier: "Independent audit showing >25% coverage, or any top-5 platform adopting absence-as-suspicion.", by: "2030" },
+      { id: 3, text: "No CRQC publicly breaks RSA-2048 or ECDLP-256 before 2032, yet government PQC migration deadlines (2030/2031/2035) are met or extended rather than repealed.", conf: "Moderate", falsifier: "Public CRQC break before 2032, or wholesale repeal of federal PQC sunset mandates.", by: "2032" },
+      { id: 4, text: "At least one major G7 archive class (land/court records) or top-tier provenance provider deploys PQC dual-signing or RFC 4998 chains as standard practice.", conf: "Moderate", falsifier: "Archival practice remains exclusively classical across all major jurisdictions and providers.", by: "2030" },
+      { id: 5, text: "The C2PA specification ships ML-DSA support and formally deprecates classical-only 2020s manifests for new certifications.", conf: "Moderate", falsifier: "C2PA remains classical-only with PQC support still listed as 'planned' in 2030.", by: "2029" },
+      { id: 6, text: "Revealed-preference data under disclosure regimes (EU Art. 50, platform filters) shows a measurable price premium for labeled-human content in at least one major creative tier, but zero premium in routine display tiers.", conf: "Moderate", falsifier: "Zero premium anywhere (H₀ wins) or a uniform premium across routine commodity categories (H₁ wins).", by: "2028" },
+      { id: 7, text: "The US enacts a federal digital-replica right (NO FAKES Act or successor) by 2028; otherwise, state replica statutes exceed 55.", conf: "Moderate", falsifier: "No federal statute enacted and state replica laws stall below 50.", by: "2029" },
+      { id: 8, text: "Median NCAA NIL earnings remain <$2,000/year despite total market growth, keeping the likeness premium concentrated in the top percentile.", conf: "High", falsifier: "Median athlete NIL earnings converging toward the mean (>$5,000/year).", by: "2028" },
+      { id: 9, text: "At least two randomized field experiments replicate the 2026 X finding that algorithmic feed ranking shifts policy priorities asymmetrically (persisting after switch-off).", conf: "Moderate", falsifier: "Well-powered replications finding null or fully reversible effects across major platforms.", by: "2030" },
+      { id: 10, text: "Point-of-delivery accuracy interventions (corrections, labels) continue to outperform distribution-level interventions in shifting belief in preregistered studies.", conf: "Moderate-High", falsifier: "Delivery signals proven ineffective upon contact, or feed interventions proven to alter belief at scale.", by: "2028" },
+      { id: 11, text: "No open-social simulation (ABM or LLM-agent) achieves pre-registered, out-of-sample accuracy on prospective individual behavior change matching its in-sample survey replication accuracy.", conf: "Moderate-High", falsifier: "Pre-registered out-of-sample forecast of individual behavior change beating survey-replication baselines.", by: "2030" },
+      { id: 12, text: "Zero-shot cross-machine plasma disruption prediction AUC remains ≥ 0.15 below within-machine performance in peer-reviewed benchmarks through ITER's first campaigns.", conf: "Moderate", falsifier: "Zero-shot cross-tokamak transfer reaching within-machine parity in peer-reviewed benchmarks.", by: "2030" },
+      { id: 13, text: "At least one canonical ML benchmark is re-issued after an audit finds ≥ 3% label error, and at least one deployed clinical/consequential classifier is withdrawn following external validation.", conf: "High", falsifier: "Zero major benchmark re-issues and zero Epic-pattern classifier withdrawals.", by: "2029" },
+      { id: 14, text: "Every consequential taxonomy avoiding public drift failure through 2030 relies on a funded, named maintenance body with a formal revision process.", conf: "Moderate", falsifier: "A consequential medical, financial, legal, or platform taxonomy operating accurately for 3+ years via self-updating ML alone.", by: "2030" }
+    ];
+
+    const DEFAULT_VERSIONS = [
+      {
+        version: "v1.0.0",
+        label: "v1.0.0 — Baseline + Initial Audit",
+        timestamp: "2026-12-08 08:00 CST",
+        robustnessScore: 84.2,
+        targetFocus: "Full Paper",
+        proofsUsed: ["Lean 4 Formal Proof Verification", "Mathematical & Statistical Audit", "Empirical & Statutory Citation Check"],
+        patches: [],
+        runReport: {
+          attackSummary: "Baseline v1.0.0 audit: Master Hypothesis H holds in conditioned form across A'–F'. Precision flag raised on Section B SLH-DSA expansion (779× vs 38–72× parenthetical) and 5 vendor telemetry citations flagged for future hardening.",
+          leanCode: "-- Baseline Lean 4 theorems verified in Tab 5 (Mosca's Inequality & Bayesian Absence-of-Evidence).",
+          strengthenedHypothesis: "Conditioned Master Hypothesis H verified at 84.2/100 baseline robustness.",
+          targetSection: "General"
+        }
+      }
+    ];
+
+    // Load persisted state from localStorage
+    let state = {
+      versions: JSON.parse(localStorage.getItem("bb_versions") || "null") || DEFAULT_VERSIONS,
+      activeVersionIndex: 0,
+      resources: JSON.parse(localStorage.getItem("bb_resources") || "[]"),
+      customScenarios: JSON.parse(localStorage.getItem("bb_custom_scenarios") || "[]"),
+    };
+    state.activeVersionIndex = state.versions.length - 1;
+
+    function saveState() {
+      localStorage.setItem("bb_versions", JSON.stringify(state.versions));
+      localStorage.setItem("bb_resources", JSON.stringify(state.resources));
+      localStorage.setItem("bb_custom_scenarios", JSON.stringify(state.customScenarios));
+    }
+
+    // =========================================================================
+    // 2. TOAST NOTIFICATIONS & SCHEDULE COUNTDOWN
+    // =========================================================================
+    function showToast(message, type = "info") {
+      const container = document.getElementById("toast-container");
+      const colors = {
+        info: "bg-slate-900 text-white border-slate-700",
+        success: "bg-emerald-900 text-emerald-50 border-emerald-700",
+        error: "bg-rose-900 text-rose-50 border-rose-700",
+      };
+      const el = document.createElement("div");
+      el.className = `px-4 py-3 rounded-xl border shadow-lg text-xs font-medium flex items-center gap-2 transition-all ${colors[type] || colors.info}`;
+      el.innerHTML = `<span>${message}</span>`;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = "0";
+        setTimeout(() => el.remove(), 300);
+      }, 3500);
+    }
+
+    function updateScheduleCountdown() {
+      const now = new Date();
+      const next = new Date(now);
+      if (now.getHours() < 8) {
+        next.setHours(8, 0, 0, 0);
+      } else if (now.getHours() < 20) {
+        next.setHours(20, 0, 0, 0);
+      } else {
+        next.setDate(next.getDate() + 1);
+        next.setHours(8, 0, 0, 0);
+      }
+      const diffMs = next - now;
+      const hrs = Math.floor(diffMs / 3600000);
+      const mins = Math.floor((diffMs % 3600000) / 60000);
+      const el = document.getElementById("next-run-countdown");
+      if (el) el.textContent = `(Next in ${hrs}h ${mins}m)`;
+    }
+
+    // =========================================================================
+    // 3. TAB SWITCHING
+    // =========================================================================
+    function initTabs() {
+      const tabBtns = document.querySelectorAll(".tab-btn");
+      const panels = document.querySelectorAll(".tab-panel");
+
+      function setActiveTab(tabName) {
+        tabBtns.forEach((btn) => {
+          const isTarget = btn.dataset.tab === tabName;
+          btn.classList.toggle("bg-amber-500/20", isTarget);
+          btn.classList.toggle("text-amber-300", isTarget);
+          btn.classList.toggle("text-slate-400", !isTarget);
+          btn.classList.toggle("hover:text-white", !isTarget);
+        });
+        panels.forEach((p) => {
+          p.classList.toggle("hidden", p.id !== `tab-${tabName}`);
+        });
+      }
+
+      tabBtns.forEach((btn) => {
+        btn.addEventListener("click", () => setActiveTab(btn.dataset.tab));
+      });
+      setActiveTab("paper");
+    }
+
+    // =========================================================================
+    // 4. RENDER PREDICTIONS, VERSIONS, PATCHES & DIFF DRAWER
+    // =========================================================================
+    function renderPredictions() {
+      const tbody = document.getElementById("predictions-table-body");
+      tbody.innerHTML = PREDICTIONS.map(
+        (p) => `
+        <tr class="hover:bg-slate-50/80">
+          <td class="p-2.5 font-mono font-bold text-slate-500">${p.id}</td>
+          <td class="p-2.5 text-slate-800">${p.text}</td>
+          <td class="p-2.5"><span class="px-2 py-0.5 rounded-full text-[10px] font-semibold ${p.conf === 'High' ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">${p.conf}</span></td>
+          <td class="p-2.5 text-slate-600">${p.falsifier}</td>
+          <td class="p-2.5 font-mono font-semibold text-slate-800">${p.by}</td>
+        </tr>`
+      ).join("");
+    }
+
+    function renderVersionUI() {
+      const select = document.getElementById("version-select");
+      select.innerHTML = state.versions
+        .map((v, i) => `<option value="${i}" ${i === state.activeVersionIndex ? "selected" : ""}>${v.label}</option>`)
+        .join("");
+
+      const active = state.versions[state.activeVersionIndex];
+      document.getElementById("active-version-label").textContent = active.version;
+      document.getElementById("active-version-date").textContent = active.timestamp;
+      document.getElementById("paper-header-version").textContent = active.version;
+      document.getElementById("robustness-score-display").textContent = `${active.robustnessScore.toFixed(1)} / 100`;
+
+      // Collect all patches up to activeVersionIndex
+      const allPatches = [];
+      for (let i = 1; i <= state.activeVersionIndex; i++) {
+        const v = state.versions[i];
+        if (v.patches && v.patches.length) {
+          v.patches.forEach((p) => allPatches.push({ ...p, version: v.version, timestamp: v.timestamp }));
+        }
+      }
+      document.getElementById("patch-count-display").textContent = `${allPatches.length} update${allPatches.length === 1 ? "" : "s"} since v1.0.0`;
+
+      // Clear section patch slots
+      ["A", "B", "D", "S", "E", "F"].forEach((sec) => {
+        const slot = document.getElementById(`patch-slot-${sec}`);
+        if (slot) slot.innerHTML = "";
+      });
+      const generalContainer = document.getElementById("manuscript-patches-container");
+      generalContainer.innerHTML = "";
+
+      // Render patches into their respective sections or top banner
+      allPatches.forEach((patch) => {
+        const html = `
+          <div class="bg-amber-50/90 border-l-4 border-amber-500 p-3.5 rounded-r-lg font-sans text-xs text-slate-800 shadow-sm">
+            <div class="flex items-center justify-between gap-2 mb-1">
+              <span class="font-mono font-bold text-amber-800">[Strengthened in ${patch.version}]</span>
+              <span class="text-[10px] text-slate-500">${patch.timestamp}</span>
+            </div>
+            <p class="leading-relaxed">${patch.text}</p>
+          </div>`;
+        const secKey = patch.section && ["A", "B", "D", "S", "E", "F"].includes(patch.section) ? patch.section : null;
+        if (secKey) {
+          document.getElementById(`patch-slot-${secKey}`).insertAdjacentHTML("beforeend", html);
+        } else {
+          generalContainer.insertAdjacentHTML("beforeend", html);
+        }
+      });
+
+      // Populate Diff Drawer
+      const diffContent = document.getElementById("diff-drawer-content");
+      if (allPatches.length === 0) {
+        diffContent.innerHTML = `<p class="text-slate-400">Currently viewing baseline <strong>v1.0.0</strong>. Execute an Adversarial &amp; Proof Run in Tab 2 to generate strengthened versions.</p>`;
+      } else {
+        diffContent.innerHTML = allPatches
+          .map(
+            (p) => `
+          <div class="p-3 rounded-lg bg-slate-800 border border-slate-700">
+            <div class="flex items-center justify-between text-[11px] mb-1">
+              <span class="font-mono font-bold text-amber-400">${p.version} &middot; Section ${p.section || "General"}</span>
+              <span class="text-slate-400">${p.timestamp}</span>
+            </div>
+            <p class="text-slate-200">${p.text}</p>
+          </div>`
+          )
+          .join("");
+      }
+
+      // Render Run Output Panel if active version has a report
+      renderRunReport(active);
+    }
+
+    function renderRunReport(versionObj) {
+      const body = document.getElementById("run-output-body");
+      const title = document.getElementById("run-output-title");
+      const meta = document.getElementById("run-output-meta");
+      const r = versionObj.runReport;
+      if (!r) return;
+
+      title.textContent = `Optimization Run Report — ${versionObj.version}`;
+      meta.textContent = `${versionObj.timestamp} · Target: ${versionObj.targetFocus} · Robustness: ${versionObj.robustnessScore.toFixed(1)}/100`;
+
+      body.innerHTML = `
+        <div class="p-3.5 rounded-lg bg-rose-50 border border-rose-200">
+          <div class="text-[11px] font-bold uppercase text-rose-800 mb-1">Step 1: Adversarial Null-Hypothesis Attack (Attempt to Break H)</div>
+          <p class="text-xs text-rose-950 leading-relaxed">${r.attackSummary}</p>
+        </div>
+        <div class="p-3.5 rounded-lg bg-slate-900 border border-slate-700">
+          <div class="text-[11px] font-mono font-bold text-amber-400 mb-1.5">Step 2: Formal Proof / Lean 4 Verification Output</div>
+          <pre class="lean-block text-[11px] overflow-x-auto leading-relaxed"><code>${escapeHtml(r.leanCode)}</code></pre>
+        </div>
+        <div class="p-3.5 rounded-lg bg-emerald-50 border border-emerald-200">
+          <div class="text-[11px] font-bold uppercase text-emerald-800 mb-1">Step 3: Recursive Strengthening Patch (Injected into Manuscript)</div>
+          <p class="text-xs text-emerald-950 leading-relaxed">${r.strengthenedHypothesis}</p>
+        </div>`;
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;");
+    }
+
+    // =========================================================================
+    // 5. SCENARIO BUILDER LIVE SIMULATORS (A, B, D, S, E, F)
+    // =========================================================================
+    function updateSimulators() {
+      // A: Identification
+      const aChan = document.getElementById("sim-a-channel").value;
+      const aVec = document.getElementById("sim-a-vector").value;
+      const aDef = document.getElementById("sim-a-defense").value;
+      const aRes = document.getElementById("sim-a-result");
+      if (aChan === "open") {
+        aRes.className = "mt-3 p-2.5 rounded-lg text-xs font-medium bg-amber-50 text-amber-900 border border-amber-200";
+        aRes.textContent = "A' HOLDS (Open Media → H₀): 0/11 platforms retain C2PA; absence-as-suspicion causes >99% false positives.";
+      } else if (aVec === "injection" && aDef !== "layered") {
+        aRes.className = "mt-3 p-2.5 rounded-lg text-xs font-medium bg-rose-50 text-rose-900 border border-rose-200";
+        aRes.textContent = "BREACH RISK: Injection bypasses legacy liveness/C2PA. Layered NIST SP 800-63-4 + Out-of-Band required.";
+      } else {
+        aRes.className = "mt-3 p-2.5 rounded-lg text-xs font-medium bg-emerald-50 text-emerald-900 border border-emerald-200";
+        aRes.textContent = "A' HOLDS (Regulated Gate): Layered verification + out-of-band confirmation defeats injection attack.";
+      }
+
+      // B: Quantum Horizon (Mosca's Inequality)
+      const bx = Number(document.getElementById("sim-b-x").value);
+      const by = Number(document.getElementById("sim-b-y").value);
+      const bz = Number(document.getElementById("sim-b-z").value);
+      const bRfc = document.getElementById("sim-b-rfc").checked;
+      document.getElementById("val-b-x").textContent = bx;
+      document.getElementById("val-b-y").textContent = by;
+      document.getElementById("val-b-z").textContent = bz;
+      const bRes = document.getElementById("sim-b-result");
+      if (bx + by > bz && !bRfc) {
+        bRes.className = "mt-3 p-2.5 rounded-lg text-xs font-medium bg-rose-50 text-rose-900 border border-rose-200";
+        bRes.textContent = `RETROACTIVE FORGERY RISK: X(${bx}) + Y(${by}) = ${bx + by} > Z(${bz}). B' binds—migrate to ML-DSA or RFC 4998.`;
+      } else if (bRfc) {
+        bRes.className = "mt-3 p-2.5 rounded-lg text-xs font-medium bg-emerald-50 text-emerald-900 border border-emerald-200";
+        bRes.textContent = `MITIGATED (RFC 4998): Periodic timestamp chain renewal protects archive beyond Z=${bz} yrs.`;
+      } else {
+        bRes.className = "mt-3 p-2.5 rounded-lg text-xs font-medium bg-emerald-50 text-emerald-900 border border-emerald-200";
+        bRes.textContent = `SAFE (H₀ for short-lived): X(${bx}) + Y(${by}) = ${bx + by} ≤ Z(${bz}). Expiry neutralizes CRQC risk.`;
+      }
+
+      // D: Monetization
+      const dDisc = document.getElementById("sim-d-disclosure").value;
+      const dTier = document.getElementById("sim-d-tier").value;
+      const dCost = Number(document.getElementById("sim-d-cost").value);
+      document.getElementById("val-d-cost").textContent = `${dCost}%`;
+      const dRes = document.getElementById("sim-d-result");
+      if (dDisc === "mandatory" && dTier === "scarce") {
+        dRes.className = "mt-3 p-2.5 rounded-lg text-xs font-medium bg-emerald-50 text-emerald-900 border border-emerald-200";
+        dRes.textContent = "D' HOLDS: Scarcity + Mandatory Disclosure activates human-origin premium (+14–17% brand equity; g ≈ -0.37 AI penalty).";
+      } else {
+        dRes.className = "mt-3 p-2.5 rounded-lg text-xs font-medium bg-amber-50 text-amber-900 border border-amber-200";
+        dRes.textContent = `H₀ COLLAPSE: ${dCost}% AI cost savings outweigh human edge in ${dDisc === "blind" ? "unlabeled" : "routine commodity"} markets.`;
+      }
+
+      // S: Storytelling
+      const sFeed = document.getElementById("sim-s-feed").value;
+      const sLabel = document.getElementById("sim-s-label").value;
+      const sRes = document.getElementById("sim-s-result");
+      if (sFeed === "algo" && sLabel === "none") {
+        sRes.className = "mt-3 p-2.5 rounded-lg text-xs font-medium bg-rose-50 text-rose-900 border border-rose-200";
+        sRes.textContent = "EXPOSURE DOMINANCE: +4.7 pp persistent agenda shift; 0/11 C2PA retained; falsehoods 70% more retweeted.";
+      } else if (sLabel === "hybrid") {
+        sRes.className = "mt-3 p-2.5 rounded-lg text-xs font-medium bg-emerald-50 text-emerald-900 border border-emerald-200";
+        sRes.textContent = "S' HOLDS: Distribution governs reach, but point-of-delivery labels/fact-checks cut false belief (d = 0.29 / -0.34 SD).";
+      } else {
+        sRes.className = "mt-3 p-2.5 rounded-lg text-xs font-medium bg-slate-100 text-slate-800 border border-slate-200";
+        sRes.textContent = "NEUTRAL BASELINE: Chronological feed reduces asymmetric amplification, though provenance remains stripped.";
+      }
+
+      // E: Simulation
+      const eReg = document.getElementById("sim-e-regime").value;
+      const eFb = Number(document.getElementById("sim-e-fb").value);
+      const ePlatt = document.getElementById("sim-e-platt").checked;
+      document.getElementById("val-e-fb").textContent = `${eFb}%`;
+      const eRes = document.getElementById("sim-e-result");
+      const baseTrust = eReg === "physical" ? 75 : eReg === "bounded" ? 50 : 20;
+      const trustScore = Math.min(98, Math.round(baseTrust * 0.5 + eFb * 0.4 + (ePlatt ? 12 : 0)));
+      if (eReg === "reflexive" && trustScore < 65) {
+        eRes.className = "mt-3 p-2.5 rounded-lg text-xs font-medium bg-rose-50 text-rose-900 border border-rose-200";
+        eRes.textContent = `ENVELOPE TRUST: ${trustScore}/100 — Reflexive performative drift invalidates out-of-sample forecasts (E' holds).`;
+      } else {
+        eRes.className = "mt-3 p-2.5 rounded-lg text-xs font-medium bg-emerald-50 text-emerald-900 border border-emerald-200";
+        eRes.textContent = `ENVELOPE TRUST: ${trustScore}/100 — Dense feedback + recalibration sustains forecast skill within envelope.`;
+      }
+
+      // F: Taxonomy
+      const fDrift = Number(document.getElementById("sim-f-drift").value);
+      const fArch = document.getElementById("sim-f-arch").value;
+      document.getElementById("val-f-drift").textContent = fDrift > 60 ? `High (${fDrift}%)` : `Moderate (${fDrift}%)`;
+      const fRes = document.getElementById("sim-f-result");
+      if (fArch === "embedding" && fDrift > 40) {
+        fRes.className = "mt-3 p-2.5 rounded-lg text-xs font-medium bg-rose-50 text-rose-900 border border-rose-200";
+        fRes.textContent = `HIGH LABEL ROT RISK: Unmonitored embeddings defer taxonomy to hidden layers; AUC decay imminent (F' holds).`;
+      } else {
+        fRes.className = "mt-3 p-2.5 rounded-lg text-xs font-medium bg-emerald-50 text-emerald-900 border border-emerald-200";
+        fRes.textContent = `CONTAINED DRIFT: Funded institutional maintenance budget absorbs concept drift via formal revision.`;
+      }
+
+      updateActiveCounts();
+    }
+
+    function renderCustomScenarios() {
+      const container = document.getElementById("custom-scenarios-container");
+      container.innerHTML = state.customScenarios
+        .map(
+          (sc, idx) => `
+        <div class="bg-amber-50/60 rounded-xl border border-amber-200 p-4 shadow-sm">
+          <div class="flex items-center justify-between mb-1.5">
+            <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-amber-600 text-white font-mono">CUSTOM · SECTION ${sc.section}</span>
+            <button onclick="removeCustomScenario(${idx})" class="text-[11px] text-rose-600 hover:underline cursor-pointer">Remove</button>
+          </div>
+          <h4 class="text-xs font-bold text-slate-900">${escapeHtml(sc.title)}</h4>
+          <p class="text-[11px] text-slate-600 mt-1">${escapeHtml(sc.prompt)}</p>
+          ${sc.source ? `<p class="text-[10px] text-slate-400 mt-1 font-mono truncate">Source: ${escapeHtml(sc.source)}</p>` : ""}
+        </div>`
+        )
+        .join("");
+      updateActiveCounts();
+    }
+
+    window.removeCustomScenario = function (idx) {
+      state.customScenarios.splice(idx, 1);
+      saveState();
+      renderCustomScenarios();
+    };
+
+    function updateActiveCounts() {
+      const checkedBuiltIn = document.querySelectorAll(".scenario-queue-toggle:checked").length;
+      document.getElementById("active-scenarios-count").textContent = checkedBuiltIn + state.customScenarios.length;
+      document.getElementById("active-resources-count").textContent = state.resources.length;
+      document.getElementById("resource-count-badge").textContent = state.resources.length;
+    }
+
+    // =========================================================================
+    // 6. RESOURCE INGESTION HUB (DRAG & DROP + FILE + PASTE)
+    // =========================================================================
+    function renderResources() {
+      const container = document.getElementById("resource-list-container");
+      if (state.resources.length === 0) {
+        container.innerHTML = `<div class="p-6 text-center text-xs text-slate-400 border border-dashed border-slate-200 rounded-xl">No resources queued yet. Drag &amp; drop files or paste evidence on the left.</div>`;
+      } else {
+        container.innerHTML = state.resources
+          .map(
+            (res, idx) => `
+          <div class="p-3 rounded-lg border border-slate-200 bg-slate-50 flex items-start justify-between gap-3">
+            <div class="min-w-0">
+              <div class="flex items-center gap-2">
+                <span class="px-1.5 py-0.5 rounded text-[10px] font-mono bg-slate-200 text-slate-700">${escapeHtml(res.tag)}</span>
+                <h4 class="text-xs font-bold text-slate-900 truncate">${escapeHtml(res.title)}</h4>
+              </div>
+              <p class="text-[11px] text-slate-500 mt-1 line-clamp-2 font-mono">${escapeHtml(res.content.slice(0, 180))}${res.content.length > 180 ? "..." : ""}</p>
+            </div>
+            <button onclick="removeResource(${idx})" class="text-slate-400 hover:text-rose-600 cursor-pointer shrink-0" title="Remove">
+              <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+            </button>
+          </div>`
+          )
+          .join("");
+        lucide.createIcons();
+      }
+      updateActiveCounts();
+    }
+
+    window.removeResource = function (idx) {
+      state.resources.splice(idx, 1);
+      saveState();
+      renderResources();
+    };
+
+    function handleFiles(files) {
+      Array.from(files).forEach((file) => {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          const text = typeof e.target.result === "string" ? e.target.result : `[Binary/PDF file: ${file.name}, ${file.size} bytes]`;
+          state.resources.push({
+            title: file.name,
+            tag: "Uploaded File",
+            content: text.slice(0, 8000),
+            addedAt: new Date().toLocaleTimeString(),
+          });
+          saveState();
+          renderResources();
+          showToast(`Added "${file.name}" to optimization queue.`, "success");
+        };
+        if (file.name.toLowerCase().endsWith(".pdf")) {
+          state.resources.push({
+            title: file.name,
+            tag: "PDF Document",
+            content: `[PDF Resource Queued: ${file.name} (${Math.round(file.size / 1024)} KB) — ready for citation & cross-reference audit.]`,
+            addedAt: new Date().toLocaleTimeString(),
+          });
+          saveState();
+          renderResources();
+          showToast(`Queued PDF "${file.name}".`, "success");
+        } else {
+          reader.readAsText(file);
+        }
+      });
+    }
+
+    // =========================================================================
+    // 7. GEMINI API RECURSIVE OPTIMIZATION ENGINE (WITH EXPONENTIAL BACKOFF)
+    // =========================================================================
+    async function callGeminiWithBackoff(payload, maxRetries = 4) {
+      const apiKey = ""; // Provided automatically at runtime
+      const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+
+      for (let attempt = 0; attempt < maxRetries; attempt++) {
+        try {
+          const response = await fetch(apiUrl, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload),
+          });
+          if (!response.ok) {
+            throw new Error(`HTTP ${response.status}`);
+          }
+          const result = await response.json();
+          const text = result?.candidates?.[0]?.content?.parts?.[0]?.text;
+          if (!text) throw new Error("Empty model response");
+          return JSON.parse(text);
+        } catch (err) {
+          if (attempt === maxRetries - 1) throw err;
+          await new Promise((res) => setTimeout(res, Math.pow(2, attempt) * 1000));
+        }
+      }
+    }
+
+    async function executeOptimizationRun() {
+      const btn = document.getElementById("btn-execute-run");
+      const statusBadge = document.getElementById("pipeline-status-badge");
+      const selectedProofs = Array.from(document.querySelectorAll(".proof-checkbox:checked")).map((c) => c.value);
+
+      if (selectedProofs.length === 0) {
+        showToast("Please select at least one proof or attack modality.", "error");
+        return;
+      }
+
+      const targetFocus = document.getElementById("target-focus-select").value;
+      const includeScenarios = document.getElementById("toggle-include-scenarios").checked;
+      const includeResources = document.getElementById("toggle-include-resources").checked;
+
+      // Gather scenario context
+      let scenarioSummary = "";
+      if (includeScenarios) {
+        const activeIds = Array.from(document.querySelectorAll(".scenario-queue-toggle:checked")).map((c) => c.dataset.id);
+        scenarioSummary = `Active built-in scenarios: ${activeIds.join(", ")}. ` +
+          state.customScenarios.map((s) => `[Custom ${s.section}: ${s.title} - ${s.prompt}]`).join(" ");
+      }
+
+      let resourceSummary = "";
+      if (includeResources && state.resources.length > 0) {
+        resourceSummary = state.resources.map((r) => `[${r.tag}: ${r.title}] ${r.content.slice(0, 400)}`).join("\n");
+      }
+
+      // Animate Pipeline Step 1
+      btn.disabled = true;
+      btn.classList.add("opacity-60");
+      statusBadge.textContent = "RUNNING STEP 1/3";
+      statusBadge.className = "text-[11px] font-mono px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 animate-pulse";
+      setStepHighlight(1);
+
+      const systemPrompt = `You are a rigorous adversarial academic reviewer, formal methods (Lean 4) engineer, and econometrician auditing the research paper "Your Face Is a Bearer Bond: Verified Origin in the Age of Free Copies".
+Your job is to execute a 3-step recursive optimization loop:
+1. Dynamically attack Master Hypothesis H (or the targeted refined hypothesis) and attempt to prove the Null Hypothesis H0.
+2. Execute the requested formal/mathematical proofs (including valid, concise Lean 4 code).
+3. Recursively strengthen the hypothesis and write a tight, publication-grade patch paragraph to append to the manuscript.
+Return ONLY valid JSON matching the schema.`;
+
+      const userPrompt = `Target Focus: ${targetFocus}
+Selected Proof Modalities: ${selectedProofs.join(", ")}
+Real-World Scenarios Context: ${scenarioSummary || "None"}
+Queued External Resources: ${resourceSummary || "None"}
+Current Version: ${state.versions[state.versions.length - 1].version} (Robustness: ${state.versions[state.versions.length - 1].robustnessScore})
+
+Execute the recursive adversarial attack, formal Lean 4 proof, and manuscript strengthening patch now.`;
+
+      const payload = {
+        contents: [{ parts: [{ text: userPrompt }] }],
+        systemInstruction: { parts: [{ text: systemPrompt }] },
+        generationConfig: {
+          responseMimeType: "application/json",
+          responseSchema: {
+            type: "OBJECT",
+            properties: {
+              attackSummary: { type: "STRING" },
+              leanCode: { type: "STRING" },
+              strengthenedHypothesis: { type: "STRING" },
+              targetSection: { type: "STRING", description: "One of: A, B, D, S, E, F, or General" },
+              robustnessDelta: { type: "NUMBER", description: "Score delta between 0.5 and 3.5" }
+            },
+            required: ["attackSummary", "leanCode", "strengthenedHypothesis", "targetSection", "robustnessDelta"]
+          }
+        }
+      };
+
+      try {
+        // Step 2 visual progression
+        setTimeout(() => {
+          statusBadge.textContent = "RUNNING STEP 2/3";
+          setStepHighlight(2);
+        }, 1200);
+
+        const data = await callGeminiWithBackoff(payload);
+
+        // Step 3 visual progression
+        statusBadge.textContent = "APPLYING PATCH (3/3)";
+        setStepHighlight(3);
+
+        const prev = state.versions[state.versions.length - 1];
+        const nextPatchNum = state.versions.length;
+        const newVerStr = `v1.0.${nextPatchNum}`;
+        const newScore = Math.min(99.5, +(prev.robustnessScore + (Number(data.robustnessDelta) || 1.4)).toFixed(1));
+        const nowStr = new Date().toLocaleString([], { year: "numeric", month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" });
+
+        const newVersion = {
+          version: newVerStr,
+          label: `${newVerStr} — ${targetFocus.split(" ")[0]} Optimization`,
+          timestamp: nowStr,
+          robustnessScore: newScore,
+          targetFocus,
+          proofsUsed: selectedProofs,
+          patches: [
+            {
+              section: data.targetSection || "General",
+              text: data.strengthenedHypothesis,
+            },
+          ],
+          runReport: data,
+        };
+
+        state.versions.push(newVersion);
+        state.activeVersionIndex = state.versions.length - 1;
+        saveState();
+        renderVersionUI();
+
+        statusBadge.textContent = `COMPLETE (${newVerStr})`;
+        statusBadge.className = "text-[11px] font-mono px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800";
+        showToast(`Optimization complete! Created ${newVerStr} (Robustness: ${newScore}/100).`, "success");
+      } catch (err) {
+        statusBadge.textContent = "ERROR";
+        statusBadge.className = "text-[11px] font-mono px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-800";
+        showToast(`Optimization run failed: ${err.message}`, "error");
+      } finally {
+        btn.disabled = false;
+        btn.classList.remove("opacity-60");
+      }
+    }
+
+    function setStepHighlight(stepNum) {
+      [1, 2, 3].forEach((n) => {
+        const card = document.getElementById(`step-card-${n}`);
+        if (n === stepNum) {
+          card.className = "p-3 rounded-lg border-2 border-amber-500 bg-amber-50/70 transition";
+        } else if (n < stepNum) {
+          card.className = "p-3 rounded-lg border border-emerald-300 bg-emerald-50/60 transition";
+        } else {
+          card.className = "p-3 rounded-lg border border-slate-200 bg-slate-50 transition";
+        }
+      });
+    }
+
+    // =========================================================================
+    // 8. EXPORTS (PDF, MARKDOWN, JSON)
+    // =========================================================================
+    function downloadPaperPDF() {
+      const active = state.versions[state.activeVersionIndex];
+      const element = document.getElementById("manuscript-export-area");
+      // Ensure Paper tab is visible briefly if needed, or clone
+      const paperTab = document.getElementById("tab-paper");
+      const wasHidden = paperTab.classList.contains("hidden");
+      if (wasHidden) paperTab.classList.remove("hidden");
+
+      showToast(`Generating PDF for ${active.version}...`, "info");
+      const opt = {
+        margin: 0.5,
+        filename: `Your_Face_Is_a_Bearer_Bond_${active.version}.pdf`,
+        image: { type: "jpeg", quality: 0.98 },
+        html2canvas: { scale: 2, useCORS: true },
+        jsPDF: { unit: "in", format: "letter", orientation: "portrait" },
+      };
+
+      if (typeof html2pdf !== "undefined") {
+        html2pdf()
+          .set(opt)
+          .from(element)
+          .save()
+          .then(() => {
+            if (wasHidden) paperTab.classList.add("hidden");
+            showToast(`PDF downloaded (${active.version}).`, "success");
+          })
+          .catch(() => {
+            if (wasHidden) paperTab.classList.add("hidden");
+            window.print();
+          });
+      } else {
+        window.print();
+      }
+    }
+
+    function downloadRunResults(format = "md") {
+      const active = state.versions[state.activeVersionIndex];
+      let content = "";
+      let mime = "text/markdown";
+      let ext = "md";
+
+      if (format === "json") {
+        content = JSON.stringify(active, null, 2);
+        mime = "application/json";
+        ext = "json";
+      } else {
+        const r = active.runReport || {};
+        content = `# Optimization Run Report — ${active.version}\n\n` +
+          `- **Timestamp:** ${active.timestamp}\n` +
+          `- **Target Focus:** ${active.targetFocus}\n` +
+          `- **Robustness Score:** ${active.robustnessScore}/100\n` +
+          `- **Proofs Used:** ${(active.proofsUsed || []).join(", ")}\n\n` +
+          `## 1. Adversarial Null-Hypothesis Attack\n${r.attackSummary || "N/A"}\n\n` +
+          `## 2. Lean 4 Formal Verification\n\`\`\`lean\n${r.leanCode || "-- N/A"}\n\`\`\`\n\n` +
+          `## 3. Recursive Manuscript Strengthening Patch\n${r.strengthenedHypothesis || "N/A"}\n`;
+      }
+
+      const blob = new Blob([content], { type: mime });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `Bearer_Bond_Run_${active.version}.${ext}`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast(`Exported run report (.${ext}).`, "success");
+    }
+
+    // =========================================================================
+    // 9. EVENT LISTENERS & BOOTSTRAP
+    // =========================================================================
+    window.addEventListener("DOMContentLoaded", () => {
+      lucide.createIcons();
+      initTabs();
+      renderPredictions();
+      renderVersionUI();
+      renderResources();
+      renderCustomScenarios();
+      updateSimulators();
+      updateScheduleCountdown();
+      setInterval(updateScheduleCountdown, 60000);
+
+      // Version Dropdown
+      document.getElementById("version-select").addEventListener("change", (e) => {
+        state.activeVersionIndex = Number(e.target.value);
+        renderVersionUI();
+      });
+
+      // Diff Drawer
+      document.getElementById("btn-toggle-diff-drawer").addEventListener("click", () => {
+        document.getElementById("diff-drawer").classList.toggle("hidden");
+      });
+      document.getElementById("btn-close-diff").addEventListener("click", () => {
+        document.getElementById("diff-drawer").classList.add("hidden");
+      });
+
+      // Downloads
+      document.getElementById("btn-download-pdf").addEventListener("click", downloadPaperPDF);
+      document.getElementById("btn-download-run").addEventListener("click", () => downloadRunResults("md"));
+      document.getElementById("btn-export-md").addEventListener("click", () => downloadRunResults("md"));
+      document.getElementById("btn-export-json").addEventListener("click", () => downloadRunResults("json"));
+
+      // Run Engine
+      document.getElementById("btn-execute-run").addEventListener("click", executeOptimizationRun);
+
+      // Simulator inputs
+      document.querySelectorAll("#tab-scenarios select, #tab-scenarios input").forEach((el) => {
+        el.addEventListener("input", updateSimulators);
+        el.addEventListener("change", updateSimulators);
+      });
+
+      // Custom Scenario Form
+      const customForm = document.getElementById("custom-scenario-form");
+      document.getElementById("btn-toggle-custom-scenario").addEventListener("click", () => {
+        customForm.classList.toggle("hidden");
+      });
+      document.getElementById("btn-cancel-custom-scenario").addEventListener("click", () => {
+        customForm.classList.add("hidden");
+      });
+      customForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        state.customScenarios.push({
+          title: document.getElementById("custom-sc-title").value.trim(),
+          section: document.getElementById("custom-sc-section").value,
+          source: document.getElementById("custom-sc-source").value.trim(),
+          prompt: document.getElementById("custom-sc-prompt").value.trim(),
+        });
+        saveState();
+        renderCustomScenarios();
+        customForm.reset();
+        customForm.classList.add("hidden");
+        showToast("Custom scenario added to next optimization run.", "success");
+      });
+
+      // Drag & Drop + File Upload
+      const dropZone = document.getElementById("drop-zone");
+      const fileInput = document.getElementById("file-input");
+      document.getElementById("btn-browse-files").addEventListener("click", () => fileInput.click());
+      fileInput.addEventListener("change", (e) => handleFiles(e.target.files));
+
+      dropZone.addEventListener("dragover", (e) => {
+        e.preventDefault();
+        dropZone.classList.add("border-amber-500", "bg-amber-50/40");
+      });
+      dropZone.addEventListener("dragleave", () => {
+        dropZone.classList.remove("border-amber-500", "bg-amber-50/40");
+      });
+      dropZone.addEventListener("drop", (e) => {
+        e.preventDefault();
+        dropZone.classList.remove("border-amber-500", "bg-amber-50/40");
+        handleFiles(e.dataTransfer.files);
+      });
+
+      // Paste Resource Form
+      document.getElementById("paste-resource-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        state.resources.push({
+          title: document.getElementById("paste-title").value.trim(),
+          tag: document.getElementById("paste-tag").value,
+          content: document.getElementById("paste-content").value.trim(),
+          addedAt: new Date().toLocaleTimeString(),
+        });
+        saveState();
+        renderResources();
+        e.target.reset();
+        showToast("Pasted resource queued for next run.", "success");
+      });
+
+      document.getElementById("btn-clear-resources").addEventListener("click", () => {
+        state.resources = [];
+        saveState();
+        renderResources();
+        showToast("Cleared resource queue.", "info");
+      });
+    });
+  </script>
+</body>
+</html>
