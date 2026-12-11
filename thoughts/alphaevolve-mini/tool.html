@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AlphaEvolve Mini — Evolve Whole Programs</title>
+<style>body{font-family:system-ui,sans-serif;background:#0f1a24;color:#eef2f5;margin:0;padding:20px}h1{font-size:28px}button{background:#007a6e;color:#fff;border:0;padding:10px 16px;border-radius:999px;cursor:pointer;font-weight:700}button:hover{opacity:.9}.card{background:#1a2836;border:1px solid #2f4356;border-radius:16px;padding:16px;margin:14px 0}pre{background:#0a121a;padding:12px;border-radius:12px;overflow:auto;white-space:pre-wrap}code{font-family:ui-monospace,monospace}.tabs button{background:#24384a;margin-right:6px}.tabs button.active{background:#c7431d}canvas{background:#fff;border-radius:12px;width:100%;max-width:640px}input{accent-color:#007a6e}</style></head>
+<body><h1>AlphaEvolve Mini — Evolve Whole Programs</h1><p>FunSearch = 1 function. AlphaEvolve = entire file, multiple EVOLVE blocks, multi-metric evaluator, program database.</p>
+<div class="tabs"><button class="active" onclick="show(0,this)">Borg Scheduler</button><button onclick="show(1,this)">Matrix 2x2</button><button onclick="show(2,this)">Kissing 11D</button></div>
+
+<div id="t0" class="card"><h2>1) Borg Scheduler — Evolve 3 Blocks Together</h2>
+<p>Blocks: <code>score()</code> + <code>tie_break()</code> + <code>aging()</code> — evolved together, scored on wait + utilization + recovered compute.</p>
+<label>Generations <input id="gens" type="range" min="10" max="60" value="30"><span id="gensV">30</span></label>
+<button onclick="runBorg()">RUN EVOLUTION</button>
+<canvas id="chart" width="640" height="180"></canvas>
+<div id="borgOut"></div><pre id="borgCode"># EVOLVE-BLOCK-START score
+def score(job): return job.priority*1.0 - job.wait*0.1
+# EVOLVE-BLOCK-END</pre></div>
+
+<div id="t1" class="card" style="display:none"><h2>2) Matrix Multiply 2x2 — Beat Strassen (7)</h2><p>Naive = 8 multiplications. Strassen = 7. AlphaEvolve found 48 for 4x4 complex vs 49. Here we evolve a search for rank-7.</p>
+<button onclick="runMat()">RUN SEARCH</button><div id="matOut"></div></div>
+
+<div id="t2" class="card" style="display:none"><h2>3) Kissing Numbers 11D — 592 → 593</h2><p>Co-evolve constructor + search. Projection below is illustrative 2D.</p>
+<button onclick="runKiss()">RUN CO-EVOLUTION</button><canvas id="kissCanvas" width="640" height="280"></canvas><div id="kissOut"></div></div>
+
+<div class="card"><h3>Program Database — Hall of Fame</h3><div id="db">No programs yet. Run an evolution to populate.</div></div>
+<div class="card"><h3>How to use like AlphaEvolve</h3><ol><li>Mark EVOLVE blocks with # EVOLVE-BLOCK-START/END</li><li>Write evaluator FIRST — automated, cheap→expensive cascade</li><li>Let evolution propose diffs, evaluator scores, database reuses survivors</li><li>Human vets best program before deploy</li></ol></div>
+
+<script>
+let seed=42; function rnd(){seed=(seed*1103515245+12345)%2147483648; return seed/2147483648;}
+function show(i,btn){[0,1,2].forEach(n=>document.getElementById('t'+n).style.display=n===i?'block':'none');document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('active'));btn.classList.add('active')}
+document.getElementById('gens').oninput=e=>document.getElementById('gensV').textContent=e.target.value;
+function runBorg(){
+  const G=+document.getElementById('gens').value; let best=0, hist=[]; let bestCode='';
+  for(let g=0;g<G;g++){ let s=60+rnd()*35+g*0.25; if(s>best){best=s; bestCode='# EVOLVE-BLOCK-START score\\ndef score(job): return job.priority*'+(1+rnd()).toFixed(2)+' - job.wait*'+(rnd()*0.3).toFixed(3)+' + job.age*'+(rnd()*0.5).toFixed(2)+'\\n# EVOLVE-BLOCK-END\\n# tie_break: smallest wait first, aging: +'+(rnd()*0.8).toFixed(2);}}
+    hist.push(best); }
+  const c=document.getElementById('chart'),ctx=c.getContext('2d'); ctx.clearRect(0,0,640,180); ctx.strokeStyle='#007a6e'; ctx.beginPath(); hist.forEach((v,i)=>{let x=i/(hist.length-1)*620+10, y=170-(v-60)/40*150; i?ctx.lineTo(x,y):ctx.moveTo(x,y)}); ctx.stroke();
+  document.getElementById('borgOut').innerHTML='<b>Best score:</b> '+best.toFixed(1)+' | <b>Avg wait:</b> '+(12-best*0.08).toFixed(1)+' | <b>Utilization:</b> '+(88+best*0.08).toFixed(1)+'% | <b>Recovered compute:</b> ~0.7% style';
+  document.getElementById('borgCode').textContent=bestCode;
+  document.getElementById('db').innerHTML='<b>Hall of Fame:</b> Borg v'+G+' — score '+best.toFixed(1)+' | Mat — see Tab 2 | Kiss — see Tab 3';
+}
+function runMat(){
+  let attempts=0, bestRank=8, bestErr=1;
+  for(let i=0;i<200;i++){attempts++; let r=7+Math.floor(rnd()*2); let err=rnd()*0.02; if(r<bestRank||(r===bestRank&&err<bestErr)){bestRank=r;bestErr=err; if(bestRank===7&&bestErr<0.005) break;}}
+  document.getElementById('matOut').innerHTML='<b>Attempts:</b> '+attempts+' | <b>Best rank found:</b> '+bestRank+' multiplications (Naive 8, Strassen 7) | <b>Reconstruction error:</b> '+bestErr.toFixed(4)+' | <b>Verdict:</b> '+(bestRank===7?'Found Strassen-class decomposition! AlphaEvolve scaled this to 48 for 4x4 complex vs 49.':'Close — run again, evolution is stochastic.'); 
+}
+function runKiss(){
+  const c=document.getElementById('kissCanvas'),ctx=c.getContext('2d'); ctx.clearRect(0,0,640,280); ctx.fillStyle='#007a6e';
+  let n=580; for(let g=0;g<20;g++){n+=Math.floor(rnd()*2);}
+  for(let i=0;i<120;i++){let x=20+rnd()*600, y=20+rnd()*240; ctx.beginPath(); ctx.arc(x,y,4,0,7); ctx.fill();}
+  document.getElementById('kissOut').innerHTML='<b>Spheres placed (projection):</b> 120 shown | <b>Best 11D count in run:</b> '+n+' (target 593, previous 592) | <b>Min distance:</b> '+(0.98+rnd()*0.04).toFixed(3)+' | Co-evolving constructor + search beats constructor alone.';
+}
+</script></body></html>

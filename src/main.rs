@@ -17,11 +17,16 @@
 //! * The Bearer Bond workbench (the paper's interactive edition, in the
 //!   LMA area): the canvas lives at
 //!   `services/likeness-agent/bearer-bond/canvas.html` and is served at
-//!   `services/likeness-agent/bearer-bond/` verbatim plus the site layer
-//!   from `bearer_bond_page()` (branded header, edition note, current-
-//!   paper download). Its sibling `paper.pdf` is the current edition of
+//!   `services/likeness-agent/bearer-bond/` plus the site layer from
+//!   `bearer_bond_page()` (branded header, edition note, current-paper
+//!   download) and two class-string mobile patches. The canvas is
+//!   maintained in-repo (the original v1.0.3 upload is preserved at
+//!   `tools/canvas-v1.0.3-original.html`); it also fetches
+//!   `observatory.json` — emitted next to the page from
+//!   `data/observatory.tsv` — for its "Insert from the Observatory"
+//!   queue panel. Its sibling `paper.pdf` is the current edition of
 //!   the paper — regenerate it with `tools/build-paper-pdf.sh` whenever
-//!   the canonical draft updates; never edit the canvas itself.
+//!   the canonical draft updates.
 //! * Thoughts (long-form posts): drop one markdown file per post into
 //!   `thoughts/` (front matter + a constrained markdown subset) and its
 //!   media into `thoughts/<slug>/`; `load_thoughts()` reads them at build
@@ -544,7 +549,7 @@ const BLOGS: &[Blog] = &[
             ("Hardware", "DOE lab access, your own GPU node"),
             ("Databases", "Our Fusion Tools DB"),
         ],
-        links: &[("DBE_V0 — live demo", "https://pjrny.github.io/DBE_V0/"), ("FunSearch Mini — free interactive tool", "https://pjrny.github.io/authentichuman/thoughts/funsearch-mini/")],
+        links: &[("DBE_V0 — live demo", "https://pjrny.github.io/DBE_V0/"), ("FunSearch Mini — free interactive tool", "https://pjrny.github.io/authentichuman/thoughts/funsearch-mini/"), ("AlphaEvolve Mini — free interactive tool", "https://pjrny.github.io/authentichuman/thoughts/alphaevolve-mini/")],
         cta: "Co-write a DOE ECRP grant with us — see the Scientific Simulator service.",
     },
     Blog {
@@ -613,8 +618,9 @@ const BLOGS: &[Blog] = &[
             ("Hardware", "Campus GPU node or a watched local node"),
             ("Databases", "Our Ethical AI Framework DB"),
             ("Interactive", "FunSearch Mini — evolve a bin-packing heuristic yourself, free in Thoughts"),
+            ("Interactive", "AlphaEvolve Mini — evolve whole programs yourself, free in Thoughts"),
         ],
-        links: &[("FunSearch Mini — free interactive tool", "https://pjrny.github.io/authentichuman/thoughts/funsearch-mini/")],
+        links: &[("FunSearch Mini — free interactive tool", "https://pjrny.github.io/authentichuman/thoughts/funsearch-mini/"), ("AlphaEvolve Mini — free interactive tool", "https://pjrny.github.io/authentichuman/thoughts/alphaevolve-mini/")],
         cta: "Download the free framework template — see the Ethical AI Framework service.",
     },
 ];
@@ -1152,6 +1158,46 @@ fn obs_parse() -> Vec<ObsEntry> {
 
 fn esc(s: &str) -> String {
     s.replace('&', "&amp;").replace('<', "&lt;").replace('>', "&gt;").replace('"', "&quot;")
+}
+
+fn json_esc(s: &str) -> String {
+    let mut out = String::with_capacity(s.len());
+    for c in s.chars() {
+        match c {
+            '"' => out.push_str("\\\""),
+            '\\' => out.push_str("\\\\"),
+            '\n' => out.push_str("\\n"),
+            '\r' => out.push_str("\\r"),
+            '\t' => out.push_str("\\t"),
+            c if (c as u32) < 0x20 => out.push_str(&format!("\\u{:04x}", c as u32)),
+            c => out.push(c),
+        }
+    }
+    out
+}
+
+/// The Observatory catalog as JSON, emitted next to the Bearer Bond
+/// workbench page (services/likeness-agent/bearer-bond/observatory.json)
+/// so the workbench's "Insert from the Observatory" panel can offer
+/// every catalogued finding for the run queue. Same build-time data as
+/// the Observatory page (obs_parse()); nothing is fetched at build time.
+fn observatory_json() -> String {
+    let entries = obs_parse();
+    let mut out = String::from("[\n");
+    for (i, e) in entries.iter().enumerate() {
+        out.push_str(&format!(
+            "{{\"id\":\"{}\",\"date\":\"{}\",\"section\":\"{}\",\"title\":\"{}\",\"claim\":\"{}\",\"key_fact\":\"{}\",\"stance\":\"{}\",\"status\":\"{}\",\"source\":\"{}\",\"confidence\":\"{}\",\"importance\":{},\"url\":\"{}\",\"mission_fit\":\"{}\"}}",
+            json_esc(&e.id), json_esc(&e.date), json_esc(&e.section),
+            json_esc(&e.title), json_esc(&e.claim), json_esc(&e.key_fact),
+            json_esc(&e.stance), json_esc(&e.status), json_esc(&e.source_name),
+            json_esc(&e.confidence), e.importance, json_esc(&e.url),
+            json_esc(&e.mission_fit),
+        ));
+        if i + 1 < entries.len() { out.push(','); }
+        out.push('\n');
+    }
+    out.push_str("]\n");
+    out
 }
 
 fn obs_section_name(code: &str) -> &'static str {
@@ -1893,10 +1939,12 @@ fn main() {
 
     // The Bearer Bond workbench — the paper's interactive edition, in the
     // LMA area. The canvas (services/likeness-agent/bearer-bond/
-    // canvas.html) is served verbatim plus the bearer_bond_page() site
-    // layer; its sibling paper.pdf (the current edition of the paper —
-    // regenerate with tools/build-paper-pdf.sh when the draft updates) is
-    // copied next to the page so the layer's download links resolve.
+    // canvas.html) is served plus the bearer_bond_page() site layer; its
+    // sibling paper.pdf (the current edition of the paper — regenerate
+    // with tools/build-paper-pdf.sh when the draft updates) is copied
+    // next to the page so the layer's download links resolve, and the
+    // Observatory catalog is emitted as observatory.json next to the
+    // page for the workbench's "Insert from the Observatory" panel.
     {
         let bb_src = root.join("services/likeness-agent/bearer-bond");
         let canvas = fs::read_to_string(bb_src.join("canvas.html"))
@@ -1908,6 +1956,10 @@ fn main() {
             dist.join("services/likeness-agent/bearer-bond/paper.pdf"),
         )
         .unwrap_or_else(|e| panic!("copy bearer-bond paper.pdf: {}", e));
+        write(
+            &dist.join("services/likeness-agent/bearer-bond/observatory.json"),
+            &observatory_json(),
+        );
     }
 
     add(&mut urls, "observatory/index.html", page(
