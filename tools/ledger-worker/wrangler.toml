@@ -1,0 +1,26 @@
+# bearer-bond-ledger — Cloudflare Worker config.
+# Deploy/redeploy instructions live in README.md next to this file.
+
+name = "bearer-bond-ledger"
+main = "src/index.js"
+compatibility_date = "2026-01-01"
+
+# KV storage for submitted run ledgers. One-time setup:
+#
+#   npx wrangler kv namespace create LEDGERS
+#
+# Wrangler prints an id for the new namespace. Paste that id below and
+# uncomment the block, then deploy. (The binding name must stay "LEDGERS" —
+# the Worker code reads env.LEDGERS.)
+#
+# [[kv_namespaces]]
+# binding = "LEDGERS"
+# id = "<paste the namespace id here>"
+
+# The review token is deliberately NOT in this file. It is stored as a
+# Worker secret instead:
+#
+#   npx wrangler secret put REVIEW_TOKEN
+#
+# The generated token value lives only in the project file named in the
+# README ("Review token" section). Never commit it anywhere.
