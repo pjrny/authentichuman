@@ -122,9 +122,8 @@ redeploys the page with everything else.
 `/services/likeness-agent/bearer-bond/` hosts the interactive workbench
 edition of the paper *Your Face Is a Bearer Bond* — the research behind
 the Likeness Agent service. It follows the same standalone-canvas
-pattern as the on-chain-ledger Thought: the canvas file is served
-byte-identical (never edit it) and the generator adds a thin site layer
-(`bearer_bond_page()` in `src/main.rs`).
+pattern as the on-chain-ledger Thought: the generator adds a thin site
+layer (`bearer_bond_page()` in `src/main.rs`) over the canvas.
 
 - **Canvas:** `services/likeness-agent/bearer-bond/canvas.html` — the
   workbench edition (v1.0.3): the paper text of that edition, the
@@ -133,7 +132,41 @@ byte-identical (never edit it) and the generator adds a thin site layer
   branded header bar (Home / Likeness Agent / Observatory / Thoughts),
   an edition note, and two mobile patches (the canvas's sticky header —
   title, download buttons and tab nav in one — and the ingestion hub's
-  internally-scrolling resource list apply on xl screens only).
+  internally-scrolling resource list apply on xl screens only). The
+  canvas is maintained in-repo since the workbench update (Observatory
+  queue insertion, run ledger, baseline comparison — see below); the
+  original v1.0.3 upload is preserved untouched at
+  `tools/canvas-v1.0.3-original.html` (kept out of `dist/` — the
+  generator never serves `tools/`).
+- **Insert from the Observatory:** the generator also emits
+  `observatory.json` next to the page (built from
+  `data/observatory.tsv` by `observatory_json()` in `src/main.rs`). The
+  workbench's Resource Ingestion Hub fetches it and offers every
+  catalogued finding — searchable, filterable by section and by
+  high-confidence — for one-click insertion into the run queue. Queued
+  Observatory items use the exact same store and item shape as
+  drag-and-drop/paste resources (`bb_resources` in localStorage), with
+  the tag `Observatory <W-id>` as the provenance label.
+- **Run ledger & baseline comparison:** every executed optimization
+  run is appended to a persistent local ledger (`bb_run_ledger` in
+  localStorage): timestamp, workbench version, modalities, target
+  focus, a snapshot of the scenario settings, the queued resources
+  used, and the run's results. Each run is also evaluated under the
+  *previous* run's settings (recomputed through the same simulator
+  logic — the scenario math itself is unchanged), and the run report
+  shows current vs. previous vs. a cached baseline: the per-scenario
+  outcomes of the first run executed under the page's default settings
+  (`bb_baseline_cache`). The Run Ledger view (Run Engine tab) lists
+  past runs and exports the whole ledger (.MD/.JSON) through the same
+  download idiom as the run reports; the existing run exports
+  (Export .MD/.JSON, Download Run Results) now include the settings
+  snapshot and the baseline comparison as well. **Submit Run Ledger**
+  packages the full ledger as a single `bearer-bond-run-ledger.json`
+  download for the weekly review — the collection endpoint is not
+  wired up yet; the submission instruction text lives in one place in
+  the canvas (`LEDGER_SUBMIT_NOTE`) so it can be repointed when the
+  endpoint is chosen. Ledger data is settings, results, timestamps
+  and workbench version only — no personal data.
 - **Current paper:** `services/likeness-agent/bearer-bond/paper.pdf`
   sits next to the page and is the **current** edition of the paper,
   generated from the canonical draft — the workbench's built-in text is
