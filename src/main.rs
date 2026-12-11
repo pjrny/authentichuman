@@ -1739,7 +1739,7 @@ fn standalone_thought_page(canvas: &str) -> String {
 /// 2. An edition note stating plainly that the workbench is the
 ///    interactive workbench edition (v1.0.3) whose built-in manuscript is
 ///    that edition's text, while the downloads serve the current edition
-///    (Version 5, December 2026).
+///    (Version 6, December 2026).
 /// 3. A capture-phase click interceptor for the workbench's own
 ///    "Download Latest Paper (PDF)" button: the canvas registers its
 ///    handler directly on that button, and a capture listener on
@@ -1761,10 +1761,10 @@ fn bearer_bond_page(canvas: &str) -> String {
 <a href="../" style="color:#e2e8f0;text-decoration:none">LIKENESS AGENT</a>
 <a href="../../../observatory/" style="color:#e2e8f0;text-decoration:none">OBSERVATORY</a>
 <a href="../../../thoughts/" style="color:#e2e8f0;text-decoration:none">THOUGHTS</a>
-<a href="paper.pdf" download="Your_Face_Is_a_Bearer_Bond_v5.pdf" style="background:#f59e0b;color:#070b14;font-weight:800;padding:8px 14px;border-radius:6px;text-decoration:none;letter-spacing:.04em">DOWNLOAD THE CURRENT PAPER (PDF)</a>
+<a href="paper.pdf" download="Your_Face_Is_a_Bearer_Bond_v6.pdf" style="background:#f59e0b;color:#070b14;font-weight:800;padding:8px 14px;border-radius:6px;text-decoration:none;letter-spacing:.04em">DOWNLOAD THE CURRENT PAPER (PDF)</a>
 </span></div>
 <div style="background:#0b1220;border-bottom:1px solid #1e293b;border-left:4px solid #f59e0b;padding:10px 16px;font-family:Inter,system-ui,sans-serif;font-size:12.5px;line-height:1.55;color:#cbd5e1;position:relative;z-index:50">
-<strong style="color:#f59e0b;letter-spacing:.06em">EDITION NOTE</strong> &mdash; This page is the interactive workbench edition (v1.0.3) of the paper: the scenarios, audit views and manuscript built into it are that edition&rsquo;s content, and everything here runs in your browser. The paper itself is now at <strong>Version 5 (December 2026)</strong> &mdash; the download buttons on this page serve that current edition, regenerated from the canonical draft as the research updates, not the older text built into the workbench.
+<strong style="color:#f59e0b;letter-spacing:.06em">EDITION NOTE</strong> &mdash; This page is the interactive workbench edition (v1.0.3) of the paper: the scenarios, audit views and manuscript built into it are that edition&rsquo;s content, and everything here runs in your browser. The paper itself is now at <strong>Version 6 (December 2026)</strong> &mdash; the download buttons on this page serve that current edition, regenerated from the canonical draft as the research updates, not the older text built into the workbench.
 </div>
 <script>
 (function () {
@@ -1776,14 +1776,14 @@ fn bearer_bond_page(canvas: &str) -> String {
     e.stopPropagation();
     var a = document.createElement('a');
     a.href = 'paper.pdf';
-    a.download = 'Your_Face_Is_a_Bearer_Bond_v5.pdf';
+    a.download = 'Your_Face_Is_a_Bearer_Bond_v6.pdf';
     document.body.appendChild(a);
     a.click();
     a.remove();
   }, true);
   document.addEventListener('DOMContentLoaded', function () {
     var b = document.getElementById('btn-download-pdf');
-    if (b) b.title = 'Download the current paper (PDF) — Version 5, December 2026';
+    if (b) b.title = 'Download the current paper (PDF) — Version 6, December 2026';
   });
 })();
 </script>
