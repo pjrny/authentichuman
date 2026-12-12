@@ -549,7 +549,7 @@ const BLOGS: &[Blog] = &[
             ("Hardware", "DOE lab access, your own GPU node"),
             ("Databases", "Our Fusion Tools DB"),
         ],
-        links: &[("DBE_V0 — live demo", "https://pjrny.github.io/DBE_V0/"), ("FunSearch Mini — free interactive tool", "https://pjrny.github.io/authentichuman/thoughts/funsearch-mini/"), ("AlphaEvolve Mini — free interactive tool", "https://pjrny.github.io/authentichuman/thoughts/alphaevolve-mini/"), ("PatternBoost Mini — free interactive tool", "https://pjrny.github.io/authentichuman/thoughts/patternboost-mini/")],
+        links: &[("DBE_V0 — live demo", "https://pjrny.github.io/DBE_V0/"), ("FunSearch Mini — free interactive tool", "https://pjrny.github.io/authentichuman/thoughts/funsearch-mini/"), ("AlphaEvolve Mini — free interactive tool", "https://pjrny.github.io/authentichuman/thoughts/alphaevolve-mini/"), ("PatternBoost Mini — free interactive tool", "https://pjrny.github.io/authentichuman/thoughts/patternboost-mini/"), ("AlphaProof Mini — free interactive tool", "https://pjrny.github.io/authentichuman/thoughts/alphaproof-mini/")],
         cta: "Co-write a DOE ECRP grant with us — see the Scientific Simulator service.",
     },
     Blog {
@@ -620,8 +620,9 @@ const BLOGS: &[Blog] = &[
             ("Interactive", "FunSearch Mini — evolve a bin-packing heuristic yourself, free in Thoughts"),
             ("Interactive", "AlphaEvolve Mini — evolve whole programs yourself, free in Thoughts"),
             ("Interactive", "PatternBoost Mini — learn the pattern, boost the search yourself, free in Thoughts"),
+            ("Interactive", "AlphaProof Mini — propose tactics, let the verifier decide yourself, free in Thoughts"),
         ],
-        links: &[("FunSearch Mini — free interactive tool", "https://pjrny.github.io/authentichuman/thoughts/funsearch-mini/"), ("AlphaEvolve Mini — free interactive tool", "https://pjrny.github.io/authentichuman/thoughts/alphaevolve-mini/"), ("PatternBoost Mini — free interactive tool", "https://pjrny.github.io/authentichuman/thoughts/patternboost-mini/")],
+        links: &[("FunSearch Mini — free interactive tool", "https://pjrny.github.io/authentichuman/thoughts/funsearch-mini/"), ("AlphaEvolve Mini — free interactive tool", "https://pjrny.github.io/authentichuman/thoughts/alphaevolve-mini/"), ("PatternBoost Mini — free interactive tool", "https://pjrny.github.io/authentichuman/thoughts/patternboost-mini/"), ("AlphaProof Mini — free interactive tool", "https://pjrny.github.io/authentichuman/thoughts/alphaproof-mini/")],
         cta: "Download the free framework template — see the Ethical AI Framework service.",
     },
 ];
