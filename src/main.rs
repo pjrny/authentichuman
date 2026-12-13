@@ -1696,8 +1696,10 @@ fn md_render(md: &str) -> String {
 ///    so touch-scrolling on mobile always moves the page.
 /// Content, sources, ordering and dynamics are never touched. The canvas
 /// keeps its own design and does not take the site themes.
-fn standalone_thought_page(canvas: &str) -> String {
-    let bar = concat!(
+fn standalone_thought_page(canvas: &str, paired: Option<&Thought>) -> String {
+    // Full site menu above the canvas (same items as the site header),
+    // in the branded bar styling so it sits cleanly over any canvas.
+    let mut bar = concat!(
         "<div style=\"background:#070b14;border-bottom:2px solid #f59e0b;",
         "padding:12px 16px;font-family:Inter,system-ui,sans-serif;",
         "display:flex;gap:14px 22px;flex-wrap:wrap;align-items:baseline;",
@@ -1707,13 +1709,34 @@ fn standalone_thought_page(canvas: &str) -> String {
         "<span style=\"color:#94a3b8;font-size:11px;letter-spacing:.14em\">VERIFY &middot; PROTECT &middot; MONETIZE</span>",
         "<span style=\"margin-left:auto;display:flex;gap:16px;flex-wrap:wrap;",
         "font-size:12px;letter-spacing:.08em\">",
-        "<a href=\"../\" style=\"color:#e2e8f0;text-decoration:none\">THOUGHTS</a>",
-        "<a href=\"../../observatory/\" style=\"color:#e2e8f0;text-decoration:none\">OBSERVATORY</a>",
+        "<a href=\"../../#value\" style=\"color:#e2e8f0;text-decoration:none\">VALUE</a>",
+        "<a href=\"../../#diagram\" style=\"color:#e2e8f0;text-decoration:none\">SYSTEM</a>",
         "<a href=\"../../blog/\" style=\"color:#e2e8f0;text-decoration:none\">BLOGS</a>",
+        "<a href=\"../../observatory/\" style=\"color:#e2e8f0;text-decoration:none\">OBSERVATORY</a>",
+        "<a href=\"../\" style=\"color:#e2e8f0;text-decoration:none\">THOUGHTS</a>",
+        "<a href=\"../../tools/\" style=\"color:#e2e8f0;text-decoration:none\">TOOLS</a>",
+        "<a href=\"../../#projects\" style=\"color:#e2e8f0;text-decoration:none\">PROJECTS</a>",
         "<a href=\"../../#services\" style=\"color:#e2e8f0;text-decoration:none\">SERVICES</a>",
         "<a href=\"../../governance/\" style=\"color:#e2e8f0;text-decoration:none\">GOVERNANCE</a>",
         "</span></div>\n"
-    );
+    ).to_string();
+    // Tool pages carry their paired explainer Thought combined into the
+    // page: title, summary and the link to the full piece, above the tool.
+    if let Some(p) = paired {
+        bar.push_str(&format!(
+            concat!(
+                "<div style=\"background:#0b1220;border-bottom:1px solid #1e293b;",
+                "padding:18px 16px;font-family:Inter,system-ui,sans-serif;color:#e2e8f0\">",
+                "<div style=\"max-width:800px;margin:0 auto\">",
+                "<div style=\"color:#f59e0b;font-size:11px;letter-spacing:.14em\">THE THOUGHT BEHIND THIS TOOL</div>",
+                "<div style=\"font-size:20px;font-weight:700;margin:6px 0\">{title}</div>",
+                "<p style=\"margin:0 0 8px;color:#cbd5e1;line-height:1.5\">{summary}</p>",
+                "<a href=\"../{slug}/\" style=\"color:#f59e0b;text-decoration:none;font-size:13px;letter-spacing:.06em\">READ THE FULL THOUGHT &rarr;</a>",
+                "</div></div>\n"
+            ),
+            title = esc_html(&p.title), summary = esc_html(&p.summary), slug = p.slug
+        ));
+    }
     let patched = canvas
         .replace("backdrop-blur sticky top-0 z-40", "backdrop-blur xl:sticky xl:top-0 z-40")
         .replace("max-h-[820px] overflow-y-auto", "xl:max-h-[820px] xl:overflow-y-auto");
@@ -1847,9 +1870,15 @@ fn thought_body(t: &Thought) -> String {
 }
 
 fn is_tool(t: &Thought) -> bool {
-    // The exact tag `tool` marks an interactive tool. The explainer posts
-    // carry the tag `interactive tool` and stay Thoughts.
+    // The exact tag `tool` marks an interactive tool page.
     t.tags.iter().any(|x| x.eq_ignore_ascii_case("tool"))
+}
+
+fn is_tool_thought(t: &Thought) -> bool {
+    // The explainer Thought about a tool carries `interactive tool`:
+    // it lives in BOTH filters — it is a Thought, and it belongs with
+    // its tool in the Tools section.
+    t.tags.iter().any(|x| x.eq_ignore_ascii_case("interactive tool"))
 }
 
 const KIND_SCRIPT: &str = r##"<script>
@@ -1859,7 +1888,7 @@ document.querySelectorAll('.kind-board').forEach(function(b){
       b.querySelectorAll('.sb-chip').forEach(function(c){c.classList.remove('on')});
       ch.classList.add('on');
       var f=ch.getAttribute('data-f');
-      b.querySelectorAll('.card').forEach(function(r){r.style.display=(f==='all'||r.getAttribute('data-kind')===f)?'':'none'});
+      b.querySelectorAll('.card').forEach(function(r){r.style.display=(f==='all'||(' '+r.getAttribute('data-kinds')+' ').indexOf(' '+f+' ')>=0)?'':'none'});
     });
   });
 });
@@ -1867,27 +1896,30 @@ document.querySelectorAll('.kind-board').forEach(function(b){
 "##;
 
 // One listing, two doors: /thoughts/ defaults to the long-form pieces,
-// /tools/ defaults to the interactive tools (exact `tool` tag). Filter
-// chips switch between Thoughts / Tools / All on either page. Post URLs
-// stay under thoughts/<slug>/ either way, so existing links never break.
+// /tools/ defaults to the tools. Membership: exact `tool` tag = Tools
+// only; `interactive tool` (the explainer Thought about a tool) = both;
+// everything else = Thoughts only. Filter chips switch between
+// Thoughts / Tools / All on either page. Post URLs stay under
+// thoughts/<slug>/ either way, so existing links never break.
 fn thoughts_index_body(thoughts: &[Thought], default_kind: &str, link_prefix: &str) -> String {
-    let n_tools = thoughts.iter().filter(|t| is_tool(t)).count();
-    let n_thoughts = thoughts.len() - n_tools;
+    let n_tools = thoughts.iter().filter(|t| is_tool(t) || is_tool_thought(t)).count();
+    let n_thoughts = thoughts.iter().filter(|t| !is_tool(t)).count();
     let mut cards = String::new();
     for t in thoughts {
-        let kind = if is_tool(t) { "tool" } else { "thought" };
-        let hidden = if kind == default_kind { "" } else { " style=\"display:none\"" };
-        let cta = if kind == "tool" { "Open the tool" } else { "Read the thought" };
+        let kinds = if is_tool(t) { "tool" } else if is_tool_thought(t) { "thought tool" } else { "thought" };
+        let visible = kinds.split(' ').any(|k| k == default_kind);
+        let hidden = if visible { "" } else { " style=\"display:none\"" };
+        let cta = if is_tool(t) { "Open the tool" } else { "Read the thought" };
         cards.push_str(&format!(
-            r##"<article class="card" data-kind="{kind}"{hidden}><div class="tag">{date}</div><h3>{title}</h3><p>{summary}</p><p class="texture">{tags}</p><a class="more" href="{prefix}{slug}/">{cta} &rarr;</a></article>"##,
-            kind = kind, hidden = hidden, date = esc_html(&t.date), title = esc_html(&t.title),
+            r##"<article class="card" data-kinds="{kinds}"{hidden}><div class="tag">{date}</div><h3>{title}</h3><p>{summary}</p><p class="texture">{tags}</p><a class="more" href="{prefix}{slug}/">{cta} &rarr;</a></article>"##,
+            kinds = kinds, hidden = hidden, date = esc_html(&t.date), title = esc_html(&t.title),
             summary = esc_html(&t.summary), tags = esc_html(&t.tags.join(" · ")),
             prefix = link_prefix, slug = t.slug, cta = cta
         ));
     }
     let (eyebrow, h1, lede) = if default_kind == "tool" {
         ("Tools &bull; Authentic Human", "Tools",
-         "Free interactive tools — mini versions of the systems behind the Thoughts, running in your browser. No signup. Run them.")
+         "Free interactive tools and the Thoughts behind them — mini versions of the systems, running in your browser. No signup. Run them.")
     } else {
         ("Thoughts &bull; Authentic Human", "Thoughts",
          "Long-form pieces in the author's own voice — the arguments behind the explainer videos, with the research, the slides, and the receipts. Not company copy. Thoughts.")
@@ -2051,7 +2083,13 @@ fn main() {
             let canvas = fs::read_to_string(&src)
                 .unwrap_or_else(|e| panic!("read {:?}: {}", src, e));
             let rel = format!("thoughts/{}/index.html", t.slug);
-            write(&dist.join(&rel), &standalone_thought_page(&canvas));
+            // A tool page (`<slug>-mini`) carries its paired explainer
+            // Thought (`<slug>`) combined into the page above the tool.
+            let paired = if is_tool(t) {
+                t.slug.strip_suffix("-mini")
+                    .and_then(|base| thoughts.iter().find(|p| p.slug == base))
+            } else { None };
+            write(&dist.join(&rel), &standalone_thought_page(&canvas, paired));
             urls.push(format!("thoughts/{}/", t.slug));
             continue;
         }
