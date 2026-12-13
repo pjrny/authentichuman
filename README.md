@@ -201,6 +201,16 @@ Observatory. One markdown file per post; the generator reads the folder
 at build time (`load_thoughts()` in `src/main.rs`), so adding a post
 needs **no code change**.
 
+**Thoughts vs Tools (2026-12-13):** one listing, two doors. A post whose
+front-matter tags contain the exact tag `tool` is an interactive tool;
+everything else is a Thought (the explainer posts carry `interactive
+tool` and stay Thoughts). `/thoughts/` defaults to Thoughts only,
+`/tools/` (top nav) defaults to Tools only, and filter chips
+(Thoughts / Tools / All, with counts) switch on either page. Post URLs
+stay at `thoughts/<slug>/` for both kinds, so links from Blogs, service
+pages and social posts never break. New explainer tools just need the
+`tool` tag — they appear under Tools automatically.
+
 **Workflow — package → post:**
 
 1. Start from a source package (argument, transcript, slide breakdown,
