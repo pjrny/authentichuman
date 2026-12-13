@@ -202,14 +202,19 @@ at build time (`load_thoughts()` in `src/main.rs`), so adding a post
 needs **no code change**.
 
 **Thoughts vs Tools (2026-12-13):** one listing, two doors. A post whose
-front-matter tags contain the exact tag `tool` is an interactive tool;
-everything else is a Thought (the explainer posts carry `interactive
-tool` and stay Thoughts). `/thoughts/` defaults to Thoughts only,
-`/tools/` (top nav) defaults to Tools only, and filter chips
-(Thoughts / Tools / All, with counts) switch on either page. Post URLs
-stay at `thoughts/<slug>/` for both kinds, so links from Blogs, service
-pages and social posts never break. New explainer tools just need the
-`tool` tag — they appear under Tools automatically.
+front-matter tags contain the exact tag `tool` is an interactive tool
+(Tools filter only); the explainer Thought about a tool carries
+`interactive tool` and appears in **both** filters — it is a Thought,
+and it belongs with its tool; everything else is Thoughts only.
+`/thoughts/` defaults to Thoughts, `/tools/` (top nav) defaults to
+Tools, and filter chips (Thoughts / Tools / All, with counts) switch on
+either page. Tool pages (`<slug>-mini`) carry the full site menu above
+the canvas plus their paired Thought (`<slug>`: title, summary, link to
+the full piece) combined into the page. Post URLs stay at
+`thoughts/<slug>/` for both kinds, so links from Blogs, service pages
+and social posts never break. New explainer tools just need the `tool`
+tag and the `-mini` slug pairing — they appear under Tools
+automatically.
 
 **Workflow — package → post:**
 
