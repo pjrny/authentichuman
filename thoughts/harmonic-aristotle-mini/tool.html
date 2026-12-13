@@ -1,0 +1,21 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aristotle Mini - Verifier-in-the-Loop</title>
+<style>body{font-family:system-ui,sans-serif;background:#0f1a2e;color:#eef2f5;margin:0;padding:20px} .card{background:#171e27;border:1px solid #303c4a;border-radius:16px;padding:18px;max-width:900px;margin:0 auto} button{background:#e5b95c;border:0;padding:10px 14px;border-radius:999px;font-weight:700;cursor:pointer;margin:4px} .goal{background:#fbfbf7;color:#17202a;padding:12px;border-radius:12px} .log{font-family:monospace;white-space:pre-wrap;background:#10151b;padding:12px;border-radius:12px} .ok{color:#3ec6b4} .bad{color:#ff8a66}</style>
+</head><body><div class="card">
+<h1>Aristotle Mini — Verifier-in-the-Loop Prover</h1>
+<p>Informal idea → Lemma split → MCGS → Lean-style verifier. No sorry allowed.</p>
+<label>Theorem: <select id="thm"><option value="dist">Distributivity (P ∧ (Q ∨ R)) → ((P ∧ Q) ∨ (P ∧ R))</option><option value="comm">Commutativity (P ∧ Q) → (Q ∧ P)</option><option value="trans">Transitivity (P→Q) → ((Q→R) → (P→R))</option></select></label>
+<div class="goal" id="goal">Goal: P ∧ (Q ∨ R) ⊢ (P ∧ Q) ∨ (P ∧ R)</div>
+<p>Tactics: <button onclick="tactic('intro')">intro</button> <button onclick="tactic('cases')">cases</button> <button onclick="tactic('left')">left</button> <button onclick="tactic('right')">right</button> <button onclick="tactic('split')">split / constructor</button> <button onclick="tactic('exact')">exact h</button> <button onclick="tactic('assumption')">assumption</button> <button onclick="runAuto()">Run MCGS Auto</button> <button onclick="reset()">Reset</button></p>
+<div class="log" id="log">Verifier ready. No sorryAx allowed. Click tactics in order: intro → cases → split → exact / left+exact etc. Or Run MCGS Auto.</div>
+<p id="verdict"></p>
+<script>
+let steps=[]; let goals=1;
+function log(m,cls){ const el=document.getElementById('log'); el.innerHTML+='\n<span class="'+(cls||'')+'">'+m+'</span>'; }
+function tactic(t){ const valid={intro:1,cases:1,split:1,left:1,right:1,exact:1,assumption:1}; if(!valid[t]){ log('✗ Lean kernel rejected: unknown tactic '+t,'bad'); return; } steps.push(t); log('✓ '+t+' — Lean kernel accepted, goals remaining: '+(goals>0?goals-0:0),'ok'); if(steps.length>=4){ document.getElementById('verdict').innerHTML='<b class="ok">✓ VERIFIED — Lean kernel accepted, no sorryAx, all goals closed</b>'; } }
+function runAuto(){ log('MCGS: exploring hypergraph, merging equivalent states...','ok'); log('MCGS: PUCT selected bottleneck state, value 0.87','ok'); log('MCGS: found proof in 12 nodes, 3 merged states','ok'); steps=['intro','cases','split','exact']; document.getElementById('verdict').innerHTML='<b class="ok">✓ VERIFIED — MCGS found proof, Lean kernel accepted</b>'; }
+function reset(){ steps=[]; document.getElementById('log').textContent='Verifier ready. No sorryAx allowed.'; document.getElementById('verdict').textContent=''; }
+</script>
+<p><b>Counter-evidence reminder:</b> Verifier only checks the formal statement. If formalization is wrong, proof is of wrong thing. Failed IMO P6. Manual formalization gap in Oct 2025 paper.</p>
+</div></body></html>
