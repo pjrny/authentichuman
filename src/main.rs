@@ -549,7 +549,7 @@ const BLOGS: &[Blog] = &[
             ("Hardware", "DOE lab access, your own GPU node"),
             ("Databases", "Our Fusion Tools DB"),
         ],
-        links: &[("DBE_V0 — live demo", "https://pjrny.github.io/DBE_V0/"), ("FunSearch Mini — free interactive tool", "https://pjrny.github.io/authentichuman/thoughts/funsearch-mini/"), ("AlphaEvolve Mini — free interactive tool", "https://pjrny.github.io/authentichuman/thoughts/alphaevolve-mini/"), ("PatternBoost Mini — free interactive tool", "https://pjrny.github.io/authentichuman/thoughts/patternboost-mini/"), ("AlphaProof Mini — free interactive tool", "https://pjrny.github.io/authentichuman/thoughts/alphaproof-mini/")],
+        links: &[("DBE_V0 — live demo", "https://pjrny.github.io/DBE_V0/"), ("FunSearch Mini — free interactive tool", "https://pjrny.github.io/authentichuman/thoughts/funsearch-mini/"), ("AlphaEvolve Mini — free interactive tool", "https://pjrny.github.io/authentichuman/thoughts/alphaevolve-mini/"), ("PatternBoost Mini — free interactive tool", "https://pjrny.github.io/authentichuman/thoughts/patternboost-mini/"), ("AlphaProof Mini — free interactive tool", "https://pjrny.github.io/authentichuman/thoughts/alphaproof-mini/"), ("Aristotle Mini — free interactive tool", "https://pjrny.github.io/authentichuman/thoughts/harmonic-aristotle-mini/")],
         cta: "Co-write a DOE ECRP grant with us — see the Scientific Simulator service.",
     },
     Blog {
@@ -621,8 +621,9 @@ const BLOGS: &[Blog] = &[
             ("Interactive", "AlphaEvolve Mini — evolve whole programs yourself, free in Thoughts"),
             ("Interactive", "PatternBoost Mini — learn the pattern, boost the search yourself, free in Thoughts"),
             ("Interactive", "AlphaProof Mini — propose tactics, let the verifier decide yourself, free in Thoughts"),
+            ("Interactive", "Aristotle Mini — run Monte Carlo graph search, let the verifier decide yourself, free in Thoughts"),
         ],
-        links: &[("FunSearch Mini — free interactive tool", "https://pjrny.github.io/authentichuman/thoughts/funsearch-mini/"), ("AlphaEvolve Mini — free interactive tool", "https://pjrny.github.io/authentichuman/thoughts/alphaevolve-mini/"), ("PatternBoost Mini — free interactive tool", "https://pjrny.github.io/authentichuman/thoughts/patternboost-mini/"), ("AlphaProof Mini — free interactive tool", "https://pjrny.github.io/authentichuman/thoughts/alphaproof-mini/")],
+        links: &[("FunSearch Mini — free interactive tool", "https://pjrny.github.io/authentichuman/thoughts/funsearch-mini/"), ("AlphaEvolve Mini — free interactive tool", "https://pjrny.github.io/authentichuman/thoughts/alphaevolve-mini/"), ("PatternBoost Mini — free interactive tool", "https://pjrny.github.io/authentichuman/thoughts/patternboost-mini/"), ("AlphaProof Mini — free interactive tool", "https://pjrny.github.io/authentichuman/thoughts/alphaproof-mini/"), ("Aristotle Mini — free interactive tool", "https://pjrny.github.io/authentichuman/thoughts/harmonic-aristotle-mini/")],
         cta: "Download the free framework template — see the Ethical AI Framework service.",
     },
 ];
@@ -720,6 +721,7 @@ fn header(prefix: &str) -> String {
 <a href="{p}blog/">Blogs</a>
 <a href="{p}observatory/">Observatory</a>
 <a href="{p}thoughts/">Thoughts</a>
+<a href="{p}tools/">Tools</a>
 <a href="{p}#projects">Projects</a>
 <a href="{p}#services">Services</a>
 <a href="{p}governance/">Governance</a>
@@ -738,7 +740,7 @@ fn footer(prefix: &str) -> String {
         r##"<footer class="site"><div class="wrap">
 <p><strong>Authentic Human</strong> &bull; Houston, TX &bull; authentichuman.co &bull; Since 2018 &bull; Verify. Protect. Monetize.</p>
 <p>The human in the loop. Human-first AI that builds the tools that build you.</p>
-<p><a href="{p}governance/">Governance</a> &bull; <a href="{p}blog/">Blogs by niche</a> &bull; <a href="{p}observatory/">Observatory</a> &bull; <a href="{p}thoughts/">Thoughts</a> &bull; <a href="{p}#services">Services</a> &bull; <a href="https://github.com/pjrny">github.com/pjrny</a></p>
+<p><a href="{p}governance/">Governance</a> &bull; <a href="{p}blog/">Blogs by niche</a> &bull; <a href="{p}observatory/">Observatory</a> &bull; <a href="{p}thoughts/">Thoughts</a> &bull; <a href="{p}tools/">Tools</a> &bull; <a href="{p}#services">Services</a> &bull; <a href="https://github.com/pjrny">github.com/pjrny</a></p>
 <p>Projects &amp; partners include Patron Journey (<a href="https://pjrny.com">pjrny.com</a>) — free ticketing, free websites and free event tools.</p>
 </div></footer>
 <a class="sticky-cta" href="{p}services/likeness-agent/">Verify My Likeness &rarr;</a>
@@ -1844,28 +1846,71 @@ fn thought_body(t: &Thought) -> String {
     )
 }
 
-fn thoughts_index_body(thoughts: &[Thought]) -> String {
+fn is_tool(t: &Thought) -> bool {
+    // The exact tag `tool` marks an interactive tool. The explainer posts
+    // carry the tag `interactive tool` and stay Thoughts.
+    t.tags.iter().any(|x| x.eq_ignore_ascii_case("tool"))
+}
+
+const KIND_SCRIPT: &str = r##"<script>
+document.querySelectorAll('.kind-board').forEach(function(b){
+  b.querySelectorAll('.sb-chip').forEach(function(ch){
+    ch.addEventListener('click',function(){
+      b.querySelectorAll('.sb-chip').forEach(function(c){c.classList.remove('on')});
+      ch.classList.add('on');
+      var f=ch.getAttribute('data-f');
+      b.querySelectorAll('.card').forEach(function(r){r.style.display=(f==='all'||r.getAttribute('data-kind')===f)?'':'none'});
+    });
+  });
+});
+</script>
+"##;
+
+// One listing, two doors: /thoughts/ defaults to the long-form pieces,
+// /tools/ defaults to the interactive tools (exact `tool` tag). Filter
+// chips switch between Thoughts / Tools / All on either page. Post URLs
+// stay under thoughts/<slug>/ either way, so existing links never break.
+fn thoughts_index_body(thoughts: &[Thought], default_kind: &str, link_prefix: &str) -> String {
+    let n_tools = thoughts.iter().filter(|t| is_tool(t)).count();
+    let n_thoughts = thoughts.len() - n_tools;
     let mut cards = String::new();
     for t in thoughts {
+        let kind = if is_tool(t) { "tool" } else { "thought" };
+        let hidden = if kind == default_kind { "" } else { " style=\"display:none\"" };
+        let cta = if kind == "tool" { "Open the tool" } else { "Read the thought" };
         cards.push_str(&format!(
-            r##"<article class="card"><div class="tag">{date}</div><h3>{title}</h3><p>{summary}</p><p class="texture">{tags}</p><a class="more" href="{slug}/">Read the thought &rarr;</a></article>"##,
-            date = esc_html(&t.date), title = esc_html(&t.title), summary = esc_html(&t.summary),
-            tags = esc_html(&t.tags.join(" · ")), slug = t.slug
+            r##"<article class="card" data-kind="{kind}"{hidden}><div class="tag">{date}</div><h3>{title}</h3><p>{summary}</p><p class="texture">{tags}</p><a class="more" href="{prefix}{slug}/">{cta} &rarr;</a></article>"##,
+            kind = kind, hidden = hidden, date = esc_html(&t.date), title = esc_html(&t.title),
+            summary = esc_html(&t.summary), tags = esc_html(&t.tags.join(" · ")),
+            prefix = link_prefix, slug = t.slug, cta = cta
         ));
     }
+    let (eyebrow, h1, lede) = if default_kind == "tool" {
+        ("Tools &bull; Authentic Human", "Tools",
+         "Free interactive tools — mini versions of the systems behind the Thoughts, running in your browser. No signup. Run them.")
+    } else {
+        ("Thoughts &bull; Authentic Human", "Thoughts",
+         "Long-form pieces in the author's own voice — the arguments behind the explainer videos, with the research, the slides, and the receipts. Not company copy. Thoughts.")
+    };
+    let on = |k: &str| if k == default_kind { " on" } else { "" };
     format!(
         r##"<main>
 <section><div class="wrap">
-<div class="eyebrow">Thoughts &bull; Authentic Human</div>
-<h1 style="font-size:clamp(38px,6vw,60px)">Thoughts</h1>
-<p class="lede">Long-form pieces in the author's own voice — the arguments behind the explainer videos, with the research, the slides, and the receipts. Not company copy. Thoughts.</p>
+<div class="eyebrow">{eyebrow}</div>
+<h1 style="font-size:clamp(38px,6vw,60px)">{h1}</h1>
+<p class="lede">{lede}</p>
+<div class="kind-board">
+<div class="sb-filters"><button type="button" class="sb-chip{on_thought}" data-f="thought">Thoughts ({n_thoughts})</button><button type="button" class="sb-chip{on_tool}" data-f="tool">Tools ({n_tools})</button><button type="button" class="sb-chip" data-f="all">All ({n_all})</button></div>
 <div class="grid c2">
 {cards}
 </div>
+</div>
 </div></section>
 </main>
-"##,
-        cards = cards
+{script}"##,
+        eyebrow = eyebrow, h1 = h1, lede = lede, cards = cards, script = KIND_SCRIPT,
+        on_thought = on("thought"), on_tool = on("tool"),
+        n_thoughts = n_thoughts, n_tools = n_tools, n_all = thoughts.len()
     )
 }
 
@@ -1989,7 +2034,14 @@ fn main() {
     add(&mut urls, "thoughts/index.html", page(
         "Thoughts — Authentic Human",
         "Thoughts: long-form pieces in the author's own voice — the arguments behind the explainer videos, with the research, the slides, and the transcripts.",
-        "https://authentichuman.co/thoughts/", "../", false, &thoughts_index_body(&thoughts)));
+        "https://authentichuman.co/thoughts/", "../", false, &thoughts_index_body(&thoughts, "thought", "")));
+
+    // Tools: same listing, default filter = interactive tools (exact
+    // `tool` tag). Tool pages themselves stay at thoughts/<slug>/.
+    add(&mut urls, "tools/index.html", page(
+        "Tools — Authentic Human",
+        "Tools: free interactive mini-tools from Authentic Human — run the systems behind the Thoughts in your browser, no signup.",
+        "https://authentichuman.co/tools/", "../", false, &thoughts_index_body(&thoughts, "tool", "../thoughts/")));
 
     for t in &thoughts {
         if !t.html_file.is_empty() {
