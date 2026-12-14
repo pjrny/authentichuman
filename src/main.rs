@@ -549,7 +549,7 @@ const BLOGS: &[Blog] = &[
             ("Hardware", "DOE lab access, your own GPU node"),
             ("Databases", "Our Fusion Tools DB"),
         ],
-        links: &[("DBE_V0 — live demo", "https://pjrny.github.io/DBE_V0/"), ("FunSearch Mini — free interactive tool", "https://pjrny.github.io/authentichuman/thoughts/funsearch-mini/"), ("AlphaEvolve Mini — free interactive tool", "https://pjrny.github.io/authentichuman/thoughts/alphaevolve-mini/"), ("PatternBoost Mini — free interactive tool", "https://pjrny.github.io/authentichuman/thoughts/patternboost-mini/"), ("AlphaProof Mini — free interactive tool", "https://pjrny.github.io/authentichuman/thoughts/alphaproof-mini/"), ("Aristotle Mini — free interactive tool", "https://pjrny.github.io/authentichuman/thoughts/harmonic-aristotle-mini/")],
+        links: &[("DBE_V0 — live demo", "https://pjrny.github.io/DBE_V0/"), ("FunSearch Mini — free interactive tool", "https://pjrny.github.io/authentichuman/thoughts/funsearch-mini/"), ("AlphaEvolve Mini — free interactive tool", "https://pjrny.github.io/authentichuman/thoughts/alphaevolve-mini/"), ("PatternBoost Mini — free interactive tool", "https://pjrny.github.io/authentichuman/thoughts/patternboost-mini/"), ("AlphaProof Mini — free interactive tool", "https://pjrny.github.io/authentichuman/thoughts/alphaproof-mini/"), ("Aristotle Mini — free interactive tool", "https://pjrny.github.io/authentichuman/thoughts/harmonic-aristotle-mini/"), ("Euclidean Price Lab (Family 379) — free interactive tool", "https://pjrny.github.io/authentichuman/thoughts/family-379-euclidean-tensor-prices-mini/")],
         cta: "Co-write a DOE ECRP grant with us — see the Scientific Simulator service.",
     },
     Blog {
@@ -623,7 +623,7 @@ const BLOGS: &[Blog] = &[
             ("Interactive", "AlphaProof Mini — propose tactics, let the verifier decide yourself, free in Thoughts"),
             ("Interactive", "Aristotle Mini — run Monte Carlo graph search, let the verifier decide yourself, free in Thoughts"),
         ],
-        links: &[("FunSearch Mini — free interactive tool", "https://pjrny.github.io/authentichuman/thoughts/funsearch-mini/"), ("AlphaEvolve Mini — free interactive tool", "https://pjrny.github.io/authentichuman/thoughts/alphaevolve-mini/"), ("PatternBoost Mini — free interactive tool", "https://pjrny.github.io/authentichuman/thoughts/patternboost-mini/"), ("AlphaProof Mini — free interactive tool", "https://pjrny.github.io/authentichuman/thoughts/alphaproof-mini/"), ("Aristotle Mini — free interactive tool", "https://pjrny.github.io/authentichuman/thoughts/harmonic-aristotle-mini/")],
+        links: &[("FunSearch Mini — free interactive tool", "https://pjrny.github.io/authentichuman/thoughts/funsearch-mini/"), ("AlphaEvolve Mini — free interactive tool", "https://pjrny.github.io/authentichuman/thoughts/alphaevolve-mini/"), ("PatternBoost Mini — free interactive tool", "https://pjrny.github.io/authentichuman/thoughts/patternboost-mini/"), ("AlphaProof Mini — free interactive tool", "https://pjrny.github.io/authentichuman/thoughts/alphaproof-mini/"), ("Aristotle Mini — free interactive tool", "https://pjrny.github.io/authentichuman/thoughts/harmonic-aristotle-mini/"), ("Euclidean Price Lab (Family 379) — free interactive tool", "https://pjrny.github.io/authentichuman/thoughts/family-379-euclidean-tensor-prices-mini/")],
         cta: "Download the free framework template — see the Ethical AI Framework service.",
     },
 ];
