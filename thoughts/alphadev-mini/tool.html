@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AlphaDev Mini — AssemblyGame Lab</title>
+<style>
+body{font-family:system-ui,sans-serif;background:#0f2a2a;color:#eef2f5;margin:0;padding:20px}
+.wrap{max-width:1080px;margin:auto}
+h1{font-size:32px} .card{background:#fff;color:#17202a;border-radius:16px;padding:20px;margin:16px 0}
+button{padding:10px 14px;border-radius:999px;border:1px solid #ccc;background:#007a6e;color:#fff;cursor:pointer;margin:4px}
+input,select{padding:8px;border-radius:8px;border:1px solid #ccc}
+.badge{display:inline-block;padding:4px 10px;border-radius:999px;background:#e2f2ee;color:#007a6e;font-weight:700}
+.bad{background:#fbe9e2;color:#c7431d}
+table{width:100%;border-collapse:collapse} td,th{padding:8px;border-bottom:1px solid #eee;text-align:left}
+.wire{display:flex;gap:8px;align-items:center;margin:6px 0}
+.comp{background:#f7ecd2;padding:4px 10px;border-radius:999px}
+pre{background:#10151b;color:#eef2f5;padding:12px;border-radius:12px;overflow:auto}
+</style></head>
+<body><div class="wrap">
+<h1>AlphaDev Mini — AssemblyGame Lab</h1>
+<p>Turn algorithm discovery into a game: build one instruction at a time, verifier kills wrong programs, evolution keeps shortest correct ones.</p>
+
+<div class="card"><h2>1. Swap Move Lab</h2>
+<p>If B &le; C is already guaranteed, min(A,B,C) = min(A,B). One instruction saved.</p>
+<label>A <input id="a" type="range" min="0" max="9" value="3"> <span id="av">3</span></label>
+<label>B <input id="b" type="range" min="0" max="9" value="2"> <span id="bv">2</span></label>
+<label>C <input id="c" type="range" min="0" max="9" value="5"> <span id="cv">5</span></label>
+<label><input id="guarantee" type="checkbox" checked> Guarantee B &le; C</label>
+<p id="swapOut"></p>
+<button onclick="checkSwap()">Check Swap Move</button>
+</div>
+
+<div class="card"><h2>2. Sorting Network Builder — n = <span id="nLabel">3</span></h2>
+<select id="nSel" onchange="setN()"><option>3</option><option>4</option><option>5</option></select>
+<p>Comparators: <span id="compList"></span></p>
+<label>Wire i <select id="wi"><option>0</option><option>1</option><option>2</option></select></label>
+<label>Wire j <select id="wj"><option>0</option><option>1</option><option>2</option></select></label>
+<button onclick="addComp()">Add Comparator</button>
+<button onclick="loadHuman()">Load Human Baseline</button>
+<button onclick="loadAlpha()">Load AlphaDev Best</button>
+<button onclick="clearComps()">Clear</button>
+<button onclick="testAll()">Test All Permutations</button>
+<p id="testOut"></p>
+</div>
+
+<div class="card"><h2>3. Evolver — AssemblyGame</h2>
+<p>Population evolves random networks. Fitness = correct permutations - 0.5 * comparators.</p>
+<button onclick="runGen(20)">Run 20 Generations</button>
+<button onclick="runGen(100)">Run 100 Generations</button>
+<button onclick="resetEvo()">Reset</button>
+<p id="evoOut"></p>
+<div id="hall"></div>
+</div>
+
+<div class="card"><h2>4. Records & Reality Check</h2>
+<table><tr><th>Routine</th><th>Human</th><th>AlphaDev</th></tr>
+<tr><td>Sort 3</td><td>18</td><td>17</td></tr>
+<tr><td>Sort 4</td><td>28</td><td>28</td></tr>
+<tr><td>Sort 5</td><td>46</td><td>42</td></tr>
+<tr><td>VarSort3</td><td>33</td><td>21</td></tr>
+<tr><td>VarSort4</td><td>66</td><td>37</td></tr>
+<tr><td>VarSort5</td><td>115</td><td>63</td></tr>
+<tr><td>VarInt</td><td>31</td><td>27</td></tr></table>
+<p><b>Latency:</b> Up to 70% faster for short sequences (1-5) in libc++, ~1.7% for &gt;250k elements, 30% faster hashing for 9-16 bytes in Abseil.</p>
+<p><b>Counter-evidence:</b> O(n log n) unchanged. Gains only for fixed tiny n. Hardware-specific x86. Length ≠ latency — 42-instruction Sort5 in paper vs 43-instruction version actually shipped. No optimality proof in original paper. Human reverse-engineering needed for C++. Neri 14-instruction Sort3 shows counting rules matter.</p>
+</div>
+</div>
+<script>
+let n=3, comps=[];
+function perms(arr){if(arr.length<=1) return [arr]; let out=[]; for(let i=0;i<arr.length;i++){let rest=[...arr.slice(0,i),...arr.slice(i+1)]; for(let p of perms(rest)) out.push([arr[i],...p]);} return out;}
+function applyComps(input,cs){let a=[...input]; for(let [i,j] of cs){if(a[i]>a[j]){let t=a[i];a[i]=a[j];a[j]=t;}} return a;}
+function setN(){n=parseInt(document.getElementById('nSel').value); document.getElementById('nLabel').textContent=n; comps=[]; renderComps(); updateWireOpts();}
+function updateWireOpts(){let wi=document.getElementById('wi'), wj=document.getElementById('wj'); wi.innerHTML=''; wj.innerHTML=''; for(let i=0;i<n;i++){wi.innerHTML+='<option>'+i+'</option>'; wj.innerHTML+='<option>'+i+'</option>';} wj.value=1;}
+function renderComps(){document.getElementById('compList').innerHTML=comps.map(c=>'<span class="comp">('+c[0]+','+c[1]+')</span>').join(' ')||'(none)';}
+function addComp(){let i=parseInt(document.getElementById('wi').value), j=parseInt(document.getElementById('wj').value); if(i===j) return alert('Pick two different wires'); comps.push([i,j]); renderComps();}
+function clearComps(){comps=[]; renderComps(); document.getElementById('testOut').textContent='';}
+function loadHuman(){comps = n===3?[[0,1],[0,2],[1,2]] : n===4?[[0,1],[2,3],[0,2],[1,3],[1,2]] : [[0,1],[3,4],[2,4],[2,3],[1,4],[0,3],[0,2],[1,3],[1,2]]; renderComps();}
+function loadAlpha(){loadHuman(); document.getElementById('testOut').innerHTML='<span class="badge">AlphaDev Best — same comparators, swap-move saves 1 instruction in assembly</span>';}
+function testAll(){let base=[...Array(n).keys()]; let all=perms(base); let ok=0, firstFail=null; for(let p of all){let sorted=applyComps(p,comps); let exp=[...p].sort((a,b)=>a-b); if(JSON.stringify(sorted)===JSON.stringify(exp)) ok++; else if(!firstFail) firstFail=p;}
+let el=document.getElementById('testOut'); if(ok===all.length) el.innerHTML='<span class="badge">VERIFIED — all '+all.length+' permutations sorted</span> Comparators: '+comps.length+' | Est. instructions ~ '+(comps.length*5+2);
+else el.innerHTML='<span class="badge bad">FAIL '+ok+'/'+all.length+'</span> First failing: ['+firstFail+']';}
+function checkSwap(){let A=+document.getElementById('a').value, B=+document.getElementById('b').value, C=+document.getElementById('c').value;
+document.getElementById('av').textContent=A; document.getElementById('bv').textContent=B; document.getElementById('cv').textContent=C;
+let g=document.getElementById('guarantee').checked; let classic=Math.min(A,B,C), alpha=Math.min(A,B);
+let msg='min(A,B,C)='+classic+' | min(A,B)='+alpha+' | '+(classic===alpha?'EQUAL — 1 instruction saved ✓':'DIFFER — swap move INVALID without B≤C guarantee ✗');
+if(g && B>C) msg+=' | Note: your inputs violate B≤C, so guarantee is false in this test.'; document.getElementById('swapOut').textContent=msg;}
+document.getElementById('a').oninput=checkSwap; document.getElementById('b').oninput=checkSwap; document.getElementById('c').oninput=checkSwap; checkSwap();
+let gen=0, best=null, bestScore=-1e9, hall=[];
+function scoreNetwork(cs){let base=[...Array(n).keys()]; let all=perms(base); let ok=0; for(let p of all){let s=applyComps(p,cs); if(JSON.stringify(s)===JSON.stringify([...p].sort((a,b)=>a-b))) ok++;} return ok - 0.5*cs.length;}
+function randomNet(){let len=2+Math.floor(Math.random()*6); let cs=[]; for(let k=0;k<len;k++){let i=Math.floor(Math.random()*n), j=Math.floor(Math.random()*n); if(i!==j) cs.push([i,j]);} return cs;}
+function runGen(G){for(let g=0; g<G; g++){gen++; let cand=best? JSON.parse(JSON.stringify(best)) : randomNet(); // mutate
+if(Math.random()<0.7 && cand.length>0) cand.splice(Math.floor(Math.random()*cand.length),1);
+if(Math.random()<0.8){let i=Math.floor(Math.random()*n), j=Math.floor(Math.random()*n); if(i!==j) cand.push([i,j]);}
+let s=scoreNetwork(cand); if(s>bestScore){bestScore=s; best=cand; hall.unshift({gen, score:s, comps:[...cand]}); hall=hall.slice(0,3);}}
+document.getElementById('evoOut').textContent='Generation '+gen+' | Best score '+bestScore.toFixed(1)+' | Best comparators '+(best?best.length:0)+' : '+JSON.stringify(best);
+document.getElementById('hall').innerHTML='<h3>Hall of Fame</h3>'+hall.map(h=>'<p>Gen '+h.gen+' — score '+h.score.toFixed(1)+' — '+JSON.stringify(h.comps)+'</p>').join('');}
+function resetEvo(){gen=0; best=null; bestScore=-1e9; hall=[]; document.getElementById('evoOut').textContent='Reset.'; document.getElementById('hall').innerHTML='';}
+updateWireOpts(); renderComps();
+</script></body></html>
