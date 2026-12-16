@@ -526,7 +526,7 @@ const BLOGS: &[Blog] = &[
             ("Hardware", "Repurposed phones as door scanners — offline check-in that syncs later"),
             ("Databases", "Our Event Tools DB"),
         ],
-        links: &[("Free ticketing — pjrny.com/organizers", "https://pjrny.com/organizers"), ("Event Simulator — free forecaster", "https://events-patronjourney.message-0ad.workers.dev/forecaster/")],
+        links: &[("Free ticketing — pjrny.com/organizers", "https://pjrny.com/organizers"), ("Event Simulator — free forecaster", "https://events-patronjourney.message-0ad.workers.dev/forecaster/"), ("What You Actually Keep — all-in pricing calculator (free tool)", "https://pjrny.github.io/authentichuman/thoughts/what-you-actually-keep-mini/")],
         cta: "Create a free event on pjrny.com/organizers, or apply as a partner.",
     },
     Blog {
