@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Unit-Distance Lab — From Grid to Richer Fields</title>
+<style>
+body{margin:0;background:#0a1628;color:#eaf2ff;font-family:system-ui,Arial,sans-serif}
+.wrap{max-width:980px;margin:0 auto;padding:24px 16px 60px}
+h1{font-size:2rem;line-height:1.1} .sub{color:#9fb3d1}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}
+.tabs button{padding:10px 14px;border-radius:999px;border:1px solid #2a4a72;background:#12243d;color:#fff;cursor:pointer}
+.tabs button.on{background:#14b8a6;color:#04121a;font-weight:700}
+.card{background:#12243d;border:1px solid #2a4a72;border-radius:16px;padding:18px;margin:12px 0}
+label{display:block;margin:12px 0 6px;color:#cfe0f5}
+input[type=range]{width:100%} select{width:100%;padding:10px;border-radius:10px;background:#0a1628;color:#fff;border:1px solid #2a4a72}
+table{width:100%;border-collapse:collapse;margin-top:12px} td,th{padding:8px;border-bottom:1px solid #2a4a72;text-align:left;font-size:.95rem}
+.num{font-variant-numeric:tabular-nums} .big{font-size:1.6rem;font-weight:800}
+#chart{width:100%;height:220px;background:#081222;border-radius:12px}
+svg#canvas{width:100%;height:360px;background:#081222;border-radius:12px}
+.note{background:#1a2f4a;border-left:4px solid #f59e0b;padding:12px;border-radius:8px;margin:12px 0}
+a{color:#5eead4}
+</style></head>
+<body><div class="wrap">
+<h1>Unit-Distance Lab — From Grid to Richer Fields</h1>
+<p class="sub">Erdős 1946: u(n) ≤ n<sup>1+o(1)</sup> ? &nbsp; May 2026 AI disproof: u(n) ≥ n<sup>1+δ</sup>, fixed δ &gt; 0, infinitely often. Sawin: δ = 0.014. Upper bound still O(n<sup>4/3</sup>).</p>
+<div class="tabs"><button class="on" data-t="growth">1 · Growth Race</button><button data-t="build">2 · Build &amp; Count</button><button data-t="field">3 · Field Intuition</button></div>
+
+<div id="growth" class="card">
+<label>n = <span id="nVal" class="num">1,000,000</span> &nbsp; <button onclick="setN(1000)">1k</button> <button onclick="setN(1000000)">1M</button> <button onclick="setN(1000000000)">1B</button> <button onclick="setN(1000000000000)">1T</button></label>
+<input type="range" id="nSlider" min="1" max="12" step="0.1" value="6">
+<svg id="chart"></svg>
+<table><thead><tr><th>Construction</th><th>Formula</th><th>Pairs at this n</th></tr></thead><tbody id="growthTable"></tbody></table>
+<p id="ratio"></p>
+<p class="note">Grid extra exponent C/log log n → 0 as n grows. AI extra exponent δ = 0.014 stays. That is why the ratio AI / Grid keeps growing — polynomial, not a nudge.</p>
+</div>
+
+<div id="build" class="card" style="display:none">
+<label>Construction</label><select id="cons"><option value="grid">Square Grid</option><option value="gauss">Gaussian Disk (a+bi)</option><option value="eisen">Triangular / Eisenstein</option><option value="random">Random</option></select>
+<label>Target points: <span id="ptsVal">81</span></label><input type="range" id="pts" min="9" max="180" step="1" value="81">
+<button onclick="rebuild()">Rebuild &amp; Count exact pairs</button>
+<svg id="canvas"></svg>
+<p id="buildStats" class="big"></p><p id="buildExplain"></p>
+</div>
+
+<div id="field" class="card" style="display:none">
+<label>Number field</label><select id="fieldSel"><option value="gauss">Gaussian Z[i] — degree 2, 4 units</option><option value="eisen">Eisenstein Z[ω] — degree 2, 6 units</option><option value="cm">CM field — higher degree, many units</option><option value="tower">Infinite class-field tower — degree → ∞</option></select>
+<label>Degree (illustrative): <span id="degVal">8</span></label><input type="range" id="deg" min="2" max="32" step="1" value="8">
+<div id="fieldOut"></div>
+<p class="note">Minkowski embedding: algebraic integers → lattice in high dimensions → take points in a bounded region → project to plane via one embedding → rescale. Golod–Shafarevich guarantees towers exist so degree can grow without collapsing. More units = more ways for a difference to have length exactly 1.</p>
+</div>
+
+<div class="card"><h3>Counter-evidence</h3><ul>
+<li>No explicit coordinates for huge n — proof is existence via towers, not a drawable picture.</li>
+<li>δ = 0.014 is tiny. Upper bound n<sup>4/3</sup> still far away. True growth rate unknown.</li>
+<li>Original AI proof gave no explicit δ; humans supplied it. Compute undisclosed. PNAS replication was told the theorem to prove.</li>
+<li>Do not conflate with Oct 2026 Hadwiger–Nelson χ ≥ 6 claim — different problem.</li>
+</ul><p>Sources: OpenAI May 20 2026 blog; Alon et al. arXiv:2605.20695; PNAS 2026 e2621541123 (8/8, 106.7k tokens avg).</p></div>
+</div>
+<script>
+const fmt=n=>n>=1e12?(n/1e12).toFixed(2)+'T':n>=1e9?(n/1e9).toFixed(2)+'B':n>=1e6?(n/1e6).toFixed(2)+'M':n>=1e3?(n/1e3).toFixed(1)+'k':Math.round(n).toString();
+function growth(){
+ const n=Math.pow(10,parseFloat(document.getElementById('nSlider').value));
+ document.getElementById('nVal').textContent=fmt(n)+' ('+n.toExponential(1)+')';
+ const rows=[
+  ['Line','n-1',n-1],['Square grid','~2n',2*n],
+  ['Erdős Gaussian','n^{1+1/log log n} (illustrative C=1)',Math.pow(n,1+1/Math.log(Math.log(n)))],
+  ['AI / Sawin','n^{1.014}',Math.pow(n,1.014)],['Upper bound','n^{4/3}',Math.pow(n,4/3)]];
+ document.getElementById('growthTable').innerHTML=rows.map(r=>'<tr><td>'+r[0]+'</td><td>'+r[1]+'</td><td class="num">'+fmt(r[2])+'</td></tr>').join('');
+ const ai=Math.pow(n,1.014), grid=2*n;
+ document.getElementById('ratio').innerHTML='<b>AI / Grid ratio = '+ (ai/grid).toFixed(3)+'x</b> — grows like n^{0.014} / 2.';
+ const svg=document.getElementById('chart'); let pts='';
+ rows.forEach((r,i)=>{const y=200-Math.log10(r[2])/16*180; pts+='<circle cx="'+(80+i*180)+'" cy="'+y+'" r="7" fill="'+['#94a3b8','#60a5fa','#f59e0b','#14b8a6','#f87171'][i]+'"/><text x="'+(80+i*180)+'" y="215" fill="#cfe0f5" font-size="11" text-anchor="middle">'+r[0]+'</text>';});
+ svg.innerHTML=pts;
+}
+function setN(v){document.getElementById('nSlider').value=Math.log10(v);growth();}
+document.getElementById('nSlider').addEventListener('input',growth);
+function rebuild(){
+ const kind=document.getElementById('cons').value, target=+document.getElementById('pts').value;
+ document.getElementById('ptsVal').textContent=target;
+ let pts=[]; const R=Math.ceil(Math.sqrt(target));
+ if(kind==='grid'){for(let x=0;x<R&&pts.length<target;x++)for(let y=0;y<R&&pts.length<target;y++)pts.push([x,y]);}
+ if(kind==='gauss'){let r=1;while(pts.length<target){pts=[];for(let a=-r;a<=r;a++)for(let b=-r;b<=r;b++)if(a*a+b*b<=r*r)pts.push([a,b]);r++;}pts=pts.slice(0,target);}
+ if(kind==='eisen'){for(let a=0;a<R&&pts.length<target;a++)for(let b=0;b<R&&pts.length<target;b++)pts.push([a+b*0.5,b*0.866]);}
+ if(kind==='random'){while(pts.length<target)pts.push([Math.random()*R,Math.random()*R]);}
+ let pairs=0, pairList=[]; for(let i=0;i<pts.length;i++)for(let j=i+1;j<pts.length;j++){const dx=pts[i][0]-pts[j][0],dy=pts[i][1]-pts[j][1];if(Math.abs(Math.hypot(dx,dy)-1)<1e-6){pairs++;pairList.push([i,j]);}}
+ const svg=document.getElementById('canvas'); const W=900,H=340;
+ const xs=pts.map(p=>p[0]), ys=pts.map(p=>p[1]); const minX=Math.min(...xs),maxX=Math.max(...xs),minY=Math.min(...ys),maxY=Math.max(...ys);
+ const X=x=>20+(x-minX)/((maxX-minX)||1)*(W-40), Y=y=>20+(y-minY)/((maxY-minY)||1)*(H-40);
+ let s=pairList.map(([i,j])=>'<line x1="'+X(pts[i][0])+'" y1="'+Y(pts[i][1])+'" x2="'+X(pts[j][0])+'" y2="'+Y(pts[j][1])+'" stroke="#14b8a6" stroke-width="1" opacity="0.8"/>').join('');
+ s+=pts.map(p=>'<circle cx="'+X(p[0])+'" cy="'+Y(p[1])+'" r="4" fill="#f59e0b"/>').join(''); svg.innerHTML=s;
+ document.getElementById('buildStats').textContent='n = '+pts.length+' · exact unit pairs = '+pairs+' · pairs/n = '+(pairs/pts.length).toFixed(2);
+ document.getElementById('buildExplain').textContent = kind==='gauss'?'Gaussian units: ±1, ±i = 4. That is why the grid is thin.':kind==='eisen'?'Eisenstein units: 6 sixth roots of unity — more neighbours at distance 1.':kind==='grid'?'Square grid: each interior point has up to 4 neighbours at distance 1.':'Random points almost never hit distance exactly 1 — structure is what creates many unit pairs.';
+}
+document.getElementById('pts').addEventListener('input',e=>document.getElementById('ptsVal').textContent=e.target.value);
+function field(){
+ const sel=document.getElementById('fieldSel').value, deg=+document.getElementById('deg').value;
+ document.getElementById('degVal').textContent=deg;
+ const info={gauss:['Gaussian Z[i]','4 units: ±1, ±i','Erdős 1946 — thin'],eisen:['Eisenstein Z[ω]','6 units: 6th roots of unity','Slightly richer — triangular lattice'],cm:['CM field','Many units, grows with degree','More unit differences per point'],tower:['Infinite tower','Degree → ∞, units grow','Golod–Shafarevich guarantees existence']};
+ document.getElementById('fieldOut').innerHTML='<p><b>'+info[sel][0]+'</b> — '+info[sel][1]+'</p><p>'+info[sel][2]+'</p><p>Illustrative estimated δ at degree '+deg+': '+(Math.min(0.014,0.0015*deg)).toFixed(3)+' (teaching estimate, not the proof). At degree → ∞, δ stays &gt; 0 — that is the disproof.</p>';
+}
+document.getElementById('fieldSel').addEventListener('change',field); document.getElementById('deg').addEventListener('input',field);
+document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('on'));b.classList.add('on');['growth','build','field'].forEach(id=>document.getElementById(id).style.display=(id===b.dataset.t?'block':'none'));}));
+growth(); rebuild(); field();
+</script></body></html>
