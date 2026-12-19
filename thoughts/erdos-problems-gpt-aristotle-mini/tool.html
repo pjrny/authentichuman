@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Erdos Pipeline Lab — GPT-5.2 Pro + Aristotle</title>
+<style>
+body{margin:0;background:#0a1628;color:#eaf2ff;font-family:system-ui,Arial,sans-serif}
+.wrap{max-width:980px;margin:0 auto;padding:24px 16px 60px}
+h1{font-size:2rem;line-height:1.1} .sub{color:#9fb3d1}
+.card{background:#12243d;border:1px solid #2a4a72;border-radius:16px;padding:18px;margin:12px 0}
+label{display:block;margin:12px 0 6px;color:#cfe0f5}
+input,select{padding:8px;border-radius:8px;background:#0a1628;color:#fff;border:1px solid #2a4a72}
+button{padding:10px 14px;border-radius:999px;border:1px solid #2a4a72;background:#14b8a6;color:#04121a;font-weight:700;cursor:pointer;margin:8px 6px 8px 0}
+button.alt{background:#12243d;color:#fff}
+table{width:100%;border-collapse:collapse;margin-top:12px} td,th{padding:8px;border-bottom:1px solid #2a4a72;text-align:left;font-size:.95rem}
+tr.row{cursor:pointer} tr.row:hover{background:#1a3355}
+.num{font-variant-numeric:tabular-nums;word-break:break-all} .big{font-size:1.3rem;font-weight:800}
+.ok{color:#5eead4} .bad{color:#fca5a5} .muted{color:#9fb3d1}
+.rowflex{display:flex;gap:14px;flex-wrap:wrap;align-items:end}
+</style></head><body><div class="wrap">
+<h1>ERDŐS #728 • #729 • #397 — Informal Idea → Lean Gate</h1>
+<p class="sub">GPT-5.2 Pro proposes, Aristotle formalizes in Lean 4, the kernel decides. No sorry, no gaps.</p>
+
+<div class="card"><h2>Lab 1 — #728 Gap Finder</h2>
+<p><strong>Theorem:</strong> For any 0&lt;C1&lt;C2 and 0&lt;ε&lt;1/2 there are infinitely many (a,b,n) with εn ≤ a,b ≤ (1-ε)n such that a! b! | n! (a+b-n)! and C1 log n &lt; a+b-n &lt; C2 log n.</p>
+<p class="muted">Method: Legendre v<sub>p</sub>(m!) = Σ floor(m/p<sup>k</sup>). Check v<sub>p</sub>(a!)+v<sub>p</sub>(b!) ≤ v<sub>p</sub>(n!)+v<sub>p</sub>((a+b-n)!) for all p ≤ n. By Kummer, v<sub>p</sub> of binomial = carries in base p.</p>
+<div class="rowflex">
+<label>N max <input id="nmax" type="number" value="60" min="10" max="200"></label>
+<label>C1 <input id="c1" type="number" value="0.5" step="0.1" min="0"></label>
+<label>C2 <input id="c2" type="number" value="2.5" step="0.1" min="0"></label>
+<label>ε <input id="eps" type="number" value="0.2" step="0.05" min="0.05" max="0.45"></label>
+<button onclick="search728()">Search for triples</button></div>
+<div id="out1"></div><div id="detail1" class="muted"></div></div>
+
+<div class="card"><h2>Lab 2 — #397 Disproof Family</h2>
+<p>#397 asked: only finitely many solutions to Π binom(2m<sub>i</sub>,m<sub>i</sub>) = Π binom(2n<sub>j</sub>,n<sub>j</sub>)? NO. For any a ≥ 2, let c = 8a²+8a+1, then C(a)·C(2a+2)·C(c) = C(a+1)·C(2a)·C(c+1), where C(k)=binom(2k,k).</p>
+<div class="rowflex"><label>a <input id="aval" type="number" value="2" min="2" max="50"></label>
+<button onclick="test397(1)">Test this a</button>
+<button class="alt" onclick="test397(10)">Test next 10 a's</button></div>
+<div id="out2"></div></div>
+
+<div class="card"><h2>Lab 3 — Pipeline Simulator: Informal → Formal → Lean Gate</h2>
+<p>Toggle each step to Formalized. If any step is only Claimed/Sketched or contains sorry/admit, Lean rejects.</p>
+<div id="steps"></div>
+<label><input id="sorry" type="checkbox"> Contains sorry / admit somewhere</label>
+<button onclick="runGate()">Run Lean Gate</button>
+<button class="alt" onclick="trap()">Try Oct 2025 Trap (literature retrieval)</button>
+<div id="out3"></div>
+<p class="muted">#729 variant: Same machinery, denominator of n!/(a!b!) has only small primes ≤ K. Reuse #728 construction — that is what reuse means.</p></div>
+
+<div class="card"><h2>Counter-evidence</h2><ul>
+<li>Lowest-hanging fruit — Tao: #142, #52, Erdős–Hajnal, Sidorenko untouched.</li>
+<li>Statement had to be clarified for #728 — proof of wrong formalization proves wrong thing.</li>
+<li>Human operators prompted, iterated, fed #728 into #729.</li>
+<li>#397 later found as variant of 2012 Chinese Team Selection Test Problem 3.</li>
+<li>Oct 2025: 10 Erdős claims collapsed as literature retrieval — Bloom: dramatic misrepresentation. Only Lean/expert gate distinguishes new vs retrieved.</li>
+<li>No new theory. Compute/prompts/failures undisclosed.</li></ul>
+<p class="muted">Sources: arXiv:2601.07421, erdosproblems.com/728 /729 /397</p></div>
+</div>
+<script>
+function primes(n){const s=Array(n+1).fill(true);s[0]=s[1]=false;for(let i=2;i*i<=n;i++)if(s[i])for(let j=i*i;j<=n;j+=i)s[j]=false;return s.map((v,i)=>v?i:0).filter(Boolean)}
+function vpFact(m,p){let s=0;while(m>=p){m=Math.floor(m/p);s+=m}return s}
+function divides(a,b,n,ps){const g=a+b-n;for(const p of ps){if(p>n)break;if(vpFact(a,p)+vpFact(b,p)>vpFact(n,p)+vpFact(g,p))return false}return true}
+function search728(){
+ const nmax=+document.getElementById('nmax').value,c1=+document.getElementById('c1').value,c2=+document.getElementById('c2').value,eps=+document.getElementById('eps').value;
+ const ps=primes(nmax),rows=[];
+ for(let n=10;n<=nmax;n++){const lo=Math.ceil(eps*n),hi=Math.floor((1-eps)*n),ln=Math.log(n);
+  for(let a=lo;a<=hi;a++)for(let b=a;b<=hi;b++){const g=a+b-n;if(g<=c1*ln||g>=c2*ln)continue;
+   if(divides(a,b,n,ps))rows.push([a,b,n,g,ln,g/ln]);}}
+ rows.sort((x,y)=>y[2]-x[2]||y[5]-x[5]);
+ const show=rows.slice(0,30);
+ document.getElementById('out1').innerHTML='<p class="big">'+rows.length+' triples found</p>'+(show.length?
+  '<table><tr><th>a</th><th>b</th><th>n</th><th>gap a+b-n</th><th>log n</th><th>gap/log n</th></tr>'+
+  show.map(r=>'<tr class="row" onclick="detail('+r[0]+','+r[1]+','+r[2]+')"><td>'+r[0]+'</td><td>'+r[1]+'</td><td>'+r[2]+'</td><td>'+r[3]+'</td><td>'+r[4].toFixed(3)+'</td><td>'+r[5].toFixed(3)+'</td></tr>').join('')+'</table><p class="muted">Click a row to see prime valuations (Kummer carries).</p>':'<p class="bad">None in this range — widen C1/C2 or raise N max. The theorem is asymptotic: infinitely many, not everywhere.</p>');
+ document.getElementById('detail1').innerHTML='';
+}
+function detail(a,b,n){const g=a+b-n,ps=primes(n);
+ document.getElementById('detail1').innerHTML='<h3>(a,b,n)=('+a+','+b+','+n+'), gap='+g+'</h3><table><tr><th>p</th><th>v_p(a!)+v_p(b!)</th><th>v_p(n!)+v_p(gap!)</th><th>slack</th></tr>'+
+ ps.map(p=>{const L=vpFact(a,p)+vpFact(b,p),R=vpFact(n,p)+vpFact(g,p);return '<tr><td>'+p+'</td><td>'+L+'</td><td>'+R+'</td><td class="'+(R-L>=0?'ok':'bad')+'">'+(R-L)+'</td></tr>'}).join('')+'</table><p>Every prime has slack ≥ 0, so a! b! divides n! (a+b-n)! exactly. That prime-by-prime check is the whole gate.</p>';
+}
+function central(k){k=BigInt(k);let r=1n;for(let i=1n;i<=k;i++)r=r*(k+i)/i;return r}
+function test397(count){const a0=+document.getElementById('aval').value;let html='';
+ for(let a=a0;a<a0+count;a++){const c=8*a*a+8*a+1;
+  const L=central(a)*central(2*a+2)*central(c),R=central(a+1)*central(2*a)*central(c+1);
+  html+='<p>a='+a+', c=8a²+8a+1='+c+' — LHS '+(L===R?'<span class="ok big">= RHS exactly ✓</span>':'<span class="bad">≠ RHS</span>')+'<br><span class="num muted">'+L.toString()+'</span></p>';}
+ document.getElementById('out2').innerHTML=html+'<p>One identity, infinitely many a — so #397 is disproved, not just dented.</p>';
+}
+const stepNames=['1. Statement clarified (ranges, gap definition)','2. Reduced to prime valuations via Legendre','3. Kummer carry bound — carry-rich, spike-free construction','4. Infinite family + Lean check, no sorry'];
+document.getElementById('steps').innerHTML=stepNames.map((s,i)=>'<label>'+s+' <select id="step'+i+'"><option>Claimed</option><option>Sketched</option><option>Formalized</option></select></label>').join('');
+function runGate(){const states=stepNames.map((_,i)=>document.getElementById('step'+i).value);
+ const sorry=document.getElementById('sorry').checked;
+ const bad=states.map((s,i)=>s!=='Formalized'?stepNames[i]+' is only '+s:null).filter(Boolean);
+ if(sorry)bad.push('sorry/admit present — the kernel sees a hole, not a proof');
+ document.getElementById('out3').innerHTML=bad.length?
+  '<p class="bad big">Lean REJECTS</p><ul>'+bad.map(x=>'<li>'+x+'</li>').join('')+'</ul><p>No partial credit. That is why the gate cannot be bluffed.</p>':
+  '<p class="ok big">Lean ACCEPTS ✓</p><p>Every step formalized, no sorry. This is the #728/#729/#397 standard — and why it counts as solved.</p>';
+}
+function trap(){document.getElementById('out3').innerHTML='<p class="big">Proof passes. Novelty FAILS.</p><p>Oct 2025: GPT-5 presented existing papers as 10 solved Erdős problems. The mathematics was fine — it just was not new. Bloom: dramatic misrepresentation. A Lean gate checks correctness; only expert/literature review checks novelty. You need both.</p>';}
+search728();test397(1);
+</script></body></html>
