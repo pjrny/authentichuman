@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ramanujan Machine Mini — Conjecture Hunter</title>
+<style>body{font-family:system-ui,sans-serif;background:#0b1220;color:#e8eefc;margin:0;padding:24px}h1{margin:0}.sub{color:#9fb0d0}.card{background:#13203a;border:1px solid #263a5e;border-radius:12px;padding:16px;margin:14px 0}button{background:#f5a623;color:#111;border:0;padding:10px 14px;border-radius:8px;font-weight:700;cursor:pointer}select,input{padding:8px;border-radius:8px;border:1px solid #334}table{width:100%;border-collapse:collapse}td,th{border-bottom:1px solid #263a5e;padding:8px;text-align:left;font-size:13px}.badge{background:#1d9e6b;padding:3px 8px;border-radius:20px;font-size:11px}.warn{background:#c0392b}.tabs button{background:#1e2f4d;color:#fff;margin-right:6px}.tabs button.active{background:#f5a623;color:#111}.mono{font-family:ui-monospace,monospace;white-space:pre-wrap}</style></head>
+<body>
+<h1>Ramanujan Machine Mini — Conjecture Hunter</h1><p class="sub">PCF: a0 + b1/(a1 + b2/(a2+...)) where a(n), b(n) are polynomials. Enumerate → evaluate → match → conjecture. Match ≠ proof.</p>
+<div class="tabs"><button class="active" onclick="show('hunter',this)">Hunter</button><button onclick="show('gallery',this)">Gallery: Verify</button><button onclick="show('false',this)">False-Positive Lab</button></div>
+
+<div id="hunter" class="card"><h2>Meet-in-the-Middle Hunter</h2>
+<label>Constant <select id="const"><option value="3.141592653589793">pi</option><option value="2.718281828459045">e</option><option value="0.915965594177219">Catalan G</option><option value="1.202056903159594">zeta(3)</option><option value="0.693147180559945">ln2</option><option value="1.414213562373095">sqrt2</option><option value="1.618033988749895">phi</option><option value="9.869604401089358">pi^2</option></select></label>
+<label> Trials <select id="trials"><option>400</option><option selected>1200</option><option>3000</option></select></label>
+<label> Depth <input id="depth" type="number" value="30" min="10" max="60"></label>
+<button onclick="hunt()">Run MITM Search</button><p id="huntStatus"></p><table><thead><tr><th>Formula</th><th>Target</th><th>Error</th><th>Verdict</th></tr></thead><tbody id="huntRows"></tbody></table>
+<p><b>Known hit (seeded):</b> For e, e = 3 + (-1)/(4 + (-2)/(5 + (-3)/(6...))) a(n)=n+3, b(n)=-n should appear as a hit.</p></div>
+
+<div id="gallery" class="card" style="display:none"><h2>Gallery — Verify Famous Conjectures</h2>
+<label>Depth <input id="gdepth" type="range" min="5" max="100" value="30" oninput="document.getElementById('gd').textContent=this.value"><span id="gd">30</span></label>
+<button onclick="verifyAll()">Verify All at Depth</button><div id="galleryRows"></div></div>
+
+<div id="false" class="card" style="display:none"><h2>False-Positive Lab — The 586 Billion Lesson</h2>
+<p>2026 GPU re-search: 586 BILLION equal-degree PCFs → 7,030 double-precision hits → ALL false at 100-digit PSLQ.</p>
+<label>Precision digits <input id="prec" type="number" value="8" min="5" max="12"></label>
+<label>Random trials <input id="ftrials" type="number" value="800" min="100" max="3000"></label>
+<button onclick="falseLab()">Run Random Search</button><p id="falseOut"></p>
+<div style="background:#0b1220;padding:12px;border-radius:8px"><div id="bar1" style="height:18px;background:#f5a623;width:0%"></div><p>Hits at low precision</p><div id="bar2" style="height:18px;background:#1d9e6b;width:0%"></div><p>Survivors at depth 50</p></div></div>
+
+<div class="card"><h3>What this does NOT do</h3><ul><li>No proof. No why. Limited to PCF shape.</li><li>Numeric match to 10 digits can be coincidence.</li><li>Always re-check at higher precision + demand proof.</li></ul><p>Sources: Raayoni et al. Nature 590, 67-73 (2021). 38 conjectures later proved. GPU re-search 2026.</p></div>
+<script>
+const CONSTS={};
+function pcf(aFunc,bFunc,depth){let v=0;for(let n=depth;n>=1;n--){let a=aFunc(n),b=bFunc(n);v=b/(a+v);}return aFunc(0)+v;}
+function show(id,btn){['hunter','gallery','false'].forEach(x=>document.getElementById(x).style.display=x===id?'block':'none');document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');}
+const gallery=[
+{name:'e = 3 + (-1)/(4 + (-2)/(5...))',target:2.718281828459045,a:n=>n+3,b:n=>-n,status:'PROVEN'},
+{name:'e/(e-2) = 4 - 1/(5 - 2/(6...))',target:2.718281828459045/(2.718281828459045-2),a:n=>n+4,b:n=>-n,status:'PROVEN'},
+{name:'4/(pi-2) = 3 + 1*3/(5 + 2*4/(7...))',target:4/(Math.PI-2),a:n=>2*n+3,b:n=>n*(n+2),status:'PROVEN'},
+{name:'4/(3pi-8) = 3 - 1*1/(6 - 2*3/(9...))',target:4/(3*Math.PI-8),a:n=>3*n+3,b:n=>-(n*(2*n-1)),status:'PROVEN'},
+{name:'24/pi^2 PCF a=2+7n(n+1), b=8n^4',target:24/(Math.PI*Math.PI),a:n=>2+7*n*(n+1),b:n=>8*Math.pow(n,4),status:'UNPROVEN at pub., family later proved'},
+{name:'8/(7 zeta3) — PCF family',target:8/(7*1.202056903159594),a:n=>n+1,b:n=>n*n,status:'OPEN / illustrative — do not trust as exact'}];
+function verifyAll(){let d=+document.getElementById('gdepth').value;let html='';gallery.forEach(g=>{let val=pcf(g.a,g.b,d);let err=Math.abs(val-g.target);html+=`<div class="card"><b>${g.name}</b> <span class="badge">${g.status}</span><br>Target ${g.target.toFixed(10)} | PCF(${d}) ${val.toFixed(10)} | Error ${err.toExponential(3)}</div>`});document.getElementById('galleryRows').innerHTML=html;}
+function hunt(){let target=+document.getElementById('const').value;let trials=+document.getElementById('trials').value;let depth=+document.getElementById('depth').value;let rows=[];let count=0;
+// seeded known hit for e
+if(Math.abs(target-2.718281828459045)<1e-9){let v=pcf(n=>n+3,n=>-n,depth);rows.push({f:'e = 3 + (-1)/(4 + (-2)/(5...)) a=n+3 b=-n',t:target,e:Math.abs(v-target),s:'PROMISING'});}
+// random search over small polys a=p*n+q, b=r*n^2+s*n+t
+for(let i=0;i<trials;i++){let p=Math.floor(Math.random()*5)-1, q=Math.floor(Math.random()*7)-2, r=Math.floor(Math.random()*5)-2, s=Math.floor(Math.random()*7)-3, t=Math.floor(Math.random()*7)-3;
+let a=n=>p*n+q, b=n=>r*n*n+s*n+t; try{let v=pcf(a,b,depth);let e=Math.abs(v-target); if(e<1e-6){let v2=pcf(a,b,Math.floor(depth/2));let stable=Math.abs(v-v2)<1e-6; rows.push({f:`a(n)=${p}n+${q}, b(n)=${r}n^2+${s}n+${t}`,t:target,e:e,s:stable?'CHECK HIGHER PRECISION':'DIVERGES — likely false'}); count++;}}catch(e){}}
+rows.sort((x,y)=>x.e-y.e); document.getElementById('huntStatus').textContent=`Searched ${trials} PCFs, ${rows.length} hits <1e-6. Numeric match is a conjecture, not a proof.`;
+document.getElementById('huntRows').innerHTML=rows.slice(0,20).map(r=>`<tr><td class="mono">${r.f}</td><td>${r.t.toFixed(8)}</td><td>${r.e.toExponential(2)}</td><td><span class="badge">${r.s}</span></td></tr>`).join('')||'<tr><td colspan=4>No hits — try larger trials / different constant.</td></tr>';}
+function falseLab(){let prec=+document.getElementById('prec').value;let trials=+document.getElementById('ftrials').value;let tol=Math.pow(10,-prec);let target=Math.PI;let hits=0,surv=0;for(let i=0;i<trials;i++){let p=Math.floor(Math.random()*5)-1,q=Math.floor(Math.random()*7)-2,r=Math.floor(Math.random()*5)-2,s=Math.floor(Math.random()*7)-3,t=Math.floor(Math.random()*7)-3;try{let v=pcf(n=>p*n+q,n=>r*n*n+s*n+t,15);if(Math.abs(v-target)<tol){hits++;let v2=pcf(n=>p*n+q,n=>r*n*n+s*n+t,50);if(Math.abs(v2-target)<tol)surv++;}}catch(e){}}
+document.getElementById('falseOut').textContent=`Hits at low precision (depth 15, ${prec} digits): ${hits} / ${trials}. Survivors at depth 50: ${surv}. False-positive rate: ${hits?((hits-surv)/hits*100).toFixed(1):'0'}%.`;
+document.getElementById('bar1').style.width=Math.min(100,hits/trials*100*5)+'%';document.getElementById('bar2').style.width=Math.min(100,surv/trials*100*5)+'%';}
+verifyAll();
+</script></body></html>
