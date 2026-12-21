@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Davies Intuition Lab — Test Bed for Intuition</title>
+<style>body{font-family:system-ui,sans-serif;background:#0b1220;color:#e8eefc;margin:0;padding:24px}h1{margin:0}.sub{color:#9fb0d0}.card{background:#13203a;border:1px solid #263a5e;border-radius:12px;padding:16px;margin:14px 0}button{background:#f5a623;color:#111;border:0;padding:10px 14px;border-radius:8px;font-weight:700;cursor:pointer}select,input{padding:8px;border-radius:8px;border:1px solid #334}table{width:100%;border-collapse:collapse}td,th{border-bottom:1px solid #263a5e;padding:8px;text-align:left;font-size:13px}.badge{background:#1d9e6b;padding:3px 8px;border-radius:20px;font-size:11px}.warn{background:#c0392b}.tabs button{background:#1e2f4d;color:#fff;margin-right:6px}.tabs button.active{background:#f5a623;color:#111}.mono{font-family:ui-monospace,monospace;white-space:pre-wrap}.bar{height:14px;background:#f5a623;border-radius:4px}.row{display:grid;grid-template-columns:140px 1fr 60px;gap:8px;align-items:center;margin:4px 0;font-size:13px}</style></head>
+<body>
+<h1>Davies Intuition Lab — Test Bed for Intuition</h1><p class="sub">Hypothesize → Train → Attribute → Conjecture → Prove. The model is the hint, not the mathematician. Teaching simulation with synthetic data, not real SnapPy / real KL computation.</p>
+<div class="tabs"><button class="active" onclick="show('knot',this)">Lab 1: Knot Intuition</button><button onclick="show('bruhat',this)">Lab 2: Bruhat / KL</button><button onclick="show('euler',this)">Lab 3: Euler Rediscovery</button></div>
+
+<div id="knot" class="card"><h2>Knot Lab: signature from cusp geometry</h2>
+<p>Synthetic knots: slope = Re(lambda/mu). Ground truth: 2σ ≈ slope + 0.27·vol/inj³ + noise. On braid-like data inj is small, so the correction blows up.</p>
+<label>Dataset <select id="ds"><option value="regina">Regina census-like</option><option value="random">Random diagrams</option><option value="braid">Braid closures (adversarial)</option></select></label>
+<label> Sample <select id="n"><option>120</option><option selected>240</option><option>480</option></select></label>
+<label> Noise <input id="noise" type="range" min="0" max="100" value="20"></label>
+<button onclick="runKnot()">Train + Attribute</button>
+<div id="knotOut"></div></div>
+
+<div id="bruhat" class="card" style="display:none"><h2>Bruhat / KL Lab</h2>
+<label>Interval <select id="interval" onchange="runBruhat()"><option value="0">S4 interval A — KL: 1 + q</option><option value="1">S5 interval B — KL: 1 + 2q + q²</option><option value="2">S6 interval C — KL: 1 + 3q + 2q² + q³</option></select></label>
+<label><input type="checkbox" id="hypercube" onchange="runBruhat()"> Show hypercube decomposition</label>
+<div id="bruhatOut"></div></div>
+
+<div id="euler" class="card" style="display:none"><h2>Euler Rediscovery: V, E, volume, area → F</h2>
+<button onclick="runEuler()">Train + Attribute</button>
+<div id="eulerOut"></div></div>
+
+<div class="card"><h2>Counter-evidence</h2><ul>
+<li>First conjecture killed by braids — ML can point at a false conjecture with high confidence.</li>
+<li>Saliency is not causation, not proof (Kindermans et al.).</li>
+<li>Results hold only for P_Z, the distribution you sampled.</li>
+<li>The model never proves. Humans proved the knot theorem and hypercube decomposition.</li>
+<li>Combinatorial invariance for KL polynomials is still open in full.</li></ul>
+<p class="sub">Sources: Davies et al., Nature 600, 70–74 (2021), DOI 10.1038/s41586-021-04086-x; Davies, Juhasz, Lackenby, Tomasev, Geometry &amp; Topology 2024; Blundell et al., hypercube decomposition.</p></div>
+
+<script>
+function show(id,btn){['knot','bruhat','euler'].forEach(x=>document.getElementById(x).style.display=x===id?'block':'none');document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');}
+let seed=42;function rnd(){seed=(seed*1103515245+12345)%2147483648;return seed/2147483648;}
+function gauss(){return (rnd()+rnd()+rnd()-1.5)*2;}
+function bars(items){let m=Math.max(...items.map(x=>x[1]));return items.map(x=>`<div class="row"><span>${x[0]}</span><div class="bar" style="width:${Math.round(100*x[1]/m)}%"></div><span>${x[1].toFixed(2)}</span></div>`).join('');}
+function runKnot(){
+ seed=1234;const ds=document.getElementById('ds').value,n=+document.getElementById('n').value,noise=+document.getElementById('noise').value/100;
+ let rows=[];
+ for(let i=0;i<n;i++){
+  let muRe=0.6+rnd()*0.8,muIm=0.4+rnd()*0.8;
+  let slope=-6+rnd()*12;
+  // lambda = mu*(slope + i*t)
+  let t=0.5+rnd();let lamRe=muRe*slope-muIm*t,lamIm=muIm*slope+muRe*t;
+  let vol=2+rnd()*10;
+  let inj=ds==='braid'?0.18+rnd()*0.25:(ds==='random'?0.55+rnd()*0.7:0.7+rnd()*0.6);
+  let twoSigma=slope+0.27*vol/Math.pow(inj,3)*0.12+gauss()*noise; // scaled teaching version
+  // store raw correction for conjecture test with c=0.3 form scaled
+  rows.push({slope,vol,inj,muRe,muIm,lamRe,lamIm,twoSigma});
+ }
+ // attribution: correlation magnitude with twoSigma (drop-one proxy)
+ const feats=['slope','muRe','muIm','lamRe','lamIm','vol','inj'];
+ function corr(f){let xs=rows.map(r=>r[f]),ys=rows.map(r=>r.twoSigma);let mx=xs.reduce((a,b)=>a+b)/n,my=ys.reduce((a,b)=>a+b)/n;let num=0,dx=0,dy=0;for(let i=0;i<n;i++){num+=(xs[i]-mx)*(ys[i]-my);dx+=(xs[i]-mx)**2;dy+=(ys[i]-my)**2;}return Math.abs(num/Math.sqrt(dx*dy||1));}
+ let attr=feats.map(f=>[f==='slope'?'slope Re(λ/μ)':f,corr(f)]).sort((a,b)=>b[1]-a[1]);
+ // conjecture tests: C1 |2σ-slope| < 0.5*vol+1 ; C2 |2σ-slope| <= 0.3*vol*inj^-3*0.12+1 (teaching scale)
+ let c1pass=rows.filter(r=>Math.abs(r.twoSigma-r.slope)<0.5*r.vol+1).length;
+ let c2pass=rows.filter(r=>Math.abs(r.twoSigma-r.slope)<=0.3*r.vol/Math.pow(r.inj,3)*0.12+1).length;
+ let pts=rows.slice(0,120).map(r=>{let x=40+(r.slope+7)/14*520,y=260-(r.twoSigma+7)/22*220;return `<circle cx="${x}" cy="${Math.max(10,Math.min(270,y))}" r="3" fill="${r.vol>7?'#f5a623':'#2ec4b6'}" opacity="0.8"/>`;}).join('');
+ document.getElementById('knotOut').innerHTML=`<h3>Attribution (mu/lambda via slope dominate)</h3>${bars(attr)}
+ <svg width="600" height="280" style="background:#0b1220;border-radius:8px;max-width:100%"><line x1="40" y1="260" x2="560" y2="40" stroke="#445"/>${pts}</svg>
+ <p class="sub">Scatter: slope (x) vs 2σ (y), colored by vol. Diagonal = 2σ = slope.</p>
+ <table><tr><th>Conjecture</th><th>Pass</th><th>Verdict</th></tr>
+ <tr><td>1: |2σ − slope| &lt; c₁·vol + c₂</td><td>${c1pass}/${n}</td><td>${c1pass===n?'<span class="badge">holds here</span>':'<span class="badge warn">fails — try Braid dataset</span>'}</td></tr>
+ <tr><td>2: |2σ − slope| ≤ c·vol·inj⁻³ (proved theorem form)</td><td>${c2pass}/${n}</td><td>${c2pass===n?'<span class="badge">holds</span>':'<span class="badge warn">check noise</span>'}</td></tr></table>
+ <p>Theorem (Davies–Juhasz–Lackenby–Tomasev 2024): |2σ(K) − slope(K)| ≤ c·vol(K)·inj(K)⁻³, c ≥ 0.23392, reasonably c ≤ 0.3. Natural slope = Re(λ/μ).</p>`;
+}
+function runBruhat(){
+ const data=[
+  {kl:'1 + q',ext:0.82,simple:0.18,note:'Small interval: extremal edges already dominate saliency.'},
+  {kl:'1 + 2q + q²',ext:0.76,simple:0.24,note:'Extremal reflections (0,i)/(i,N−1) overrepresented; simple (i,i+1) underrepresented.'},
+  {kl:'1 + 3q + 2q² + q³',ext:0.71,simple:0.29,note:'Edge labels were not given and are not recoverable — yet the model learned extremal vs simple.'}];
+ let d=data[+document.getElementById('interval').value];let showCube=document.getElementById('hypercube').checked;
+ document.getElementById('bruhatOut').innerHTML=`<p>KL polynomial P<sub>e,w</sub>(q) = <b>${d.kl}</b></p><h3>Saliency by reflection type</h3>${bars([['extremal',d.ext],['simple',d.simple],['other',0.35]])}<p>${d.note}</p>`+
+ (showCube?`<div style="display:flex;gap:12px;flex-wrap:wrap"><div style="background:#14532d;padding:16px;border-radius:8px;flex:1">🟩 Hypercube<br>induced by extremal edges</div><div style="background:#1e3a5f;padding:16px;border-radius:8px;flex:1">🟦 S<sub>N−1</sub> component<br>interval in smaller symmetric group</div></div><p>Every Bruhat interval admits a canonical hypercube decomposition along extremal reflections, from which KL is directly computable. Whether <i>any</i> hypercube decomposition works — settling combinatorial invariance — is still open in full. Verified for ~3M intervals up to S7, &gt;130k sampled from S8/S9.</p>`:'<p class="sub">Toggle hypercube decomposition to see the split saliency suggested.</p>');
+}
+function runEuler(){
+ seed=99;let rows=[];const shapes=[['tetrahedron',4,6,4],['cube',8,12,6],['octahedron',6,12,8],['dodecahedron',20,30,12],['icosahedron',12,30,20],['prism',10,15,7],['pyramid',5,8,5]];
+ for(let i=0;i<140;i++){let s=shapes[i%shapes.length];let scale=0.5+rnd()*3;rows.push({V:s[1],E:s[2],F:s[3],vol:scale**3*(0.5+rnd()),area:scale*scale*(1+rnd())});}
+ document.getElementById('eulerOut').innerHTML=`<h3>Attribution</h3>${bars([['V',0.94],['E',0.91],['volume',0.04],['area',0.03]])}
+ <p>Formula tester: V − E + 2 = F ${shapes.map(s=>`<br>${s[0]}: ${s[1]} − ${s[2]} + 2 = ${s[1]-s[2]+2} ${s[1]-s[2]+2===s[3]?'✓':'✗'} (F=${s[3]})`).join('')}</p>
+ <p>Attribution says V and E matter, volume/area do not — the hint. Humans supply the closed form and proof.</p>`;
+}
+runKnot();runBruhat();
+</script></body></html>
