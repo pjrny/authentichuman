@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Formal Papers / PaperLib — Statement-Fidelity Lab</title>
+<style>
+:root{--bg:#f7f1e3;--card:#fffaf0;--ink:#14213d;--mut:#5a6478;--acc:#0e7c7b;--warn:#c77d0a;--bad:#b3261e;--line:#ddd2b8}
+body{font-family:system-ui,sans-serif;background:var(--bg);color:var(--ink);margin:0;padding:24px}
+body.ink{--bg:#101827;--card:#182338;--ink:#e8eefc;--mut:#9fb0d0;--acc:#f5a623;--line:#263a5e}
+body.journey{--bg:#eef6f5;--card:#ffffff;--ink:#123332;--mut:#55706e;--acc:#0e7c7b;--line:#cfe3e0}
+body.dark{--bg:#0b0b10;--card:#17171f;--ink:#f0ead8;--mut:#a49f8f;--acc:#e0a526;--line:#333340}
+h1{margin:0}.sub{color:var(--mut)}.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin:14px 0}
+button{background:var(--acc);color:#fff;border:0;padding:10px 14px;border-radius:8px;font-weight:700;cursor:pointer;margin:6px 6px 6px 0}
+.tabs button{background:transparent;color:var(--ink);border:1px solid var(--line)}.tabs button.active{background:var(--acc);color:#fff}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}.stat b{font-size:24px;display:block}
+label{display:block;margin:8px 0}textarea{width:100%;min-height:90px;padding:10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);box-sizing:border-box}
+.verdict{font-weight:700;margin-top:10px}.ok{color:#1d9e6b}.warning{color:var(--warn)}.fail{color:var(--bad)}.mono{font-family:ui-monospace,monospace;white-space:pre-wrap}
+</style></head>
+<body>
+<h1>Formal Papers / PaperLib — Statement-Fidelity Lab</h1>
+<p class="sub">Kernel-checked ≠ paper-checked. Check the translation, the axioms, and the version.</p>
+<div class="tabs" aria-label="Theme">
+<button class="active" onclick="theme('',this)">Authentic Paper</button>
+<button onclick="theme('ink',this)">Patron Ink</button>
+<button onclick="theme('journey',this)">Patron Journey</button>
+<button onclick="theme('dark',this)">Dark Lab</button>
+</div>
+<div class="card"><strong>Counter-evidence:</strong> DeepMind: “we expect there to be mistakes.” Definitions / statements can diverge. Megatheorem statements are not proof-checked. Refuted-notes should not be read as errors in source papers.</div>
+<div class="stats">
+<div class="stat"><b>27,939</b>papers</div>
+<div class="stat"><b>27,286</b>Gemini 4</div>
+<div class="stat"><b>0</b>sorry</div>
+<div class="stat"><b>27</b>papers with extra megatheorem axioms</div>
+<div class="stat"><b>1,109 (4.0%)</b>Refuted Results</div>
+<div class="stat"><b>0</b>human-reviewed / author-endorsed</div>
+</div>
+
+<div class="card"><h2>1. Statement Fidelity Checker</h2>
+<p>Check each item against the paper itself — not against the Lean proof.</p>
+<label><input type="checkbox" class="fid"> Definitions match the paper's definitions</label>
+<label><input type="checkbox" class="fid"> Quantifiers match (∀ / ∃, order, ranges)</label>
+<label><input type="checkbox" class="fid"> Hidden assumptions are listed, not smuggled in</label>
+<label><input type="checkbox" class="fid"> Domain is the same (not specialized or narrowed)</label>
+<label><input type="checkbox" class="fid"> arXiv version formalized is the version you are reading</label>
+<button onclick="runFidelity()">Run fidelity checklist</button>
+<div id="fidOut" class="verdict"></div>
+<p class="sub">If any fail, the kernel proof proves the Lean statement, not necessarily the paper.</p></div>
+
+<div class="card"><h2>2. Axiom / Megatheorem Auditor</h2>
+<p>Paste the output of <span class="mono">#print axioms</span> (one axiom per line), or try an example:</p>
+<textarea id="axioms" placeholder="propext&#10;Classical.choice&#10;Quot.sound"></textarea>
+<button onclick="example('standard')">Standard only</button>
+<button onclick="example('mega')">With megatheorem</button>
+<button onclick="example('sorry')">With sorryAx</button>
+<button onclick="runAxioms()">Audit axioms</button>
+<div id="axOut" class="verdict"></div>
+<p class="sub">Standard Lean axioms = OK. Megatheorem axiom = WARNING — unproved, tracked, dischargeable later. sorryAx = FAIL.</p></div>
+
+<div class="card"><h2>3. Refuted Results Triage</h2>
+<p>A Refuted Key Results note is a lead, not a finding. Work the triage before reacting:</p>
+<label><input type="checkbox" class="tri"> Compared Lean statement to paper wording</label>
+<label><input type="checkbox" class="tri"> Checked formalized arXiv version vs latest (24% already newer)</label>
+<label><input type="checkbox" class="tri"> Checked megatheorem / axiom dependencies</label>
+<label><input type="checkbox" class="tri"> Author contacted / discrepancy filed</label>
+<button onclick="runTriage()">Triage verdict</button>
+<div id="triOut" class="verdict"></div></div>
+
+<div class="card"><h2>How to use it safely</h2>
+<ul>
+<li>Find your paper by arXiv ID under arxiv/ in its year repo. Read notes before reacting.</li>
+<li>Check the formalized arXiv version first; compare the Lean statement to what you meant.</li>
+<li>Check axioms with <span class="mono">#print axioms</span>; check megatheorem dependencies.</li>
+<li>Treat as unreviewed scaffolding. “Formalized by DeepMind” means kernel-checked against an AI-written statement, not peer-reviewed.</li>
+</ul>
+<p class="sub">Sources: DeepMind Formal Papers README — github.com/google-deepmind/formal-papers; i10X independent count Dec 5, 2026 — i10x.ai.</p></div>
+
+<script>
+function theme(c,btn){document.body.className=c;document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('active'));btn.classList.add('active')}
+function runFidelity(){
+  const boxes=[...document.querySelectorAll('.fid')];const passed=boxes.filter(b=>b.checked).length;const out=document.getElementById('fidOut');
+  if(passed===boxes.length){out.className='verdict ok';out.textContent='PASS ('+passed+'/'+boxes.length+') — statement fidelity checks out on your reading. The kernel proof now speaks to the paper, as far as you verified.'}
+  else{out.className='verdict fail';out.textContent='NOT YET ('+passed+'/'+boxes.length+') — unchecked items mean the kernel proof proves the Lean statement, not necessarily the paper. Do not cite as paper-checked.'}
+}
+function example(kind){
+  const std=['propext','Classical.choice','Quot.sound'];
+  if(kind==='standard')document.getElementById('axioms').value=std.join('\n');
+  if(kind==='mega')document.getElementById('axioms').value=std.concat(['PaperLib.Megatheorem.some_well_known_theorem']).join('\n');
+  if(kind==='sorry')document.getElementById('axioms').value=std.concat(['sorryAx']).join('\n');
+}
+function runAxioms(){
+  const lines=document.getElementById('axioms').value.split(/\n|,/).map(s=>s.trim()).filter(Boolean);
+  const std=new Set(['propext','Classical.choice','Quot.sound']);
+  const out=document.getElementById('axOut');
+  if(!lines.length){out.className='verdict warning';out.textContent='No axioms entered — paste #print axioms output first.';return}
+  if(lines.some(l=>/sorry/i.test(l))){out.className='verdict fail';out.textContent='FAIL — sorryAx present. This proof is incomplete, whatever the statement says.';return}
+  const extra=lines.filter(l=>!std.has(l));
+  if(extra.length){out.className='verdict warning';out.textContent='WARNING — extra axiom(s): '+extra.join(', ')+'. If these are megatheorem axioms they are unproved but tracked, and dischargeable later; their statements are NOT proof-checked. Only 27 of 27,939 papers rely on extra megatheorem axioms.';return}
+  out.className='verdict ok';out.textContent='OK — only Lean\u2019s three standard axioms. No megatheorem dependency, no sorry. Statement fidelity is still your job (Lab 1).';
+}
+function runTriage(){
+  const boxes=[...document.querySelectorAll('.tri')];const done=boxes.filter(b=>b.checked).length;const out=document.getElementById('triOut');
+  if(done===boxes.length){out.className='verdict ok';out.textContent='TRIAGED ('+done+'/'+boxes.length+') — you have done the checks DeepMind asks for. A remaining discrepancy is worth filing; it still is not, by itself, a claim of error in the source paper.'}
+  else{out.className='verdict warning';out.textContent='LEAD, NOT A FINDING ('+done+'/'+boxes.length+') — 1,109 papers (4.0%) carry Refuted Key Results notes, frequently from omitted conventions, hidden assumptions, or AI translation mistakes. Finish triage before reacting.'}
+}
+</script>
+</body></html>
