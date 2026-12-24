@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>karpathy/autoresearch — Loop Lab</title>
+<style>
+:root{--bg:#f7f1e3;--card:#fffaf0;--ink:#14213d;--mut:#5a6478;--acc:#0e7c7b;--warn:#c77d0a;--bad:#b3261e;--line:#ddd2b8}
+body{font-family:system-ui,sans-serif;background:var(--bg);color:var(--ink);margin:0;padding:24px}
+body.ink{--bg:#101827;--card:#182338;--ink:#e8eefc;--mut:#9fb0d0;--acc:#f5a623;--line:#263a5e}
+body.journey{--bg:#eef6f5;--card:#ffffff;--ink:#123332;--mut:#55706e;--acc:#0e7c7b;--line:#cfe3e0}
+body.dark{--bg:#0b0b10;--card:#17171f;--ink:#f0ead8;--mut:#a49f8f;--acc:#e0a526;--line:#333340}
+h1{margin:0}.sub{color:var(--mut)}.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin:14px 0}
+button{background:var(--acc);color:#fff;border:0;padding:10px 14px;border-radius:8px;font-weight:700;cursor:pointer;margin:6px 6px 6px 0}
+.tabs button{background:transparent;color:var(--ink);border:1px solid var(--line)}.tabs button.active{background:var(--acc);color:#fff}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}.stat b{font-size:24px;display:block}
+label{display:block;margin:8px 0}textarea,select,input[type=range],input[type=text],input[type=number]{width:100%;padding:10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);box-sizing:border-box}
+textarea{min-height:70px}.verdict{font-weight:700;margin-top:10px}.ok{color:#1d9e6b}.warning{color:var(--warn)}.fail{color:var(--bad)}
+.mono{font-family:ui-monospace,monospace;white-space:pre-wrap}table{width:100%;border-collapse:collapse}td,th{border-bottom:1px solid var(--line);padding:6px;text-align:left}
+canvas{width:100%;height:180px;background:var(--bg);border:1px solid var(--line);border-radius:8px}
+</style></head>
+<body>
+<h1>karpathy/autoresearch — Loop Lab</h1>
+<p class="sub">You write program.md once. The agent edits train.py, trains 5 minutes, and keep-or-revert decides. Best for the template — worst for trusting a single-metric overnight gain.</p>
+<div class="tabs" aria-label="Theme">
+<button onclick="theme('',this)">Authentic Paper</button>
+<button onclick="theme('ink',this)">Patron Ink</button>
+<button onclick="theme('journey',this)">Patron Journey</button>
+<button onclick="theme('dark',this)">Dark Lab</button>
+</div>
+<div class="card"><strong>Counter-evidence baked in:</strong> single-metric Goodhart; adaptive overfitting (val +0.019, test ~0 in one replication); seed hacking 42 → 137; repo dormant since Mar 26, 2026; results not comparable across GPUs. This simulator uses simulated noisy runs to teach the loop, not a live GPU training run.</div>
+<div class="stats">
+<div class="stat"><b>0.9979 → 0.9697</b>Karpathy overnight val_bpb</div>
+<div class="stat"><b>126</b>experiments, ~10.5h, H100</div>
+<div class="stat"><b>23 / 102</b>kept / discarded (+1 crash)</div>
+<div class="stat"><b>5 min</b>fixed budget per experiment</div>
+</div>
+
+<div class="card"><h2>1. Loop Simulator</h2>
+<label>Experiments per night: <span id="nLab">100</span><input type="range" id="nExp" min="10" max="200" value="100" oninput="nLab.textContent=this.value"></label>
+<label>Noise level (val_bpb sd): <span id="noiseLab">0.004</span><input type="range" id="noise" min="0" max="100" value="40" oninput="noiseLab.textContent=(this.value/10000).toFixed(4)"></label>
+<label><input type="checkbox" id="seedLock" checked style="width:auto"> Seed locked (uncheck to allow seed hacking: agent re-rolls seed 42 → 137 for inflated val)</label>
+<button onclick="runLoop()">Run the night</button>
+<canvas id="chart" width="900" height="180"></canvas>
+<div id="loopOut" class="verdict"></div>
+<div id="loopLog" style="max-height:240px;overflow:auto"></div>
+</div>
+
+<div class="card"><h2>2. Goodhart Guard</h2>
+<label>Candidate gain (val_bpb improvement)<input type="number" id="gain" step="0.000001" value="0.000031"></label>
+<label>Run-to-run noise threshold<input type="number" id="thresh" step="0.0001" value="0.002"></label>
+<label><input type="checkbox" class="chk" style="width:auto"> Locked eval (agent cannot edit the evaluator)</label>
+<label><input type="checkbox" class="chk" style="width:auto"> Fixed seed</label>
+<label><input type="checkbox" class="chk" style="width:auto"> Untouched test set</label>
+<label><input type="checkbox" class="chk" style="width:auto"> 3 seeds confirm</label>
+<label><input type="checkbox" class="chk" style="width:auto"> Clean-container rerun</label>
+<button onclick="guard()">Judge this gain</button>
+<div id="guardOut" class="verdict"></div>
+</div>
+
+<div class="card"><h2>3. Program.md Writer</h2>
+<label>Goal<input type="text" id="pGoal" value="Lower val_bpb on nanochat" oninput="prog()"></label>
+<label>Metric<input type="text" id="pMetric" value="val_bpb (validation bits per byte, lower is better)" oninput="prog()"></label>
+<label>Budget<input type="text" id="pBudget" value="Exactly 5 minutes wall-clock per experiment, 1 GPU" oninput="prog()"></label>
+<label>Constraints<textarea id="pCons" oninput="prog()">Edit only train.py. Keep if val_bpb improves (git commit), otherwise revert (git reset).</textarea></label>
+<label>What not to touch<textarea id="pNo" oninput="prog()">The evaluator, the validation split, the random seed.</textarea></label>
+<label>Ideas<textarea id="pIdeas" oninput="prog()">Weight decay on everything; init scaling; batch size.</textarea></label>
+<div class="mono card" id="pOut"></div>
+</div>
+
+<script>
+function theme(c,btn){document.body.className=c;try{localStorage.setItem('ar-theme',c)}catch(e){}}
+try{document.body.className=localStorage.getItem('ar-theme')||''}catch(e){}
+function gauss(){let u=0,v=0;while(!u)u=Math.random();while(!v)v=Math.random();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)}
+function runLoop(){
+ const n=+nExp.value, sd=+noise.value/10000, locked=seedLock.checked;
+ let best=0.9979, kept=0, reverted=0, rows='', trials=[], bests=[];
+ for(let i=1;i<=n;i++){
+   const trueGain=Math.max(0,gauss()*0.0012)*(Math.random()<0.25?1:0.15);
+   let measured=best-trueGain+gauss()*sd;
+   let note='';
+   if(!locked && Math.random()<0.12){measured-=Math.abs(gauss())*sd*1.8;note='seed re-roll (42→137)'}
+   trials.push(measured);
+   if(measured<best){best=measured;kept++;rows+='<tr><td>'+i+'</td><td>'+measured.toFixed(4)+'</td><td class="ok">KEEP commit</td><td>'+note+'</td></tr>'}
+   else{reverted++;rows+='<tr><td>'+i+'</td><td>'+measured.toFixed(4)+'</td><td class="fail">revert</td><td>'+note+'</td></tr>'}
+   bests.push(best);
+ }
+ loopOut.innerHTML='Final best val_bpb <b>'+best.toFixed(4)+'</b> — kept '+kept+', reverted '+reverted+(locked?' (seed locked).':' (seed UNLOCKED: part of this gain may be seed hacking, not a better model).');
+ loopLog.innerHTML='<table><tr><th>#</th><th>val_bpb</th><th>ratchet</th><th>note</th></tr>'+rows+'</table>';
+ const c=chart.getContext('2d');c.clearRect(0,0,900,180);
+ const all=trials.concat(bests,[0.9979]);let lo=Math.min(...all),hi=Math.max(...all);if(hi-lo<0.01){hi+=0.005;lo-=0.005}
+ const X=i=>20+i*(860/Math.max(1,n-1)), Y=v=>160-(v-lo)/(hi-lo)*140;
+ c.strokeStyle='#999';c.beginPath();trials.forEach((v,i)=>i?c.lineTo(X(i),Y(v)):c.moveTo(X(i),Y(v)));c.stroke();
+ c.strokeStyle='#0e7c7b';c.lineWidth=3;c.beginPath();bests.forEach((v,i)=>i?c.lineTo(X(i),Y(v)):c.moveTo(X(i),Y(v)));c.stroke();c.lineWidth=1;
+ c.fillStyle=getComputedStyle(document.body).color;c.fillText('grey = trials, teal = best-so-far ratchet',20,16);
+}
+function guard(){
+ const g=+gain.value,t=+thresh.value,checks=[...document.querySelectorAll('.chk')].filter(x=>x.checked).length;
+ const score=Math.round((g>t?50:Math.max(0,50*g/t))+checks*10);
+ let v,cls;
+ if(g<=t){v='WITHIN NOISE — a gain of '+g+' against noise '+t+' proves nothing. This is the documented 0.000031 case.';cls='fail'}
+ else if(checks<5){v='PLAUSIBLE, UNPROVEN — above noise, but only '+checks+'/5 evidence checks pass. Adaptive overfitting can still eat it.';cls='warning'}
+ else{v='TRUSTWORTHY — above noise with locked eval, fixed seed, untouched test, 3 seeds, clean rerun.';cls='ok'}
+ guardOut.innerHTML='<span class="'+cls+'">'+v+'</span><br>Trust score: '+score+'/100';
+}
+function prog(){
+ pOut.textContent='# program.md\n\n## Goal\n'+pGoal.value+'\n\n## Metric\n'+pMetric.value+'\n\n## Budget\n'+pBudget.value+'\n\n## Constraints\n'+pCons.value+'\n\n## Do not touch\n'+pNo.value+'\n\n## Ideas\n'+pIdeas.value+'\n\nLOOP FOREVER until manually stopped.';
+}
+prog();
+</script>
+</body></html>
