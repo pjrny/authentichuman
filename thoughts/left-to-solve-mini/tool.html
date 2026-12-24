@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Left to Solve — Statement-Check Lab</title>
+<style>
+:root{--bg:#f7f1e3;--card:#fffaf0;--ink:#14213d;--mut:#5a6478;--acc:#0e7c7b;--warn:#c77d0a;--bad:#b3261e;--line:#ddd2b8}
+body{font-family:system-ui,sans-serif;background:var(--bg);color:var(--ink);margin:0;padding:24px}
+body.ink{--bg:#101827;--card:#182338;--ink:#e8eefc;--mut:#9fb0d0;--acc:#f5a623;--line:#263a5e}
+body.journey{--bg:#eef6f5;--card:#ffffff;--ink:#123332;--mut:#55706e;--acc:#0e7c7b;--line:#cfe3e0}
+body.dark{--bg:#0b0b10;--card:#17171f;--ink:#f0ead8;--mut:#a49f8f;--acc:#e0a526;--line:#333340}
+h1{margin:0}.sub{color:var(--mut)}.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin:14px 0}
+button{background:var(--acc);color:#fff;border:0;padding:10px 14px;border-radius:8px;font-weight:700;cursor:pointer;margin:6px 6px 6px 0}
+.tabs button{background:transparent;color:var(--ink);border:1px solid var(--line)}.tabs button.active{background:var(--acc);color:#fff}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}.stat b{font-size:24px;display:block}
+label{display:block;margin:8px 0}textarea,select,input[type=range]{width:100%;padding:10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);box-sizing:border-box}
+textarea{min-height:80px}
+.verdict{font-weight:700;margin-top:10px}.ok{color:#1d9e6b}.warning{color:var(--warn)}.fail{color:var(--bad)}.mono{font-family:ui-monospace,monospace;white-space:pre-wrap}
+table{width:100%;border-collapse:collapse}td,th{border-bottom:1px solid var(--line);padding:8px;text-align:left}
+</style></head>
+<body>
+<h1>Left to Solve — Statement-Check Lab</h1>
+<p class="sub">Kernel-accepted + statement-checked + novelty-checked. Left to Solve gives you the first two, publicly. The third is still human work.</p>
+<div class="tabs" aria-label="Theme">
+<button data-theme="" onclick="theme('',this)">Authentic Paper</button>
+<button data-theme="ink" onclick="theme('ink',this)">Patron Ink</button>
+<button data-theme="journey" onclick="theme('journey',this)">Patron Journey</button>
+<button data-theme="dark" onclick="theme('dark',this)">Dark Lab</button>
+</div>
+<div class="card"><strong>Counter-evidence:</strong> Lean proves the formal statement, not the original problem. Early audit: 721 misstated filings against 2,616 counted (~22% of reviewed claims in that category), and 2,363 of 2,616 counted solves (90.3%) were OEIS conjectures. Counts are self-reported and volatile — do not mix snapshots.</div>
+<div class="stats">
+<div class="stat"><b>62,767</b>catalogue rows (HF)</div>
+<div class="stat"><b>98,887</b>verified proof rows</div>
+<div class="stat"><b>2,616</b>early counted solves</div>
+<div class="stat"><b>721</b>misstated filings</div>
+<div class="stat"><b>90.3%</b>OEIS share</div>
+<div class="stat"><b>~16,748</b>pending statement review (8 Dec)</div>
+</div>
+
+<div class="card"><h2>1. Problem Desk</h2>
+<p>Example problems by source. Filter by category or status — most of the board is OEIS, and “Lean-accepted” is not yet “counted.”</p>
+<label>Category <select id="cat" onchange="desk()"><option value="">All</option><option>OEIS</option><option>Erdos</option><option>Millennium</option><option>Combinatorics</option></select></label>
+<label>Status <select id="status" onchange="desk()"><option value="">All</option><option>Open</option><option>Lean-accepted</option><option>Statement-checked</option><option>Misstated</option></select></label>
+<table><thead><tr><th>Problem</th><th>Category</th><th>Source</th><th>Difficulty</th><th>Status</th></tr></thead><tbody id="deskBody"></tbody></table>
+<p class="sub" id="deskNote"></p></div>
+
+<div class="card"><h2>2. Statement Fidelity Checker</h2>
+<p>Paste the original problem and the Lean statement, or load a preset from real failure patterns. Then run the six checks a human reviewer runs — Lean cannot do this step.</p>
+<button onclick="preset('clean')">Preset: clean match</button>
+<button onclick="preset('defined')">Preset: sequence defined by formula to prove</button>
+<button onclick="preset('swapped')">Preset: index/value swapped</button>
+<button onclick="preset('dropped')">Preset: “arbitrarily large” dropped</button>
+<label>Original problem<textarea id="orig" placeholder="Original problem, as stated by its source"></textarea></label>
+<label>Lean statement<textarea id="lean" placeholder="theorem ... : ... := by ..."></textarea></label>
+<label><input type="checkbox" class="chk"> Same objects (definitions match the original)</label>
+<label><input type="checkbox" class="chk"> Same quantifiers (∀ / ∃, order, ranges, “arbitrarily large” kept)</label>
+<label><input type="checkbox" class="chk"> Same conclusion (not a variant or special case)</label>
+<label><input type="checkbox" class="chk"> No extra assumptions (parity / sigma conditions not omitted or added)</label>
+<label><input type="checkbox" class="chk"> No vacuous / degenerate case proved instead</label>
+<label><input type="checkbox" class="chk"> No definition = theorem (sequence not defined by the formula to prove)</label>
+<button onclick="check()">Run statement check</button>
+<div id="checkOut" class="verdict"></div>
+<p class="sub">Note: this uses the checklist and sample cases in the tool, not a live Lean kernel connection. It is not a live Lean checker.</p></div>
+
+<div class="card"><h2>3. Solve-Count Decoder</h2>
+<p>How the headline shrinks. Drag the sliders: pending-review misstated rate, OEIS share, and the share that formalize known results instead of new discoveries.</p>
+<label>Headline counted solves: <b id="headVal">2616</b><input type="range" id="head" min="500" max="30000" step="1" value="2616" oninput="decode()"></label>
+<label>Misstated rate among reviewed: <b id="misVal">22%</b><input type="range" id="mis" min="0" max="60" step="0.5" value="22" oninput="decode()"></label>
+<label>OEIS share: <b id="oeisVal">90.3%</b><input type="range" id="oeis" min="0" max="100" step="0.1" value="90.3" oninput="decode()"></label>
+<label>Formalize known results (not new): <b id="knownVal">80%</b><input type="range" id="known" min="0" max="100" step="1" value="80" oninput="decode()"></label>
+<div id="decodeOut" class="mono"></div>
+<p class="sub">Novelty is not checked by Lean, and no solves are peer-reviewed. The honest headline separates kernel-accepted, statement-checked, and novelty-checked.</p></div>
+
+<script>
+function theme(name,btn){document.body.className=name;localStorage.setItem('lts-theme',name);
+document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('active',b.dataset.theme===name));}
+(function(){var t=localStorage.getItem('lts-theme')||'';document.body.className=t;
+document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('active',b.dataset.theme===t));})();
+
+var problems=[
+["OEIS conjecture A272685 (example)","OEIS","OEIS","Medium","Misstated"],
+["OEIS conjecture A378625 (example)","OEIS","OEIS","Medium","Misstated"],
+["OEIS conjecture A368749 (example)","OEIS","OEIS","Hard","Lean-accepted"],
+["OEIS conjecture, clean statement","OEIS","OEIS","Easy","Statement-checked"],
+["Erdos problem, variant case","Erdos","Erdos problems","Hard","Misstated"],
+["Erdos problem, full statement","Erdos","Erdos problems","Hard","Open"],
+["Millennium Prize problem","Millennium","Clay","Extreme","Open"],
+["Combinatorics conjecture","Combinatorics","MathOverflow","Medium","Lean-accepted"],
+["Combinatorics, checked solve","Combinatorics","arXiv","Medium","Statement-checked"],
+["Open Problem Garden entry","Combinatorics","Open Problem Garden","Hard","Open"]];
+function desk(){var c=document.getElementById('cat').value,s=document.getElementById('status').value;
+var rows=problems.filter(p=>(!c||p[1]===c)&&(!s||p[4]===s));
+document.getElementById('deskBody').innerHTML=rows.map(p=>'<tr><td>'+p[0]+'</td><td>'+p[1]+'</td><td>'+p[2]+'</td><td>'+p[3]+'</td><td>'+p[4]+'</td></tr>').join('')||'<tr><td colspan="5">No examples match.</td></tr>';
+document.getElementById('deskNote').textContent=rows.length+' of '+problems.length+' examples shown. On the real board, ~90% of counted solves are OEIS.';}
+desk();
+
+var presets={
+clean:{o:"For every n, a(n) = a(n-1) + a(n-2), with a(0)=0, a(1)=1. Prove a(n) is divisible by a(m) whenever m divides n.",
+l:"theorem fib_dvd (m n : Nat) (h : m ∣ n) : fib m ∣ fib n",checks:[1,1,1,1,1,1]},
+defined:{o:"Conjecture: the sequence defined by the recurrence satisfies a(n) = n^2 + 1.",
+l:"def a (n : Nat) := n^2 + 1\ntheorem claim (n : Nat) : a n = n^2 + 1",checks:[1,1,1,1,1,0]},
+swapped:{o:"Prove a(n) > n for all n > 10.",
+l:"theorem claim (n : Nat) (h : n > 10) : n > a n  -- index/value swapped",checks:[1,1,0,1,1,1]},
+dropped:{o:"Prove there are arbitrarily large n with a(n) prime.",
+l:"theorem claim : ∃ n, Nat.Prime (a n)  -- 'arbitrarily large' dropped",checks:[1,0,0,1,1,1]}};
+function preset(k){var p=presets[k];document.getElementById('orig').value=p.o;document.getElementById('lean').value=p.l;
+document.querySelectorAll('.chk').forEach((c,i)=>c.checked=!!p.checks[i]);
+document.getElementById('checkOut').textContent='Preset loaded — run the check.';}
+function check(){var boxes=[...document.querySelectorAll('.chk')];var passed=boxes.filter(c=>c.checked).length;
+var out=document.getElementById('checkOut');
+if(!document.getElementById('orig').value.trim()||!document.getElementById('lean').value.trim()){
+out.className='verdict warning';out.textContent='NEEDS REVIEW — paste both the original problem and the Lean statement first.';return;}
+if(passed===6){out.className='verdict ok';out.textContent='COUNTED (statement side) — all six checks pass. Still needs kernel acceptance and a novelty check.';}
+else if(passed>=4){out.className='verdict warning';out.textContent='NEEDS REVIEW — '+passed+'/6 checks pass. A reviewer must resolve the failing checks before this counts.';}
+else{out.className='verdict fail';out.textContent='MISSTATED — only '+passed+'/6 checks pass. The proof may be correct for what was written; the open problem itself is not solved.';}}
+
+function decode(){var head=+document.getElementById('head').value,mis=+document.getElementById('mis').value,
+oeis=+document.getElementById('oeis').value,known=+document.getElementById('known').value;
+document.getElementById('headVal').textContent=head;document.getElementById('misVal').textContent=mis+'%';
+document.getElementById('oeisVal').textContent=oeis+'%';document.getElementById('knownVal').textContent=known+'%';
+var afterMis=Math.round(head*(1-mis/100)),nonOeis=Math.round(afterMis*(1-oeis/100)),novel=Math.round(nonOeis*(1-known/100));
+document.getElementById('decodeOut').textContent=
+'Headline counted:            '+head.toLocaleString()+'\n'+
+'After misstated rate:        '+afterMis.toLocaleString()+'\n'+
+'Non-OEIS remainder:          '+nonOeis.toLocaleString()+'\n'+
+'Possibly new (not known):    '+novel.toLocaleString()+'\n\n'+
+'That last line is the discovery claim. Everything above it is infrastructure.';}
+decode();
+</script>
+</body></html>
