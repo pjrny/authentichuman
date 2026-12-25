@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>REA Evidence-First Lab</title>
+<style>
+:root{--bg:#f7f1e3;--card:#fffaf0;--ink:#14213d;--mut:#5a6478;--acc:#0e7c7b;--warn:#c77d0a;--bad:#b3261e;--line:#ddd2b8}
+body{font-family:system-ui,sans-serif;background:var(--bg);color:var(--ink);margin:0;padding:24px}
+body.ink{--bg:#101827;--card:#182338;--ink:#e8eefc;--mut:#9fb0d0;--acc:#f5a623;--line:#263a5e}
+body.journey{--bg:#eef6f5;--card:#ffffff;--ink:#123332;--mut:#55706e;--acc:#0e7c7b;--line:#cfe3e0}
+body.dark{--bg:#0b0b10;--card:#17171f;--ink:#f0ead8;--mut:#a49f8f;--acc:#e0a526;--line:#333340}
+h1{margin:0}.sub{color:var(--mut)}.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin:14px 0}
+button{background:var(--acc);color:#fff;border:0;padding:10px 14px;border-radius:8px;font-weight:700;cursor:pointer;margin:6px 6px 6px 0}
+.tabs button{background:transparent;color:var(--ink);border:1px solid var(--line)}.tabs button.active{background:var(--acc);color:#fff}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}.stat b{font-size:22px;display:block}
+label{display:block;margin:8px 0}textarea,select,input[type=text]{width:100%;padding:10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);box-sizing:border-box}
+textarea{min-height:70px}.verdict{font-weight:700;margin-top:10px}.ok{color:#1d9e6b}.warning{color:var(--warn)}.fail{color:var(--bad)}
+.mono{font-family:ui-monospace,monospace;white-space:pre-wrap;word-break:break-word}
+</style></head>
+<body>
+<h1>REA Evidence-First Lab</h1>
+<p class="sub">Reverse Engineer Anything — ask, route via MCP, prove it against the oracle.</p>
+<div class="tabs" aria-label="Theme">
+<button onclick="theme('',this)">Authentic Paper</button>
+<button onclick="theme('ink',this)">Patron Ink</button>
+<button onclick="theme('journey',this)">Patron Journey</button>
+<button onclick="theme('dark',this)">Dark Lab</button>
+</div>
+
+<div class="stats">
+<div class="stat"><b>3,205</b>DX-Ball oracle test cases passing (project-reported)</div>
+<div class="stat"><b>63 bytes</b>reproduced under a pinned toolchain</div>
+<div class="stat"><b>58 unknowns</b>still unresolved in one showcase audit</div>
+<div class="stat"><b>Exact gate</b>the binary is the oracle, not an LLM judge</div>
+</div>
+
+<div class="card">
+<h2>1 · Oracle Differential Tester</h2>
+<p>Pseudocode alone misled in DX-Ball — the instructions revealed a hidden input. Test any rebuild against the oracle, not the summary.</p>
+<label>Preset
+<select id="preset" onchange="presetChanged()">
+<option value="dxball">DX-Ball sound-pan — oracle: pan from x position</option>
+<option value="dino">Dinosaur game speed — starts 6, +0.001/update, cap 13</option>
+<option value="aegis">Aegis TOTP — 6-digit, 30s window (simulated)</option>
+</select></label>
+<label>Your candidate formula (JS, use x for input, e.g. (x/800)*2-1 for DX-Ball, or Math.min(13,6+0.001*x) for Dino)
+<input type="text" id="candidate" value="(x/800)*2-1"></label>
+<button onclick="runOracle()">Run Oracle Test — 200 cases</button>
+<div id="oracleOut" class="mono"></div>
+</div>
+
+<div class="card">
+<h2>2 · Evidence Record Builder</h2>
+<label>Target<input type="text" id="target" placeholder="e.g. DX-Ball, pinned version + hash"></label>
+<label>Question<input type="text" id="question" placeholder="e.g. How is sound pan calculated from x?"></label>
+<label>Byte offset<input type="text" id="offset" placeholder="e.g. 0x4A20"></label>
+<label>Assembly snippet<textarea id="assembly">mov w0, #0x0
+ret</textarea></label>
+<label>Unknowns (one per line)<textarea id="unknowns">Cap / floor values?
+Is rate in .rodata or computed?</textarea></label>
+<label><input type="checkbox" id="chkDigest"> File digest + version pinned</label>
+<label><input type="checkbox" id="chkPseudo"> Pseudocode cross-checked with instructions</label>
+<label><input type="checkbox" id="chkTrace"> Runtime trace (Frida / GDB)</label>
+<label><input type="checkbox" id="chkByte"> Pinned-toolchain byte-match</label>
+<button onclick="buildRecord()">Build Evidence Record</button>
+<div id="recordOut" class="mono"></div>
+</div>
+
+<div class="card">
+<h2>3 · Byte-Match Lane + Counter-evidence</h2>
+<p><strong>Strongest lane:</strong> DX-Ball — 63 compiled bytes reproduced under a pinned toolchain, 3,205 oracle cases passing.</p>
+<ul>
+<li>REA does no decompilation itself — Ghidra / IDA / Hopper do. Original names, comments, structure are lost.</li>
+<li>Decompiler errors pass through. Exotic architectures, obfuscation, anti-analysis break it.</li>
+<li>Stars are not proof — counts are inconsistent across trackers. Verification numbers are project-reported, not independently replicated.</li>
+<li>Lawful use only: software you own or are authorized to examine. No commercial tool licence, key, or bypassing controls granted.</li>
+</ul>
+<p class="sub">This tool uses simulated oracle functions for teaching. It is not a live connection to Ghidra, Hopper, IDA, Frida, or a real binary.</p>
+</div>
+
+<script>
+function theme(name,btn){document.body.className=name;document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('active'));if(btn)btn.classList.add('active');}
+var oracles={
+ dxball:{fn:function(x){return Math.max(-1,Math.min(1,(x/800)*2-1));},range:[0,800],tol:1e-9,example:"(x/800)*2-1"},
+ dino:{fn:function(x){return Math.min(13,6+0.001*x);},range:[0,10000],tol:1e-9,example:"Math.min(13,6+0.001*x)"},
+ aegis:{fn:function(x){var w=Math.floor(x/30);var h=(w*2654435761)>>>0;return h%1000000;},range:[0,86400],tol:0,example:"(Math.floor(x/30)*2654435761>>>0)%1000000"}
+};
+function presetChanged(){var p=document.getElementById('preset').value;document.getElementById('candidate').value=oracles[p].example;}
+function runOracle(){
+ var p=document.getElementById('preset').value,o=oracles[p],expr=document.getElementById('candidate').value;
+ var out=document.getElementById('oracleOut');var cand;
+ try{cand=new Function('x','return ('+expr+');');}catch(e){out.innerHTML='<span class="fail">Candidate does not parse: '+e.message+'</span>';return;}
+ var pass=0,fails=[];
+ for(var i=0;i<200;i++){var x=o.range[0]+(o.range[1]-o.range[0])*(i/199);var want=o.fn(x),got;
+  try{got=cand(x);}catch(e){got=NaN;}
+  if(typeof got==='number'&&isFinite(got)&&Math.abs(got-want)<=o.tol){pass++;}
+  else if(fails.length<5){fails.push('x='+x.toFixed(2)+' oracle='+want+' candidate='+got);}}
+ var cls=pass===200?'ok':(pass>=180?'warning':'fail');
+ var verdict=pass===200?'MATCH — candidate agrees with the oracle on all 200 cases. Now pin version+hash and demand the byte offset.':
+   (pass>=180?'CLOSE but not exact — mismatches send you back to the instructions, not the pseudocode summary.':
+   'MISMATCH — the oracle disagrees. Do not trust the decompiler summary; re-read the assembly.');
+ out.innerHTML='<span class="verdict '+cls+'">'+pass+'/200 cases passing.</span>\n'+verdict+(fails.length?'\nFirst mismatches:\n'+fails.join('\n'):'');
+}
+function buildRecord(){
+ function v(id){return document.getElementById(id).value.trim();}
+ function c(id){return document.getElementById(id).checked?'[x]':'[ ]';}
+ var unknowns=v('unknowns').split('\n').filter(Boolean).map(function(u){return '  - '+u;}).join('\n')||'  - (none recorded — suspicious; name what remains unknown)';
+ var checks=[c('chkDigest')+' File digest + version pinned',c('chkPseudo')+' Pseudocode cross-checked with instructions',c('chkTrace')+' Runtime trace (Frida / GDB)',c('chkByte')+' Pinned-toolchain byte-match'];
+ var done=checks.filter(function(s){return s.indexOf('[x]')===0;}).length;
+ var rec='EVIDENCE RECORD\nTarget: '+(v('target')||'(unnamed — pin version + hash)')+'\nQuestion: '+(v('question')||'(no narrow question recorded)')+'\nByte offset: '+(v('offset')||'(missing — demand one)')+'\nAssembly:\n'+v('assembly')+'\nUnknowns:\n'+unknowns+'\nChecks ('+done+'/4):\n'+checks.join('\n')+'\nVerdict: '+(done===4?'evidence-first record complete; differentially test the rebuild against the original binary.':'incomplete — '+ (4-done) +' check(s) open; do not present pseudocode as original source.');
+ document.getElementById('recordOut').textContent=rec;
+}
+</script>
+</body></html>
