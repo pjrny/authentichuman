@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Git for Global Law Lab</title>
+<style>
+:root{--bg:#f7f1e3;--card:#fffaf0;--ink:#14213d;--mut:#5a6478;--acc:#0e7c7b;--warn:#c77d0a;--bad:#b3261e;--line:#ddd2b8}
+body{font-family:system-ui,sans-serif;background:var(--bg);color:var(--ink);margin:0;padding:24px}
+body.ink{--bg:#101827;--card:#182338;--ink:#e8eefc;--mut:#9fb0d0;--acc:#f5a623;--line:#263a5e}
+body.journey{--bg:#eef6f5;--card:#ffffff;--ink:#123332;--mut:#55706e;--acc:#0e7c7b;--line:#cfe3e0}
+body.dark{--bg:#0b0b10;--card:#17171f;--ink:#f0ead8;--mut:#a49f8f;--acc:#e0a526;--line:#333340}
+h1{margin:0}.sub{color:var(--mut)}.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin:14px 0}
+button{background:var(--acc);color:#fff;border:0;padding:10px 14px;border-radius:8px;font-weight:700;cursor:pointer;margin:6px 6px 6px 0}
+.tabs button{background:transparent;color:var(--ink);border:1px solid var(--line)}.tabs button.active{background:var(--acc);color:#fff}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}.stat b{font-size:22px;display:block}
+label{display:block;margin:8px 0}textarea,select,input{width:100%;padding:10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);box-sizing:border-box}
+.verdict{font-weight:700;margin-top:10px}.ok{color:#1d9e6b}.warning{color:var(--warn)}.fail{color:var(--bad)}
+.mono{font-family:ui-monospace,monospace;white-space:pre-wrap;word-break:break-word}
+.line{cursor:pointer;padding:6px;border-bottom:1px solid var(--line)}.line:hover{background:var(--bg)}
+.add{color:#1d9e6b}.del{color:var(--bad);text-decoration:line-through}
+</style></head>
+<body>
+<h1>Git for Global Law Lab</h1>
+<p class="sub">Every statute a commit, every country a repository — show, diff, blame, lint. Sample illustrative versions only; not live law, not an official source, not legal advice. Verify against the official gazette.</p>
+<div class="tabs" aria-label="Theme">
+<button onclick="theme('',this)">Authentic Paper</button>
+<button onclick="theme('ink',this)">Patron Ink</button>
+<button onclick="theme('journey',this)">Patron Journey</button>
+<button onclick="theme('dark',this)">Dark Lab</button>
+</div>
+
+<div class="stats">
+<div class="stat"><b>348,677</b>commits in lexifina/global-law (checked Dec 2026)</div>
+<div class="stat"><b>20,770</b>lapsed time limits flagged (project-reported)</div>
+<div class="stat"><b>15,876</b>repeal gaps flagged (project-reported)</div>
+<div class="stat"><b>8,394</b>dead currencies flagged (project-reported)</div>
+</div>
+
+<div class="card">
+<h2>1 · Time-Travel Provision Reader</h2>
+<p>Illustrative sample provision — clearly not live law. Drag the year; the version as of that date, a diff vs today, and the git log update.</p>
+<label>Provision
+<select id="prov" onchange="renderReader()">
+<option value="a">Sample §1182-style provision (illustrative)</option>
+<option value="b">Sample filing-deadline provision (illustrative)</option>
+</select></label>
+<label>As of year: <b id="yearLabel">2022</b>
+<input type="range" id="year" min="2017" max="2026" value="2022" oninput="renderReader()"></label>
+<div class="mono" id="readerOut"></div>
+<div class="mono" id="diffOut"></div>
+<div class="mono" id="logOut"></div>
+</div>
+
+<div class="card">
+<h2>2 · Blame Lab</h2>
+<p>Each line annotated with commit / law / In-force date. Click a line for its history. Note: blame shows the corpus version, not the official gazette.</p>
+<div id="blame"></div>
+<div class="verdict" id="blameOut"></div>
+</div>
+
+<div class="card">
+<h2>3 · Vulnerabilities Linter + Triage</h2>
+<p>Deterministic detectors mine versioned corpora; language models filter ~74,000 flags; humans check survivors against official gazettes. Most flags turn out lawful, cured, intended, or corpus errors — a flag is a candidate, not a bug. None has been tested in court.</p>
+<label>Sample text to lint
+<textarea id="lintText" rows="5">Applications close 30 days after the 2019 pilot ends. Fees are payable in 50,000 lire. See section 44B for the appeal route. This rule takes effect on 1 January 2020 and was published 15 March 2020. The register is kept under the repealed 1998 Act.</textarea></label>
+<button onclick="runLint()">Run detectors</button>
+<div id="lintOut"></div>
+<p class="sub">Project-reported totals: lapsed time limits 20,770 · repeal gaps 15,876 · dead currencies 8,394. Counts are self-reported, no independent verification. Coverage is very uneven. Lean proofs are about formal restatements of findings, not the law itself. CC0 covers the tools, not necessarily the law text. Not legal advice.</p>
+</div>
+
+<script>
+function theme(c,btn){document.body.className=c;try{localStorage.setItem('gl-theme',c)}catch(e){}
+document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('active'));if(btn)btn.classList.add('active')}
+try{var t=localStorage.getItem('gl-theme');if(t)document.body.className=t}catch(e){}
+
+var versions={
+a:[{y:2017,law:'Sample Act 2017',txt:'(a) A debtor may elect subchapter treatment if debts do not exceed 2,000,000 units.\n(b) The election must be filed with the petition.'},
+{y:2020,law:'Sample Amendment 2020',txt:'(a) A debtor may elect subchapter treatment if debts do not exceed 7,500,000 units.\n(b) The election must be filed with the petition.\n(c) A trustee is appointed in every case.'},
+{y:2024,law:'Sample Amendment 2024',txt:'(a) A debtor may elect subchapter treatment if debts do not exceed 3,024,725 units.\n(b) The election must be filed with the petition.\n(c) A trustee is appointed in every case.\n(d) The court may extend a deadline for cause.'}],
+b:[{y:2017,law:'Sample Act 2017',txt:'(a) Claims must be filed within 90 days of notice.\n(b) Late claims are barred.'},
+{y:2021,law:'Sample Amendment 2021',txt:'(a) Claims must be filed within 60 days of notice.\n(b) Late claims are barred unless the delay was excusable.'},
+{y:2025,law:'Sample Amendment 2025',txt:'(a) Claims must be filed within 60 days of notice, by electronic filing.\n(b) Late claims are barred unless the delay was excusable.\n(c) Notice by email is sufficient.'}]};
+
+function versionAsOf(p,y){var v=versions[p][0];versions[p].forEach(function(x){if(x.y<=y)v=x});return v}
+function renderReader(){
+var p=document.getElementById('prov').value,y=+document.getElementById('year').value;
+document.getElementById('yearLabel').textContent=y;
+var v=versionAsOf(p,y),today=versions[p][versions[p].length-1];
+document.getElementById('readerOut').textContent='show '+y+' — in force via '+v.law+' (illustrative):\n'+v.txt;
+var a=v.txt.split('\n'),b=today.txt.split('\n'),d=[];
+b.forEach(function(l){if(a.indexOf(l)<0)d.push('+ '+l)});
+a.forEach(function(l){if(b.indexOf(l)<0)d.push('- '+l)});
+document.getElementById('diffOut').textContent='\ndiff '+y+'..today:\n'+(d.length?d.join('\n'):'(no changes)');
+document.getElementById('logOut').textContent='\nlog:\n'+versions[p].map(function(x){return x.y+'  '+x.law+'  (In-force '+x.y+'-01-01)'}).join('\n');
+}
+renderReader();
+
+var blameLines=[
+{t:'(a) A debtor may elect subchapter treatment if debts do not exceed 3,024,725 units.',c:'a1b2c3',law:'Sample Amendment 2024',d:'2024-06-21',h:'2017: 2,000,000 units → 2020: 7,500,000 → 2024: 3,024,725'},
+{t:'(b) The election must be filed with the petition.',c:'d4e5f6',law:'Sample Act 2017',d:'2017-02-01',h:'Unchanged since enactment (illustrative).'},
+{t:'(c) A trustee is appointed in every case.',c:'g7h8i9',law:'Sample Amendment 2020',d:'2020-02-19',h:'Added 2020; no later change (illustrative).'},
+{t:'(d) The court may extend a deadline for cause.',c:'j1k2l3',law:'Sample Amendment 2024',d:'2024-06-21',h:'Added 2024 (illustrative).'}];
+var bl=document.getElementById('blame');
+blameLines.forEach(function(l,i){
+var div=document.createElement('div');div.className='line mono';
+div.textContent=l.c+'  '+l.d+'  '+l.law+'  |  '+l.t;
+div.onclick=function(){document.getElementById('blameOut').textContent='History: '+l.h+' Corpus version only — verify in the official gazette.'};
+bl.appendChild(div);
+});
+
+var detectors=[
+{name:'Lapsed time limit',re:/\b(19|20)\d\d pilot ends|within \d+ days after/i,note:'A deadline anchored to an event that has passed may be dead text — or cured elsewhere.'},
+{name:'Dead currency',re:/lire|francs|marks|pesetas|drachmas/i,note:'Pre-euro currency amounts survive in old provisions.'},
+{name:'Dead / phantom reference',re:/section \d+[A-Z]?/i,note:'Cross-reference may point at a section that no longer exists — check the target.'},
+{name:'Rule in force before publication',re:/takes effect on .* published/i,note:'In-force date earlier than publication date.'},
+{name:'Repeal gap / empty period',re:/repealed .* Act/i,note:'Duties kept under a repealed act, or a period with no governing rule.'}];
+var verdicts=['LIKELY LAWFUL','CURED','INTENDED','CORPUS ERROR','NEEDS HUMAN CHECK'];
+function runLint(){
+var txt=document.getElementById('lintText').value,out=document.getElementById('lintOut');out.innerHTML='';
+var found=0;
+detectors.forEach(function(d){
+if(d.re.test(txt)){found++;
+var div=document.createElement('div');div.className='card';
+div.innerHTML='<b>'+d.name+'</b> — candidate flag, not a bug.<br>'+d.note+'<br>';
+var sel=document.createElement('select');
+verdicts.forEach(function(v){var o=document.createElement('option');o.textContent=v;sel.appendChild(o)});
+sel.value='NEEDS HUMAN CHECK';
+var msg=document.createElement('div');msg.className='verdict';
+sel.onchange=function(){msg.textContent='Triage: '+sel.value+' — human check against the official gazette decides, not the detector.'};
+div.appendChild(sel);div.appendChild(msg);out.appendChild(div);
+}});
+if(!found)out.innerHTML='<p class="verdict ok">No candidate flags from these simulated detectors. Absence of flags is not proof of correctness.</p>';
+}
+</script>
+</body></html>
