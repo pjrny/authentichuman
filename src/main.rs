@@ -161,6 +161,18 @@ header.site{position:sticky;top:0;z-index:50;background:var(--bg);border-bottom:
 nav.main{display:flex;gap:16px;flex-wrap:wrap;margin-left:auto;font-family:var(--font-mono);font-size:13px;text-transform:uppercase;letter-spacing:0.08em}
 nav.main a{color:var(--fg);text-decoration:none}
 nav.main a:hover{color:var(--accent)}
+nav.main{align-items:center}
+.nav-group{position:relative}
+.nav-group>summary{cursor:pointer;list-style:none;color:var(--fg)}
+.nav-group>summary::-webkit-details-marker{display:none}
+.nav-group>summary::after{content:" \25BE";opacity:.6}
+.nav-group>summary:hover{color:var(--accent)}
+.nav-drop{position:absolute;top:calc(100% + 10px);left:0;min-width:240px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:10px 14px;display:flex;flex-direction:column;gap:9px;z-index:70;text-transform:none;letter-spacing:0;font-size:14px}
+.nav-drop a{white-space:nowrap}
+.nav-drop .nav-head{font-size:11px;text-transform:uppercase;letter-spacing:.14em;opacity:.6;margin-top:4px}
+.wa-btn{background:var(--accent);color:#fff!important;padding:7px 14px;border-radius:999px}
+.wa-note{font-size:10px;text-transform:none;letter-spacing:0;opacity:.65}
+@media (max-width:760px){nav.main{gap:12px}.nav-drop{position:static;border:none;padding:8px 0 4px 12px;min-width:0}}
 .switcher{display:flex;align-items:center;gap:8px;font-family:var(--font-mono);font-size:12px;text-transform:uppercase;letter-spacing:0.08em}
 .switcher select{background:var(--surface);color:var(--fg);border:1px solid var(--line);border-radius:999px;padding:6px 10px;font-family:var(--font-mono);font-size:12px;max-width:190px}
 .mono{font-family:var(--font-mono)}
@@ -721,15 +733,27 @@ fn header(prefix: &str) -> String {
 <header class="site"><div class="wrap header-in">
 <a class="brand" href="{p}"><img id="brand-logo" src="{p}assets/logo/logo-minimalist-head.webp" alt="Authentic Human blank-face logo"> Authentic&nbsp;Human</a>
 <nav class="main">
-<a href="{p}#value">Value</a>
-<a href="{p}#diagram">System</a>
-<a href="{p}blog/">Blogs</a>
+<details class="nav-group"><summary>Services</summary><div class="nav-drop">
+<span class="nav-head">By industry</span>
+<a href="{p}playbooks/">Playbooks</a>
+<span class="nav-head">By use case</span>
+<a href="{p}services/#verify">Verify</a>
+<a href="{p}services/#protect">Protect</a>
+<a href="{p}services/#monetize">Monetize</a>
+<a href="{p}services/">All services</a>
+</div></details>
+<details class="nav-group"><summary>Lab</summary><div class="nav-drop">
+<a href="{p}services/likeness-agent/bearer-bond/">Paper — Your Face Is a Bearer Bond</a>
 <a href="{p}observatory/">Observatory</a>
+<a href="{p}tools/">Workbench</a>
 <a href="{p}thoughts/">Thoughts</a>
-<a href="{p}tools/">Tools</a>
+<a href="{p}tools/">Resources</a>
+<a href="{p}lab/">Lab overview</a>
+</div></details>
 <a href="{p}#projects">Projects</a>
-<a href="{p}#services">Services</a>
-<a href="{p}governance/">Governance</a>
+<a href="{p}about/">About</a>
+<a href="{p}about/#contact">Contact</a>
+<a class="wa-btn" href="https://wa.me/17134109994" target="_blank" rel="noopener" title="WhatsApp — text only">WhatsApp</a><span class="wa-note">text only</span>
 </nav>
 <label class="switcher">Switch Reality
 <select id="theme-select" aria-label="Switch visual style (reality)">{options}</select>
@@ -745,7 +769,7 @@ fn footer(prefix: &str) -> String {
         r##"<footer class="site"><div class="wrap">
 <p><strong>Authentic Human</strong> &bull; Houston, TX &bull; authentichuman.co &bull; Since 2018 &bull; Verify. Protect. Monetize.</p>
 <p>The human in the loop. Human-first AI that builds the tools that build you.</p>
-<p><a href="{p}governance/">Governance</a> &bull; <a href="{p}blog/">Blogs by niche</a> &bull; <a href="{p}observatory/">Observatory</a> &bull; <a href="{p}thoughts/">Thoughts</a> &bull; <a href="{p}tools/">Tools</a> &bull; <a href="{p}#services">Services</a> &bull; <a href="https://github.com/pjrny">github.com/pjrny</a></p>
+<p><a href="{p}services/">Services</a> &bull; <a href="{p}playbooks/">Playbooks</a> &bull; <a href="{p}lab/">Lab</a> &bull; <a href="{p}services/likeness-agent/bearer-bond/">Paper</a> &bull; <a href="{p}observatory/">Observatory</a> &bull; <a href="{p}tools/">Workbench</a> &bull; <a href="{p}thoughts/">Thoughts</a> &bull; <a href="{p}#projects">Projects</a> &bull; <a href="{p}about/">About</a> &bull; <a href="https://github.com/pjrny">github.com/pjrny</a></p>
 <p>Projects &amp; partners include Patron Journey (<a href="https://pjrny.com">pjrny.com</a>) — free ticketing, free websites and free event tools.</p>
 </div></footer>
 <a class="sticky-cta" href="{p}services/likeness-agent/">Verify My Likeness &rarr;</a>
@@ -796,7 +820,7 @@ fn home_body() -> String {
 <p class="lede">Verify. Protect. Monetize. <strong>The human in the loop.</strong></p>
 <p class="lede" style="font-size:19px">We build AI for the people AI will try to replace — private, local, ownable tools that make authentic humans impossible to replace.</p>
 <div><span class="chip solid">Verify. Protect. Monetize.</span><span class="chip">The human in the loop</span><span class="chip">Since 2018 — Jukebox &rarr; Music AI</span></div>
-<div class="cta-row"><a class="btn primary" href="#blogs">Use the free tools</a><a class="btn" href="#services">Verify / work with us</a></div>
+<div class="cta-row"><a class="btn primary" href="tools/">Use the free tools</a><a class="btn" href="#services">Verify / work with us</a></div>
 </div></section>
 "##);
     // 2 — Value prop
@@ -895,9 +919,9 @@ fn home_body() -> String {
 "##);
     // 6 — Blogs
     s.push_str(&format!(r##"<section id="blogs"><div class="wrap">
-<div class="eyebrow">Blogs by niche — free DIY tools, insights, case studies</div>
+<div class="eyebrow">Services &bull; Playbooks by industry — free DIY tools, insights, case studies</div>
 <h2>Learn it here. Free.</h2>
-<p>Every niche gets the full playbook: the shift, the losers' mistakes, the approach, a real example, and the free tools list. <a href="blog/">All 6 playbooks &rarr;</a></p>
+<p>Every industry gets the full playbook: the shift, the losers' mistakes, the approach, a real example, and the free tools list. <a href="playbooks/">All 6 playbooks &rarr;</a></p>
 <div class="grid c3">{cards}</div>
 </div></section>
 "##, cards = blog_cards));
@@ -915,8 +939,13 @@ fn home_body() -> String {
 <h3 style="margin-top:30px">OWNED &bull; Internal R&amp;D</h3>
 <div class="grid c3">
 <article class="card"><div class="tag">Owned &bull; R&amp;D</div><h3>LMA — OIMO</h3><p>The likeness monetization agent: Identify, Protect, Monetize authentic human likeness. Our long-term product, sold as the Likeness Agent service.</p><a class="more" href="services/likeness-agent/">Likeness Agent &rarr;</a><br><a class="more" href="https://opal-flora-opal-forest.grok.me/">Make a Scene — free SFW preview &rarr;</a></article>
-<article class="card"><div class="tag">Owned &bull; R&amp;D</div><h3>DBE</h3><p>The scientific simulator and taxonomy observatory (DBE_V0): complex-systems modeling that runs on local AI agents.</p><a class="more" href="https://pjrny.github.io/DBE_V0/">Open DBE_V0 &rarr;</a><br><a class="more" href="services/scientific-simulator/">Scientific Simulator &rarr;</a></article>
+<article class="card"><div class="tag">Owned &bull; R&amp;D</div><h3>DBE — Dimensions Beyond Energy Scarcity</h3><p>The bigger-picture project: a scientific simulator and taxonomy observatory (DBE_V0) modeling complex systems beyond energy scarcity, running on local AI agents.</p><a class="more" href="https://pjrny.github.io/DBE_V0/">Open DBE_V0 &rarr;</a><br><a class="more" href="https://pjrny.github.io/DBE_V0/research/lab.html#papers">Research Lab — papers &rarr;</a><br><a class="more" href="services/scientific-simulator/">Scientific Simulator &rarr;</a></article>
 <article class="card"><div class="tag">Owned &bull; R&amp;D</div><h3>PoliSim</h3><p>A political / business / economic simulator: test policy and strategy against Monte Carlo forecasts of instability before you commit.</p><a class="more" href="https://poli-eco-sim.kimi.page/">Try the Political Economic Simulator &rarr;</a><br><a class="more" href="blog/political-campaigns/">PoliSim playbook &rarr;</a></article>
+<article class="card"><div class="tag">Owned &bull; Simulator</div><h3>Political Eco Festival Traffic Sim</h3><p>Another simulation in the family: political, economic and festival-traffic dynamics in one playable model.</p><a class="more" href="https://void-c.ai.studio/">Open the sim &rarr;</a></article>
+<article class="card"><div class="tag">Owned &bull; Simulator</div><h3>Festival Simulator</h3><p>Forecast your festival before you commit: attendance, revenue and risk scenarios for organizers.</p><a class="more" href="https://events-patronjourney.message-0ad.workers.dev/forecaster/">Open the Festival Simulator &rarr;</a></article>
+<article class="card"><div class="tag">Owned &bull; Public research</div><h3>Discovery Flywheel</h3><p>Our public research flywheel: open, version-tagged discovery runs where results are catalogued, checked, and fed back into the next round — the method behind the Lab.</p><a class="more" href="https://flywheel-overview.message-0ad.workers.dev/">Flywheel overview &rarr;</a><br><a class="more" href="https://github.com/pjrny/dynamic-discovery-flywheel">GitHub — dynamic-discovery-flywheel &rarr;</a></article>
+<article class="card"><div class="tag">Owned &bull; Live protocol</div><h3>AssetID Protocol</h3><p>Blind pedigree for assets, upstream and downstream: register an image, paper or code asset and recognise copies later from the fingerprint itself — resized, cropped, metadata stripped. Mint and register your own, camera included.</p><a class="more" href="https://assetidprotocol.message-0ad.workers.dev/">Register an asset &rarr;</a></article>
+<article class="card"><div class="tag">Owned &bull; Internal, open to use</div><h3>info.authentichuman.co</h3><p>An internal Authentic Human project, available to use: the info hub for the system and its projects.</p><a class="more" href="https://info.authentichuman.co">info.authentichuman.co &rarr;</a></article>
 </div>
 </div></section>
 "##);
@@ -945,6 +974,130 @@ fn home_body() -> String {
 </main>
 "##);
     s
+}
+
+
+// ---------------------------------------------------------------------------
+// Menu reorganization 2026-12-25 (local build): Services / Lab / Projects /
+// About / Contact. Old URLs (/blog/, /thoughts/, /tools/, /observatory/,
+// /governance/) all keep working; /playbooks/, /services/, /lab/, /about/
+// are the new grouping doors.
+// ---------------------------------------------------------------------------
+
+fn services_index_body() -> String {
+    let mut cards = String::new();
+    for sv in SERVICES {
+        cards.push_str(&format!(
+            r##"<article class="card"><div class="tag">{tag}</div><h3>{name}</h3><p>{hook}</p><a class="more" href="{slug}/">{name} &rarr;</a></article>"##,
+            tag = sv.tag, name = sv.name, hook = sv.hook, slug = sv.slug));
+    }
+    let mut play = String::new();
+    for b in BLOGS {
+        play.push_str(&format!(
+            r##"<article class="card"><div class="tag">{maker}</div><h3>{niche}</h3><p>{hook}</p><a class="more" href="../blog/{slug}/">Read the {niche} playbook &rarr;</a></article>"##,
+            maker = b.maker, niche = b.niche, hook = b.hook, slug = b.slug));
+    }
+    format!(r##"<main>
+<section><div class="wrap">
+<div class="eyebrow">Services</div>
+<h1 style="font-size:clamp(38px,6vw,60px)">Services</h1>
+<p class="lede">Free tools first. Pay when you sell. Hire us by industry playbook, or by use case: Verify, Protect, Monetize.</p>
+<h2 id="playbooks">Playbooks — by industry</h2>
+<p>One deep-dive playbook per industry: the big shift, who loses and why, the approach, a real example, and the free tools list. <a href="../playbooks/">All playbooks &rarr;</a></p>
+<div class="grid c3">{play}</div>
+<h2 id="verify" style="margin-top:40px">Verify</h2>
+<p>Prove origin: provenance, fingerprinting, identity checks — know what is real and whose it is.</p>
+<h2 id="protect">Protect</h2>
+<p>Keep it yours: likeness monitoring, takedowns, private/local infrastructure, governance.</p>
+<h2 id="monetize">Monetize</h2>
+<p>Earn from it: licensed avatars and voices, revenue share, simulation-backed decisions.</p>
+<h2 style="margin-top:40px">All services</h2>
+<div class="grid c3">{cards}</div>
+</div></section></main>
+"##, play = play, cards = cards)
+}
+
+fn lab_body() -> String {
+    r##"<main>
+<section><div class="wrap">
+<div class="eyebrow">Lab</div>
+<h1 style="font-size:clamp(38px,6vw,60px)">The Lab</h1>
+<p class="lede">The research side of Authentic Human: the paper, the evidence catalog, the workbench, and the long-form Thoughts.</p>
+<div class="grid c2">
+<article class="card"><div class="tag">Paper</div><h3>Your Face Is a Bearer Bond</h3><p>The core paper: verified origin in the age of free copies — with the interactive research workbench and the current PDF.</p><a class="more" href="../services/likeness-agent/bearer-bond/">Open the paper &rarr;</a></article>
+<article class="card"><div class="tag">Evidence</div><h3>Observatory</h3><p>The open research catalog: every finding tracked on whether authenticity becomes the most valuable asset.</p><a class="more" href="../observatory/">Open the Observatory &rarr;</a></article>
+<article class="card"><div class="tag">Tools + tool Thoughts</div><h3>Workbench</h3><p>Free interactive tools, each combined with the Thought behind it — plus resources: data, free APIs and roundups (use the Resources filter).</p><a class="more" href="../tools/">Open the Workbench &rarr;</a></article>
+<article class="card"><div class="tag">Long-form</div><h3>Thoughts</h3><p>General long-form explainers in the author's own voice — the arguments, research and receipts. Tool Thoughts live in the Workbench.</p><a class="more" href="../thoughts/">Read the Thoughts &rarr;</a></article>
+</div>
+</div></section></main>
+"##.to_string()
+}
+
+fn about_body() -> String {
+    r##"<main>
+<section><div class="wrap">
+<div class="eyebrow">About</div>
+<h1 style="font-size:clamp(38px,6vw,60px)">About Authentic Human</h1>
+<p class="lede">Verify. Protect. Monetize. <strong>The human in the loop.</strong> A creative AI agency in Houston, TX, since 2018 (Jukebox &rarr; Music AI), building tools that make authentic humans impossible to replace.</p>
+<p>The statement behind it all is the paper: <a href="../services/likeness-agent/bearer-bond/"><strong>Your Face Is a Bearer Bond</strong> — verified origin in the age of free copies</a>.</p>
+</div></section>
+<section id="value"><div class="wrap">
+<div class="eyebrow">Value</div>
+<h2>Free tools. Private AI. Pay when you sell.</h2>
+<div class="grid c2">
+<div class="card"><h3>Free platform tools</h3><p>Websites, ticketing, CRM and email on an open platform — free until you start charging your customers.</p></div>
+<div class="card"><h3>Private / local AI</h3><p>Models run on hardware you control. Your likeness, voice and data are never trained on.</p></div>
+<div class="card"><h3>No enterprise SaaS rent</h3><p>The incumbent stack runs about $2,025/mo at real scale (our market research, 2026). Our platform is the free alternative underneath.</p></div>
+<div class="card"><h3>Knowledge is everywhere</h3><p>Implementation is what gets you success. Original ideas and follow-through are the core value of an authentic human.</p></div>
+</div>
+</div></section>
+<section id="system"><div class="wrap">
+<div class="eyebrow">System</div>
+<h2>One platform, watched end to end</h2>
+<p>An Odoo core (CRM, websites, eCommerce, events, invoicing) connected by APIs to a home AI factory, code and edge, communications, money rails, and a watched node at the client site. The full master map is on the <a href="../#diagram">home page</a>.</p>
+<div class="grid c3">
+<div class="tile"><div class="tag">Pillar 01</div><h3>Authenticity</h3><p>Make human authenticity — physically and creatively — the most valuable currency there is.</p></div>
+<div class="tile"><div class="tag">Pillar 02</div><h3>Storytelling</h3><p>One idea becomes social, PR, ebook, audio, music and poster.</p></div>
+<div class="tile"><div class="tag">Pillar 03</div><h3>Forecasting Instability &amp; Simulation</h3><p>Simulation and research on what AI does to jobs, markets and politics — before it does it.</p></div>
+</div>
+</div></section>
+<section id="governance"><div class="wrap">
+<div class="eyebrow">Governance</div>
+<h2>Governance is a product feature here</h2>
+<div class="grid c2">
+<article class="tile"><h3>C2PA provenance policy</h3><p>Every asset we produce carries Content Credentials. If no manifest — we didn't make it.</p></article>
+<article class="tile"><h3>Model Card</h3><p>Training data: none of yours. Ever. Local inference only for client work.</p></article>
+<article class="tile"><h3>NIST AI RMF + WCAG 2.2 AA</h3><p>Map, Measure, Manage, Govern — plus digital accessibility as a requirement.</p></article>
+<article class="tile"><h3>AI Disclosure TOS</h3><p>A copyable disclosure for your own contracts — the same one we run under.</p></article>
+</div>
+<p style="margin-top:18px"><a class="btn" href="../governance/">Read the full Governance page &rarr;</a></p>
+</div></section>
+<section id="staff"><div class="wrap">
+<div class="eyebrow">Staff</div>
+<h2>Who runs it</h2>
+<div class="grid c2">
+<article class="card"><div class="tag">Owner / Creator</div><h3>Oscar</h3><p>Owner and creator of Authentic Human, Houston, TX. One human in the loop, by design.</p></article>
+</div>
+</div></section>
+<section id="partnerships"><div class="wrap">
+<div class="eyebrow">Partnerships</div>
+<h2>Partners &amp; platforms</h2>
+<div class="grid c2">
+<article class="tile"><h3>Google Co-Scientist</h3><p>Research collaborator platform for the discovery work.</p></article>
+<article class="tile"><h3>odoo.sh</h3><p>The open platform underneath the free tools — CRM, websites, events, eCommerce — with deployment and staging for Odoo builds.</p></article>
+<article class="tile"><h3>Harmony ONE</h3><p>The blockchain protocol in our money and provenance rails.</p></article>
+</div>
+<p style="margin-top:18px">We heavily use <strong>Muse</strong>, <strong>Gemini</strong> and <strong>OpenAI</strong> — the human in the loop decides.</p>
+</div></section>
+<section id="contact"><div class="wrap">
+<div class="eyebrow">Contact</div>
+<h2>Text us</h2>
+<p>Fastest is WhatsApp — <strong>text only</strong>, please. It goes straight to the founder in Houston, TX.</p>
+<div class="cta-row"><a class="btn primary" href="https://wa.me/17134109994" target="_blank" rel="noopener">WhatsApp (text only) &rarr;</a><a class="btn" href="mailto:message+about@pjrny.com">Email &rarr;</a></div>
+<p style="margin-top:18px"><strong>Talk to an agent instead?</strong> Our projects are built with AI agents working alongside the founder, connected through a private agent gateway. If you would rather contact an AI that is working on a project for us — or plug your own agent into ours — text or email us and ask for agent access; we will set up the connection.</p>
+</div></section>
+</main>
+"##.to_string()
 }
 
 // ---------------------------------------------------------------------------
@@ -1068,7 +1221,7 @@ fn blog_body(b: &Blog) -> String {
     for (k, v) in b.tools { rows.push_str(&format!("<tr><th>{}</th><td>{}</td></tr>", k, v)); }
     format!(
         r##"<main><section><div class="wrap">
-<div class="eyebrow">Blog &bull; {niche} &bull; {maker}</div>
+<div class="eyebrow">Services &bull; Playbooks &bull; {niche} &bull; {maker}</div>
 <h1 style="font-size:clamp(34px,5.4vw,56px)">{niche}</h1>
 <p class="texture">Hero — drastic difference: {texture}</p>
 <p class="lede">{hook}</p>
@@ -1094,19 +1247,19 @@ fn blog_body(b: &Blog) -> String {
     )
 }
 
-fn blog_index_body() -> String {
+fn blog_index_body(link_prefix: &str) -> String {
     let mut cards = String::new();
     for b in BLOGS {
         cards.push_str(&format!(
-            r##"<article class="card"><div class="tag">{maker}</div><h3>{niche}</h3><p>{hook}</p><p class="texture">Hero: {texture}</p><a class="more" href="{slug}/">Read the playbook &rarr;</a></article>"##,
-            maker = b.maker, niche = b.niche, hook = b.hook, texture = b.texture, slug = b.slug
+            r##"<article class="card"><div class="tag">{maker}</div><h3>{niche}</h3><p>{hook}</p><p class="texture">Hero: {texture}</p><a class="more" href="{prefix}{slug}/">Read the playbook &rarr;</a></article>"##,
+            maker = b.maker, niche = b.niche, hook = b.hook, texture = b.texture, slug = b.slug, prefix = link_prefix
         ));
     }
     format!(
         r##"<main><section><div class="wrap">
-<div class="eyebrow">Blogs by niche</div>
+<div class="eyebrow">Services &bull; Playbooks by industry</div>
 <h1 style="font-size:clamp(38px,6vw,60px)">Free tools. Real playbooks.</h1>
-<p class="lede">One playbook per niche — the big shift, who loses and why, the approach, a real example, and the free tools list. Knowledge is everywhere; implementation is what gets you success.</p>
+<p class="lede">One playbook per industry — the big shift, who loses and why, the approach, a real example, and the free tools list. Knowledge is everywhere; implementation is what gets you success.</p>
 <div class="grid c3">{cards}</div>
 </div></section></main>
 "##,
@@ -1714,15 +1867,15 @@ fn standalone_thought_page(canvas: &str, paired: Option<&Thought>) -> String {
         "<span style=\"color:#94a3b8;font-size:11px;letter-spacing:.14em\">VERIFY &middot; PROTECT &middot; MONETIZE</span>",
         "<span style=\"margin-left:auto;display:flex;gap:16px;flex-wrap:wrap;",
         "font-size:12px;letter-spacing:.08em\">",
-        "<a href=\"../../#value\" style=\"color:#e2e8f0;text-decoration:none\">VALUE</a>",
-        "<a href=\"../../#diagram\" style=\"color:#e2e8f0;text-decoration:none\">SYSTEM</a>",
-        "<a href=\"../../blog/\" style=\"color:#e2e8f0;text-decoration:none\">BLOGS</a>",
+        "<a href=\"../../services/\" style=\"color:#e2e8f0;text-decoration:none\">SERVICES</a>",
+        "<a href=\"../../lab/\" style=\"color:#e2e8f0;text-decoration:none\">LAB</a>",
+        "<a href=\"../../playbooks/\" style=\"color:#e2e8f0;text-decoration:none\">PLAYBOOKS</a>",
         "<a href=\"../../observatory/\" style=\"color:#e2e8f0;text-decoration:none\">OBSERVATORY</a>",
         "<a href=\"../\" style=\"color:#e2e8f0;text-decoration:none\">THOUGHTS</a>",
-        "<a href=\"../../tools/\" style=\"color:#e2e8f0;text-decoration:none\">TOOLS</a>",
+        "<a href=\"../../tools/\" style=\"color:#e2e8f0;text-decoration:none\">WORKBENCH</a>",
         "<a href=\"../../#projects\" style=\"color:#e2e8f0;text-decoration:none\">PROJECTS</a>",
-        "<a href=\"../../#services\" style=\"color:#e2e8f0;text-decoration:none\">SERVICES</a>",
-        "<a href=\"../../governance/\" style=\"color:#e2e8f0;text-decoration:none\">GOVERNANCE</a>",
+        "<a href=\"../../about/\" style=\"color:#e2e8f0;text-decoration:none\">ABOUT</a>",
+        "<a href=\"https://wa.me/17134109994\" style=\"color:#e2e8f0;text-decoration:none\">WHATSAPP (TEXT)</a>",
         "</span></div>\n"
     ).to_string();
     // Tool pages carry their paired explainer Thought combined into the
@@ -1792,6 +1945,8 @@ fn bearer_bond_page(canvas: &str) -> String {
 <span style="margin-left:auto;display:flex;gap:16px;flex-wrap:wrap;align-items:center;font-size:12px;letter-spacing:.08em">
 <a href="../" style="color:#e2e8f0;text-decoration:none">LIKENESS AGENT</a>
 <a href="../../../observatory/" style="color:#e2e8f0;text-decoration:none">OBSERVATORY</a>
+<a href="../../../lab/" style="color:#e2e8f0;text-decoration:none">LAB</a>
+<a href="../../../tools/" style="color:#e2e8f0;text-decoration:none">WORKBENCH</a>
 <a href="../../../thoughts/" style="color:#e2e8f0;text-decoration:none">THOUGHTS</a>
 <a href="paper.pdf" download="Your_Face_Is_a_Bearer_Bond_v6.pdf" style="background:#f59e0b;color:#070b14;font-weight:800;padding:8px 14px;border-radius:6px;text-decoration:none;letter-spacing:.04em">DOWNLOAD THE CURRENT PAPER (PDF)</a>
 </span></div>
@@ -1879,6 +2034,13 @@ fn is_tool(t: &Thought) -> bool {
     t.tags.iter().any(|x| x.eq_ignore_ascii_case("tool"))
 }
 
+fn is_resource(t: &Thought) -> bool {
+    // The exact tag `resources` marks a resource-hub entry: data, free
+    // APIs, datasets, and roundups. Lives in Resources & Tools, not
+    // Thoughts (2026-12-21 resource-hub direction).
+    t.tags.iter().any(|x| x.eq_ignore_ascii_case("resources"))
+}
+
 fn is_tool_thought(t: &Thought) -> bool {
     // The explainer Thought about a tool carries `interactive tool`:
     // it lives in BOTH filters — it is a Thought, and it belongs with
@@ -1908,13 +2070,18 @@ document.querySelectorAll('.kind-board').forEach(function(b){
 // thoughts/<slug>/ either way, so existing links never break.
 fn thoughts_index_body(thoughts: &[Thought], default_kind: &str, link_prefix: &str) -> String {
     let n_tools = thoughts.iter().filter(|t| is_tool(t) || is_tool_thought(t)).count();
-    let n_thoughts = thoughts.iter().filter(|t| !is_tool(t)).count();
+    let n_resources = thoughts.iter().filter(|t| is_resource(t)).count();
+    let n_thoughts = thoughts.iter().filter(|t| !is_tool(t) && !is_resource(t)).count();
     let mut cards = String::new();
     for t in thoughts {
-        let kinds = if is_tool(t) { "tool" } else if is_tool_thought(t) { "thought tool" } else { "thought" };
-        let visible = kinds.split(' ').any(|k| k == default_kind);
+        let kinds = if is_tool(t) { "tool" } else if is_resource(t) { "resource" } else if is_tool_thought(t) { "thought tool" } else { "thought" };
+        let visible = if default_kind == "tool" {
+            kinds.split(' ').any(|k| k == "tool" || k == "resource")
+        } else {
+            kinds.split(' ').any(|k| k == default_kind)
+        };
         let hidden = if visible { "" } else { " style=\"display:none\"" };
-        let cta = if is_tool(t) { "Open the tool" } else { "Read the thought" };
+        let cta = if is_tool(t) { "Open the tool" } else if is_resource(t) { "Open the resources" } else { "Read the thought" };
         cards.push_str(&format!(
             r##"<article class="card" data-kinds="{kinds}"{hidden}><div class="tag">{date}</div><h3>{title}</h3><p>{summary}</p><p class="texture">{tags}</p><a class="more" href="{prefix}{slug}/">{cta} &rarr;</a></article>"##,
             kinds = kinds, hidden = hidden, date = esc_html(&t.date), title = esc_html(&t.title),
@@ -1923,10 +2090,10 @@ fn thoughts_index_body(thoughts: &[Thought], default_kind: &str, link_prefix: &s
         ));
     }
     let (eyebrow, h1, lede) = if default_kind == "tool" {
-        ("Tools &bull; Authentic Human", "Tools",
-         "Free interactive tools and the Thoughts behind them — mini versions of the systems, running in your browser. No signup. Run them.")
+        ("Lab &bull; Workbench &bull; Authentic Human", "Workbench",
+         "The Lab workbench: free interactive tools with the Thought behind each tool, plus resources — data, free APIs, and roundups for getting accurate numbers. No signup. Run them, pull the data.")
     } else {
-        ("Thoughts &bull; Authentic Human", "Thoughts",
+        ("Lab &bull; Thoughts &bull; Authentic Human", "Thoughts",
          "Long-form pieces in the author's own voice — the arguments behind the explainer videos, with the research, the slides, and the receipts. Not company copy. Thoughts.")
     };
     let on = |k: &str| if k == default_kind { " on" } else { "" };
@@ -1937,7 +2104,7 @@ fn thoughts_index_body(thoughts: &[Thought], default_kind: &str, link_prefix: &s
 <h1 style="font-size:clamp(38px,6vw,60px)">{h1}</h1>
 <p class="lede">{lede}</p>
 <div class="kind-board">
-<div class="sb-filters"><button type="button" class="sb-chip{on_thought}" data-f="thought">Thoughts ({n_thoughts})</button><button type="button" class="sb-chip{on_tool}" data-f="tool">Tools ({n_tools})</button><button type="button" class="sb-chip" data-f="all">All ({n_all})</button></div>
+<div class="sb-filters"><button type="button" class="sb-chip{on_thought}" data-f="thought">Thoughts ({n_thoughts})</button><button type="button" class="sb-chip{on_tool}" data-f="tool">Workbench ({n_tools})</button><button type="button" class="sb-chip" data-f="resource">Resources ({n_resources})</button><button type="button" class="sb-chip" data-f="all">All ({n_all})</button></div>
 <div class="grid c2">
 {cards}
 </div>
@@ -1947,7 +2114,7 @@ fn thoughts_index_body(thoughts: &[Thought], default_kind: &str, link_prefix: &s
 {script}"##,
         eyebrow = eyebrow, h1 = h1, lede = lede, cards = cards, script = KIND_SCRIPT,
         on_thought = on("thought"), on_tool = on("tool"),
-        n_thoughts = n_thoughts, n_tools = n_tools, n_all = thoughts.len()
+        n_thoughts = n_thoughts, n_tools = n_tools, n_resources = n_resources, n_all = thoughts.len()
     )
 }
 
@@ -2013,6 +2180,22 @@ fn main() {
         "Authentic Human governance: C2PA provenance policy, model card (training data: none of yours), NIST AI RMF ethics, WCAG 2.2 AA, AI disclosure TOS.",
         "https://authentichuman.co/governance/", "../", false, &governance_body()));
 
+    add(&mut urls, "about/index.html", page(
+        "About — Authentic Human",
+        "About Authentic Human: value, system and governance in one place, plus the core paper Your Face Is a Bearer Bond. Houston, TX, since 2018.",
+        "https://authentichuman.co/about/", "../", false, &about_body()));
+
+    add(&mut urls, "services/index.html", page(
+        "Services — Authentic Human",
+        "Authentic Human services by industry playbook and by use case: Verify, Protect, Monetize.",
+        "https://authentichuman.co/services/", "../", false, &services_index_body()));
+
+    add(&mut urls, "lab/index.html", page(
+        "The Lab — Authentic Human",
+        "The Authentic Human Lab: the paper Your Face Is a Bearer Bond, the Observatory, the Workbench and Thoughts.",
+        "https://authentichuman.co/lab/", "../", false, &lab_body()));
+
+
     for s in SERVICES {
         add(&mut urls, &format!("services/{}/index.html", s.slug), page(
             &format!("{} — Authentic Human", s.title),
@@ -2076,8 +2259,8 @@ fn main() {
     // Tools: same listing, default filter = interactive tools (exact
     // `tool` tag). Tool pages themselves stay at thoughts/<slug>/.
     add(&mut urls, "tools/index.html", page(
-        "Tools — Authentic Human",
-        "Tools: free interactive mini-tools from Authentic Human — run the systems behind the Thoughts in your browser, no signup.",
+        "Workbench — Authentic Human Lab",
+        "The Lab Workbench: free interactive tools combined with the Thought behind each tool, plus resources, data and free APIs.",
         "https://authentichuman.co/tools/", "../", false, &thoughts_index_body(&thoughts, "tool", "../thoughts/")));
 
     for t in &thoughts {
@@ -2106,13 +2289,18 @@ fn main() {
     }
 
     add(&mut urls, "blog/index.html", page(
-        "Blogs by Niche — Authentic Human",
-        "Free DIY tools, insights and case studies per niche: film festivals, event organizers, fusion researchers, campaigns, creators and musicians, universities.",
-        "https://authentichuman.co/blog/", "../", false, &blog_index_body()));
+        "Playbooks by Industry — Authentic Human",
+        "Free DIY tools, insights and case studies per industry: film festivals, event organizers, fusion researchers, campaigns, creators and musicians, universities.",
+        "https://authentichuman.co/blog/", "../", false, &blog_index_body("")));
+
+    add(&mut urls, "playbooks/index.html", page(
+        "Playbooks by Industry — Authentic Human",
+        "Authentic Human service playbooks by industry: the big shift, who loses and why, the approach, a real example, and the free tools list.",
+        "https://authentichuman.co/playbooks/", "../", false, &blog_index_body("../blog/")));
 
     for b in BLOGS {
         add(&mut urls, &format!("blog/{}/index.html", b.slug), page(
-            &format!("{} — Authentic Human Blog", b.niche),
+            &format!("{} Playbook — Authentic Human", b.niche),
             &format!("{} Free tools and the playbook inside.", b.hook),
             &format!("https://authentichuman.co/blog/{}/", b.slug),
             "../../", false, &blog_body(b)));
