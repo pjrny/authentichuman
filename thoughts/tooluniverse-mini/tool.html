@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ToolUniverse Gate Lab</title>
+<style>
+:root{--bg:#f7f1e3;--card:#fffaf0;--ink:#14213d;--mut:#5a6478;--acc:#0e7c7b;--warn:#c77d0a;--bad:#b3261e;--line:#ddd2b8}
+body{font-family:system-ui,sans-serif;background:var(--bg);color:var(--ink);margin:0;padding:24px}
+body.ink{--bg:#101827;--card:#182338;--ink:#e8eefc;--mut:#9fb0d0;--acc:#f5a623;--line:#263a5e}
+body.journey{--bg:#eef6f5;--card:#ffffff;--ink:#123332;--mut:#55706e;--acc:#0e7c7b;--line:#cfe3e0}
+body.dark{--bg:#0b0b10;--card:#17171f;--ink:#f0ead8;--mut:#a49f8f;--acc:#e0a526;--line:#333340}
+h1{margin:0}.sub{color:var(--mut)}.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin:14px 0}
+button{background:var(--acc);color:#fff;border:0;padding:10px 14px;border-radius:8px;font-weight:700;cursor:pointer;margin:6px 6px 6px 0}
+.tabs button{background:transparent;color:var(--ink);border:1px solid var(--line)}.tabs button.active{background:var(--acc);color:#fff}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}.stat b{font-size:22px;display:block}
+label{display:block;margin:8px 0}select,input{width:100%;padding:10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);box-sizing:border-box}
+input[type=checkbox]{width:auto}.verdict{font-weight:700;margin-top:10px}.ok{color:#1d9e6b}.warning{color:var(--warn)}.fail{color:var(--bad)}
+.mono{font-family:ui-monospace,monospace;white-space:pre-wrap;word-break:break-word}
+.row{padding:8px;border-bottom:1px solid var(--line)}.bar{height:18px;background:var(--acc);border-radius:4px;margin:4px 0 10px;min-width:2px}
+.score{font-size:34px;font-weight:800}
+</style></head>
+<body>
+<h1>ToolUniverse Gate Lab</h1>
+<p class="sub">One agent, 2,700+ scientific tools, no extra training — and no exact verifier. Sample catalog only; not a live connection to ToolUniverse MCP, UniProt, ChEMBL, PubMed, openFDA, or GTEx.</p>
+<div class="tabs" aria-label="Theme">
+<button onclick="theme('',this)">Authentic Paper</button>
+<button onclick="theme('ink',this)">Patron Ink</button>
+<button onclick="theme('journey',this)">Patron Journey</button>
+<button onclick="theme('dark',this)">Dark Lab</button>
+</div>
+
+<div class="stats">
+<div class="stat"><b>2,777</b>unique tools, independent direct count 7 July 2026</div>
+<div class="stat"><b>454</b>upstream API/service entries represented</div>
+<div class="stat"><b>167</b>distinct software packages represented</div>
+<div class="stat"><b>4–5</b>discovery tools in Compact Mode (~99% context saving, project framing)</div>
+</div>
+
+<div class="card">
+<h2>1 · Tool Finder + Compact Mode</h2>
+<p>Search a small sample catalog (illustrative entries in the categories ToolUniverse covers: ML models, datasets, APIs, packages), filter by category, then collapse it the Compact Mode way.</p>
+<label>Search <input id="q" placeholder="e.g. protein, drug, literature" oninput="renderCatalog()"></label>
+<label>Category
+<select id="cat" onchange="renderCatalog()">
+<option value="">All categories</option><option>Dataset / API</option><option>ML model</option><option>Scientific package</option>
+</select></label>
+<label><input type="checkbox" id="compact" onchange="renderCatalog()"> Compact Mode — collapse the catalog to discovery tools</label>
+<div id="catalog"></div>
+<p class="sub">In the real system this is delivered via MCP server, Python SDK, CLI (tu), and pre-built agent skills, under the AI-Tool Interaction Protocol. This sample teaches discovery; it calls nothing live.</p>
+</div>
+
+<div class="card">
+<h2>2 · Gate Checker — Runs As Described vs Scientifically Verified</h2>
+<p>ToolUniverse checks the left column. The right column is the gate you must add yourself. Tick what a result actually has, or load a preset from the explainer.</p>
+<button onclick="preset('prava')">Preset: pravastatin rediscovery</button>
+<button onclick="preset('patent')">Preset: patented candidate, in silico only</button>
+<button onclick="preset('clear')">Clear</button>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px">
+<div><h3>Runs as described</h3><div id="runs"></div></div>
+<div><h3>Scientifically verified</h3><div id="verified"></div></div>
+</div>
+<div class="score" id="score">0 / 100</div>
+<div class="verdict" id="gateOut"></div>
+<p class="sub">Plausible ≠ proven. An agent can chain real tools into a coherent, wrong conclusion; tool output inherits database errors, outdated labels, and model bias.</p>
+</div>
+
+<div class="card">
+<h2>3 · Count Decoder</h2>
+<p>Tool count is version-dependent and self-reported. Pick a framing and see what it counts.</p>
+<label>Framing
+<select id="countSel" onchange="renderCount()">
+<option value="paper">Original paper — 600+</option>
+<option value="pypi">PyPI — 1,000+</option>
+<option value="readme">Live README — 2,700+</option>
+<option value="direct" selected>Independent direct count, 7 July 2026 — 2,777</option>
+</select></label>
+<div id="countOut"></div>
+<p class="sub">Distinct catalog names ≠ distinct upstream sources. No benchmark in the source file proves ToolUniverse alone produces verified discovery: reusable infrastructure, not a discovery verifier.</p>
+</div>
+
+<script>
+function theme(c,btn){document.body.className=c;try{localStorage.setItem('tu-theme',c)}catch(e){}
+document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('active'));if(btn)btn.classList.add('active')}
+try{var t=localStorage.getItem('tu-theme');if(t)document.body.className=t}catch(e){}
+
+var catalog=[
+{name:'UniProt lookup (sample)',cat:'Dataset / API',kw:'protein sequence annotation'},
+{name:'ChEMBL bioactivity (sample)',cat:'Dataset / API',kw:'drug compound binding molecule'},
+{name:'PubMed search (sample)',cat:'Dataset / API',kw:'literature paper citation'},
+{name:'openFDA events (sample)',cat:'Dataset / API',kw:'drug adverse events safety'},
+{name:'GTEx expression (sample)',cat:'Dataset / API',kw:'gene tissue expression'},
+{name:'Binding-affinity predictor (sample)',cat:'ML model',kw:'drug target binding in silico'},
+{name:'Protein-structure model (sample)',cat:'ML model',kw:'protein folding structure'},
+{name:'Off-target risk model (sample)',cat:'ML model',kw:'drug safety off-target'},
+{name:'Cheminformatics toolkit (sample)',cat:'Scientific package',kw:'molecule chemistry descriptors'},
+{name:'Sequence analysis package (sample)',cat:'Scientific package',kw:'genome sequence alignment'},
+{name:'Statistics package (sample)',cat:'Scientific package',kw:'statistics test regression'}];
+function renderCatalog(){
+var out=document.getElementById('catalog');
+if(document.getElementById('compact').checked){
+out.innerHTML='<p class="verdict ok">Compact Mode: 1,000+ tools collapsed to 4 discovery tools (~99% context saving in the project framing).</p>'+
+['find_tools — discover tools for a task','list_tools — enumerate what is available','get_tool_info — inspect one tool before calling it','execute_tool — call the chosen tool'].map(function(x){return '<div class="row mono">'+x+'</div>'}).join('')+
+'<p class="sub">Discovery is standardized. Verification is not included.</p>';return}
+var q=document.getElementById('q').value.toLowerCase(),cat=document.getElementById('cat').value;
+var rows=catalog.filter(function(x){return(!cat||x.cat===cat)&&(!q||(x.name+' '+x.kw).toLowerCase().indexOf(q)>=0)});
+out.innerHTML=rows.length?rows.map(function(x){return '<div class="row"><b>'+x.name+'</b> · '+x.cat+'<br><span class="sub">'+x.kw+'</span></div>'}).join(''):
+'<p class="verdict warning">No sample tools match. In the real catalog, find_tools does this search over thousands of entries.</p>';
+}
+renderCatalog();
+
+var runsItems=[['Call is well-formed',10],['Tool executes without error',10],['Output plausible / schema-matched',10],['Provenance recorded',10]];
+var verItems=[['Ground-truth comparison',15],['Wet-lab validation',20],['Independent replication',15],['Formal checker / exact verifier',10]];
+function buildChecks(id,items){
+var box=document.getElementById(id);
+items.forEach(function(it,i){
+var lab=document.createElement('label');
+lab.innerHTML='<input type="checkbox" data-w="'+it[1]+'" onchange="scoreGate()"> '+it[0]+' (+'+it[1]+')';
+box.appendChild(lab)})}
+buildChecks('runs',runsItems);buildChecks('verified',verItems);
+function setChecks(id,idx){document.querySelectorAll('#'+id+' input').forEach(function(c,i){c.checked=idx.indexOf(i)>=0})}
+function preset(p){
+if(p==='prava'){setChecks('runs',[0,1,2,3]);setChecks('verified',[0])}
+else if(p==='patent'){setChecks('runs',[0,1,2,3]);setChecks('verified',[])}
+else{setChecks('runs',[]);setChecks('verified',[])}
+scoreGate(p)}
+function scoreGate(p){
+var s=0,r=0,v=0;
+document.querySelectorAll('#runs input:checked').forEach(function(c){r+=+c.dataset.w});
+document.querySelectorAll('#verified input:checked').forEach(function(c){v+=+c.dataset.w});
+s=r+v;
+document.getElementById('score').textContent=s+' / 100';
+var msg,cls;
+if(v===0&&r>0){msg='RUNS AS DESCRIBED, NOT VERIFIED — soft / no gate. '+(p==='patent'?'Predicted in silico only to bind more strongly, later found already patented: no wet-lab validation, no new validation.':'Add your own gate before calling it a discovery.');cls='fail'}
+else if(p==='prava'){msg='RETRIEVAL + REASONING — pravastatin rediscovered as a lower-off-target alternative. Ground truth exists because it was already known; that is not new validation.';cls='warning'}
+else if(v>=40){msg='VERIFIED GATE PRESENT — ground truth / wet-lab / replication / formal checker is doing the proving, not the tool chain.';cls='ok'}
+else if(s===0){msg='Nothing checked yet. Tick what the result actually has.';cls='warning'}
+else{msg='PARTIAL GATE — some verification, not yet a discovery claim. What is still missing on the right?';cls='warning'}
+var o=document.getElementById('gateOut');o.textContent=msg+' (runs '+r+'/40 · verified '+v+'/60)';o.className='verdict '+cls;
+}
+scoreGate();
+
+var counts={
+paper:'<b>600+</b> — the original paper framing. A snapshot of an earlier, smaller catalog.',
+pypi:'<b>1,000+</b> — the PyPI framing. The catalog grew; the counting unit is still catalog entries.',
+readme:'<b>2,700+</b> — the live README framing. Self-reported and version-dependent.',
+direct:'<b>2,777 unique tools</b> counted directly on 7 July 2026:<br>'+
+'Local/remote dataset tools — 2,421<div class="bar" style="width:100%"></div>'+
+'Scientific package tools — 179<div class="bar" style="width:8%"></div>'+
+'ML model tools — 89<div class="bar" style="width:4%"></div>'+
+'Representing <b>454</b> upstream API/service entries and <b>167</b> distinct software packages. Many catalog names can wrap the same upstream source.'};
+function renderCount(){document.getElementById('countOut').innerHTML='<div class="row">'+counts[document.getElementById('countSel').value]+'</div>'}
+renderCount();
+</script>
+</body></html>
