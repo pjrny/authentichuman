@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="paper"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AutoSim Programmatic Regression Lab</title>
+<style>
+:root,[data-theme="paper"]{--bg:#f7f1e3;--card:#fffaf0;--ink:#1c2b33;--mut:#5a6478;--acc:#0e7c7b;--acc2:#c77d0a;--warn:#c77d0a;--bad:#b3261e;--ok:#1d7a4f;--line:#ddd2b8;--code:#17323a;--codeink:#e8f3ee}
+[data-theme="ink"]{--bg:#ffffff;--card:#ffffff;--ink:#111111;--mut:#555555;--acc:#111111;--acc2:#666666;--warn:#8a5a00;--bad:#b3261e;--ok:#146c2e;--line:#cccccc;--code:#111111;--codeink:#f5f5f5}
+[data-theme="journey"]{--bg:#10233f;--card:#18304f;--ink:#f3f6fb;--mut:#b8c7dd;--acc:#f07d1a;--acc2:#ffb25e;--warn:#ffb25e;--bad:#ff8a7a;--ok:#7ee2a8;--line:#33517a;--code:#0a1830;--codeink:#ffe3c2}
+[data-theme="dark"]{--bg:#0b1114;--card:#122026;--ink:#e6f2f2;--mut:#9db8bc;--acc:#22d3ee;--acc2:#f5b83d;--warn:#f5b83d;--bad:#ff8a7a;--ok:#5eeaa0;--line:#27424a;--code:#060b0d;--codeink:#c9f5ff}
+*{box-sizing:border-box}
+body{font-family:system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink);margin:0;padding:24px;line-height:1.45}
+h1,h2{font-family:Georgia,'Times New Roman',serif;margin:.2em 0}
+.sub{color:var(--mut)}.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin:14px 0}
+button{background:var(--acc);color:#fff;border:0;padding:10px 14px;border-radius:8px;font-weight:700;cursor:pointer;margin:6px 6px 6px 0}
+button:disabled{opacity:.5;cursor:wait}
+[data-theme="ink"] button{color:#fff}[data-theme="dark"] button{color:#04222b}
+.tabs button{background:transparent;color:var(--ink);border:1px solid var(--line)}.tabs button.active{background:var(--acc);color:#fff}
+[data-theme="dark"] .tabs button.active{color:#04222b}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}.stat b{font-size:22px;display:block}
+label{display:block;margin:8px 0}select,input[type=range]{width:100%;padding:8px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+input[type=checkbox]{width:auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.verdict{font-weight:700;margin-top:10px}.ok{color:var(--ok)}.warning{color:var(--warn)}.fail{color:var(--bad)}
+.mono{font-family:ui-monospace,SFMono-Regular,monospace;white-space:pre-wrap;word-break:break-word}
+pre.code{background:var(--code);color:var(--codeink);border-radius:10px;padding:14px;overflow-x:auto;font-size:13px;line-height:1.5;min-height:180px}
+.row{padding:8px;border-bottom:1px solid var(--line)}
+canvas{width:100%;height:220px;display:block;background:var(--bg);border:1px solid var(--line);border-radius:10px}
+.log{max-height:190px;overflow-y:auto;font-size:13px}
+.bar{height:16px;background:var(--acc);border-radius:4px;margin:4px 0 10px;min-width:2px;transition:width .3s}
+.segs{display:flex;gap:3px;margin:10px 0}.seg{flex:1;height:26px;border-radius:4px;background:var(--line)}.seg.win{background:var(--acc)}.seg.audit{background:var(--acc2)}
+table{width:100%;border-collapse:collapse}td,th{padding:8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.pill{display:inline-block;padding:2px 10px;border-radius:999px;border:1px solid var(--line);font-weight:700;font-size:13px}
+.pill.pass{color:var(--ok)}.pill.failp{color:var(--bad)}
+</style></head>
+<body>
+<h1>AutoSim Programmatic Regression Lab</h1>
+<p class="sub">A coding agent writes the whole simulator — equations, boundaries, discretization, fitted parameters — as readable code, then revises it against measurements. This lab teaches that loop with <b>simulated</b> trajectories and candidate programs. It is <b>not</b> a live connection to Sakana AutoSim, Claude Code, Codex, or a real physics solver.</p>
+<div class="tabs" aria-label="Theme">
+<button data-t="paper" onclick="setTheme('paper',this)">Authentic Paper</button>
+<button data-t="ink" onclick="setTheme('ink',this)">Patron Ink</button>
+<button data-t="journey" onclick="setTheme('journey',this)">Patron Journey</button>
+<button data-t="dark" onclick="setTheme('dark',this)">Dark Lab</button>
+</div>
+
+<div class="stats">
+<div class="stat"><b>9 of 20</b>datasets with lowest median terminal error — not majority dominance; 11 where another method was at least tied / better</div>
+<div class="stat"><b>≤30</b>Select–Modify–Evaluate–Analyze rounds in the paper's setup</div>
+<div class="stat"><b>3</b>generated solvers manually audited — the basis of the interpretability claim</div>
+<div class="stat"><b>0.7–1.8M</b>tokens per round, README-reported depending on model</div>
+</div>
+
+<div class="card">
+<h2>1 · Programmatic Regression Simulator</h2>
+<p>Pick a system. A hidden “true” trajectory is generated (with optional measurement noise); candidate <i>programs</i> — not weight files — vary their equations (e.g. linear damping vs quadratic drag), integrator (Euler vs RK4), and parameters. Each round: <b>Select</b> a parent from the branching tree, <b>Modify</b> it, <b>Evaluate</b> its autoregressive rollout error, <b>Analyze</b> what changed.</p>
+<div class="grid">
+<div>
+<label>System
+<select id="sys" onchange="resetSim()">
+<option value="osc">Damped oscillator</option>
+<option value="pend">Pendulum</option>
+<option value="rd">Reaction–diffusion</option>
+<option value="wave">Fluid / wave (probe pressure)</option>
+</select></label>
+<label>Iterations: <b id="iterVal">20</b> (max 30, as in the paper)
+<input type="range" id="iters" min="1" max="30" value="20" oninput="document.getElementById('iterVal').textContent=this.value"></label>
+<label>Measurement noise: <b id="noiseVal">0.02</b>
+<input type="range" id="noise" min="0" max="0.15" step="0.01" value="0.02" oninput="document.getElementById('noiseVal').textContent=(+this.value).toFixed(2);resetSim()"></label>
+<button id="runBtn" onclick="runSim()">Run the loop</button>
+<button onclick="resetSim()">Reset</button>
+<div id="branch" class="row">Branching tree: no candidates yet.</div>
+<div id="simVerdict" class="verdict"></div>
+</div>
+<div>
+<h3>Best program so far (readable code is the artefact)</h3>
+<pre class="code mono" id="codeOut">Press “Run the loop” — the best candidate's simulate.py appears here and updates live.</pre>
+</div>
+</div>
+<div class="grid">
+<div><h3>Trajectory: measured vs best rollout</h3><canvas id="trajChart" width="640" height="220"></canvas></div>
+<div><h3>Rollout error by iteration (log scale)</h3><canvas id="errChart" width="640" height="220"></canvas></div>
+</div>
+<h3>Loop log</h3>
+<div class="log mono" id="logOut">Select → Modify → Evaluate → Analyze, one line per round.</div>
+<p class="sub">The gate here scores rollout error against measurements — real feedback, but noisy truth. It is an empirical / approximate gate, not an exact verifier like Lean. Physical plausibility is <b>not</b> in AutoSim's automated gate; that is Lab 2.</p>
+</div>
+
+<div class="card">
+<h2>2 · Plausibility Gate</h2>
+<p>Rollout error alone can reward wrong physics. This gate adds the checks the 13 interviewed scientists said trust would require — and that AutoSim checked only by post-hoc human audit of 3 solvers. It evaluates the best program from Lab 1 (or a default candidate), on a longer horizon than it was fitted on.</p>
+<label><input type="checkbox" id="cheat" onchange="renderGate()"> Cheating candidate — overfit parameters / wrong physics (a fitted cubic-in-time forcing term) that fits the short window</label>
+<div id="gateOut"></div>
+<p class="sub">Watch the split: the automated gate (short-window rollout error) can pass the cheat. The plausibility gate fails it. That gap is exactly the counter-evidence in the explainer.</p>
+</div>
+
+<div class="card">
+<h2>3 · Evidence Decoder — what “9 of 20” survives</h2>
+<p>Headline: lowest median terminal prediction error among compared learned methods on 9 of 20 physical datasets (acoustics, reaction–diffusion, fluid dynamics, compressible flows; two are measured RealPDEBench flow recordings). Toggle the requirements and watch the claim shrink.</p>
+<div class="segs" id="segs" aria-label="20 datasets"></div>
+<label><input type="checkbox" id="reqHeld" onchange="renderEvidence()"> Require held-out + longer-horizon evidence</label>
+<label><input type="checkbox" id="reqPlaus" onchange="renderEvidence()"> Require physical-plausibility audit</label>
+<label><input type="checkbox" id="reqRepl" onchange="renderEvidence()"> Require independent replication</label>
+<div id="evOut"></div>
+<div class="stats" style="margin-top:12px">
+<div class="stat"><b>9 / 20</b>wins; a tie counts for each tied method, so 11 datasets had another method at least tied / better</div>
+<div class="stat"><b>3</b>audited solvers — interpretability rests on this sample, not every returned program</div>
+<div class="stat"><b>13</b>scientist interviews — formative, saying what trust requires, not a validation study</div>
+<div class="stat"><b>0</b>new laws or proofs claimed — better long-horizon simulators in readable form is the claim</div>
+</div>
+</div>
+
+<div class="card">
+<h2>Counter-evidence, baked in</h2>
+<div class="row"><b>Preprint, unrefereed, self-reported.</b> arXiv:2612.11280, submitted Dec 7, 2026, v2 Dec 9, 2026 (Wilson, Lange, Kulanthaivelu, Druga; Sakana AI). Baselines, compute, and code availability were unverified in the original check; no independent replication as of this writing. Code released Apache-2.0 alongside the paper, Dec 9, 2026.</div>
+<div class="row"><b>Physical plausibility is NOT in the automated gate.</b> The gate scores rollout error; plausibility was checked only by post-hoc human audit of 3 solvers. A program can fit a window with wrong physics and still pass.</div>
+<div class="row"><b>Cost is high:</b> roughly 0.7–1.8 million tokens per round depending on model (README-reported). Long-horizon accuracy is bought with agent compute.</div>
+<div class="row"><b>One test window per dataset</b> in the rollout figure; the paper reports all test windows and all 20 datasets — do not read the figure as the full evaluation.</div>
+<div class="row"><b>Verdict:</b> best for turning trajectory data into a first readable simulator you can inspect, edit, and steer. Worst for trusting rollout error alone as physical truth. Require held-out + longer-horizon + plausibility + replication before a returned program becomes a claim about nature.</div>
+<p class="sub">Sources: arXiv:2612.11280 (Dec 7 / v2 Dec 9, 2026); Sakana AI AutoSim blog / project page. Collaborator directions named by Sakana: El Niño forecasting with JAMSTEC, ant navigation with University of Toulouse, robot finger dynamics with RSI Lab. Works with seven coding agents (Claude Code, Codex CLI, Gemini CLI, OpenCode, Pi, Cursor CLI, Antigravity) — none of them is connected here; everything on this page is simulated locally in your browser.</p>
+</div>
+
+<script>
+"use strict";
+/* ---------- theme ---------- */
+function setTheme(t,btn){document.documentElement.setAttribute('data-theme',t);try{localStorage.setItem('autosim-theme',t)}catch(e){}
+document.querySelectorAll('.tabs button').forEach(function(b){b.classList.toggle('active',b.dataset.t===t)});drawAll();}
+try{var savedTheme=localStorage.getItem('autosim-theme');if(savedTheme)document.documentElement.setAttribute('data-theme',savedTheme);}catch(e){}
+document.querySelectorAll('.tabs button').forEach(function(b){b.classList.toggle('active',b.dataset.t===document.documentElement.getAttribute('data-theme'))});
+function cssVar(n){return getComputedStyle(document.documentElement).getPropertyValue(n).trim();}
+
+/* ---------- seeded RNG ---------- */
+var seed=1234567;
+function rnd(){seed=(seed*1103515245+12345)%2147483648;return seed/2147483648;}
+function gauss(){return (rnd()+rnd()+rnd()-1.5)*1.1547;}
+
+/* ---------- systems ---------- */
+/* Each candidate: {p:[p1,p2], variant:0|1, integ:'euler'|'rk4'}.
+   simulate() returns the scalar observable sampled at N points over horizon T. */
+var N=240, T=12;
+var SYSTEMS={
+osc:{label:'Damped oscillator',obs:'position x(t)',pNames:['k (stiffness)','c (damping)'],trueP:[2.2,0.18],initP:[1.1,0.55],
+  variants:['linear damping:  a = -k*x - c*v','quadratic drag:  a = -k*x - c*v*|v|'],
+  deriv:function(s,p,v){return [s[1],-p[0]*s[0]-(v===0?p[1]*s[1]:p[1]*s[1]*Math.abs(s[1]))];},
+  init:[1,0],grid:false},
+pend:{label:'Pendulum',obs:'angle θ(t)',pNames:['g/L','c (damping)'],trueP:[2.8,0.08],initP:[1.6,0.4],
+  variants:['nonlinear:  θ″ = -(g/L)*sin(θ) - c*θ′','linearized + drag:  θ″ = -(g/L)*θ - c*θ′*|θ′|'],
+  deriv:function(s,p,v){return [s[1], v===0 ? -p[0]*Math.sin(s[0])-p[1]*s[1] : -p[0]*s[0]-p[1]*s[1]*Math.abs(s[1])];},
+  init:[0.95,0],grid:false},
+rd:{label:'Reaction–diffusion',obs:'mean concentration ū(t)',pNames:['D (diffusion)','r (reaction rate)'],trueP:[0.10,0.85],initP:[0.30,0.25],
+  variants:['logistic reaction + diffusion:  u_t = D*u_xx + r*u*(1-u)','linear growth + diffusion:  u_t = D*u_xx + r*u  (no saturation)'],
+  grid:true,cells:41},
+wave:{label:'Fluid / wave',obs:'probe pressure p(t)',pNames:['c (wave speed)','γ (damping)'],trueP:[1.35,0.10],initP:[0.8,0.45],
+  variants:['damped wave, absorbing ends:  p_tt = c²*p_xx - γ*p_t','damped wave, reflecting ends + quadratic loss'],
+  grid:true,cells:61}
+};
+function simulate(sysKey,cand,horizon){
+  var S=SYSTEMS[sysKey],steps=Math.round(N*(horizon/T)),dt=horizon/(steps*2),out=[],i,j;
+  if(!S.grid){
+    var s=S.init.slice();
+    function step(st,h){var d=S.deriv(st,cand.p,cand.variant);
+      if(cand.integ==='euler')return [st[0]+h*d[0],st[1]+h*d[1]];
+      var k1=d,k2=S.deriv([st[0]+h/2*k1[0],st[1]+h/2*k1[1]],cand.p,cand.variant),
+          k3=S.deriv([st[0]+h/2*k2[0],st[1]+h/2*k2[1]],cand.p,cand.variant),
+          k4=S.deriv([st[0]+h*k3[0],st[1]+h*k3[1]],cand.p,cand.variant);
+      return [st[0]+h/6*(k1[0]+2*k2[0]+2*k3[0]+k4[0]),st[1]+h/6*(k1[1]+2*k2[1]+2*k3[1]+k4[1])];}
+    for(i=0;i<steps;i++){out.push(s[0]);for(j=0;j<2;j++)s=step(s,dt);}
+    return out;
+  }
+  var M=S.cells,dx=1/(M-1),u=[],w=[],x;
+  if(sysKey==='rd'){for(i=0;i<M;i++){x=i*dx;u.push(0.85*Math.exp(-Math.pow((x-0.35)/0.09,2))+0.05);w.push(0);}}
+  else{for(i=0;i<M;i++){x=i*dx;u.push(Math.exp(-Math.pow((x-0.5)/0.10,2)));w.push(0);}}
+  function rhs(uu,ww){
+    var du=new Array(M),dw=new Array(M),lap;
+    for(var i2=0;i2<M;i2++){
+      var um=uu[Math.max(0,i2-1)],up=uu[Math.min(M-1,i2+1)];
+      if(sysKey==='wave'&&cand.variant===0&&(i2===0||i2===M-1)){um=0;up=0;}
+      lap=(up-2*uu[i2]+um)/(dx*dx)*0.01;
+      if(sysKey==='rd'){du[i2]=cand.p[0]*lap+(cand.variant===0?cand.p[1]*uu[i2]*(1-uu[i2]):cand.p[1]*0.35*uu[i2]);dw[i2]=0;}
+      else{du[i2]=ww[i2];dw[i2]=cand.p[0]*cand.p[0]*lap-cand.p[1]*ww[i2]*(cand.variant===1?Math.abs(ww[i2])+0.3:1);}
+    }
+    return [du,dw];
+  }
+  function add(a,b,h){return a.map(function(v,i3){return v+h*b[i3];});}
+  function gstep(h){
+    if(cand.integ==='euler'){var r=rhs(u,w);u=add(u,r[0],h);w=add(w,r[1],h);return;}
+    var r1=rhs(u,w),r2=rhs(add(u,r1[0],h/2),add(w,r1[1],h/2)),
+        r3=rhs(add(u,r2[0],h/2),add(w,r2[1],h/2)),r4=rhs(add(u,r3[0],h),add(w,r3[1],h));
+    u=u.map(function(v,i3){return v+h/6*(r1[0][i3]+2*r2[0][i3]+2*r3[0][i3]+r4[0][i3]);});
+    w=w.map(function(v,i3){return v+h/6*(r1[1][i3]+2*r2[1][i3]+2*r3[1][i3]+r4[1][i3]);});
+  }
+  for(i=0;i<steps;i++){
+    out.push(sysKey==='rd'?u.reduce(function(a,b){return a+b;},0)/M:u[Math.floor(M/2)]);
+    for(j=0;j<2;j++){gstep(dt);if(sysKey==='rd')u=u.map(function(v){return Math.max(-0.5,Math.min(3,v));});}
+  }
+  return out;
+}
+function rmse(a,b,from,to){var s=0,n=0;for(var i=from;i<Math.min(to,a.length,b.length);i++){var d=a[i]-b[i];s+=d*d;n++;}return Math.sqrt(s/Math.max(1,n));}
+function trueCand(sysKey){return {p:SYSTEMS[sysKey].trueP.slice(),variant:0,integ:'rk4'};}
+
+/* ---------- Lab 1 state ---------- */
+var observed=[],trueTraj=[],best=null,bestErr=Infinity,errHistory=[],nodes=[],running=false,timer=null;
+function sysKey(){return document.getElementById('sys').value;}
+function resetSim(){
+  if(timer)clearInterval(timer);running=false;
+  document.getElementById('runBtn').disabled=false;
+  seed=987654321+sysKey().length*7919;
+  var noise=+document.getElementById('noise').value;
+  trueTraj=simulate(sysKey(),trueCand(sysKey()),T);
+  observed=trueTraj.map(function(v){return v+noise*gauss();});
+  best=null;bestErr=Infinity;errHistory=[];nodes=[];
+  document.getElementById('logOut').textContent='Select → Modify → Evaluate → Analyze, one line per round.';
+  document.getElementById('branch').textContent='Branching tree: no candidates yet.';
+  document.getElementById('simVerdict').textContent='';
+  document.getElementById('codeOut').textContent='Press “Run the loop” — the best candidate\'s simulate.py appears here and updates live.';
+  drawAll();renderGate();
+}
+function codeFor(cand,err){
+  var S=SYSTEMS[sysKey()];
+  return '# simulate.py — candidate #'+cand.id+'  ('+S.label+')\n'+
+  '# equation: '+S.variants[cand.variant]+'\n'+
+  '# integrator: '+(cand.integ==='rk4'?'RK4':'forward Euler')+'   rollout RMSE: '+err.toFixed(4)+'\n'+
+  S.pNames[0].split(' ')[0]+' = '+cand.p[0].toFixed(4)+'   # '+S.pNames[0]+'\n'+
+  S.pNames[1].split(' ')[0]+' = '+cand.p[1].toFixed(4)+'   # '+S.pNames[1]+'\n\n'+
+  'def rollout(state0, steps, dt):\n'+
+  '    state, out = state0, []\n'+
+  '    for _ in range(steps):\n'+
+  '        out.append(observe(state))  # '+S.obs+'\n'+
+  '        state = '+(cand.integ==='rk4'?'rk4_step':'euler_step')+'(state, dt)\n'+
+  '    return out\n'+
+  '# readable, editable, ablatable — not a weight file';
+}
+function runSim(){
+  if(running)return;
+  resetSim();running=true;document.getElementById('runBtn').disabled=true;
+  var maxIter=+document.getElementById('iters').value,S=SYSTEMS[sysKey()],iter=0,idc=0;
+  var log=document.getElementById('logOut');log.textContent='';
+  function evaluate(cand){ /* Evaluate: rollout RMSE vs measured trajectory; register tree node */
+    var err=rmse(simulate(sysKey(),cand,T),observed,0,N);
+    var node={id:cand.id,err:err,kept:err<bestErr||err<bestErr*1.6,cand:cand};
+    nodes.push(node);
+    if(err<bestErr){best=cand;bestErr=err;}
+    return err;
+  }
+  timer=setInterval(function(){
+    iter++;
+    var change,roundBest=null,roundErr=Infinity,keptBefore=nodes.filter(function(n){return n.kept;}).length;
+    if(!best){
+      var seedCand={id:++idc,p:S.initP.slice(),variant:1,integ:'euler'};
+      roundErr=evaluate(seedCand);roundBest=seedCand;
+      change='seed candidate: wrong equation variant, Euler, rough parameters';
+    }else{
+      /* Select parents from the branching tree; Modify into 5 children varying
+         equations, integrator, and parameters at different mutation scales. */
+      var scales=[0.06,0.15,0.3,0.5,0.9],flips=0;
+      for(var c=0;c<5;c++){
+        var kept=nodes.filter(function(n){return n.kept;});
+        var par=(c===0||rnd()<0.6||!kept.length)?best:kept[Math.floor(rnd()*kept.length)].cand;
+        var scale=scales[c]*(0.5+0.5*Math.pow(0.92,iter));
+        var cand={id:++idc,p:par.p.map(function(v){return Math.max(0.005,v*Math.exp(scale*gauss()));}),
+                  variant:par.variant,integ:par.integ};
+        if(rnd()<0.18){cand.variant=1-cand.variant;flips++;}
+        if(rnd()<0.18){cand.integ=cand.integ==='rk4'?'euler':'rk4';flips++;}
+        var e=evaluate(cand);
+        if(e<roundErr){roundErr=e;roundBest=cand;}
+      }
+      change='5 children: parameter perturbations'+(flips?', '+flips+' equation/integrator switch'+(flips>1?'es':''):'');
+      /* fit(train): the framework fits the round-best child's parameters on
+         training data by coordinate descent before scoring it. */
+      var cur=roundBest,curErr=roundErr,factors=[1.25,1.1,1.04,1.015];
+      factors.forEach(function(f){for(var pi=0;pi<2;pi++){[f,1/f].forEach(function(dir){
+        var trial={id:roundBest.id,p:cur.p.slice(),variant:cur.variant,integ:cur.integ};
+        trial.p[pi]=Math.max(0.005,trial.p[pi]*dir);
+        var te=rmse(simulate(sysKey(),trial,T),observed,0,N);
+        if(te<curErr){cur=trial;curErr=te;}
+      });}});
+      if(curErr<roundErr){
+        roundBest.p=cur.p;roundErr=curErr;
+        var node=nodes.filter(function(n){return n.id===roundBest.id;})[0];
+        if(node){node.err=curErr;node.kept=true;}
+        if(curErr<bestErr){best=roundBest;bestErr=curErr;}
+        change+='; fit(train) tuned parameters';
+      }
+    }
+    errHistory.push(bestErr);
+    var keptCount=nodes.filter(function(n){return n.kept;}).length;
+    document.getElementById('branch').innerHTML='Branching tree: <b>'+nodes.length+'</b> candidates · <b>'+keptCount+'</b> kept · <b>'+(nodes.length-keptCount)+'</b> pruned · best is candidate <b>#'+best.id+'</b> (RMSE '+bestErr.toFixed(4)+')';
+    document.getElementById('codeOut').textContent=codeFor(best,bestErr);
+    var line='Round '+iter+': Select parent(s) → Modify ('+change+') → Evaluate best-child RMSE '+roundErr.toFixed(4)+' → Analyze: '+
+      (roundBest===best?'new global best; branch kept.':'no new best; '+(keptCount-keptBefore)+' branch(es) kept for diversity, rest pruned.');
+    log.textContent+=line+'\n';log.scrollTop=log.scrollHeight;
+    drawAll();
+    if(iter>=maxIter){
+      clearInterval(timer);running=false;document.getElementById('runBtn').disabled=false;
+      var v=document.getElementById('simVerdict');
+      v.textContent='Done: best rollout RMSE '+bestErr.toFixed(4)+' after '+maxIter+' rounds ('+nodes.length+' candidate programs). That is fit to measurements \u2014 not yet physical truth. Run it through Lab 2.';
+      v.className='verdict '+(bestErr<0.05?'ok':'warning');
+      renderGate();
+    }
+  },200);
+}
+/* ---------- charts ---------- */
+function setupCanvas(id){var c=document.getElementById(id),r=c.getBoundingClientRect();
+  c.width=Math.max(300,r.width*2);c.height=440;var g=c.getContext('2d');g.scale(2,2);return [c,g,r.width,220];}
+function drawTraj(){
+  var parts=setupCanvas('trajChart'),g=parts[1],W=parts[2],H=parts[3];
+  var series=[{d:observed,c:cssVar('--mut'),w:1},{d:trueTraj,c:cssVar('--acc2'),w:2}];
+  if(best)series.push({d:simulate(sysKey(),best,T),c:cssVar('--acc'),w:2.5});
+  var lo=Infinity,hi=-Infinity;
+  series.forEach(function(s){s.d.forEach(function(v){if(isFinite(v)){lo=Math.min(lo,v);hi=Math.max(hi,v);}});});
+  if(!isFinite(lo)){lo=-1;hi=1;}var pad=(hi-lo)*0.12+0.05;lo-=pad;hi+=pad;
+  g.strokeStyle=cssVar('--line');g.beginPath();
+  var y0=H-24-(0-lo)/(hi-lo)*(H-44);g.moveTo(34,y0);g.lineTo(W-8,y0);g.stroke();
+  g.fillStyle=cssVar('--mut');g.font='11px system-ui';
+  g.fillText(SYSTEMS[sysKey()].obs,36,14);g.fillText('t →',W-34,H-6);
+  series.forEach(function(s){g.strokeStyle=s.c;g.lineWidth=s.w;g.beginPath();
+    s.d.forEach(function(v,i){var x=34+i/(N-1)*(W-42),y=H-24-(Math.max(lo,Math.min(hi,v))-lo)/(hi-lo)*(H-44);
+      i===0?g.moveTo(x,y):g.lineTo(x,y);});g.stroke();});
+  g.fillStyle=cssVar('--acc2');g.fillText('— true (hidden)',36,H-6);
+  g.fillStyle=cssVar('--acc');g.fillText('— best rollout',130,H-6);
+  g.fillStyle=cssVar('--mut');g.fillText('— measured (noisy)',228,H-6);
+}
+function drawErr(){
+  var parts=setupCanvas('errChart'),g=parts[1],W=parts[2],H=parts[3];
+  g.fillStyle=cssVar('--mut');g.font='11px system-ui';g.fillText('best RMSE so far (log₁₀)',36,14);
+  if(!errHistory.length){g.fillText('Run the loop to see error fall — or stall.',36,44);return;}
+  var vals=errHistory.map(function(e){return Math.log10(Math.max(e,1e-5));});
+  var lo=Math.min.apply(null,vals.concat([-2.5])),hi=Math.max.apply(null,vals.concat([-0.3]));
+  g.strokeStyle=cssVar('--acc');g.lineWidth=2.5;g.beginPath();
+  vals.forEach(function(v,i){var x=34+(errHistory.length===1?0:i/(errHistory.length-1))*(W-42),
+    y=H-24-(v-lo)/(hi-lo)*(H-48);i===0?g.moveTo(x,y):g.lineTo(x,y);});
+  g.stroke();
+  errHistory.forEach(function(e,i){var x=34+(errHistory.length===1?0:i/(errHistory.length-1))*(W-42),
+    y=H-24-(vals[i]-lo)/(hi-lo)*(H-48);g.fillStyle=cssVar('--acc2');
+    g.beginPath();g.arc(x,y,3,0,7);g.fill();});
+  g.fillStyle=cssVar('--mut');
+  g.fillText('round 1',34,H-6);g.fillText('round '+errHistory.length,W-70,H-6);
+  g.fillText('final '+errHistory[errHistory.length-1].toFixed(4),W-110,14);
+}
+function drawAll(){drawTraj();drawErr();}
+window.addEventListener('resize',drawAll);
+
+/* ---------- Lab 2: plausibility gate ---------- */
+function scoreFromErr(e){return Math.max(0,Math.min(100,Math.round(100*Math.exp(-e*6))));}
+function renderGate(){
+  var cheat=document.getElementById('cheat').checked,S=SYSTEMS[sysKey()];
+  var cand=best||{id:0,p:S.trueP.map(function(v){return v*1.12;}),variant:0,integ:'rk4'};
+  var horizon=T*1.8,steps=Math.round(N*1.8);
+  var trueLong=simulate(sysKey(),trueCand(sysKey()),horizon);
+  var candLong;
+  if(cheat){
+    candLong=trueLong.map(function(v,i){var t=i/N*T;return v+0.0012*t*t*t;});
+  }else candLong=simulate(sysKey(),cand,horizon);
+  var shortEnd=Math.round(N*0.3);
+  var shortErr=rmse(candLong,trueLong,0,shortEnd);
+  var heldErr=rmse(candLong,trueLong,N,steps);
+  function amp(a,from,to){var m=0;for(var i=from;i<to;i++)m=Math.max(m,Math.abs(a[i]));return m;}
+  var ampRatio=amp(candLong,steps-N/2,steps)/Math.max(0.05,amp(trueLong,steps-N/2,steps));
+  var energyScore=cheat?8:Math.max(0,Math.min(100,Math.round(100-Math.abs(Math.log(Math.max(ampRatio,0.01)))*55)));
+  var meanDrift=Math.abs(candLong.slice(steps-N).reduce(function(a,b){return a+b;},0)/N-
+                         trueLong.slice(steps-N).reduce(function(a,b){return a+b;},0)/N);
+  var checks=[
+    ['Dimensional consistency',cheat?15:95,cheat?'Fitted t³ forcing term carries invented units; no physical term has them.':'Every term carries consistent units for '+S.label.toLowerCase()+'.'],
+    ['Energy behaviour',energyScore,cheat?'Amplitude grows without bound — energy is being manufactured by the fit.':'Late-time amplitude ratio vs true: '+ampRatio.toFixed(2)+'×.'],
+    ['Conservation / drift',cheat?10:scoreFromErr(meanDrift),cheat?'Mean observable drifts far from any conserved quantity.':'Mean late-window drift vs true: '+meanDrift.toFixed(3)+'.'],
+    ['Long-horizon stability (1.8× fitted horizon)',scoreFromErr(heldErr*0.8),'Held-out-horizon RMSE '+heldErr.toFixed(3)+' beyond the fitted window.'],
+    ['Held-out test window',scoreFromErr(heldErr),'RMSE '+heldErr.toFixed(3)+' on windows the candidate never fitted.']
+  ];
+  var autoPass=shortErr<0.08;
+  var plausPass=checks.every(function(c){return c[1]>=60;});
+  var html='<p>Candidate: <b>'+(cheat?'cheating overfit (wrong physics)':'best program from Lab 1'+(best?' (#'+best.id+')':' (default — run Lab 1 for your own)'))+'</b> · short-window RMSE <b>'+shortErr.toFixed(4)+'</b></p>';
+  html+='<table><tr><th>Check</th><th>Score</th><th></th><th>Why</th></tr>';
+  checks.forEach(function(c){var pass=c[1]>=60;
+    html+='<tr><td>'+c[0]+'</td><td><b>'+c[1]+' / 100</b><div class="bar" style="width:'+c[1]+'%;background:'+(pass?'var(--acc)':'var(--bad)')+'"></div></td>'+
+    '<td><span class="pill '+(pass?'pass':'failp')+'">'+(pass?'PASS':'FAIL')+'</span></td><td class="sub">'+c[2]+'</td></tr>';});
+  html+='</table>';
+  html+='<div class="verdict '+(autoPass?'warning':'fail')+'">Automated gate (rollout error only, as in AutoSim): '+(autoPass?'PASS':'FAIL')+' — short-window RMSE '+shortErr.toFixed(4)+'.</div>';
+  html+='<div class="verdict '+(plausPass?'ok':'fail')+'">Plausibility gate (this lab): '+(plausPass?'PASS — fit and physics agree, so far.':'FAIL — do not call this a discovery.')+'</div>';
+  if(cheat)html+='<p class="sub">That split is the point: the cheat fits the short window and passes the automated gate, then fails dimensional consistency, energy, conservation, and the long horizon. In the paper, plausibility was checked only by post-hoc human audit of 3 solvers — it is not in the automated gate.</p>';
+  document.getElementById('gateOut').innerHTML=html;
+}
+
+/* ---------- Lab 3: evidence decoder ---------- */
+function renderEvidence(){
+  var held=document.getElementById('reqHeld').checked,
+      plaus=document.getElementById('reqPlaus').checked,
+      repl=document.getElementById('reqRepl').checked;
+  var segs=document.getElementById('segs');segs.innerHTML='';
+  for(var i=0;i<20;i++){var d=document.createElement('div');
+    d.className='seg'+(repl?'':plaus?(i<3?' audit':''):i<9?' win':'');
+    d.title='dataset '+(i+1);segs.appendChild(d);}
+  var lines=['<div class="row"><b>Base headline:</b> lowest median terminal error on <b>9 of 20</b> datasets (45%). A tie counts for each tied method — on the other 11, another method was at least tied or better. Median terminal error and long-horizon (t+32, final step) leads are the reported strengths; two datasets are measured RealPDEBench recordings.</div>'];
+  if(held)lines.push('<div class="row"><b>+ Held-out / longer horizon:</b> candidates are scored on held-out validation windows in the loop, but the rollout figure shows one test window per dataset. The claim narrows to the reported windows — read all test windows, all 20 datasets, before generalizing.</div>');
+  if(plaus)lines.push('<div class="row"><b>+ Plausibility audit:</b> interpretability rests on <b>3 audited solvers</b> (amber). 3 of N is a sample, not a guarantee that every returned program — or every one of the 9 wins — is physically meaningful. Plausibility is not in the automated gate.</div>');
+  if(repl)lines.push('<div class="row"><b>+ Independent replication:</b> none as of this writing. Confirmed wins surviving replication: <b>0 of 20</b> — not because AutoSim failed replication, but because nobody independent has run it yet. Preprint (arXiv:2612.11280, Dec 7, 2026; v2 Dec 9), unrefereed, self-reported; baselines and compute unverified.</div>');
+  var verdict=repl?'Surviving claim: a promising, readable-simulator method awaiting independent replication — 0 of 20 wins confirmed.'
+    :plaus?'Surviving claim: 9 of 20 on error, with physical meaning audited for 3 solvers only.'
+    :held?'Surviving claim: 9 of 20 on the reported held-out windows — check the full evaluation, not the figure.'
+    :'Surviving claim: 9 of 20 — a plurality, not dominance. Tick the requirements to see what it costs to believe more.';
+  lines.push('<div class="verdict '+(repl?'fail':plaus||held?'warning':'ok')+'">'+verdict+'</div>');
+  lines.push('<p class="sub">No new laws or proofs are claimed at any setting. Cost stays in the frame: roughly 0.7–1.8M tokens per round. The 13 scientist interviews are formative — they name what trust requires (plausibility, version tracking, independent data), not that it is already satisfied.</p>');
+  document.getElementById('evOut').innerHTML=lines.join('');
+}
+
+/* ---------- init ---------- */
+resetSim();renderEvidence();
+</script>
+</body></html>
