@@ -254,6 +254,29 @@ ul.tight li{margin:0.28em 0}
 .sb-dne{border-color:#8a8f98;color:#8a8f98}
 .sb-doc{border-color:#3d9970;color:#3d9970}
 .sb-np{border-color:#d95f4b;color:#d95f4b}
+
+/* Motion layer prototype 2026-12-27 (home + Lab): colorless FIELD_A/B
+   geometry recolored by the active reality's a/b ramps. Fixed-height
+   band = no layout shift; no text sits on the canvas. */
+.motion-band{position:relative;height:230px;margin-top:34px;border:1px solid var(--line);border-top:2px solid #C9A227;border-radius:var(--radius);overflow:hidden;background:var(--surface)}
+.motion-band canvas{display:block;width:100%;height:100%}
+.motion-cap{position:absolute;left:12px;bottom:8px;font-family:var(--font-mono);font-size:11px;letter-spacing:0.12em;text-transform:uppercase;background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:999px;padding:3px 10px;opacity:0.92}
+@media (max-width:760px){.motion-band{height:170px}}
+@media (prefers-reduced-motion:reduce){.motion-band canvas{opacity:0.9}}
+/* Full-page motion background (home, 2026-12-27): fixed canvas behind
+   everything; content sits on translucent paper panels so text never
+   sits directly on the field. Scoped via :has so other pages are
+   untouched. color-mix falls back to opaque --bg where unsupported. */
+.motion-bg{position:fixed;inset:0;z-index:0;pointer-events:none;background:var(--bg)}
+.motion-bg canvas{display:block;width:100%;height:100%}
+.motion-bg .motion-cap{position:fixed;left:12px;bottom:12px;z-index:1}
+body:has(.motion-bg) main,body:has(.motion-bg) footer.site{position:relative;z-index:1}
+body:has(.motion-bg) section{border-bottom:none;padding:26px 0}
+body:has(.motion-bg) section>.wrap,body:has(.motion-bg) footer.site>.wrap{background:var(--bg);background:color-mix(in srgb,var(--bg) 84%,transparent);border:1px solid var(--line);border-radius:calc(var(--radius) + 6px);padding:40px 44px;box-shadow:0 18px 50px rgba(0,0,0,0.18)}
+body:has(.motion-bg) main>section:first-child>.wrap{background:color-mix(in srgb,var(--bg) 76%,transparent);border-top:2px solid #C9A227}
+body:has(.motion-bg) footer.site{padding:26px 0 70px}
+@media (max-width:760px){body:has(.motion-bg) section>.wrap,body:has(.motion-bg) footer.site>.wrap{padding:28px 20px;margin:0 12px}.motion-bg .motion-cap{display:none}}
+@media (prefers-reduced-motion:reduce){.motion-bg canvas{opacity:0.9}}
 "##;
 
 const APP_JS: &str = r##"
@@ -693,6 +716,657 @@ fn theme_options() -> String {
     s
 }
 
+
+// Motion layer 2026-12-27 — WebGL Mandelbrot home background (native
+// resolution, continuous escape coloring, adaptive quality governor),
+// canvas2d Sierpinski Lab band + home fallback. Geometry is colorless
+// (FIELD_A/FIELD_B, after the TempleOS coloring templates); the active
+// reality's --a1..a4 / --b1..b4 ramps recolor it via shader uniforms
+// with a ~400ms lerp on Switch Reality. Scroll phases Orbit/Bloom/
+// Filament/Return sync to sections (hysteresis, reversible); pointer
+// physics subtle. Guards: prefers-reduced-motion = one static frame;
+// pauses offscreen/hidden; fallback WebGL -> canvas2d -> surface bg.
+const MOTION_JS: &str = r##"
+(function () {
+  var band = document.querySelector(".motion-bg") || document.querySelector(".motion-band");
+  if (!band) return;
+  var fullBg = band.classList.contains("motion-bg");
+  var kind = band.getAttribute("data-motion") || "mandelbrot";
+  var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var hoverOk = !window.matchMedia || window.matchMedia("(hover: hover)").matches;
+  var canvas = band.querySelector("canvas");
+  if (!canvas) return;
+  var cap = band.querySelector(".motion-cap");
+  var t0 = performance.now(), running = false, raf = 0, lastFrame = 0;
+
+  // ---- Phase chains per motif (approved mapping spec 2026-12-27)
+  var MOTIF_PHASES = {
+    mandelbrot: ["Orbit", "Bloom", "Filament", "Return"],
+    mobius: ["Loop", "Twist", "One Side", "Check"],
+    lorenz: ["Order", "Spiral", "Wing Switch", "Chaos"],
+    sierpinski: ["Seed", "Accumulate", "Subdivide", "Reset"],
+    horizon: ["Calm", "Wind", "Surge", "Settle"],
+    klein: ["Enter", "Loop Through", "Inside-Out", "Enclose"]
+  };
+  var phaseNames = MOTIF_PHASES[kind] || MOTIF_PHASES.mandelbrot;
+  var label = band.getAttribute("data-label") || "Motion field";
+  var PHASES = [
+    { name: phaseNames[0],    zoom: 1.00, fx: 0.62, fy: 0.50, panx:  0.00, pany:  0.00, off: 0.00, gamma: 0.55, iter: 120 },
+    { name: phaseNames[1],    zoom: 1.35, fx: 0.58, fy: 0.50, panx: -0.03, pany:  0.02, off: 0.28, gamma: 0.42, iter: 168 },
+    { name: phaseNames[2], zoom: 1.80, fx: 0.66, fy: 0.46, panx: -0.07, pany: -0.02, off: 0.55, gamma: 0.70, iter: 240 },
+    { name: phaseNames[3],   zoom: 1.20, fx: 0.50, fy: 0.55, panx:  0.02, pany:  0.03, off: 0.82, gamma: 0.50, iter: 120 }
+  ];
+  var phaseIdx = 0;
+  var phaseCur = { zoom: 1, fx: 0.62, fy: 0.5, panx: 0, pany: 0, off: 0, gamma: 0.55, iter: 120 };
+  var sections = [];
+  function setPhase(i) {
+    if (i === phaseIdx && cap && cap.getAttribute("data-phase")) return;
+    phaseIdx = i;
+    if (cap) {
+      cap.setAttribute("data-phase", String(i + 1));
+      cap.innerHTML = label + " &mdash; Phase " +
+        (i + 1) + "/4 &middot; " + PHASES[i].name;
+    }
+    band.setAttribute("data-phase", String(i + 1));
+  }
+  if (fullBg) {
+    setPhase(0);
+    var secs = document.querySelectorAll("main > section, footer.site");
+    secs.forEach(function (sec, i) {
+      var ph = Math.min(3, Math.floor(i * 4 / Math.max(1, secs.length)));
+      sec.setAttribute("data-phase-idx", String(ph));
+      sections.push({ el: sec, phase: ph });
+    });
+  }
+  // Phase from section crossing viewport centre, with +-2% hysteresis so
+  // an edge parked at centre does not flicker. Fully reversible.
+  function detectPhase() {
+    if (sections.length < 4) { // short page: scroll quartiles are the phases
+      var q = Math.min(3, Math.floor(scrollProgress() * 4));
+      if (q !== phaseIdx) setPhase(q);
+      return;
+    }
+    var line = window.innerHeight * 0.5, hyst = window.innerHeight * 0.02;
+    var cand = 0, candSec = sections[0];
+    for (var i = 0; i < sections.length; i++) {
+      if (sections[i].el.getBoundingClientRect().top <= line) {
+        cand = sections[i].phase; candSec = sections[i];
+      }
+    }
+    if (cand === phaseIdx) return;
+    var r = candSec.el.getBoundingClientRect();
+    if (cand > phaseIdx && r.top > line - hyst) return;
+    if (cand < phaseIdx && r.bottom < line + hyst) return;
+    setPhase(cand);
+  }
+
+  // ---- Scroll coupling + velocity shimmer
+  var scrollTarget = 0, scrollCur = 0, scrollVel = 0, lastScrollT = 0, lastProgress = 0;
+  function scrollProgress() {
+    var max = document.documentElement.scrollHeight - window.innerHeight;
+    return max > 0 ? Math.max(0, Math.min(1, window.scrollY / max)) : 0;
+  }
+  if (fullBg && !reduced) {
+    scrollTarget = scrollCur = lastProgress = scrollProgress();
+    window.addEventListener("scroll", function () {
+      var now = performance.now(), p = scrollProgress();
+      if (lastScrollT) {
+        var v = Math.abs(p - lastProgress) / Math.max(1, now - lastScrollT) * 1000;
+        scrollVel = scrollVel * 0.7 + v * 0.3;
+      }
+      lastScrollT = now; lastProgress = p; scrollTarget = p;
+    }, { passive: true });
+  }
+
+  // ---- Pointer physics (subtle: parallax focus, c-orbit scrub, shimmer)
+  var ptr = { x: 0.5, y: 0.5, vx: 0, vy: 0, speed: 0, amt: 0, scrub: 0, pulse: 0, lastT: 0, lastX: 0, lastY: 0 };
+  if (fullBg && !reduced && hoverOk) {
+    window.addEventListener("pointermove", function (e) {
+      var now = performance.now();
+      var nx = e.clientX / Math.max(1, window.innerWidth);
+      var ny = e.clientY / Math.max(1, window.innerHeight);
+      if (ptr.lastT) {
+        var dt = Math.max(1, now - ptr.lastT) / 1000;
+        var ivx = (e.clientX - ptr.lastX) / dt, ivy = (e.clientY - ptr.lastY) / dt;
+        var prevSpeed = ptr.speed;
+        ptr.vx += (ivx - ptr.vx) * 0.42;
+        ptr.vy += (ivy - ptr.vy) * 0.42;
+        ptr.speed = Math.hypot(ptr.vx, ptr.vy);
+        var accel = Math.abs(ptr.speed - prevSpeed) / dt;
+        if (accel > 5200 && ptr.speed > 650) ptr.pulse = 0.05; // flick
+        ptr.scrub += ptr.vx * dt / 340;
+        ptr.scrub = Math.max(-0.35, Math.min(0.35, ptr.scrub));
+      }
+      ptr.x = nx; ptr.y = ny; ptr.amt = 1;
+      ptr.lastT = now; ptr.lastX = e.clientX; ptr.lastY = e.clientY;
+    }, { passive: true });
+    document.addEventListener("pointerleave", function () { ptr.amt = 0; });
+  }
+
+  // ---- Reality ramps with ~400ms recolor lerp on switch
+  function hexRgb(h) {
+    h = (h || "").trim();
+    if (h[0] === "#") h = h.slice(1);
+    if (h.length === 3) h = h[0]+h[0]+h[1]+h[1]+h[2]+h[2];
+    var n = parseInt(h, 16);
+    if (isNaN(n) || h.length !== 6) return [128, 128, 128];
+    return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+  }
+  function readRamps() {
+    var cs = getComputedStyle(document.documentElement);
+    function g(name, fb) { var v = cs.getPropertyValue(name); return hexRgb(v || fb); }
+    return {
+      a: [g("--a1","#0a0a0a"), g("--a2","#555555"), g("--a3","#ff4d00"), g("--a4","#ffb98a")],
+      b: [g("--b1","#d8d4c8"), g("--b2","#e8e4d8"), g("--b3","#f6f5f0"), g("--b4","#ffffff")]
+    };
+  }
+  function cloneRamps(R) {
+    return { a: R.a.map(function (c) { return c.slice(); }),
+             b: R.b.map(function (c) { return c.slice(); }) };
+  }
+  var rampCur = readRamps(), rampFrom = cloneRamps(rampCur),
+      rampTo = cloneRamps(rampCur), rampT0 = 0;
+  function retargetRamps() {
+    rampFrom = cloneRamps(rampCur);
+    rampTo = readRamps();
+    rampT0 = performance.now();
+    if (reduced) { rampCur = cloneRamps(rampTo); draw(performance.now()); }
+  }
+  function updateRamps(now) {
+    var t = rampT0 ? Math.min(1, (now - rampT0) / 400) : 1;
+    if (t >= 1) { rampCur = cloneRamps(rampTo); return; }
+    ["a", "b"].forEach(function (k) {
+      for (var i = 0; i < 4; i++)
+        for (var j = 0; j < 3; j++)
+          rampCur[k][i][j] = rampFrom[k][i][j] + (rampTo[k][i][j] - rampFrom[k][i][j]) * t;
+    });
+  }
+  function mix(c1, c2, t) {
+    return [c1[0]+(c2[0]-c1[0])*t, c1[1]+(c2[1]-c1[1])*t, c1[2]+(c2[2]-c1[2])*t];
+  }
+  function rampAt(ramp, t) {
+    t = Math.max(0, Math.min(0.999, t));
+    var i = Math.floor(t * 3), f = t * 3 - i;
+    return mix(ramp[i], ramp[i + 1], f);
+  }
+
+  // ---- Shared state update (frame-rate independent lerps, ~1s settle)
+  function updateState(now, dt) {
+    if (fullBg && !reduced) detectPhase();
+    var kScroll = 1 - Math.exp(-dt * 2.0);
+    scrollCur += (scrollTarget - scrollCur) * kScroll;
+    if (Math.abs(scrollTarget - scrollCur) < 0.0005) scrollCur = scrollTarget;
+    var kPhase = 1 - Math.exp(-dt * 2.2);
+    var P = PHASES[phaseIdx];
+    ["zoom","fx","fy","panx","pany","off","gamma","iter"].forEach(function (key) {
+      phaseCur[key] += (P[key] - phaseCur[key]) * kPhase;
+    });
+    scrollVel *= Math.exp(-dt * 2.6);
+    ptr.amt *= Math.exp(-dt * 0.9);
+    if (performance.now() - ptr.lastT > 2000) ptr.amt = 0;
+    ptr.scrub *= Math.exp(-dt * 0.5);
+    ptr.pulse *= Math.exp(-dt * 2.6);
+    ptr.speed *= Math.exp(-dt * 2.6);
+    updateRamps(now);
+  }
+  function shimmer() {
+    return Math.min(0.05, scrollVel * 0.02) + ptr.pulse +
+           Math.min(0.02, ptr.speed / 700 * 0.02) * ptr.amt;
+  }
+
+  // ================= WebGL Mandelbrot (home full-bg) =================
+  var gl = null, glProg = null, glU = {}, quality = 0; // 0 high,1 med,2 low
+  var QSCALE = [1.0, 0.75, 0.5], QITER = [1.0, 0.67, 0.42];
+  var frameEma = 16.7, slowFrames = 0, fastFrames = 0;
+  // Six motif shaders, one compiles per page. Shared uniforms/state;
+  // geometry colorless, reality ramps supply all color (mapping spec).
+  var FRAG_HEAD = [
+    "precision highp float;",
+    "varying vec2 v_uv;",
+    "uniform vec2 u_res; uniform float u_time;",
+    "uniform vec3 u_a0,u_a1,u_a2,u_a3,u_b0,u_b1,u_b2,u_b3;",
+    "uniform float u_zoom,u_paletteOff,u_gamma,u_iter,u_rot,u_shimmer,u_pointerAmt;",
+    "uniform vec2 u_focus,u_pan,u_pointer;",
+    "vec3 rampA(float t){ t=clamp(t,0.0,0.999); float x=t*3.0; float i=floor(x); float f=x-i;",
+    "  vec3 lo=i<0.5?u_a0:(i<1.5?u_a1:u_a2); vec3 hi=i<0.5?u_a1:(i<1.5?u_a2:u_a3);",
+    "  return mix(lo,hi,f); }",
+    "vec3 rampB(float t){ t=clamp(t,0.0,0.999); float x=t*3.0; float i=floor(x); float f=x-i;",
+    "  vec3 lo=i<0.5?u_b0:(i<1.5?u_b1:u_b2); vec3 hi=i<0.5?u_b1:(i<1.5?u_b2:u_b3);",
+    "  return mix(lo,hi,f); }",
+    "vec2 qcoord(float aspect){",
+    "  vec2 p=(v_uv-0.5)*vec2(aspect,1.0);",
+    "  vec2 f=(u_focus-0.5)*vec2(aspect,1.0);",
+    "  vec2 q=(p-f)/u_zoom+u_pan;",
+    "  float cs=cos(u_rot),sn=sin(u_rot);",
+    "  return vec2(q.x*cs-q.y*sn,q.x*sn+q.y*cs); }",
+    "vec3 finish(vec3 col,float aspect){",
+    "  vec2 pd=(v_uv-u_pointer)*vec2(aspect,1.0);",
+    "  col+=rampA(fract(u_paletteOff+0.5))*exp(-dot(pd,pd)*18.0)*0.12*u_pointerAmt;",
+    "  return col; }"
+  ].join("\n");
+  var FRAG_BODY = {
+    mandelbrot: [
+      "void main(){ float aspect=u_res.x/max(1.0,u_res.y);",
+      "  vec2 span=vec2(2.1*aspect,2.1);",
+      "  vec2 c0=vec2(-0.7,0.0)+(v_uv-0.5)*span;",
+      "  vec2 cf=vec2(-0.7,0.0)+(u_focus-0.5)*span;",
+      "  vec2 c=cf+(c0-cf)/u_zoom-u_pan*span/u_zoom;",
+      "  float cs=cos(u_rot),sn=sin(u_rot); vec2 d=c-cf;",
+      "  c=cf+vec2(d.x*cs-d.y*sn,d.x*sn+d.y*cs);",
+      "  vec2 z=vec2(0.0); float esc=-1.0;",
+      "  for(int i=0;i<320;i++){ if(float(i)>=u_iter) break;",
+      "    z=vec2(z.x*z.x-z.y*z.y,z.x*z.y*2.0)+c;",
+      "    if(dot(z,z)>4.0){ esc=float(i); break; } }",
+      "  vec3 col;",
+      "  if(esc<0.0){ col=u_a0; } else {",
+      "    float sl=esc+1.0-log(max(1.001,log(length(z))))/log(2.0);",
+      "    float v=clamp(sl/u_iter,0.0,1.0);",
+      "    float t=fract(pow(v,u_gamma)+u_paletteOff+u_time*0.02+u_shimmer);",
+      "    col=rampA(t);",
+      "    col=mix(col,rampB(t),smoothstep(0.06,0.0,v)*0.35); }",
+      "  gl_FragColor=vec4(finish(col,aspect),1.0); }"
+    ].join("\n"),
+    sierpinski: [
+      "void main(){ float aspect=u_res.x/max(1.0,u_res.y);",
+      "  vec2 q=qcoord(aspect)*1.15;",
+      "  vec2 A=vec2(-0.52,-0.30),B=vec2(0.52,-0.30),C=vec2(0.0,0.60);",
+      "  vec2 v0=B-A,v1=C-A,v2=q-A;",
+      "  float den=v0.x*v1.y-v1.x*v0.y;",
+      "  vec3 b=vec3(0.0);",
+      "  b.y=(v2.x*v1.y-v1.x*v2.y)/den; b.z=(v0.x*v2.y-v2.x*v0.y)/den;",
+      "  b.x=1.0-b.y-b.z;",
+      "  vec3 col=rampB(fract(0.75+u_paletteOff*0.3+v_uv.y*0.25));",
+      "  if(b.x>=0.0&&b.y>=0.0&&b.z>=0.0){",
+      "    float depth=3.0+u_iter/55.0; float hole=-1.0;",
+      "    vec3 bb=b;",
+      "    for(int i=0;i<8;i++){ if(float(i)>=depth) break;",
+      "      if(bb.x<0.5&&bb.y<0.5&&bb.z<0.5){ hole=float(i); break; }",
+      "      if(bb.x>=bb.y&&bb.x>=bb.z) bb=vec3(2.0*bb.x-1.0,2.0*bb.y,2.0*bb.z);",
+      "      else if(bb.y>=bb.z) bb=vec3(2.0*bb.x,2.0*bb.y-1.0,2.0*bb.z);",
+      "      else bb=vec3(2.0*bb.x,2.0*bb.y,2.0*bb.z-1.0); }",
+      "    if(hole>=0.0) col=rampB(fract(0.15+hole*0.13+u_paletteOff));",
+      "    else col=rampA(fract(0.25+u_paletteOff+u_time*0.01+u_shimmer));",
+      "  }",
+      "  gl_FragColor=vec4(finish(col,aspect),1.0); }"
+    ].join("\n"),
+    mobius: [
+      "void main(){ float aspect=u_res.x/max(1.0,u_res.y);",
+      "  vec2 q=qcoord(aspect)*1.45; q.y*=1.3;",
+      "  float r=length(q); float th=atan(q.y,q.x);",
+      "  float twist=cos(th*0.5-u_rot*2.0-u_time*0.04);",
+      "  float centerR=0.36+0.055*twist;",
+      "  float width=0.075+0.05*abs(sin(th*0.5-u_time*0.04));",
+      "  float d=abs(r-centerR);",
+      "  float strip=smoothstep(width,width*0.55,d);",
+      "  float shade=0.5+0.5*cos(th*0.5-u_paletteOff*6.283);",
+      "  vec3 col=rampB(fract(0.8-r*0.55+u_paletteOff*0.2));",
+      "  vec3 stripCol=rampA(fract(0.12+shade*0.75+u_shimmer));",
+      "  stripCol*=0.75+0.45*twist;",
+      "  col=mix(col,stripCol,strip);",
+      "  float edge=smoothstep(0.012,0.0,abs(d-width));",
+      "  col=mix(col,rampA(fract(u_paletteOff+0.85)),edge*0.8);",
+      "  float dotTh=fract(u_time*0.025+u_paletteOff)*6.283;",
+      "  float ad=abs(mod(th-dotTh+3.1416,6.283)-3.1416);",
+      "  col+=rampA(0.9)*exp(-ad*ad*22.0)*exp(-d*d*260.0)*0.55;",
+      "  gl_FragColor=vec4(finish(col,aspect),1.0); }"
+    ].join("\n"),
+    klein: [
+      "float seg(vec2 p,vec2 a,vec2 b){ vec2 pa=p-a,ba=b-a;",
+      "  float h=clamp(dot(pa,ba)/dot(ba,ba),0.0,1.0);",
+      "  return length(pa-ba*h); }",
+      "void main(){ float aspect=u_res.x/max(1.0,u_res.y);",
+      "  vec2 q=qcoord(aspect)*1.55;",
+      "  float bulb=length(q-vec2(-0.06,-0.10))-0.31;",
+      "  float neck=seg(q,vec2(0.10,0.14),vec2(0.30,0.40))-0.085;",
+      "  float mouth=length((q-vec2(0.30,0.42))*vec2(1.0,1.6))-0.10;",
+      "  float d=min(bulb,min(neck,mouth));",
+      "  vec3 col=rampB(fract(0.82-length(q)*0.5+u_paletteOff*0.2));",
+      "  if(d<0.0){",
+      "    float ang=atan(q.y+0.10,q.x+0.06);",
+      "    float stripe=0.5+0.5*sin(ang*7.0-u_rot*4.0-u_time*0.15+u_paletteOff*6.283);",
+      "    float shade=clamp(-d*3.2,0.0,1.0);",
+      "    col=rampA(fract(0.10+stripe*0.55+shade*0.3+u_shimmer));",
+      "    col*=0.7+0.5*shade;",
+      "  }",
+      "  col=mix(col,rampA(fract(u_paletteOff+0.85)),smoothstep(0.014,0.0,abs(d))*0.85);",
+      "  gl_FragColor=vec4(finish(col,aspect),1.0); }"
+    ].join("\n"),
+    horizon: [
+      "void main(){ float aspect=u_res.x/max(1.0,u_res.y);",
+      "  vec2 q=qcoord(aspect);",
+      "  float amp=0.10*u_zoom*(0.7+u_gamma);",
+      "  float h=amp*(sin(q.x*2.6+u_time*0.35+u_rot*3.0)",
+      "    +0.55*sin(q.x*5.1-u_time*0.22+1.7)",
+      "    +0.30*sin(q.x*9.3+u_time*0.5+4.1)",
+      "    +0.16*sin(q.x*15.0-u_time*0.7))/1.9;",
+      "  float d=q.y-h;",
+      "  vec3 col;",
+      "  if(d>0.0) col=rampA(fract(0.15+d*1.5+u_paletteOff+u_shimmer));",
+      "  else col=rampB(fract(0.85+d*1.8-u_paletteOff*0.4));",
+      "  float strata=0.92+0.08*sin(d*46.0-u_time*0.4);",
+      "  col*=strata;",
+      "  col=mix(col,rampA(fract(u_paletteOff+0.9)),exp(-abs(d)*34.0)*0.75);",
+      "  gl_FragColor=vec4(finish(col,aspect),1.0); }"
+    ].join("\n"),
+    lorenz: [
+      "float wing(vec2 q,vec2 c,float dir){",
+      "  vec2 d=q-c; float r=length(d); float th=atan(d.y,d.x);",
+      "  float sp=abs(fract(log(max(r,0.001))*2.1-dir*th/6.283",
+      "    +u_time*0.035+u_paletteOff)-0.5);",
+      "  return smoothstep(0.10,0.0,sp)*smoothstep(0.62,0.14,r)",
+      "    *smoothstep(0.015,0.07,r); }",
+      "void main(){ float aspect=u_res.x/max(1.0,u_res.y);",
+      "  vec2 q=qcoord(aspect)*1.05;",
+      "  vec3 col=mix(u_a0,rampB(fract(0.7+u_paletteOff*0.2)),0.35+0.3*v_uv.y);",
+      "  float w1=wing(q,vec2(-0.25,0.06),1.0);",
+      "  float w2=wing(q,vec2(0.25,0.06),-1.0);",
+      "  col=mix(col,rampA(fract(0.25+u_paletteOff+u_shimmer)),w1*0.9);",
+      "  col=mix(col,rampA(fract(0.72+u_paletteOff)),w2*0.9);",
+      "  col+=rampA(0.95)*(exp(-dot(q-vec2(-0.25,0.06),q-vec2(-0.25,0.06))*60.0)",
+      "    +exp(-dot(q-vec2(0.25,0.06),q-vec2(0.25,0.06))*60.0))*0.35;",
+      "  gl_FragColor=vec4(finish(col,aspect),1.0); }"
+    ].join("\n")
+  };
+  var FRAG = FRAG_HEAD + "\n" + (FRAG_BODY[kind] || FRAG_BODY.mandelbrot);
+  var VERT = "attribute vec2 p; varying vec2 v_uv;" +
+    "void main(){ v_uv=p*0.5+0.5; gl_Position=vec4(p,0.0,1.0); }";
+  function compile(type, src) {
+    var s = gl.createShader(type);
+    gl.shaderSource(s, src); gl.compileShader(s);
+    if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) {
+      if (window.console) console.warn("motion shader:", gl.getShaderInfoLog(s));
+      return null;
+    }
+    return s;
+  }
+  function initGL(cv) {
+    try {
+      gl = cv.getContext("webgl", { antialias: false, alpha: false,
+        powerPreference: "low-power", preserveDrawingBuffer: false }) ||
+        cv.getContext("experimental-webgl");
+    } catch (e) { gl = null; }
+    if (!gl) return false;
+    var vs = compile(gl.VERTEX_SHADER, VERT), fs = compile(gl.FRAGMENT_SHADER, FRAG);
+    if (!vs || !fs) { gl = null; return false; }
+    glProg = gl.createProgram();
+    gl.attachShader(glProg, vs); gl.attachShader(glProg, fs);
+    gl.linkProgram(glProg);
+    if (!gl.getProgramParameter(glProg, gl.LINK_STATUS)) { gl = null; return false; }
+    gl.useProgram(glProg);
+    var buf = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 3,-1, -1,3]), gl.STATIC_DRAW);
+    var loc = gl.getAttribLocation(glProg, "p");
+    gl.enableVertexAttribArray(loc);
+    gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+    ["u_res","u_time","u_a0","u_a1","u_a2","u_a3","u_b0","u_b1","u_b2","u_b3",
+     "u_zoom","u_paletteOff","u_gamma","u_iter","u_rot","u_shimmer",
+     "u_pointerAmt","u_focus","u_pan","u_pointer"].forEach(function (n) {
+      glU[n] = gl.getUniformLocation(glProg, n);
+    });
+    cv.setAttribute("data-motion-engine", "webgl");
+    cv.addEventListener("webglcontextlost", function (e) {
+      e.preventDefault();
+      gl = null;
+      var fresh = document.createElement("canvas");
+      cv.parentNode.replaceChild(fresh, cv);
+      canvas = fresh;
+      init2d(fresh);
+      fresh.setAttribute("data-motion-engine", "canvas2d-contextlost");
+      resize(); draw(performance.now());
+    });
+    return true;
+  }
+  function glResize() {
+    var r = band.getBoundingClientRect();
+    var mobile = window.innerWidth < 760 || !hoverOk;
+    var base = Math.min(window.devicePixelRatio || 1, 2) * (mobile ? 0.75 : 1);
+    var scale = base * QSCALE[quality];
+    canvas.width = Math.max(2, Math.round(r.width * scale));
+    canvas.height = Math.max(2, Math.round(r.height * scale));
+    gl.viewport(0, 0, canvas.width, canvas.height);
+    canvas.setAttribute("data-quality", String(quality));
+  }
+  function drawGL(now) {
+    var t = (now - t0) / 1000;
+    gl.uniform2f(glU.u_res, canvas.width, canvas.height);
+    gl.uniform1f(glU.u_time, reduced ? 0 : t);
+    ["a", "b"].forEach(function (k) {
+      for (var i = 0; i < 4; i++) {
+        var c = rampCur[k][i];
+        gl.uniform3f(glU["u_" + k + i], c[0] / 255, c[1] / 255, c[2] / 255);
+      }
+    });
+    gl.uniform1f(glU.u_zoom, phaseCur.zoom + scrollCur * 0.10);
+    gl.uniform2f(glU.u_focus,
+      phaseCur.fx + (ptr.x - 0.5) * 0.04 * ptr.amt,
+      phaseCur.fy - (ptr.y - 0.5) * 0.04 * ptr.amt);
+    gl.uniform2f(glU.u_pan, phaseCur.panx, phaseCur.pany);
+    gl.uniform1f(glU.u_paletteOff, phaseCur.off + scrollCur * 0.15);
+    gl.uniform1f(glU.u_gamma, phaseCur.gamma);
+    gl.uniform1f(glU.u_iter, Math.max(40, phaseCur.iter * QITER[quality]));
+    gl.uniform1f(glU.u_rot, ptr.scrub * ptr.amt);
+    gl.uniform1f(glU.u_shimmer, reduced ? 0 : shimmer());
+    gl.uniform2f(glU.u_pointer, ptr.x, 1 - ptr.y);
+    gl.uniform1f(glU.u_pointerAmt, reduced ? 0 : ptr.amt);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+  }
+  // Adaptive quality governor: step down on sustained slow frames,
+  // back up when headroom returns. (rAF delta EMA; vsync floor ~16.7ms
+  // at 60Hz, so "fast" means holding vsync, not beating it.)
+  function govern(deltaMs) {
+    frameEma = frameEma * 0.95 + deltaMs * 0.05;
+    if (frameEma > 20) { slowFrames++; fastFrames = 0; }
+    else if (frameEma < 17.5) { fastFrames++; slowFrames = 0; }
+    else { slowFrames = 0; fastFrames = 0; }
+    var slowNeed = frameEma > 50 ? 10 : 60; // very slow devices step down fast
+    if (slowFrames >= slowNeed && quality < 2) {
+      quality++; slowFrames = 0; frameEma = 16.7; glResize();
+    } else if (fastFrames >= 240 && quality > 0) {
+      quality--; fastFrames = 0; frameEma = 16.7; glResize();
+    }
+  }
+
+  // ================= Canvas2d (Lab band + home fallback) =================
+  var ctx = null, W = 0, H = 0, field = null;
+  var off = document.createElement("canvas"), offCtx = off.getContext("2d");
+  function init2d(cv) {
+    ctx = cv.getContext("2d");
+    if (ctx && !cv.getAttribute("data-motion-engine"))
+      cv.setAttribute("data-motion-engine", "canvas2d");
+    return !!ctx;
+  }
+  function resize2d() {
+    var r = band.getBoundingClientRect();
+    var dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    if (fullBg) {
+      var scale = Math.min(480 / Math.max(1, r.width), 540 / Math.max(1, r.height), dpr / 2);
+      W = Math.max(160, Math.round(r.width * scale));
+      H = Math.max(90, Math.round(r.height * scale));
+    } else {
+      W = Math.max(160, Math.min(360, Math.round(r.width * dpr / 3)));
+      H = Math.max(60, Math.round(W * r.height / Math.max(1, r.width)));
+    }
+    canvas.width = W; canvas.height = H;
+    field = null;
+  }
+  function mandelField() {
+    if (field) return field;
+    field = new Float32Array(W * H);
+    var maxIter = 60;
+    for (var y = 0; y < H; y++) {
+      for (var x = 0; x < W; x++) {
+        var spanY = 2.1, spanX = spanY * W / H;
+        var cx = -0.7 - spanX / 2 + spanX * x / W, cy = -spanY / 2 + spanY * y / H;
+        var zx = 0, zy = 0, i = 0;
+        while (zx*zx + zy*zy <= 4 && i < maxIter) {
+          var xt = zx*zx - zy*zy + cx; zy = 2*zx*zy + cy; zx = xt; i++;
+        }
+        field[y*W+x] = i >= maxIter ? -1 : i / maxIter;
+      }
+    }
+    return field;
+  }
+  function drawMandel2d(now) {
+    var t = (now - t0) / 1000, R = rampCur, f = mandelField();
+    var img = offCtx.createImageData(W, H), d = img.data;
+    var phase = ((reduced ? 0 : t * 0.02) + phaseCur.off + scrollCur * 0.15) % 1;
+    for (var i = 0; i < f.length; i++) {
+      var v = f[i], c;
+      if (v < 0) c = R.a[0];
+      else c = rampAt(R.a, (Math.pow(v, phaseCur.gamma) + phase) % 1);
+      var o = i * 4;
+      d[o] = c[0]; d[o+1] = c[1]; d[o+2] = c[2]; d[o+3] = 255;
+    }
+    if (off.width !== W || off.height !== H) { off.width = W; off.height = H; }
+    offCtx.putImageData(img, 0, 0);
+    if (fullBg) {
+      var zoom = phaseCur.zoom + scrollCur * 0.10;
+      var fx = W * phaseCur.fx, fy = H * phaseCur.fy;
+      ctx.save();
+      ctx.translate(fx, fy); ctx.scale(zoom, zoom);
+      ctx.translate(-fx + phaseCur.panx * W, -fy + phaseCur.pany * H);
+      ctx.drawImage(off, 0, 0);
+      ctx.restore();
+    } else ctx.drawImage(off, 0, 0);
+  }
+  function tri(x, y, s, depth, maxDepth, R) {
+    var h = s * 0.866;
+    if (depth === maxDepth) {
+      var c = rampAt(depth % 2 ? R.b : R.a, 0.15 + 0.7 * (depth / maxDepth));
+      ctx.fillStyle = "rgb(" + (c[0]|0) + "," + (c[1]|0) + "," + (c[2]|0) + ")";
+      ctx.beginPath();
+      ctx.moveTo(x, y); ctx.lineTo(x + s/2, y - h); ctx.lineTo(x + s, y);
+      ctx.closePath(); ctx.fill();
+      return;
+    }
+    var hs = s / 2, hh = h / 2;
+    tri(x, y, hs, depth+1, maxDepth, R);
+    tri(x + hs, y, hs, depth+1, maxDepth, R);
+    tri(x + hs/2, y - hh, hs, depth+1, maxDepth, R);
+  }
+  function drawSierpinski(now) {
+    var t = (now - t0) / 1000, R = rampCur;
+    var bg = rampAt(R.b, 0.85);
+    ctx.fillStyle = "rgb(" + (bg[0]|0) + "," + (bg[1]|0) + "," + (bg[2]|0) + ")";
+    ctx.fillRect(0, 0, W, H);
+    var cyc = Math.floor(t / 4) % 4;
+    var depth = 4 + (cyc === 1 ? 1 : cyc === 2 ? 2 : cyc === 3 ? 1 : 0);
+    var s = H / 0.866 * 0.96;
+    var n = Math.max(1, Math.floor(W / (s * 1.08)));
+    var total = n * s + (n - 1) * s * 0.08;
+    for (var k = 0; k < n; k++) tri((W - total) / 2 + k * s * 1.08, H * 0.97, s, 0, depth, R);
+  }
+
+  function drawGeneric2d(now) {
+    var t = reduced ? 0 : (now - t0) / 1000, R = rampCur;
+    var bg = rampAt(R.b, 0.85), fg = rampAt(R.a, (0.3 + phaseCur.off) % 1);
+    var fg2 = rampAt(R.a, (0.75 + phaseCur.off) % 1);
+    function css(c) { return "rgb(" + (c[0]|0) + "," + (c[1]|0) + "," + (c[2]|0) + ")"; }
+    ctx.fillStyle = css(bg); ctx.fillRect(0, 0, W, H);
+    ctx.strokeStyle = css(fg); ctx.fillStyle = css(fg);
+    var cx = W / 2, cy = H / 2, u = Math.min(W, H);
+    if (kind === "horizon") {
+      ctx.beginPath(); ctx.moveTo(0, H);
+      for (var x = 0; x <= W; x += 4) {
+        var y = cy + Math.sin(x / W * 6 + t * 0.4) * u * 0.09
+              + Math.sin(x / W * 13 - t * 0.3) * u * 0.04;
+        ctx.lineTo(x, y);
+      }
+      ctx.lineTo(W, H); ctx.closePath(); ctx.fill();
+    } else if (kind === "mobius") {
+      ctx.lineWidth = u * 0.13;
+      ctx.beginPath(); ctx.ellipse(cx, cy, u * 0.36, u * 0.27, t * 0.05, 0, 6.29); ctx.stroke();
+      ctx.strokeStyle = css(fg2); ctx.lineWidth = u * 0.05;
+      ctx.beginPath(); ctx.ellipse(cx, cy, u * 0.36, u * 0.27, t * 0.05, 0, 3.14); ctx.stroke();
+    } else if (kind === "klein") {
+      ctx.beginPath(); ctx.arc(cx - u * 0.05, cy + u * 0.08, u * 0.30, 0, 6.29); ctx.fill();
+      ctx.strokeStyle = css(fg2); ctx.lineWidth = u * 0.09;
+      ctx.beginPath(); ctx.moveTo(cx + u * 0.1, cy - u * 0.12);
+      ctx.quadraticCurveTo(cx + u * 0.34, cy - u * 0.3, cx + u * 0.28, cy - u * 0.42); ctx.stroke();
+    } else if (kind === "lorenz") {
+      [-0.24, 0.24].forEach(function (off, wi) {
+        ctx.strokeStyle = css(wi ? fg2 : fg); ctx.lineWidth = 2;
+        ctx.beginPath();
+        for (var i = 0; i <= 220; i++) {
+          var a = i / 220 * 12.6 + t * 0.2, r = u * 0.30 * i / 220;
+          var x = cx + off * W + Math.cos(a) * r, y = cy - u * 0.05 + Math.sin(a) * r * 0.8;
+          i ? ctx.lineTo(x, y) : ctx.moveTo(x, y);
+        }
+        ctx.stroke();
+      });
+    } else drawMandel2d(now);
+  }
+  // ---- Engine selection: WebGL full-bg any motif, canvas2d fallback
+  var useGL = fullBg && initGL(canvas);
+  if (!useGL && !init2d(canvas)) return;
+  function resize() { if (gl) glResize(); else resize2d(); }
+  function draw(now) {
+    if (gl) drawGL(now);
+    else if (kind === "sierpinski") drawSierpinski(now);
+    else if (kind === "mandelbrot") drawMandel2d(now);
+    else drawGeneric2d(now);
+  }
+  var lastDraw = 0;
+  function loop(now) {
+    if (!running) return;
+    var delta = lastFrame ? now - lastFrame : 16.7;
+    lastFrame = now;
+    if (gl) {
+      updateState(now, Math.min(0.1, delta / 1000));
+      var s = performance.now();
+      draw(now);
+      canvas.setAttribute("data-draw-ms", (performance.now() - s).toFixed(1));
+      govern(delta);
+    } else if (now - lastDraw > 66) { // canvas2d ~15fps cap
+      updateState(now, Math.min(0.1, (now - lastDraw) / 1000 || 0.066));
+      var s2 = performance.now();
+      draw(now);
+      canvas.setAttribute("data-draw-ms", (performance.now() - s2).toFixed(1));
+      lastDraw = now;
+    }
+    raf = requestAnimationFrame(loop);
+  }
+  function start() {
+    if (reduced) { updateState(performance.now(), 0); draw(performance.now()); return; }
+    if (!running) { running = true; lastFrame = 0; raf = requestAnimationFrame(loop); }
+  }
+  function stop() { running = false; cancelAnimationFrame(raf); }
+
+  resize();
+  updateState(performance.now(), 0);
+  draw(performance.now());
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(function (es) {
+      es.forEach(function (e) { e.isIntersecting ? start() : stop(); });
+    }, { threshold: 0.05 }).observe(band);
+  } else start();
+  document.addEventListener("visibilitychange", function () {
+    document.hidden ? stop() : start();
+  });
+  if ("ResizeObserver" in window) {
+    var rzT;
+    new ResizeObserver(function () {
+      clearTimeout(rzT);
+      rzT = setTimeout(function () { resize(); draw(performance.now()); }, 120);
+    }).observe(band);
+  } else {
+    var rz;
+    window.addEventListener("resize", function () {
+      clearTimeout(rz);
+      rz = setTimeout(function () { resize(); draw(performance.now()); }, 180);
+    });
+  }
+  var link = document.getElementById("theme-css");
+  if (link) link.addEventListener("load", retargetRamps);
+  if ("MutationObserver" in window) {
+    new MutationObserver(function () {
+      setTimeout(retargetRamps, 60);
+    }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+  }
+})();
+"##;
+
 fn head(title: &str, desc: &str, canonical: &str, prefix: &str, jsonld: bool) -> String {
     let ld = if jsonld {
         r##"<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Authentic Human","url":"https://authentichuman.co/","foundingDate":"2018","address":{"@type":"PostalAddress","addressLocality":"Houston","addressRegion":"TX","addressCountry":"US"},"sameAs":["https://github.com/pjrny","https://pjrny.com"]}</script>"##
@@ -781,9 +1455,35 @@ fn footer(prefix: &str) -> String {
     )
 }
 
+// Motion mapping 2026-12-27 (approved spec): route -> mathematical motif.
+// Geometry is colorless; the active reality's ramps recolor it in motion.js.
+fn motion_for(canonical: &str, prefix: &str) -> String {
+    let route = canonical.trim_start_matches("https://authentichuman.co");
+    let (motif, label) = match route {
+        "/" => ("mandelbrot", "Identify &bull; Mandelbrot field"),
+        "/about/" => ("mandelbrot", "About &bull; Mandelbrot return"),
+        "/services/" | "/tools/" => ("mobius", "Verify &bull; M&ouml;bius field"),
+        "/services/likeness-agent/" | "/services/scientific-simulator/" =>
+            ("lorenz", "Likeness &bull; Lorenz field"),
+        "/services/local-llm/" | "/lab/" | "/observatory/" =>
+            ("sierpinski", "Lab &bull; Sierpi&#324;ski field"),
+        "/services/ethical-framework/" | "/governance/" =>
+            ("klein", "Protect &bull; Klein field"),
+        "/services/story-factory/" | "/playbooks/" | "/blog/" | "/thoughts/" =>
+            ("horizon", "Story &bull; Horizon field"),
+        r if r.starts_with("/blog/") || r.starts_with("/thoughts/") =>
+            ("horizon", "Story &bull; Horizon field"),
+        _ => ("mobius", "Verify &bull; M&ouml;bius field"),
+    };
+    format!(
+        "<div class=\"motion-bg\" data-motion=\"{motif}\" data-label=\"{label}\" aria-hidden=\"true\"><canvas></canvas><span class=\"motion-cap\">{label} &mdash; recolored by reality</span></div>\n<script src=\"{prefix}assets/motion.js\" defer></script>\n",
+        motif = motif, label = label, prefix = prefix)
+}
+
 fn page(title: &str, desc: &str, canonical: &str, prefix: &str, jsonld: bool, body: &str) -> String {
     let mut s = head(title, desc, canonical, prefix, jsonld);
     s.push_str(&header(prefix));
+    s.push_str(&motion_for(canonical, prefix));
     s.push_str(body);
     s.push_str(&footer(prefix));
     s
@@ -1543,12 +2243,70 @@ fn observatory_body() -> String {
 // Generator
 // ---------------------------------------------------------------------------
 
+fn hex_rgb(h: &str) -> Option<(u8, u8, u8)> {
+    let h = h.trim().strip_prefix('#')?;
+    if h.len() != 6 { return None; }
+    Some((
+        u8::from_str_radix(&h[0..2], 16).ok()?,
+        u8::from_str_radix(&h[2..4], 16).ok()?,
+        u8::from_str_radix(&h[4..6], 16).ok()?,
+    ))
+}
+
+fn mix_hex(a: &str, b: &str, t: f32) -> String {
+    let (a, b) = match (hex_rgb(a), hex_rgb(b)) {
+        (Some(a), Some(b)) => (a, b),
+        _ => return a.to_string(),
+    };
+    let m = |x: u8, y: u8| (x as f32 + (y as f32 - x as f32) * t).round() as u8;
+    format!("#{:02X}{:02X}{:02X}", m(a.0, b.0), m(a.1, b.1), m(a.2, b.2))
+}
+
+/// Motion ramps (prototype 2026-12-27): FIELD_A = fg -> accent family,
+/// FIELD_B = line -> bg/surface family, derived from the theme's own
+/// colors so every reality recolors the same colorless geometry.
+/// TempleOS keeps the template's pure grayscale ramp.
+fn theme_ramps(t: &Theme) -> ([String; 4], [String; 4]) {
+    if t.slug == "templeos" {
+        return (
+            ["#0A0A0A".into(), "#2B2B2B".into(), "#5A5A5A".into(), "#8A8A8A".into()],
+            ["#B8B8B8".into(), "#D8D8D8".into(), "#F2F2F2".into(), "#FFFFFF".into()],
+        );
+    }
+    if t.slug == "glassmorphism" {
+        // line/surface are rgba(); B ramp from its body gradient instead.
+        return (
+            [t.fg.into(), mix_hex(t.fg, t.accent, 0.45), t.accent.into(), mix_hex(t.accent, t.bg, 0.35)],
+            ["#B8D2FF".into(), "#D9E6FF".into(), "#E8E9F0".into(), "#F5E9C9".into()],
+        );
+    }
+    let surface = if hex_rgb(t.surface).is_some() { t.surface } else { t.bg };
+    let line = if hex_rgb(t.line).is_some() { t.line } else { t.bg };
+    (
+        [
+            t.fg.to_string(),
+            mix_hex(t.fg, t.accent, 0.45),
+            t.accent.to_string(),
+            mix_hex(t.accent, t.bg, 0.35),
+        ],
+        [
+            line.to_string(),
+            mix_hex(line, t.bg, 0.45),
+            t.bg.to_string(),
+            surface.to_string(),
+        ],
+    )
+}
+
 fn theme_css(t: &Theme) -> String {
+    let (ra, rb) = theme_ramps(t);
     format!(
-        "/* Authentic Human — theme: {name} ({slug})\n   {vibe} */\n:root{{\n--bg:{bg};\n--fg:{fg};\n--accent:{accent};\n--surface:{surface};\n--line:{line};\n--font-display:{fd};\n--font-body:{fb};\n--font-mono:{fm};\n--radius:{radius};\n}}\n{extra}\n",
+        "/* Authentic Human — theme: {name} ({slug})\n   {vibe} */\n:root{{\n--bg:{bg};\n--fg:{fg};\n--accent:{accent};\n--surface:{surface};\n--line:{line};\n--font-display:{fd};\n--font-body:{fb};\n--font-mono:{fm};\n--radius:{radius};\n--a1:{a1};--a2:{a2};--a3:{a3};--a4:{a4};\n--b1:{b1};--b2:{b2};--b3:{b3};--b4:{b4};\n}}\n{extra}\n",
         name = t.name, slug = t.slug, vibe = t.vibe, bg = t.bg, fg = t.fg, accent = t.accent,
         surface = t.surface, line = t.line, fd = t.font_display, fb = t.font_body,
-        fm = t.font_mono, radius = t.radius, extra = t.extra
+        fm = t.font_mono, radius = t.radius, extra = t.extra,
+        a1 = ra[0], a2 = ra[1], a3 = ra[2], a4 = ra[3],
+        b1 = rb[0], b2 = rb[1], b3 = rb[2], b4 = rb[3]
     )
 }
 
@@ -2132,6 +2890,7 @@ fn main() {
     // Assets: base css, app js, themes, logos (copied from assets/logo/)
     write(&dist.join("assets/base.css"), BASE_CSS);
     write(&dist.join("assets/app.js"), APP_JS);
+    write(&dist.join("assets/motion.js"), MOTION_JS);
     for t in THEMES {
         write(&dist.join(format!("assets/themes/{}.css", t.slug)), &theme_css(t));
     }
@@ -2315,7 +3074,7 @@ fn main() {
     let mut nf = head("Page not found — Authentic Human",
         "That page does not exist. Authentic Human — Verify. Protect. Monetize.",
         "https://authentichuman.co/404.html", "/", false);
-    nf.push_str("<body><main><section><div class=\"wrap\"><div class=\"eyebrow\">404</div><h1 style=\"font-size:clamp(38px,6vw,60px)\">Not found.</h1><p class=\"lede\">Thank you for looking. This human couldn't find that page either.</p><p><a class=\"btn primary\" href=\"/\">Back to Authentic Human</a></p></div></section></main></body></html>");
+    nf.push_str("<body><div class=\"motion-bg\" data-motion=\"lorenz\" data-label=\"404 &bull; Lorenz chaos\" aria-hidden=\"true\"><canvas></canvas><span class=\"motion-cap\">404 &bull; Lorenz chaos &mdash; lost trajectory</span></div><script src=\"/assets/motion.js\" defer></script><main><section><div class=\"wrap\"><div class=\"eyebrow\">404</div><h1 style=\"font-size:clamp(38px,6vw,60px)\">Not found.</h1><p class=\"lede\">Thank you for looking. This human couldn't find that page either.</p><p><a class=\"btn primary\" href=\"/\">Back to Authentic Human</a></p></div></section></main></body></html>");
     write(&dist.join("404.html"), &nf);
 
     // robots, sitemap, CNAME
