@@ -147,6 +147,10 @@ const THEMES: &[Theme] = &[
 
 const FONTS_LINK: &str = "https://fonts.googleapis.com/css2?family=Anton&family=Archivo+Black&family=Archivo:wght@400;600&family=Courier+Prime:ital@0;1&family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Sans:wght@400;600&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;700&family=Newsreader:ital,opsz@0,6..72;1,6..72&family=Orbitron:wght@600;800&family=Space+Grotesk:wght@400;700&family=Space+Mono&family=Syne:wght@600;800&display=swap";
 
+// Cache-bust version for generated assets; bump on CSS/JS changes so
+// returning visitors never pair new HTML with stale cached CSS/JS.
+const ASSET_V: &str = "20261227c";
+
 const BASE_CSS: &str = r##"
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -328,7 +332,7 @@ const APP_JS: &str = r##"
   }
   function apply(slug) {
     if (!slug) return;
-    link.setAttribute("href", base() + "assets/themes/" + slug + ".css");
+    link.setAttribute("href", base() + "assets/themes/" + slug + ".css?v=20261227c");
     document.documentElement.setAttribute("data-theme", slug);
     swapLogo(slug);
     try { localStorage.setItem(THEME_KEY, slug); } catch (e) {}
@@ -1391,13 +1395,13 @@ fn head(title: &str, desc: &str, canonical: &str, prefix: &str, jsonld: bool) ->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="{fonts}" rel="stylesheet">
-<link rel="stylesheet" href="{prefix}assets/base.css">
-<link id="theme-css" data-base="{prefix}" rel="stylesheet" href="{prefix}assets/themes/minimalist.css">
-<script>try{{var t=localStorage.getItem('ah-theme');if(t){{document.getElementById('theme-css').href='{prefix}assets/themes/'+t+'.css';document.documentElement.setAttribute('data-theme',t);}}}}catch(e){{}}</script>
+<link rel="stylesheet" href="{prefix}assets/base.css?v={v}">
+<link id="theme-css" data-base="{prefix}" rel="stylesheet" href="{prefix}assets/themes/minimalist.css?v={v}">
+<script>try{{var t=localStorage.getItem('ah-theme');if(t){{document.getElementById('theme-css').href='{prefix}assets/themes/'+t+'.css?v={v}';document.documentElement.setAttribute('data-theme',t);}}}}catch(e){{}}</script>
 {ld}
 </head>
 "##,
-        title = title, desc = desc, canonical = canonical, prefix = prefix, fonts = FONTS_LINK, ld = ld
+        title = title, desc = desc, canonical = canonical, prefix = prefix, fonts = FONTS_LINK, ld = ld, v = ASSET_V
     )
 }
 
@@ -1447,11 +1451,11 @@ fn footer(prefix: &str) -> String {
 <p>Projects &amp; partners include Patron Journey (<a href="https://pjrny.com">pjrny.com</a>) — free ticketing, free websites and free event tools.</p>
 </div></footer>
 <a class="sticky-cta" href="{p}services/likeness-agent/">Verify My Likeness &rarr;</a>
-<script src="{p}assets/app.js" defer></script>
+<script src="{p}assets/app.js?v={v}" defer></script>
 </body>
 </html>
 "##,
-        p = prefix
+        p = prefix, v = ASSET_V
     )
 }
 
@@ -1476,8 +1480,8 @@ fn motion_for(canonical: &str, prefix: &str) -> String {
         _ => ("mobius", "Verify &bull; M&ouml;bius field"),
     };
     format!(
-        "<div class=\"motion-bg\" data-motion=\"{motif}\" data-label=\"{label}\" aria-hidden=\"true\"><canvas></canvas><span class=\"motion-cap\">{label} &mdash; recolored by reality</span></div>\n<script src=\"{prefix}assets/motion.js\" defer></script>\n",
-        motif = motif, label = label, prefix = prefix)
+        "<div class=\"motion-bg\" style=\"position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden\" data-motion=\"{motif}\" data-label=\"{label}\" aria-hidden=\"true\"><canvas style=\"display:block;width:100%;height:100%\"></canvas><span class=\"motion-cap\">{label} &mdash; recolored by reality</span></div>\n<script src=\"{prefix}assets/motion.js?v={v}\" defer></script>\n",
+        motif = motif, label = label, prefix = prefix, v = ASSET_V)
 }
 
 fn page(title: &str, desc: &str, canonical: &str, prefix: &str, jsonld: bool, body: &str) -> String {
@@ -3074,7 +3078,7 @@ fn main() {
     let mut nf = head("Page not found — Authentic Human",
         "That page does not exist. Authentic Human — Verify. Protect. Monetize.",
         "https://authentichuman.co/404.html", "/", false);
-    nf.push_str("<body><div class=\"motion-bg\" data-motion=\"lorenz\" data-label=\"404 &bull; Lorenz chaos\" aria-hidden=\"true\"><canvas></canvas><span class=\"motion-cap\">404 &bull; Lorenz chaos &mdash; lost trajectory</span></div><script src=\"/assets/motion.js\" defer></script><main><section><div class=\"wrap\"><div class=\"eyebrow\">404</div><h1 style=\"font-size:clamp(38px,6vw,60px)\">Not found.</h1><p class=\"lede\">Thank you for looking. This human couldn't find that page either.</p><p><a class=\"btn primary\" href=\"/\">Back to Authentic Human</a></p></div></section></main></body></html>");
+    nf.push_str("<body><div class=\"motion-bg\" style=\"position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden\" data-motion=\"lorenz\" data-label=\"404 &bull; Lorenz chaos\" aria-hidden=\"true\"><canvas style=\"display:block;width:100%;height:100%\"></canvas><span class=\"motion-cap\">404 &bull; Lorenz chaos &mdash; lost trajectory</span></div><script src=\"/assets/motion.js?v=20261227c\" defer></script><main><section><div class=\"wrap\"><div class=\"eyebrow\">404</div><h1 style=\"font-size:clamp(38px,6vw,60px)\">Not found.</h1><p class=\"lede\">Thank you for looking. This human couldn't find that page either.</p><p><a class=\"btn primary\" href=\"/\">Back to Authentic Human</a></p></div></section></main></body></html>");
     write(&dist.join("404.html"), &nf);
 
     // robots, sitemap, CNAME
