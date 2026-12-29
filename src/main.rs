@@ -149,7 +149,7 @@ const FONTS_LINK: &str = "https://fonts.googleapis.com/css2?family=Anton&family=
 
 // Cache-bust version for generated assets; bump on CSS/JS changes so
 // returning visitors never pair new HTML with stale cached CSS/JS.
-const ASSET_V: &str = "20261227c";
+const ASSET_V: &str = "20261229a";
 
 const BASE_CSS: &str = r##"
 *{box-sizing:border-box}
@@ -281,6 +281,12 @@ body:has(.motion-bg) main>section:first-child>.wrap{background:color-mix(in srgb
 body:has(.motion-bg) footer.site{padding:26px 0 70px}
 @media (max-width:760px){body:has(.motion-bg) section>.wrap,body:has(.motion-bg) footer.site>.wrap{padding:28px 20px;margin:0 12px}.motion-bg .motion-cap{display:none}}
 @media (prefers-reduced-motion:reduce){.motion-bg canvas{opacity:0.9}}
+/* v4 cleanup 2026-12-29: Lab board, video cards, tool frame, flags */
+.flag{display:inline-block;border:1px solid var(--accent);color:var(--accent);border-radius:999px;padding:1px 8px;font-family:var(--font-mono);font-size:11px;white-space:nowrap}
+.lab-card .thought-video,.lab-card .thought-poster{width:100%;aspect-ratio:16/9;object-fit:cover;border:1px solid var(--line);border-radius:calc(var(--radius) - 4px);background:#000;margin-bottom:14px;display:block}
+.lab-group-head{grid-column:1/-1;font-family:var(--font-mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;opacity:.7;border-top:1px solid var(--line);padding-top:14px}
+.tool-frame{width:100%;height:min(920px,88vh);border:1px solid var(--line);border-radius:var(--radius);background:#070b14}
+@media (max-width:760px){.tool-frame{height:78vh}}
 "##;
 
 const APP_JS: &str = r##"
@@ -332,7 +338,7 @@ const APP_JS: &str = r##"
   }
   function apply(slug) {
     if (!slug) return;
-    link.setAttribute("href", base() + "assets/themes/" + slug + ".css?v=20261227c");
+    link.setAttribute("href", base() + "assets/themes/" + slug + ".css?v=20261229a");
     document.documentElement.setAttribute("data-theme", slug);
     swapLogo(slug);
     try { localStorage.setItem(THEME_KEY, slug); } catch (e) {}
@@ -702,6 +708,14 @@ fn links_row(links: &[(&str, &str)]) -> String {
     if links.is_empty() { return String::new(); }
     let mut s = String::from(r##"<h3>Live / free — go there</h3><div class="cta-row">"##);
     for (label, url) in links {
+        // v4: old thoughts/<slug>-mini/ links now land on the one Tool post.
+        let rewritten;
+        let url = if let Some(rest) = url.strip_prefix("https://pjrny.github.io/authentichuman/thoughts/") {
+            if let Some(base) = rest.strip_suffix("-mini/") {
+                rewritten = format!("https://pjrny.github.io/authentichuman/tools/{}/", base);
+                rewritten.as_str()
+            } else { url }
+        } else { url };
         s.push_str(&format!(r##"<a class="btn" href="{}" target="_blank" rel="noopener">{} &rarr;</a>"##, url, label));
     }
     s.push_str("</div>");
@@ -1412,23 +1426,27 @@ fn header(prefix: &str) -> String {
 <a class="brand" href="{p}"><img id="brand-logo" src="{p}assets/logo/logo-minimalist-head.webp" alt="Authentic Human blank-face logo"> Authentic&nbsp;Human</a>
 <nav class="main">
 <details class="nav-group"><summary>Services</summary><div class="nav-drop">
-<span class="nav-head">By industry</span>
-<a href="{p}playbooks/">Playbooks</a>
-<span class="nav-head">By use case</span>
-<a href="{p}services/#verify">Verify</a>
-<a href="{p}services/#protect">Protect</a>
-<a href="{p}services/#monetize">Monetize</a>
+<span class="nav-head">By segment / domain</span>
+<a href="{p}playbooks/events-festivals-ticketing/">Events, Festivals &amp; Ticketing</a>
+<a href="{p}playbooks/creators-musicians-likeness/">Creators, Musicians &amp; Likeness</a>
+<a href="{p}playbooks/research-labs-universities/">Research, Labs &amp; Universities</a>
+<a href="{p}playbooks/campaigns-public-decisions/">Campaigns &amp; Public Decisions</a>
+<span class="nav-head">By type</span>
+<a href="{p}services/resources/identify/">Identity Verification resources</a>
+<a href="{p}services/resources/protect/">Protect resources</a>
+<a href="{p}services/resources/monetization/">Monetization resources</a>
+<a href="{p}services/resources/simulation/">Simulation resources</a>
 <a href="{p}services/">All services</a>
 </div></details>
 <details class="nav-group"><summary>Lab</summary><div class="nav-drop">
 <a href="{p}services/likeness-agent/bearer-bond/">Paper — Your Face Is a Bearer Bond</a>
 <a href="{p}observatory/">Observatory</a>
-<a href="{p}tools/">Workbench</a>
-<a href="{p}thoughts/">Thoughts</a>
-<a href="{p}tools/">Resources</a>
-<a href="{p}lab/">Lab overview</a>
+<a href="{p}lab/">Lab board</a>
+<a href="{p}lab/?f=tool">Tools</a>
+<a href="{p}lab/?f=thought">Thoughts — big picture</a>
+<a href="{p}lab/?f=internal">Internal projects</a>
+<a href="https://info.authentichuman.co/">Client login</a>
 </div></details>
-<a href="{p}#projects">Projects</a>
 <a href="{p}about/">About</a>
 <a href="{p}about/#contact">Contact</a>
 <a class="wa-btn" href="https://wa.me/17134109994" target="_blank" rel="noopener" title="WhatsApp — text only">WhatsApp</a><span class="wa-note">text only</span>
@@ -1447,7 +1465,7 @@ fn footer(prefix: &str) -> String {
         r##"<footer class="site"><div class="wrap">
 <p><strong>Authentic Human</strong> &bull; Houston, TX &bull; authentichuman.co &bull; Since 2018 &bull; Verify. Protect. Monetize.</p>
 <p>The human in the loop. Human-first AI that builds the tools that build you.</p>
-<p><a href="{p}services/">Services</a> &bull; <a href="{p}playbooks/">Playbooks</a> &bull; <a href="{p}lab/">Lab</a> &bull; <a href="{p}services/likeness-agent/bearer-bond/">Paper</a> &bull; <a href="{p}observatory/">Observatory</a> &bull; <a href="{p}tools/">Workbench</a> &bull; <a href="{p}thoughts/">Thoughts</a> &bull; <a href="{p}#projects">Projects</a> &bull; <a href="{p}about/">About</a> &bull; <a href="https://github.com/pjrny">github.com/pjrny</a></p>
+<p><a href="{p}services/">Services</a> &bull; <a href="{p}playbooks/">Playbooks</a> &bull; <a href="{p}lab/">Lab</a> &bull; <a href="{p}services/likeness-agent/bearer-bond/">Paper</a> &bull; <a href="{p}observatory/">Observatory</a> &bull; <a href="https://info.authentichuman.co/">Client login</a> &bull; <a href="https://github.com/pjrny">github.com/pjrny</a></p>
 <p>Projects &amp; partners include Patron Journey (<a href="https://pjrny.com">pjrny.com</a>) — free ticketing, free websites and free event tools.</p>
 </div></footer>
 <a class="sticky-cta" href="{p}services/likeness-agent/">Verify My Likeness &rarr;</a>
@@ -1475,8 +1493,12 @@ fn motion_for(canonical: &str, prefix: &str) -> String {
             ("klein", "Protect &bull; Klein field"),
         "/services/story-factory/" | "/playbooks/" | "/blog/" | "/thoughts/" =>
             ("horizon", "Story &bull; Horizon field"),
-        r if r.starts_with("/blog/") || r.starts_with("/thoughts/") =>
+        r if r.starts_with("/playbooks/") || r.starts_with("/blog/") || r.starts_with("/thoughts/") =>
             ("horizon", "Story &bull; Horizon field"),
+        r if r.starts_with("/services/resources/simulation") =>
+            ("sierpinski", "Simulation &bull; Sierpi&#324;ski field"),
+        r if r.starts_with("/services/resources/") || r.starts_with("/tools/") =>
+            ("mobius", "Verify &bull; M&ouml;bius field"),
         _ => ("mobius", "Verify &bull; M&ouml;bius field"),
     };
     format!(
@@ -1499,12 +1521,8 @@ fn page(title: &str, desc: &str, canonical: &str, prefix: &str, jsonld: bool, bo
 
 fn home_body() -> String {
     let mut blog_cards = String::new();
-    for b in BLOGS {
-        blog_cards.push_str(&format!(
-            r##"<article class="card"><div class="tag">{maker}</div><h3>{niche}</h3><p>{hook}</p><p class="texture">Hero: {texture}</p><p><strong>Free tools inside:</strong> {first_tool}</p><a class="more" href="blog/{slug}/">Read the {niche} playbook &rarr;</a></article>"##,
-            maker = b.maker, niche = b.niche, hook = b.hook, texture = b.texture,
-            first_tool = b.tools[0].1, slug = b.slug
-        ));
+    for seg in SEGMENTS {
+        blog_cards.push_str(&segment_card(seg, ""));
     }
     let mut service_cards = String::new();
     for s in SERVICES {
@@ -1524,7 +1542,7 @@ fn home_body() -> String {
 <p class="lede">Verify. Protect. Monetize. <strong>The human in the loop.</strong></p>
 <p class="lede" style="font-size:19px">We build AI for the people AI will try to replace — private, local, ownable tools that make authentic humans impossible to replace.</p>
 <div><span class="chip solid">Verify. Protect. Monetize.</span><span class="chip">The human in the loop</span><span class="chip">Since 2018 — Jukebox &rarr; Music AI</span></div>
-<div class="cta-row"><a class="btn primary" href="tools/">Use the free tools</a><a class="btn" href="#services">Verify / work with us</a></div>
+<div class="cta-row"><a class="btn primary" href="lab/?f=tool">Use the free tools</a><a class="btn" href="#services">Verify / work with us</a></div>
 </div></section>
 "##);
     // 2 — Value prop
@@ -1623,15 +1641,15 @@ fn home_body() -> String {
 "##);
     // 6 — Blogs
     s.push_str(&format!(r##"<section id="blogs"><div class="wrap">
-<div class="eyebrow">Services &bull; Playbooks by industry — free DIY tools, insights, case studies</div>
+<div class="eyebrow">Services &bull; Playbooks by segment — free DIY tools, insights, case studies</div>
 <h2>Learn it here. Free.</h2>
-<p>Every industry gets the full playbook: the shift, the losers' mistakes, the approach, a real example, and the free tools list. <a href="playbooks/">All 6 playbooks &rarr;</a></p>
-<div class="grid c3">{cards}</div>
+<p>Four segments, consolidated from six industries: ideal customers named, hired proof separated from owned R&amp;D, industry chapters inside. <a href="playbooks/">All segment playbooks &rarr;</a></p>
+<div class="grid c2">{cards}</div>
 </div></section>
 "##, cards = blog_cards));
     // 7 — Partners / Projects
     s.push_str(r##"<section id="projects"><div class="wrap">
-<div class="eyebrow">Partners / Projects — labeled honestly</div>
+<div class="eyebrow">Proof — hired vs owned, labeled honestly</div>
 <h2>Hired work vs. our own R&amp;D</h2>
 <p>Case studies are work the founder was hired to build. Owned projects are our internal R&amp;D — labeled as such, never dressed up as client work.</p>
 <h3>HIRED &bull; Case studies &amp; partners</h3>
@@ -1649,7 +1667,7 @@ fn home_body() -> String {
 <article class="card"><div class="tag">Owned &bull; Simulator</div><h3>Festival Simulator</h3><p>Forecast your festival before you commit: attendance, revenue and risk scenarios for organizers.</p><a class="more" href="https://events-patronjourney.message-0ad.workers.dev/forecaster/">Open the Festival Simulator &rarr;</a></article>
 <article class="card"><div class="tag">Owned &bull; Public research</div><h3>Discovery Flywheel</h3><p>Our public research flywheel: open, version-tagged discovery runs where results are catalogued, checked, and fed back into the next round — the method behind the Lab.</p><a class="more" href="https://flywheel-overview.message-0ad.workers.dev/">Flywheel overview &rarr;</a><br><a class="more" href="https://github.com/pjrny/dynamic-discovery-flywheel">GitHub — dynamic-discovery-flywheel &rarr;</a></article>
 <article class="card"><div class="tag">Owned &bull; Live protocol</div><h3>AssetID Protocol</h3><p>Blind pedigree for assets, upstream and downstream: register an image, paper or code asset and recognise copies later from the fingerprint itself — resized, cropped, metadata stripped. Mint and register your own, camera included.</p><a class="more" href="https://assetidprotocol.message-0ad.workers.dev/">Register an asset &rarr;</a></article>
-<article class="card"><div class="tag">Owned &bull; Internal, open to use</div><h3>info.authentichuman.co</h3><p>An internal Authentic Human project, available to use: the info hub for the system and its projects.</p><a class="more" href="https://info.authentichuman.co">info.authentichuman.co &rarr;</a></article>
+<article class="card"><div class="tag">Client &amp; internal access</div><h3>Client login</h3><p>Sign-in required: admin workspace, your account, and the internal hub behind one door. No login yet? Request access by WhatsApp text.</p><a class="more" href="https://info.authentichuman.co">info.authentichuman.co — client login &rarr;</a></article>
 </div>
 </div></section>
 "##);
@@ -1687,56 +1705,6 @@ fn home_body() -> String {
 // /governance/) all keep working; /playbooks/, /services/, /lab/, /about/
 // are the new grouping doors.
 // ---------------------------------------------------------------------------
-
-fn services_index_body() -> String {
-    let mut cards = String::new();
-    for sv in SERVICES {
-        cards.push_str(&format!(
-            r##"<article class="card"><div class="tag">{tag}</div><h3>{name}</h3><p>{hook}</p><a class="more" href="{slug}/">{name} &rarr;</a></article>"##,
-            tag = sv.tag, name = sv.name, hook = sv.hook, slug = sv.slug));
-    }
-    let mut play = String::new();
-    for b in BLOGS {
-        play.push_str(&format!(
-            r##"<article class="card"><div class="tag">{maker}</div><h3>{niche}</h3><p>{hook}</p><a class="more" href="../blog/{slug}/">Read the {niche} playbook &rarr;</a></article>"##,
-            maker = b.maker, niche = b.niche, hook = b.hook, slug = b.slug));
-    }
-    format!(r##"<main>
-<section><div class="wrap">
-<div class="eyebrow">Services</div>
-<h1 style="font-size:clamp(38px,6vw,60px)">Services</h1>
-<p class="lede">Free tools first. Pay when you sell. Hire us by industry playbook, or by use case: Verify, Protect, Monetize.</p>
-<h2 id="playbooks">Playbooks — by industry</h2>
-<p>One deep-dive playbook per industry: the big shift, who loses and why, the approach, a real example, and the free tools list. <a href="../playbooks/">All playbooks &rarr;</a></p>
-<div class="grid c3">{play}</div>
-<h2 id="verify" style="margin-top:40px">Verify</h2>
-<p>Prove origin: provenance, fingerprinting, identity checks — know what is real and whose it is.</p>
-<h2 id="protect">Protect</h2>
-<p>Keep it yours: likeness monitoring, takedowns, private/local infrastructure, governance.</p>
-<h2 id="monetize">Monetize</h2>
-<p>Earn from it: licensed avatars and voices, revenue share, simulation-backed decisions.</p>
-<h2 style="margin-top:40px">All services</h2>
-<div class="grid c3">{cards}</div>
-</div></section></main>
-"##, play = play, cards = cards)
-}
-
-fn lab_body() -> String {
-    r##"<main>
-<section><div class="wrap">
-<div class="eyebrow">Lab</div>
-<h1 style="font-size:clamp(38px,6vw,60px)">The Lab</h1>
-<p class="lede">The research side of Authentic Human: the paper, the evidence catalog, the workbench, and the long-form Thoughts.</p>
-<div class="grid c2">
-<article class="card"><div class="tag">Paper</div><h3>Your Face Is a Bearer Bond</h3><p>The core paper: verified origin in the age of free copies — with the interactive research workbench and the current PDF.</p><a class="more" href="../services/likeness-agent/bearer-bond/">Open the paper &rarr;</a></article>
-<article class="card"><div class="tag">Evidence</div><h3>Observatory</h3><p>The open research catalog: every finding tracked on whether authenticity becomes the most valuable asset.</p><a class="more" href="../observatory/">Open the Observatory &rarr;</a></article>
-<article class="card"><div class="tag">Tools + tool Thoughts</div><h3>Workbench</h3><p>Free interactive tools, each combined with the Thought behind it — plus resources: data, free APIs and roundups (use the Resources filter).</p><a class="more" href="../tools/">Open the Workbench &rarr;</a></article>
-<article class="card"><div class="tag">Long-form</div><h3>Thoughts</h3><p>General long-form explainers in the author's own voice — the arguments, research and receipts. Tool Thoughts live in the Workbench.</p><a class="more" href="../thoughts/">Read the Thoughts &rarr;</a></article>
-<article class="card"><div class="tag">Free &bull; No login</div><h3>Protect — likeness tools</h3><p>Every free identity and likeness protection tool in one place: Identify, Verify, Protect, Monetize. No account, nothing uploaded.</p><a class="more" href="../protect/">Open Protect &rarr;</a></article>
-</div>
-</div></section></main>
-"##.to_string()
-}
 
 fn protect_body() -> String {
     r##"<main>
@@ -2017,12 +1985,14 @@ fn service_body(s: &Service) -> String {
 {research}
 <h3>Next step</h3><p>{cta} — or just reach out, it goes straight to the founder (Houston, TX):</p>
 {contact}
+{sales}
 <p><a href="../../#services">&larr; All services</a></p>
 </div></section></main>
 "##,
         tag = s.tag, title = s.title, hook = s.hook, icp = s.icp, pain = s.pain,
         proc = proc, price = price, case = s.case, cta = s.cta,
         links = links_row(s.links), contact = contact_cta(s.name, s.slug),
+        sales = sales_cta(s.name, s.slug),
         research = research
     )
 }
@@ -2032,7 +2002,7 @@ fn blog_body(b: &Blog) -> String {
     for (k, v) in b.tools { rows.push_str(&format!("<tr><th>{}</th><td>{}</td></tr>", k, v)); }
     format!(
         r##"<main><section><div class="wrap">
-<div class="eyebrow">Services &bull; Playbooks &bull; {niche} &bull; {maker}</div>
+<div class="eyebrow">Services &bull; Playbook chapter &bull; {niche} &bull; {maker}</div>
 <h1 style="font-size:clamp(34px,5.4vw,56px)">{niche}</h1>
 <p class="texture">Hero — drastic difference: {texture}</p>
 <p class="lede">{hook}</p>
@@ -2048,7 +2018,7 @@ fn blog_body(b: &Blog) -> String {
 {links}
 <h3 style="margin-top:24px">Next step</h3><p>{cta}</p>
 {contact}
-<p><a href="../">All 6 niche playbooks &rarr;</a></p>
+<p><a href="../../playbooks/">All segment playbooks &rarr;</a> &bull; <a href="../../lab/?f=playbook">Playbooks in the Lab &rarr;</a></p>
 </div></section></main>
 "##,
         niche = b.niche, maker = b.maker, texture = b.texture, hook = b.hook, who = b.who,
@@ -2188,7 +2158,7 @@ fn obs_section_name(code: &str) -> &'static str {
 fn obs_status_label(status: &str) -> &'static str {
     match status {
         "dossier" => "DOSSIER — BASELINE",
-        "paper" => "IN PAPER v3",
+        "paper" => "IN PAPER",
         "watch-pending" => "WATCH — PENDING REVIEW",
         "watch-skip" => "RECOMMENDED SKIP",
         _ => "CATALOGUED",
@@ -2209,7 +2179,7 @@ const OBS_JS: &str = r##"
   var count = document.getElementById("obs-count");
   var rows = Array.prototype.slice.call(document.querySelectorAll(".obs-row"));
   var sel = {};
-  ["section", "stance", "status", "type", "conf", "imp", "tag", "country", "fit"].forEach(function (k) {
+  ["section", "stance", "status", "type", "conf", "imp", "tag", "country", "fit", "domain", "kind"].forEach(function (k) {
     sel[k] = document.getElementById("obs-" + k);
   });
   function apply() {
@@ -2227,6 +2197,8 @@ const OBS_JS: &str = r##"
       if (sel.tag.value && (";" + r.getAttribute("data-tags") + ";").indexOf(";" + sel.tag.value + ";") < 0) ok = false;
       if (sel.country.value && r.getAttribute("data-country") !== sel.country.value) ok = false;
       if (sel.fit.value && r.getAttribute("data-fit") !== sel.fit.value) ok = false;
+      if (sel.domain.value && r.getAttribute("data-domain") !== sel.domain.value) ok = false;
+      if (sel.kind.value && r.getAttribute("data-kind") !== sel.kind.value) ok = false;
       r.style.display = ok ? "" : "none";
       if (ok) shown++;
     });
@@ -2290,13 +2262,17 @@ fn observatory_body() -> String {
         } else {
             format!("<a href=\"{}\" target=\"_blank\" rel=\"noopener\">{}</a>", esc(&e.url), esc(&e.source_name))
         };
+        // analysis column: papers/<ID>.md = digest link; anything else is
+        // analyst prose (most rows) and renders as text, never as a path.
         let analysis = if e.analysis.is_empty() {
             String::new()
-        } else {
+        } else if e.analysis.starts_with("papers/") && e.analysis.ends_with(".md") {
             format!(" &bull; <a href=\"../{}\">Analysis &rarr;</a>", esc(&e.analysis))
+        } else {
+            format!("</p><p class=\"obs-meta\">Analysis: {}", esc(&e.analysis))
         };
         rows.push_str(&format!(
-            r##"<article class="obs-row" data-section="{section}" data-stance="{stance}" data-status="{status}" data-type="{typ}" data-conf="{conf}" data-imp="{imp}" data-tags="{tags}" data-country="{country}" data-fit="{fit}" data-text="{text}">
+            r##"<article class="obs-row" data-section="{section}" data-stance="{stance}" data-status="{status}" data-type="{typ}" data-conf="{conf}" data-imp="{imp}" data-tags="{tags}" data-country="{country}" data-fit="{fit}" data-domain="{domain}" data-kind="{kind}" data-text="{text}">
 <div><span class="mono">{date}</span> <span class="obs-badge">{secname}</span> <span class="obs-badge">{id}</span> <span class="obs-badge">{statuslabel}</span></div>
 <h3>{title}</h3>
 <p>{claim}</p>
@@ -2312,6 +2288,7 @@ fn observatory_body() -> String {
             claim = esc(&e.claim), fact = esc(&e.key_fact),
             stancelabel = obs_stance_label(&e.stance), pr = pr,
             evidence = esc(&e.evidence), source = source,
+            domain = obs_domain(e), kind = obs_kind(e),
             country = esc(&e.country), datasets = esc(&e.datasets),
             fit = esc(&e.mission_fit), digging = esc(&e.keep_digging),
             analysis = analysis
@@ -2330,12 +2307,14 @@ fn observatory_body() -> String {
 <input type="search" id="obs-q" placeholder="Search titles, claims, facts, tags…" aria-label="Search the Observatory">
 <label>Section <select id="obs-section"><option value="">All sections</option><option value="A">A — Identification</option><option value="B">B — Protection / Quantum</option><option value="D">D — Monetization</option><option value="S">Storytelling</option><option value="E">E — Simulation</option><option value="F">F — Taxonomy</option></select></label>
 <label>Stance <select id="obs-stance"><option value="">Any stance</option><option value="FOR">FOR H1</option><option value="AGAINST">AGAINST H1</option><option value="MIXED">MIXED</option></select></label>
-<label>Status <select id="obs-status"><option value="">Any status</option><option value="dossier">DOSSIER — BASELINE</option><option value="paper">IN PAPER v3</option><option value="watch-pending">WATCH — PENDING REVIEW</option><option value="watch-skip">RECOMMENDED SKIP</option></select></label>
+<label>Status <select id="obs-status"><option value="">Any status</option><option value="dossier">DOSSIER — BASELINE</option><option value="paper">IN PAPER</option><option value="watch-pending">WATCH — PENDING REVIEW</option><option value="watch-skip">RECOMMENDED SKIP</option></select></label>
 <label>Source <select id="obs-type">{type_opts}</select></label>
 <label>Confidence <select id="obs-conf"><option value="">Any confidence</option><option value="High">High</option><option value="Medium">Medium</option><option value="Low">Low</option></select></label>
 <label>Importance <select id="obs-imp"><option value="">Any importance</option><option value="2">2+</option><option value="3">3+</option><option value="4">4+</option><option value="5">5 only</option></select></label>
 <label>Tag <select id="obs-tag">{tag_opts}</select></label>
 <label>Country <select id="obs-country">{country_opts}</select></label>
+<label>Industry / domain <select id="obs-domain"><option value="">All industries</option><option value="events">Events &amp; festivals</option><option value="creators">Creators &amp; likeness</option><option value="campaigns">Campaigns &amp; political</option><option value="research">Research &amp; labs</option><option value="simulation">Simulation</option><option value="identity-protect">Identity / protect</option><option value="other">Other</option></select></label>
+<label>Kind <select id="obs-kind"><option value="">All kinds</option><option value="tool">Tool / resource</option><option value="paper">Research paper</option><option value="law-official">Law / official</option><option value="other">Other</option></select></label>
 <label>Mission fit <select id="obs-fit"><option value="">Any fit</option><option value="core">core</option><option value="adjacent">adjacent</option><option value="peripheral">peripheral</option></select></label>
 </div>
 <p class="obs-count" id="obs-count">{total} of {total} entries</p>
@@ -2741,8 +2720,7 @@ fn standalone_thought_page(canvas: &str, paired: Option<&Thought>) -> String {
         "<a href=\"../../playbooks/\" style=\"color:#e2e8f0;text-decoration:none\">PLAYBOOKS</a>",
         "<a href=\"../../observatory/\" style=\"color:#e2e8f0;text-decoration:none\">OBSERVATORY</a>",
         "<a href=\"../\" style=\"color:#e2e8f0;text-decoration:none\">THOUGHTS</a>",
-        "<a href=\"../../tools/\" style=\"color:#e2e8f0;text-decoration:none\">WORKBENCH</a>",
-        "<a href=\"../../#projects\" style=\"color:#e2e8f0;text-decoration:none\">PROJECTS</a>",
+        "<a href=\"../../tools/\" style=\"color:#e2e8f0;text-decoration:none\">TOOLS</a>",
         "<a href=\"../../about/\" style=\"color:#e2e8f0;text-decoration:none\">ABOUT</a>",
         "<a href=\"https://wa.me/17134109994\" style=\"color:#e2e8f0;text-decoration:none\">WHATSAPP (TEXT)</a>",
         "</span></div>\n"
@@ -2815,7 +2793,7 @@ fn bearer_bond_page(canvas: &str) -> String {
 <a href="../" style="color:#e2e8f0;text-decoration:none">LIKENESS AGENT</a>
 <a href="../../../observatory/" style="color:#e2e8f0;text-decoration:none">OBSERVATORY</a>
 <a href="../../../lab/" style="color:#e2e8f0;text-decoration:none">LAB</a>
-<a href="../../../tools/" style="color:#e2e8f0;text-decoration:none">WORKBENCH</a>
+<a href="../../../tools/" style="color:#e2e8f0;text-decoration:none">TOOLS</a>
 <a href="../../../thoughts/" style="color:#e2e8f0;text-decoration:none">THOUGHTS</a>
 <a href="paper.pdf" download="Your_Face_Is_a_Bearer_Bond_v6.pdf" style="background:#f59e0b;color:#070b14;font-weight:800;padding:8px 14px;border-radius:6px;text-decoration:none;letter-spacing:.04em">DOWNLOAD THE CURRENT PAPER (PDF)</a>
 </span></div>
@@ -2987,6 +2965,628 @@ fn thoughts_index_body(thoughts: &[Thought], default_kind: &str, link_prefix: &s
     )
 }
 
+
+// ---------------------------------------------------------------------------
+// Site cleanup v4 2026-12-29 (user-approved sketch, local build):
+// Services segment/type toggle, 4 segment playbooks, resources by type,
+// Lab one filtered board, one Tool post per pair, Thoughts big-picture
+// only, internal projects in Lab, Observatory derived facets.
+// ---------------------------------------------------------------------------
+
+fn sales_cta(name: &str, tag: &str) -> String {
+    let wa = url_encode(&format!("Hi Authentic Human — sales engineer quote please: {}. ", name));
+    let subject = url_encode(&format!("Sales engineer quote: {}", name));
+    let body = url_encode(&format!("Hi Authentic Human,\n\nI'd like a sales engineer quote for: {}\n\nWhat I want: \n\nMy budget: \n", name));
+    format!(
+        r##"<div class="cta-row"><a class="btn primary" href="https://wa.me/17134109994?text={wa}" target="_blank" rel="noopener">Contact us — sales engineer quote (WhatsApp text) &rarr;</a><a class="btn" href="mailto:message+{tag}@pjrny.com?subject={subject}&amp;body={body}">Email for a quote &rarr;</a></div><p class="texture">No public resource or live link for this yet — a sales engineer scopes it with you and quotes it. WhatsApp is text-only and pre-filled; email goes to message+{tag}@pjrny.com.</p>"##,
+        wa = wa, tag = tag, subject = subject, body = body)
+}
+
+fn redirect_html(target: &str, canonical: &str, label: &str) -> String {
+    format!("<!DOCTYPE html>\n<html lang=\"en\"><head><meta charset=\"utf-8\"><title>Moved — Authentic Human</title><meta http-equiv=\"refresh\" content=\"0; url={target}\"><link rel=\"canonical\" href=\"{canonical}\"></head><body><p>This page moved: <a href=\"{target}\">{label}</a>.</p><script>location.replace({target:?});</script></body></html>\n",
+        target = target, canonical = canonical, label = label)
+}
+
+struct Segment {
+    slug: &'static str,
+    title: &'static str,
+    maker: &'static str,
+    hook: &'static str,
+    ideal: &'static str,
+    hired: &'static str,
+    owned: &'static str,
+    chapters: &'static [&'static str],
+    links: &'static [(&'static str, &'static str)],
+    resource: (&'static str, &'static str),
+}
+
+const SEGMENTS: &[Segment] = &[
+    Segment {
+        slug: "events-festivals-ticketing",
+        title: "Events, Festivals & Ticketing",
+        maker: "Authentic Human x WorldFest-Houston x Patron Journey",
+        hook: "Festivals die on subtitling costs and organizers pay to sell their own tickets. Own the pipeline, keep the fee money, keep the audience data.",
+        ideal: "Festival directors with 50–300 films a year; independent organizers running 50–500-person events.",
+        hired: "WorldFest-Houston (flix + database), Patron Journey free ticketing, festival.marketing.",
+        owned: "Festival Simulator / Event Forecaster, organizer pricing checkers in Tools.",
+        chapters: &["indie-film-festivals", "event-organizers"],
+        links: &[("Free ticketing — pjrny.com/organizers", "https://pjrny.com/organizers"),
+                 ("Event Simulator", "https://events-patronjourney.message-0ad.workers.dev/forecaster/"),
+                 ("flix.worldfest.org", "https://flix.worldfest.org")],
+        resource: ("Simulation resources", "services/resources/simulation/"),
+    },
+    Segment {
+        slug: "creators-musicians-likeness",
+        title: "Creators, Musicians & Likeness",
+        maker: "Authentic Human x OIMO MAS",
+        hook: "You've seen an ad with 'you' in it that you never shot. Identify it, protect it, monetize it — a likeness you own and can revoke, not a $29/mo rental.",
+        ideal: "Creators and musicians, roughly 10k–1M followers, starting to see clones of themselves.",
+        hired: "WorldFest filmmaker likeness protection and provenance on deliverables.",
+        owned: "LMA–OIMO likeness agent, AssetID blind-pedigree registry and recognizer.",
+        chapters: &["influencers-creators"],
+        links: &[("Make a Scene — free SFW preview", "https://opal-flora-opal-forest.grok.me/"),
+                 ("AssetID registry", "https://assetidprotocol.message-0ad.workers.dev/"),
+                 ("Likeness Agent service", "services/likeness-agent/")],
+        resource: ("Protect resources", "services/resources/protect/"),
+    },
+    Segment {
+        slug: "research-labs-universities",
+        title: "Research, Labs & Universities",
+        maker: "Authentic Human x DOE Labs x Patron Journey Labs",
+        hook: "Your simulator still runs on Fortran and a prayer, and AI without governance amplifies risk. Wrap the science, govern the release, keep the data home.",
+        ideal: "Fusion/quantum researchers, university labs, and governance teams whose people already use AI weekly.",
+        hired: "Governance stack work — our own public stack is the reference implementation.",
+        owned: "DBE_V0 taxonomy observatory, Discovery Flywheel, public governance templates. Owned R&D, labelled as such.",
+        chapters: &["fusion-clean-energy", "universities-labs"],
+        links: &[("DBE_V0 — live", "https://pjrny.github.io/DBE_V0/"),
+                 ("Discovery Flywheel", "https://flywheel-overview.message-0ad.workers.dev/"),
+                 ("Governance page", "governance/")],
+        resource: ("Simulation resources", "services/resources/simulation/"),
+    },
+    Segment {
+        slug: "campaigns-public-decisions",
+        title: "Campaigns & Public Decisions",
+        maker: "Authentic Human x PoliSim",
+        hook: "Your canvassing list is from 2022. Simulate the message against the district and the economy before you announce it — and make your media provably yours.",
+        ideal: "Local candidates and issue organizations in districts of roughly 5k–50k voters.",
+        hired: "Campaign simulation and verified-comms engagements, scoped per race.",
+        owned: "PoliSim political-economic simulator, Festival Forecaster. Owned R&D, labelled as such.",
+        chapters: &["political-campaigns"],
+        links: &[("Political Economic Simulator — live", "https://poli-eco-sim.kimi.page/"),
+                 ("Simulation resources", "services/resources/simulation/")],
+        resource: ("Simulation resources", "services/resources/simulation/"),
+    },
+];
+
+fn segment_card(seg: &Segment, prefix: &str) -> String {
+    format!(
+        r##"<article class="card" data-kinds="playbook resource"><div class="tag">{maker}</div><h3>{title}</h3><p>{hook}</p><p><strong>Ideal customers:</strong> {ideal}</p><p class="texture"><strong>Hired proof:</strong> {hired}<br><strong>Owned / internal:</strong> {owned}</p><a class="more" href="{p}playbooks/{slug}/">Read the playbook &rarr;</a></article>"##,
+        maker = seg.maker, title = seg.title, hook = seg.hook, ideal = seg.ideal,
+        hired = seg.hired, owned = seg.owned, p = prefix, slug = seg.slug)
+}
+
+fn segment_body(seg: &Segment) -> String {
+    let mut chapters = String::new();
+    for slug in seg.chapters {
+        if let Some(b) = BLOGS.iter().find(|b| b.slug == *slug) {
+            chapters.push_str(&format!(
+                r##"<article class="card"><div class="tag">{maker}</div><h3>{niche}</h3><p>{hook}</p><p class="texture">Hero: {texture}</p><a class="more" href="../../blog/{slug}/">Read the {niche} chapter &rarr;</a></article>"##,
+                maker = b.maker, niche = b.niche, hook = b.hook, texture = b.texture, slug = b.slug));
+        }
+    }
+    let mut links = String::new();
+    for (label, url) in seg.links {
+        let href = if url.starts_with("http") { url.to_string() } else { format!("../../{}", url) };
+        links.push_str(&format!(r##"<a class="btn" href="{href}">{label} &rarr;</a>"##, href = href, label = label));
+    }
+    format!(
+        r##"<main><section><div class="wrap">
+<div class="eyebrow">Services &bull; Playbooks by segment &bull; {maker}</div>
+<h1 style="font-size:clamp(34px,5.4vw,56px)">{title}</h1>
+<p class="lede">{hook}</p>
+<h3>Ideal customers</h3><p>{ideal}</p>
+<h3>Proof — labelled honestly</h3>
+<div class="grid c2">
+<article class="card"><div class="tag">Hired</div><p>{hired}</p></article>
+<article class="card"><div class="tag">Owned / internal R&amp;D</div><p>{owned}</p><p class="texture">Owned work is never dressed up as client work.</p></article>
+</div>
+<h3 style="margin-top:28px">Industry chapters</h3>
+<div class="grid c2">{chapters}</div>
+<h3 style="margin-top:28px">Resources &amp; live work</h3>
+<div class="cta-row">{links}<a class="btn" href="../../{resource_href}">{resource_label} &rarr;</a><a class="btn" href="../../lab/?f=tool">Tools in the Lab &rarr;</a></div>
+<h3 style="margin-top:28px">Next step</h3>
+{contact}
+<p><a href="../">All segment playbooks &rarr;</a> &bull; <a href="../../services/">Services by segment / type &rarr;</a></p>
+</div></section></main>
+"##,
+        maker = seg.maker, title = seg.title, hook = seg.hook, ideal = seg.ideal,
+        hired = seg.hired, owned = seg.owned, chapters = chapters, links = links,
+        resource_href = seg.resource.1, resource_label = seg.resource.0,
+        contact = contact_cta(&format!("{} playbook", seg.title), seg.slug))
+}
+
+fn playbooks_index_body() -> String {
+    let mut cards = String::new();
+    for seg in SEGMENTS { cards.push_str(&segment_card(seg, "../")); }
+    format!(
+        r##"<main><section><div class="wrap">
+<div class="eyebrow">Services &bull; Playbooks by segment / domain</div>
+<h1 style="font-size:clamp(38px,6vw,60px)">Free tools. Real playbooks.</h1>
+<p class="lede">Four segments, consolidated from the six industry playbooks — ideal customers named, hired proof separated from owned R&amp;D, industry chapters inside. Knowledge is everywhere; implementation is what gets you success.</p>
+<div class="grid c2">{cards}</div>
+<p style="margin-top:24px">Browse them as resources on the <a href="../lab/?f=playbook">Lab board</a>, or by type on <a href="../services/">Services</a>.</p>
+</div></section></main>
+"##, cards = cards)
+}
+
+// --- Observatory derived facets (industry/domain + kind) ---
+fn obs_domain(e: &ObsEntry) -> &'static str {
+    let hay = format!("{} {} {}", e.tags, e.title, e.claim).to_lowercase();
+    let has = |keys: &[&str]| keys.iter().any(|k| hay.contains(k));
+    if has(&["festival", "ticket", "event organizer", "organizer"]) { "events" }
+    else if has(&["campaign", "election", "voter", "political"]) { "campaigns" }
+    else if has(&["likeness", "creator", "musician", "avatar", "voice clon", "nil", "publicity"]) { "creators" }
+    else if e.section == "E" || has(&["simulation", "simulator", "abm", "agent-based"]) { "simulation" }
+    else if e.section == "A" || e.section == "B" || has(&["identity", "provenance", "detector", "watermark", "c2pa"]) { "identity-protect" }
+    else if has(&["university", "lab", "research", "fusion", "quantum"]) { "research" }
+    else { "other" }
+}
+
+fn obs_kind(e: &ObsEntry) -> &'static str {
+    let hay = format!("{} {}", e.tags, e.title).to_lowercase();
+    if hay.contains("resources") || e.source_type == "dataset" || hay.contains("api") || hay.contains("tool") { "tool" }
+    else if e.peer_reviewed == "yes" || e.source_type == "peer-reviewed" || e.source_type == "preprint" { "paper" }
+    else if ["legislation", "court", "official-report", "standards-body"].contains(&e.source_type.as_str()) { "law-official" }
+    else { "other" }
+}
+
+fn sim_domain(e: &ObsEntry) -> &'static str {
+    let hay = format!("{} {}", e.tags, e.title).to_lowercase();
+    let has = |keys: &[&str]| keys.iter().any(|k| hay.contains(k));
+    if has(&["api", "dataset", "free-api", "data;"]) && !has(&["political", "supply", "epidemic"]) { "data-apis" }
+    else if has(&["political", "voting", "voter", "election", "party"]) { "political" }
+    else if has(&["supply", "logistics", "operations", "inventory"]) { "supply" }
+    else if has(&["epidemic", "health", "disease", "epi"]) { "epidemic" }
+    else if has(&["market", "pricing", "negotiat", "auction", "collusion", "prediction-market"]) { "markets" }
+    else if has(&["crowd", "city", "traffic", "urban", "festival"]) { "crowd-city" }
+    else if has(&["economic", "macro", "sfc", "econ"]) { "economic" }
+    else { "methods" }
+}
+
+fn is_sim_row(e: &ObsEntry) -> bool {
+    if let Some(n) = e.id.strip_prefix('W').and_then(|s| s.parse::<u32>().ok()) {
+        (346..=359).contains(&n) || (566..=652).contains(&n)
+    } else { false }
+}
+
+fn obs_row_card(e: &ObsEntry) -> String {
+    let source = if e.url.is_empty() {
+        format!("{} <span class=\"flag\">no verified URL — flagged</span>", esc(&e.source_name))
+    } else {
+        format!("<a href=\"{}\" target=\"_blank\" rel=\"noopener\">{}</a>", esc(&e.url), esc(&e.source_name))
+    };
+    let flag = if e.status == "watch-pending" {
+        " <span class=\"flag\">watch-pending — catalogued, not yet ruled</span>"
+    } else { "" };
+    format!(
+        r##"<article class="card"><div class="tag">{id} &bull; {sec} &bull; importance {imp}/5</div><h3>{title}</h3><p>{claim}</p><p class="obs-fact">Key fact: {fact}</p><p class="obs-meta">{stance} &bull; {status}{flag} &bull; {typ} &bull; confidence {conf} &bull; tags: {tags} &bull; source: {source}</p></article>"##,
+        id = esc(&e.id), sec = obs_section_name(&e.section), imp = e.importance,
+        title = esc(&e.title), claim = esc(&e.claim), fact = esc(&e.key_fact),
+        stance = obs_stance_label(&e.stance), status = obs_status_label(&e.status),
+        flag = flag, typ = esc(&e.source_type), conf = esc(&e.confidence),
+        tags = esc(&e.tags), source = source)
+}
+
+fn resource_library_body(kind: &str) -> String {
+    let entries = obs_parse();
+    match kind {
+        "simulation" => {
+            let sim: Vec<&ObsEntry> = entries.iter().filter(|e| is_sim_row(e)).collect();
+            let domains: [(&str, &str); 8] = [
+                ("political", "Political & voting"), ("economic", "Economic & macro ABM/SFC"),
+                ("markets", "Markets, pricing & negotiation"), ("supply", "Supply chain & operations"),
+                ("crowd-city", "Crowd, city & traffic"), ("epidemic", "Epidemic & health"),
+                ("methods", "Methods & world models"), ("data-apis", "Data APIs & datasets"),
+            ];
+            let mut chips = String::from("<button type=\"button\" class=\"sb-chip on\" data-f=\"all\">All domains</button>");
+            let mut sections = String::new();
+            for (slug, label) in domains {
+                let rows: Vec<&&ObsEntry> = sim.iter().filter(|e| sim_domain(e) == slug).collect();
+                chips.push_str(&format!("<button type=\"button\" class=\"sb-chip\" data-f=\"{slug}\">{label} ({n})</button>", slug = slug, label = label, n = rows.len()));
+                let mut cards = String::new();
+                for e in &rows { cards.push_str(&obs_row_card(e)); }
+                sections.push_str(&format!(
+                    "<div class=\"sim-domain\" data-domain=\"{slug}\"><h2 style=\"margin-top:36px\">{label} ({n})</h2><div class=\"grid c2\">{cards}</div></div>",
+                    slug = slug, label = label, n = rows.len(), cards = cards));
+            }
+            format!(
+                r##"<main><section><div class="wrap">
+<div class="eyebrow">Services &bull; Resources by type &bull; Simulation</div>
+<h1 style="font-size:clamp(38px,6vw,60px)">Simulation resources</h1>
+<p class="lede">All {total} catalogued simulation tools, methods and data sources, grouped by domain. Catalogue is not endorsement: every row is flagged with its review status, blank URLs stay blank, licences are noted per row and most newer repos are licence-unchecked until ruled.</p>
+<p>Ideal customers: campaigns, labs, organizers and operators who need a simulator or a clean data feed before they commit. Proof: PoliSim, DBE and the Festival Simulator run on this shelf.</p>
+<div class="cta-row"><a class="btn" href="https://poli-eco-sim.kimi.page/">PoliSim — live</a><a class="btn" href="https://pjrny.github.io/DBE_V0/">DBE_V0 — live</a><a class="btn" href="../../../thoughts/simulation-resources-roundup-20261221/">Simulation roundup (licence-checked)</a><a class="btn" href="../../../thoughts/calibrate-then-optimize-20261222/">Calibrate Then Optimize</a></div>
+<div class="sb-filters" style="margin-top:24px">{chips}</div>
+{sections}
+<h2 style="margin-top:40px">Want one wired into your decisions?</h2>
+{sales}
+</div></section></main>
+<script>
+document.querySelectorAll('.sb-chip').forEach(function(ch){{ch.addEventListener('click',function(){{
+document.querySelectorAll('.sb-chip').forEach(function(c){{c.classList.remove('on')}});ch.classList.add('on');
+var f=ch.getAttribute('data-f');
+document.querySelectorAll('.sim-domain').forEach(function(d){{d.style.display=(f==='all'||d.getAttribute('data-domain')===f)?'':'none'}});
+}})}});
+</script>
+"##, total = sim.len(), chips = chips, sections = sections,
+                sales = sales_cta("Simulation resources — wired in", "simulation"))
+        }
+        "identify" | "monetization" => {
+            let (section, title, lede, ideal, proof) = if kind == "identify" {
+                ("A", "Identity Verification resources",
+                 "Provenance, detectors, IDV/liveness and registries — how you prove what is real and whose it is.",
+                 "Platforms, festivals, creators and anyone who must tell a real person from a copy.",
+                 "AssetID recognizer (registered assets re-recognised after metadata stripping) and the Bearer Bond paper.")
+            } else {
+                ("D", "Monetization resources",
+                 "Licensed likeness, revenue share and the market evidence — how verified origin earns.",
+                 "Creators, musicians and rights holders with a likeness worth licensing.",
+                 "WorldFest filmmaker likeness licensing; the Likeness Agent revenue-share model.")
+            };
+            let mut rows: Vec<&ObsEntry> = entries.iter()
+                .filter(|e| e.section == section && e.importance >= 4).collect();
+            rows.sort_by(|a, b| b.importance.cmp(&a.importance).then_with(|| b.date.cmp(&a.date)));
+            let mut cards = String::new();
+            for e in &rows { cards.push_str(&obs_row_card(e)); }
+            let cta = if kind == "monetization" {
+                format!("<h2 style=\"margin-top:40px\">No public live link yet</h2><p>Monetization engagements are scoped per rights holder — there is no self-serve page to link. Talk to a sales engineer:</p>{}", sales_cta("Monetization resources", "monetization"))
+            } else {
+                format!("<div class=\"cta-row\"><a class=\"btn\" href=\"https://assetidprotocol.message-0ad.workers.dev/\">AssetID registry — live</a><a class=\"btn\" href=\"../../../services/likeness-agent/bearer-bond/\">Bearer Bond paper</a><a class=\"btn\" href=\"../../../observatory/\">Full Observatory</a></div><h2 style=\"margin-top:40px\">Want verification wired in?</h2>{}", sales_cta("Identity Verification resources", "identity-verification"))
+            };
+            format!(
+                r##"<main><section><div class="wrap">
+<div class="eyebrow">Services &bull; Resources by type</div>
+<h1 style="font-size:clamp(38px,6vw,60px)">{title}</h1>
+<p class="lede">{lede}</p>
+<p><strong>Ideal customers:</strong> {ideal}</p>
+<p><strong>Proof:</strong> {proof}</p>
+<p class="texture">Top catalogued evidence (importance 4–5, {n} rows). Catalogue is not endorsement; watch-pending rows are flagged, not adopted. Full catalog: <a href="../../../observatory/">the Observatory</a>.</p>
+{cta_top}
+<div class="grid c2" style="margin-top:24px">{cards}</div>
+{cta}
+</div></section></main>
+"##, title = title, lede = lede, ideal = ideal, proof = proof, n = rows.len(),
+                cards = cards, cta_top = if kind == "identify" { "" } else { "" }, cta = cta)
+        }
+        _ => { // protect: fold the free Protect tools page + B evidence
+            let tools = protect_body()
+                .replace("<main>\n<section><div class=\"wrap\">", "")
+                .replace("</div></section></main>\n", "")
+                .replace("href=\"../", "href=\"../../../")
+                .replace("href=\"assetid-beta/\"", "href=\"../../../protect/assetid-beta/\"");
+            let mut rows: Vec<&ObsEntry> = entries.iter()
+                .filter(|e| e.section == "B" && e.importance >= 4).collect();
+            rows.sort_by(|a, b| b.importance.cmp(&a.importance).then_with(|| b.date.cmp(&a.date)));
+            let mut cards = String::new();
+            for e in &rows { cards.push_str(&obs_row_card(e)); }
+            format!(
+                r##"<main><section><div class="wrap">
+<div class="eyebrow">Services &bull; Resources by type &bull; Protect</div>
+{tools}
+<h2 style="margin-top:44px">Protect evidence library</h2>
+<p class="texture">Top catalogued Protection evidence (importance 4–5, {n} rows): consent, watermark/hash stack, takedowns, vault, likeness law. Catalogue is not endorsement; watch-pending rows are flagged. Full catalog: <a href="../../../observatory/">the Observatory</a>.</p>
+<div class="grid c2">{cards}</div>
+<h2 style="margin-top:40px">Want protection run for you?</h2>
+{sales}
+</div></section></main>
+"##, tools = tools, n = rows.len(), cards = cards,
+                sales = sales_cta("Protect resources", "protect"))
+        }
+    }
+}
+
+fn services_index_body() -> String {
+    let mut seg_cards = String::new();
+    for seg in SEGMENTS { seg_cards.push_str(&segment_card(seg, "../")); }
+    // By type: 4 resource libraries + 5 services, one card format.
+    let type_cards_data: [(&str, &str, &str, &str, &str, &str); 9] = [
+        ("Resources", "Identity Verification", "Provenance, detectors, IDV/liveness, registries — prove what is real and whose it is.", "Platforms, festivals, creators.", "AssetID recognizer, Bearer Bond paper.", "resources/identify/"),
+        ("Resources", "Protect", "Consent, watermark/hash stack, takedowns, vault, likeness law — free tools first.", "Anyone whose face, voice or work is being used.", "AssetID intake, Lingua Mortalis vault.", "resources/protect/"),
+        ("Resources", "Monetization", "Licensed likeness and revenue share — verified origin that earns. No self-serve link yet.", "Creators, musicians, rights holders.", "WorldFest filmmaker licensing.", "resources/monetization/"),
+        ("Flagship", "Likeness Agent — OIMO MAS", "Identify. Protect. Monetize. Your likeness, voice and creativity — verifiably yours, earning for you, revocable by you.", "Influencers, musicians, filmmakers, 10k–1M followers.", "Make a Scene preview, Bearer Bond workbench.", "likeness-agent/"),
+        ("Most requested", "Local LLM — Replace-a-Team", "A private LLM that runs local. No data leaves your building, nothing is trained on your data — watched and updated for you.", "Manufacturers, labs, service companies 50–500 people.", "DBE_V0 running on local models.", "local-llm/"),
+        ("Governance", "Ethical AI Framework", "Governance first: model card, C2PA policy, AI disclosure TOS, training, human in the loop for every release.", "Universities, labs, HR teams.", "Our public governance stack.", "ethical-framework/"),
+        ("Grants", "Scientific Simulator", "Fusion, quantum and policy simulations that forecast instability. Real data, real forecasting — not entertainment.", "Fusion/quantum researchers, labs, campaigns.", "DBE_V0, PoliSim live.", "scientific-simulator/"),
+        ("Content", "Story Factory", "One idea in, a full story package out. No public live link yet — scoped per story.", "Festivals, organizers, campaigns.", "WorldFest story packages.", "story-factory/"),
+        ("Resources", "Simulation Resources", "101 catalogued simulation tools, methods and data APIs by domain — flagged, licence-noted.", "Campaigns, labs, organizers, operators.", "PoliSim, DBE, Festival Simulator.", "resources/simulation/"),
+    ];
+    let mut type_cards = String::new();
+    for (tag, name, hook, ideal, proof, href) in type_cards_data {
+        type_cards.push_str(&format!(
+            r##"<article class="card"><div class="tag">{tag}</div><h3>{name}</h3><p>{hook}</p><p><strong>Ideal client:</strong> {ideal}</p><p class="texture"><strong>Proof / resources:</strong> {proof}</p><a class="more" href="{href}">Open the playbook &rarr;</a></article>"##,
+            tag = tag, name = name, hook = hook, ideal = ideal, proof = proof, href = href));
+    }
+    format!(
+        r##"<main><section><div class="wrap">
+<div class="eyebrow">Services</div>
+<h1 style="font-size:clamp(38px,6vw,60px)">Services</h1>
+<p class="lede">Free tools first. Pay when you sell. Browse by segment/domain — who you are — or by type — what you need. Every card opens a Playbook-format page with resources and proof.</p>
+<div class="sb-filters" role="tablist" aria-label="Services view">
+<button type="button" class="sb-chip on" data-view="segment">By segment / domain</button>
+<button type="button" class="sb-chip" data-view="type">By type</button>
+</div>
+<div id="view-segment">
+<h2>Playbooks — by segment</h2>
+<div class="grid c2">{seg_cards}</div>
+</div>
+<div id="view-type" style="display:none">
+<h2>Services &amp; resources — by type</h2>
+<div class="grid c3">{type_cards}</div>
+<p class="texture">Services without a resource or live link (Monetization, Story Factory today) route to a sales-engineer quote on their page — no dead ends.</p>
+</div>
+</div></section></main>
+<script>
+(function(){{var chips=document.querySelectorAll('[data-view]');
+function show(v){{chips.forEach(function(c){{c.classList.toggle('on',c.getAttribute('data-view')===v)}});
+document.getElementById('view-segment').style.display=v==='segment'?'':'none';
+document.getElementById('view-type').style.display=v==='type'?'':'none';}}
+chips.forEach(function(c){{c.addEventListener('click',function(){{show(c.getAttribute('data-view'))}})}});
+var q=new URLSearchParams(location.search).get('view');if(q==='type')show('type');
+}})();
+</script>
+"##, seg_cards = seg_cards, type_cards = type_cards)
+}
+
+// --- Lab board ---
+const BIG_THOUGHTS: &[&str] = &[
+    "the-cow-problem-black-october", "we-only-ever-stopped-the-cheap-stuff",
+    "who-fares-best-in-the-ai-economy", "what-should-a-five-year-old-learn",
+    "when-do-we-pay-attention", "the-humanization-of-pets",
+    "why-ai-doesnt-need-better-rules", "on-chain-ledger-trump-wlf",
+];
+
+fn thought_media(slug: &str) -> (&'static str, &'static str) {
+    // (poster, video) filenames inside thoughts/<slug>/, when they exist.
+    match slug {
+        "the-cow-problem-black-october" => ("slide-0-cow-hypothesis.png", "black-october-cow-problem.mp4"),
+        "we-only-ever-stopped-the-cheap-stuff" => ("slide-1-hook.webp", "cheap-stuff.mp4"),
+        "who-fares-best-in-the-ai-economy" => ("v1-slide-0-hook.png", "explainer-1-ai-economy.mp4"),
+        "what-should-a-five-year-old-learn" => ("v2-slide-0-hook.png", "explainer-2-education.mp4"),
+        "when-do-we-pay-attention" => ("slide-0-hook.png", "midterm-explainer.mp4"),
+        _ => ("", ""),
+    }
+}
+
+fn tool_domain(t: &Thought) -> &'static str {
+    let tags = t.tags.join(" ").to_lowercase();
+    if tags.contains("law") { "law" }
+    else if tags.contains("events") || tags.contains("ticketing") { "events" }
+    else if tags.contains("science") || tags.contains("math") { "science-math" }
+    else { "general" }
+}
+
+const LAB_JS: &str = r##"
+(function(){
+var board=document.querySelector('.lab-board');if(!board)return;
+var chips=board.querySelectorAll('[data-f]');
+var cards=Array.prototype.slice.call(board.querySelectorAll('.lab-card'));
+var domSel=document.getElementById('tool-domain');
+var sortSel=document.getElementById('tool-sort');
+var count=document.getElementById('lab-count');
+var grid=document.getElementById('lab-grid');
+var current=board.getAttribute('data-default')||'all';
+function kinds(c){return ' '+(c.getAttribute('data-kinds')||'')+' ';}
+function apply(){
+  chips.forEach(function(c){c.classList.toggle('on',c.getAttribute('data-f')===current)});
+  var dom=domSel?domSel.value:'';
+  var shown=0;
+  cards.forEach(function(c){
+    var ok=(current==='all'||kinds(c).indexOf(' '+current+' ')>=0);
+    if(ok&&dom&&kinds(c).indexOf(' tool ')>=0&&c.getAttribute('data-domain')!==dom)ok=false;
+    c.style.display=ok?'':'none';if(ok)shown++;
+  });
+  // Tools sort / group: reorder tool cards among themselves via order.
+  grid.querySelectorAll('.lab-group-head').forEach(function(h){h.remove()});
+  var tools=cards.filter(function(c){return kinds(c).indexOf(' tool ')>=0});
+  var mode=sortSel?sortSel.value:'newest';
+  tools.sort(function(a,b){
+    if(mode==='name')return a.getAttribute('data-title').localeCompare(b.getAttribute('data-title'));
+    if(mode==='group'){var d=a.getAttribute('data-domain').localeCompare(b.getAttribute('data-domain'));if(d)return d;}
+    return b.getAttribute('data-date').localeCompare(a.getAttribute('data-date'));
+  });
+  tools.forEach(function(c,i){c.style.order=1000+i});
+  if(mode==='group'&&current==='tool'){
+    var seen={};
+    tools.forEach(function(c){
+      var d=c.getAttribute('data-domain');
+      if(!seen[d]&&c.style.display!=='none'){seen[d]=1;
+        var h=document.createElement('div');h.className='lab-group-head';
+        h.textContent=d.replace('-',' / ');h.style.order=c.style.order;
+        grid.insertBefore(h,c);}
+    });
+  }
+  if(count)count.textContent=shown+' cards shown';
+}
+chips.forEach(function(c){c.addEventListener('click',function(){current=c.getAttribute('data-f');apply();})});
+if(domSel)domSel.addEventListener('change',apply);
+if(sortSel)sortSel.addEventListener('change',apply);
+var q=new URLSearchParams(location.search).get('f');
+if(q&&board.querySelector('[data-f="'+q+'"]'))current=q;
+apply();
+// Thought video cards: muted hover + in-view autoplay, one at a time.
+var vids=Array.prototype.slice.call(board.querySelectorAll('video.thought-video'));
+var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+function play(v){vids.forEach(function(o){if(o!==v)o.pause()});var p=v.play();if(p&&p.catch)p.catch(function(){});}
+if(!reduced&&vids.length){
+  vids.forEach(function(v){
+    var card=v.closest('.lab-card');
+    if(card){card.addEventListener('mouseenter',function(){play(v)});
+             card.addEventListener('mouseleave',function(){v.pause()});}
+  });
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(e){if(e.intersectionRatio>=0.55)play(e.target);else e.target.pause();});
+    },{threshold:[0,0.55,1]});
+    vids.forEach(function(v){io.observe(v)});
+  }
+}
+})();
+"##;
+
+fn lab_board_body(thoughts: &[Thought], default_kind: &str, h1: &str, lede: &str) -> String {
+    let mut cards = String::new();
+    // Paper + Observatory doors
+    cards.push_str(r##"<article class="card lab-card" data-kinds="paper resource"><div class="tag">Paper</div><h3>Your Face Is a Bearer Bond</h3><p>The core paper: verified origin in the age of free copies — interactive workbench and current PDF.</p><a class="more" href="../services/likeness-agent/bearer-bond/">Open the paper &rarr;</a></article>"##);
+    cards.push_str(r##"<article class="card lab-card" data-kinds="observatory resource"><div class="tag">Evidence catalog</div><h3>Observatory</h3><p>Every catalogued finding, filterable by section, industry/domain, kind, source, stance and status. Watch-pending rows are flagged, not adopted.</p><a class="more" href="../observatory/">Open the Observatory &rarr;</a></article>"##);
+    // Playbooks as resources
+    for seg in SEGMENTS { cards.push_str(&segment_card(seg, "../").replace("class=\"card\"", "class=\"card lab-card\"")); }
+    // Resource posts
+    for t in thoughts.iter().filter(|t| is_resource(t)) {
+        cards.push_str(&format!(
+            r##"<article class="card lab-card" data-kinds="resource"><div class="tag">Resource &bull; {date}</div><h3>{title}</h3><p>{summary}</p><a class="more" href="../thoughts/{slug}/">Open the resources &rarr;</a></article>"##,
+            date = esc_html(&t.date), title = esc_html(&t.title),
+            summary = esc_html(&t.summary), slug = t.slug));
+    }
+    // One Tool post per pair
+    let mut n_tools = 0usize;
+    for t in thoughts.iter().filter(|t| is_tool(t)) {
+        let base_slug = t.slug.strip_suffix("-mini").unwrap_or(&t.slug);
+        let base = thoughts.iter().find(|p| p.slug == base_slug);
+        let summary = base.map(|b| b.summary.as_str()).unwrap_or(&t.summary);
+        n_tools += 1;
+        cards.push_str(&format!(
+            r##"<article class="card lab-card" data-kinds="tool" data-domain="{domain}" data-date="{date}" data-title="{title}"><div class="tag">Tool &bull; {domain} &bull; {date}</div><h3>{title}</h3><p>{summary}</p><p class="texture">{tags}</p><a class="more" href="../tools/{base}/">Open the tool + thought &rarr;</a></article>"##,
+            domain = tool_domain(t), date = esc_html(&t.date), title = esc_html(&t.title),
+            summary = esc_html(summary), tags = esc_html(&t.tags.join(" · ")), base = base_slug));
+    }
+    // Thoughts: big-picture only, video cards
+    let mut n_thoughts = 0usize;
+    for slug in BIG_THOUGHTS {
+        if let Some(t) = thoughts.iter().find(|p| p.slug == *slug) {
+            n_thoughts += 1;
+            let (poster, video) = thought_media(slug);
+            let media = if !video.is_empty() {
+                format!(r##"<video class="thought-video" muted loop playsinline preload="none" poster="../thoughts/{slug}/{poster}" src="../thoughts/{slug}/{video}"></video>"##, slug = slug, poster = poster, video = video)
+            } else if !poster.is_empty() {
+                format!(r##"<img class="thought-poster" src="../thoughts/{slug}/{poster}" alt="">"##, slug = slug, poster = poster)
+            } else { String::new() };
+            cards.push_str(&format!(
+                r##"<article class="card lab-card" data-kinds="thought">{media}<div class="tag">Thought &bull; {date}</div><h3>{title}</h3><p>{summary}</p><a class="more" href="../thoughts/{slug}/">Read the thought &rarr;</a></article>"##,
+                media = media, date = esc_html(&t.date), title = esc_html(&t.title),
+                summary = esc_html(&t.summary), slug = t.slug));
+        }
+    }
+    // Internal projects
+    let internal: [(&str, &str, &str, &str); 9] = [
+        ("Internal &bull; Simulator", "DBE — Dimensions Beyond Energy Scarcity", "Bigger-picture simulator and taxonomy observatory on local agents. Proof in Research, Labs & Universities.", "https://pjrny.github.io/DBE_V0/"),
+        ("Internal &bull; Simulator", "PoliSim", "Political-economic simulator; calibration-gated, needs-more-evidence verdict kept honest. Proof in Campaigns.", "https://poli-eco-sim.kimi.page/"),
+        ("Internal &bull; Research", "Discovery Flywheel", "Open, version-tagged discovery runs — catalogued, checked, fed back. The method behind the Lab.", "https://flywheel-overview.message-0ad.workers.dev/"),
+        ("Internal &bull; Protocol", "AssetID Protocol", "Blind pedigree upstream and downstream: register once, recognise copies after metadata stripping.", "https://assetidprotocol.message-0ad.workers.dev/"),
+        ("Internal &bull; Benchmark", "AssetID Benchmark Runs", "Can we still read who owns it? Recognizer runs, limits stated. Proof in Creators & Likeness.", "../thoughts/assetid-benchmark-runs/"),
+        ("Internal &bull; Product", "LMA — OIMO", "Likeness monetization agent: Identify, Protect, Monetize. Sold as the Likeness Agent service.", "../services/likeness-agent/"),
+        ("Internal &bull; Simulator", "Festival Simulator", "Attendance, revenue and risk scenarios for organizers. Proof in Events & Festivals.", "https://events-patronjourney.message-0ad.workers.dev/forecaster/"),
+        ("Internal &bull; Simulator", "Political Eco Festival Traffic Sim", "Political, economic and festival-traffic dynamics in one playable model.", "https://void-c.ai.studio/"),
+        ("Client & internal access", "Client login", "Sign-in required. One door: admin workspace, your account, and the internal hub behind it. Request access via WhatsApp if you don't have a login yet.", "https://info.authentichuman.co/"),
+    ];
+    for (tag, name, desc, href) in internal {
+        cards.push_str(&format!(
+            r##"<article class="card lab-card" data-kinds="internal"><div class="tag">{tag}</div><h3>{name}</h3><p>{desc}</p><a class="more" href="{href}">Open &rarr;</a></article>"##,
+            tag = tag, name = name, desc = desc, href = href));
+    }
+    format!(
+        r##"<main><section><div class="wrap">
+<div class="eyebrow">Lab &bull; Authentic Human</div>
+<h1 style="font-size:clamp(38px,6vw,60px)">{h1}</h1>
+<p class="lede">{lede}</p>
+<div class="lab-board" data-default="{default_kind}">
+<div class="sb-filters">
+<button type="button" class="sb-chip" data-f="all">All</button>
+<button type="button" class="sb-chip" data-f="playbook">Playbooks · Resources (4)</button>
+<button type="button" class="sb-chip" data-f="tool">Tools ({n_tools})</button>
+<button type="button" class="sb-chip" data-f="thought">Thoughts — big picture ({n_thoughts})</button>
+<button type="button" class="sb-chip" data-f="resource">Resources</button>
+<button type="button" class="sb-chip" data-f="internal">Internal projects</button>
+<button type="button" class="sb-chip" data-f="observatory">Observatory</button>
+<button type="button" class="sb-chip" data-f="paper">Paper</button>
+</div>
+<div class="obs-tools">
+<label>Tool domain <select id="tool-domain"><option value="">All domains</option><option value="science-math">Science / math</option><option value="events">Events &amp; ticketing</option><option value="law">Law</option><option value="general">General</option></select></label>
+<label>Tool sort <select id="tool-sort"><option value="newest">Newest first</option><option value="name">Name A–Z</option><option value="group">Group by domain</option></select></label>
+<span class="obs-count" id="lab-count"></span>
+</div>
+<div class="grid c2" id="lab-grid">
+{cards}
+</div>
+</div>
+</div></section></main>
+<script>{lab_js}</script>
+"##, h1 = h1, lede = lede, default_kind = default_kind, n_tools = n_tools,
+        n_thoughts = n_thoughts, cards = cards, lab_js = LAB_JS)
+}
+
+// --- One Tool post: canvas top, full Thought below ---
+fn tool_page_body(mini: &Thought, base: Option<&Thought>) -> String {
+    let base_slug = mini.slug.strip_suffix("-mini").unwrap_or(&mini.slug);
+    let (title, summary, date) = match base {
+        Some(b) => (mini.title.clone(), b.summary.clone(), b.date.clone()),
+        None => (mini.title.clone(), mini.summary.clone(), mini.date.clone()),
+    };
+    let mut thought_html = String::new();
+    if let Some(b) = base {
+        let mut body_html = md_render(&b.body_md);
+        if body_html.contains("sb-board") { body_html.push_str(SB_SCRIPT); }
+        // Relative media in the Thought body lives under thoughts/<slug>/.
+        body_html = body_html
+            .replace(&format!("href=\"../{}/\"", mini.slug), "href=\"#tool\"")
+            .replace(&format!("href=\"../{}/\"", b.slug), "href=\"#thought\"")
+            .replace("src=\"slide-", &format!("src=\"../../thoughts/{}/slide-", b.slug))
+            .replace("src=\"v1-slide-", &format!("src=\"../../thoughts/{}/v1-slide-", b.slug))
+            .replace("src=\"v2-slide-", &format!("src=\"../../thoughts/{}/v2-slide-", b.slug));
+        let mut video_block = String::new();
+        if !b.video.is_empty() && !b.video.starts_with("http") {
+            video_block = format!("<p><video controls preload=\"metadata\" src=\"../../thoughts/{}/{}\"></video></p>", b.slug, esc_html(&b.video));
+        }
+        thought_html = format!(
+            "<div class=\"post-body\">{video}{body}</div>", video = video_block, body = body_html);
+    }
+    let domain = tool_domain(mini);
+    let resource_link = match domain {
+        "events" => ("Events, Festivals & Ticketing playbook", "../../playbooks/events-festivals-ticketing/"),
+        "law" => ("Identity Verification resources", "../../services/resources/identify/"),
+        _ => ("Simulation resources", "../../services/resources/simulation/"),
+    };
+    format!(
+        r##"<main>
+<section style="padding-bottom:24px"><div class="wrap">
+<div class="eyebrow">Lab &bull; Tools &bull; {domain}</div>
+<h1 style="font-size:clamp(34px,5.5vw,56px)">{title}</h1>
+<p class="post-meta">{date} &bull; one Tool post: the tool, then the full Thought behind it</p>
+<p class="lede">{summary}</p>
+</div></section>
+<section id="tool" style="padding-top:8px"><div class="wrap">
+<h2>The tool</h2>
+<iframe class="tool-frame" src="../../thoughts/{mini_slug}/tool.html" title="{mini_title}" loading="lazy"></iframe>
+<p class="texture">Tool canvas runs unchanged in your browser. <a href="../../thoughts/{mini_slug}/tool.html">Open it full-page &rarr;</a></p>
+</div></section>
+<section id="thought"><div class="wrap">
+<h2>The Thought behind this tool</h2>
+<h3>{thought_title}</h3>
+{thought_html}
+<h2 style="margin-top:36px">Results</h2>
+<p>Results-first when a run is successful or interesting; when it breaks or the numbers are thin, that is the result and it is published here in the Thought above — social is skipped, the record is not.</p>
+<h2>Resources</h2>
+<div class="cta-row"><a class="btn" href="{resource_href}">{resource_label} &rarr;</a><a class="btn" href="../../observatory/">Observatory</a><a class="btn" href="../../lab/?f=tool">All Tools</a></div>
+<p class="texture">Canonical Tool post: /tools/{base_slug}/ — older Thought and mini URLs redirect here.</p>
+</div></section>
+</main>
+"##, domain = domain, title = esc_html(&title), date = esc_html(&date),
+        summary = esc_html(&summary), mini_slug = mini.slug,
+        mini_title = esc_html(&mini.title), thought_html = thought_html,
+        thought_title = esc_html(base.map(|b| b.title.as_str()).unwrap_or("")),
+        resource_href = resource_link.1, resource_label = resource_link.0,
+        base_slug = base_slug)
+}
+
 fn write(path: &Path, content: &str) {
     if let Some(parent) = path.parent() { fs::create_dir_all(parent).expect("create dirs"); }
     fs::write(path, content).unwrap_or_else(|e| panic!("write {:?}: {}", path, e));
@@ -3034,6 +3634,7 @@ fn main() {
     }
 
     // Pages
+    let thoughts = load_thoughts(&root);
     let mut urls: Vec<String> = Vec::new();
     let add = |urls: &mut Vec<String>, rel: &str, html: String| {
         write(&dist.join(rel), &html);
@@ -3057,18 +3658,34 @@ fn main() {
 
     add(&mut urls, "services/index.html", page(
         "Services — Authentic Human",
-        "Authentic Human services by industry playbook and by use case: Verify, Protect, Monetize.",
+        "Authentic Human services by segment/domain playbook or by type: Identity Verification, Protect, Monetization and Simulation resources plus the five services.",
         "https://authentichuman.co/services/", "../", false, &services_index_body()));
+
+    // Resources by type (Playbook-format detail pages).
+    for (kind, title, desc) in [
+        ("identify", "Identity Verification Resources — Authentic Human", "Provenance, detectors, IDV/liveness and registries: prove what is real and whose it is."),
+        ("protect", "Protect Resources — Free Identity and Likeness Tools, No Login — Authentic Human", "Every free Authentic Human identity and likeness protection tool plus the Protect evidence library. No login, nothing uploaded."),
+        ("monetization", "Monetization Resources — Authentic Human", "Licensed likeness, revenue share and the market evidence. Scoped per rights holder — sales engineer quote."),
+        ("simulation", "Simulation Resources by Domain — Authentic Human", "101 catalogued simulation tools, methods and data APIs grouped by domain, flagged by review status."),
+    ] {
+        add(&mut urls, &format!("services/resources/{}/index.html", kind), page(
+            title, desc,
+            &format!("https://authentichuman.co/services/resources/{}/", kind),
+            "../../../", false, &resource_library_body(kind)));
+    }
 
     add(&mut urls, "lab/index.html", page(
         "The Lab — Authentic Human",
-        "The Authentic Human Lab: the paper Your Face Is a Bearer Bond, the Observatory, the Workbench and Thoughts.",
-        "https://authentichuman.co/lab/", "../", false, &lab_body()));
+        "The Authentic Human Lab board: playbooks as resources, one Tool post per pair, big-picture Thoughts, internal projects, the Observatory and the paper.",
+        "https://authentichuman.co/lab/", "../", false,
+        &lab_board_body(&thoughts, "all", "The Lab",
+            "One filtered board: Playbooks as resources, Tools (tool + Thought in one post), big-picture Thoughts, internal projects, the Observatory and the paper.")));
 
-    add(&mut urls, "protect/index.html", page(
-        "Protect — Free Identity and Likeness Tools, No Login — Authentic Human",
-        "Every free Authentic Human identity and likeness protection tool in one place: Identify, Verify, Protect, Monetize. No login, nothing uploaded.",
-        "https://authentichuman.co/protect/", "../", false, &protect_body()));
+    // /protect/ folded into Protect resources (v4 dedupe); old URL redirects.
+    write(&dist.join("protect/index.html"), &redirect_html(
+        "../services/resources/protect/",
+        "https://authentichuman.co/services/resources/protect/",
+        "Protect resources"));
     add(&mut urls, "protect/assetid-beta/index.html", page(
         "AssetID Benchmark Catalog (Beta / WIP) — Authentic Human",
         "First-run AssetID benchmark catalog: asset type x stage x generation, ownership-read and notify confidence. Beta, continuously updated.",
@@ -3115,7 +3732,6 @@ fn main() {
 
     // Thoughts: posts authored as markdown in thoughts/; media in
     // thoughts/<slug>/ is copied next to each rendered post page.
-    let thoughts = load_thoughts(&root);
     for t in &thoughts {
         let src_dir = root.join("thoughts").join(&t.slug);
         if src_dir.is_dir() {
@@ -3132,31 +3748,51 @@ fn main() {
     }
     add(&mut urls, "thoughts/index.html", page(
         "Thoughts — Authentic Human",
-        "Thoughts: long-form pieces in the author's own voice — the arguments behind the explainer videos, with the research, the slides, and the transcripts.",
-        "https://authentichuman.co/thoughts/", "../", false, &thoughts_index_body(&thoughts, "thought", "")));
+        "Thoughts: big-picture long-form explainers only, with video previews. Tool Thoughts live inside their one Tool post.",
+        "https://authentichuman.co/thoughts/", "../", false,
+        &lab_board_body(&thoughts, "thought", "Thoughts",
+            "Big-picture explainers only. The Thought about a tool lives inside that tool's one Tool post — filter Tools to find them.")));
 
-    // Tools: same listing, default filter = interactive tools (exact
-    // `tool` tag). Tool pages themselves stay at thoughts/<slug>/.
     add(&mut urls, "tools/index.html", page(
-        "Workbench — Authentic Human Lab",
-        "The Lab Workbench: free interactive tools combined with the Thought behind each tool, plus resources, data and free APIs.",
-        "https://authentichuman.co/tools/", "../", false, &thoughts_index_body(&thoughts, "tool", "../thoughts/")));
+        "Tools — Authentic Human Lab",
+        "Free interactive tools, each one post with the full Thought behind it. Filter by domain, sort or group.",
+        "https://authentichuman.co/tools/", "../", false,
+        &lab_board_body(&thoughts, "tool", "Tools",
+            "One Tool post per pair: canvas on top, the full Thought below. Filter by domain, sort, or group by domain.")));
 
+    // One Tool post per pair (v4): /tools/<base>/ = canvas #tool + full
+    // Thought #thought. Old /thoughts/<base>/ and /thoughts/<base>-mini/
+    // redirect to the anchors so published social links keep working.
+    // Media files still copy under thoughts/<slug>/ (above).
     for t in &thoughts {
+        if is_tool(t) {
+            let base_slug = t.slug.strip_suffix("-mini").unwrap_or(&t.slug).to_string();
+            let base = thoughts.iter().find(|p| p.slug == base_slug);
+            add(&mut urls, &format!("tools/{}/index.html", base_slug), page(
+                &format!("{} — Authentic Human", base.map(|b| b.title.as_str()).unwrap_or(&t.title)),
+                base.map(|b| b.summary.as_str()).unwrap_or(&t.summary),
+                &format!("https://authentichuman.co/tools/{}/", base_slug),
+                "../../", false, &tool_page_body(t, base)));
+            write(&dist.join(format!("thoughts/{}/index.html", t.slug)), &redirect_html(
+                &format!("../../tools/{}/#tool", base_slug),
+                &format!("https://authentichuman.co/tools/{}/", base_slug),
+                "the one Tool post"));
+            continue;
+        }
+        if is_tool_thought(t) && thoughts.iter().any(|p| p.slug == format!("{}-mini", t.slug)) {
+            write(&dist.join(format!("thoughts/{}/index.html", t.slug)), &redirect_html(
+                &format!("../../tools/{}/#thought", t.slug),
+                &format!("https://authentichuman.co/tools/{}/", t.slug),
+                "the one Tool post"));
+            continue;
+        }
         if !t.html_file.is_empty() {
-            // Standalone interactive canvas: copy verbatim (plus the site
-            // strip) instead of rendering the markdown body.
+            // Standalone canvas Thought (on-chain ledger): verbatim + strip.
             let src = root.join("thoughts").join(&t.slug).join(&t.html_file);
             let canvas = fs::read_to_string(&src)
                 .unwrap_or_else(|e| panic!("read {:?}: {}", src, e));
-            let rel = format!("thoughts/{}/index.html", t.slug);
-            // A tool page (`<slug>-mini`) carries its paired explainer
-            // Thought (`<slug>`) combined into the page above the tool.
-            let paired = if is_tool(t) {
-                t.slug.strip_suffix("-mini")
-                    .and_then(|base| thoughts.iter().find(|p| p.slug == base))
-            } else { None };
-            write(&dist.join(&rel), &standalone_thought_page(&canvas, paired));
+            write(&dist.join(format!("thoughts/{}/index.html", t.slug)),
+                &standalone_thought_page(&canvas, None));
             urls.push(format!("thoughts/{}/", t.slug));
             continue;
         }
@@ -3167,15 +3803,23 @@ fn main() {
             "../../", false, &thought_body(t)));
     }
 
-    add(&mut urls, "blog/index.html", page(
-        "Playbooks by Industry — Authentic Human",
-        "Free DIY tools, insights and case studies per industry: film festivals, event organizers, fusion researchers, campaigns, creators and musicians, universities.",
-        "https://authentichuman.co/blog/", "../", false, &blog_index_body("")));
+    // /blog/ duplicate index removed (v4): redirects to segment playbooks;
+    // /blog/<slug>/ industry chapters are preserved below.
+    write(&dist.join("blog/index.html"), &redirect_html(
+        "../playbooks/", "https://authentichuman.co/playbooks/", "segment playbooks"));
 
     add(&mut urls, "playbooks/index.html", page(
-        "Playbooks by Industry — Authentic Human",
-        "Authentic Human service playbooks by industry: the big shift, who loses and why, the approach, a real example, and the free tools list.",
-        "https://authentichuman.co/playbooks/", "../", false, &blog_index_body("../blog/")));
+        "Playbooks by Segment — Authentic Human",
+        "Authentic Human playbooks by segment/domain: events and festivals, creators and likeness, research labs and universities, campaigns. Ideal customers, hired proof, owned R&D.",
+        "https://authentichuman.co/playbooks/", "../", false, &playbooks_index_body()));
+
+    for seg in SEGMENTS {
+        add(&mut urls, &format!("playbooks/{}/index.html", seg.slug), page(
+            &format!("{} Playbook — Authentic Human", seg.title),
+            seg.hook,
+            &format!("https://authentichuman.co/playbooks/{}/", seg.slug),
+            "../../", false, &segment_body(seg)));
+    }
 
     for b in BLOGS {
         add(&mut urls, &format!("blog/{}/index.html", b.slug), page(
@@ -3194,7 +3838,7 @@ fn main() {
     let mut nf = head("Page not found — Authentic Human",
         "That page does not exist. Authentic Human — Verify. Protect. Monetize.",
         "https://authentichuman.co/404.html", "/", false);
-    nf.push_str("<body><div class=\"motion-bg\" style=\"position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden\" data-motion=\"lorenz\" data-label=\"404 &bull; Lorenz chaos\" aria-hidden=\"true\"><canvas style=\"display:block;width:100%;height:100%\"></canvas><span class=\"motion-cap\">404 &bull; Lorenz chaos &mdash; lost trajectory</span></div><script src=\"/assets/motion.js?v=20261227c\" defer></script><main><section><div class=\"wrap\"><div class=\"eyebrow\">404</div><h1 style=\"font-size:clamp(38px,6vw,60px)\">Not found.</h1><p class=\"lede\">Thank you for looking. This human couldn't find that page either.</p><p><a class=\"btn primary\" href=\"/\">Back to Authentic Human</a></p></div></section></main></body></html>");
+    nf.push_str("<body><div class=\"motion-bg\" style=\"position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden\" data-motion=\"lorenz\" data-label=\"404 &bull; Lorenz chaos\" aria-hidden=\"true\"><canvas style=\"display:block;width:100%;height:100%\"></canvas><span class=\"motion-cap\">404 &bull; Lorenz chaos &mdash; lost trajectory</span></div><script src=\"/assets/motion.js?v=20261229a\" defer></script><main><section><div class=\"wrap\"><div class=\"eyebrow\">404</div><h1 style=\"font-size:clamp(38px,6vw,60px)\">Not found.</h1><p class=\"lede\">Thank you for looking. This human couldn't find that page either.</p><p><a class=\"btn primary\" href=\"/\">Back to Authentic Human</a></p></div></section></main></body></html>");
     write(&dist.join("404.html"), &nf);
 
     // robots, sitemap, CNAME
