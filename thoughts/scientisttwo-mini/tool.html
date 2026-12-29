@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="paper"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ScientistTwo Grader-Circularity Lab</title>
+<style>
+:root,[data-theme="paper"]{--bg:#f7f1e3;--card:#fffaf0;--ink:#1c2b33;--mut:#5a6478;--acc:#0e7c7b;--acc2:#c77d0a;--warn:#c77d0a;--bad:#b3261e;--ok:#1d7a4f;--line:#ddd2b8;--code:#17323a;--codeink:#e8f3ee}
+[data-theme="ink"]{--bg:#ffffff;--card:#ffffff;--ink:#111111;--mut:#555555;--acc:#111111;--acc2:#666666;--warn:#8a5a00;--bad:#b3261e;--ok:#146c2e;--line:#cccccc;--code:#111111;--codeink:#f5f5f5}
+[data-theme="journey"]{--bg:#10233f;--card:#18304f;--ink:#f3f6fb;--mut:#b8c7dd;--acc:#f07d1a;--acc2:#ffb25e;--warn:#ffb25e;--bad:#ff8a7a;--ok:#7ee2a8;--line:#33517a;--code:#0a1830;--codeink:#ffe3c2}
+[data-theme="dark"]{--bg:#0b1114;--card:#122026;--ink:#e6f2f2;--mut:#9db8bc;--acc:#22d3ee;--acc2:#f5b83d;--warn:#f5b83d;--bad:#ff8a7a;--ok:#5eeaa0;--line:#27424a;--code:#060b0d;--codeink:#c9f5ff}
+*{box-sizing:border-box}
+body{font-family:system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink);margin:0;padding:24px;line-height:1.45}
+h1,h2{font-family:Georgia,'Times New Roman',serif;margin:.2em 0}
+.sub{color:var(--mut)}.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin:14px 0}
+button{background:var(--acc);color:#fff;border:0;padding:10px 14px;border-radius:8px;font-weight:700;cursor:pointer;margin:6px 6px 6px 0}
+button:disabled{opacity:.5;cursor:wait}
+[data-theme="ink"] button{color:#fff}[data-theme="dark"] button{color:#04222b}
+.tabs button{background:transparent;color:var(--ink);border:1px solid var(--line)}.tabs button.active{background:var(--acc);color:#fff}
+[data-theme="dark"] .tabs button.active{color:#04222b}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}.stat b{font-size:22px;display:block}
+label{display:block;margin:8px 0}select,input[type=range]{width:100%;padding:8px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+input[type=checkbox]{width:auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.verdict{font-weight:700;margin-top:10px}.ok{color:var(--ok)}.warning{color:var(--warn)}.fail{color:var(--bad)}
+.mono{font-family:ui-monospace,SFMono-Regular,monospace;white-space:pre-wrap;word-break:break-word}
+pre.code{background:var(--code);color:var(--codeink);border-radius:10px;padding:14px;overflow-x:auto;font-size:13px;line-height:1.5;min-height:120px}
+.row{padding:8px;border-bottom:1px solid var(--line)}
+.bar{height:16px;background:var(--acc);border-radius:4px;margin:4px 0 10px;min-width:2px;transition:width .3s}
+.bar.alt{background:var(--acc2)}.bar.bad{background:var(--bad)}
+.segs{display:flex;gap:3px;margin:10px 0;flex-wrap:wrap}.seg{flex:1;min-width:14px;height:26px;border-radius:4px;background:var(--line)}.seg.win{background:var(--acc)}.seg.audit{background:var(--acc2)}
+table{width:100%;border-collapse:collapse}td,th{padding:8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.pill{display:inline-block;padding:2px 10px;border-radius:999px;border:1px solid var(--line);font-weight:700;font-size:13px}
+.pill.pass{color:var(--ok)}.pill.failp{color:var(--bad)}
+.stage{opacity:.45}.stage.on{opacity:1;border-color:var(--acc)}
+</style></head>
+<body>
+<h1>ScientistTwo Grader-Circularity Lab</h1>
+<p class="sub">Give an AI a published ML paper, its code, and its benchmarks. It finds the weaknesses, invents a better method, runs the experiments, does the ablations, writes the paper — then argues with itself in simulated peer review until the paper passes. This lab teaches that loop, and where its grading goes circular, with <b>simulated</b> runs. It is <b>not</b> a live connection to ScientistTwo, ScholarPeer, or Stanford Agentic Reviewer. Sample / illustrative data where stated.</p>
+<div class="tabs" aria-label="Theme">
+<button data-t="paper" onclick="setTheme('paper',this)">Authentic Paper</button>
+<button data-t="ink" onclick="setTheme('ink',this)">Patron Ink</button>
+<button data-t="journey" onclick="setTheme('journey',this)">Patron Journey</button>
+<button data-t="dark" onclick="setTheme('dark',this)">Dark Lab</button>
+</div>
+
+<div class="stats">
+<div class="stat"><b>86 of 107</b>problems improved on the human method (80.4%) — the other 21 produced no paper and no score</div>
+<div class="stat"><b>25.2% / 7.7%</b>mean vs median relative gain on the wins — a few large wins pull the mean up</div>
+<div class="stat"><b>~$3,765</b>and ~2.5 days per paper, as reported</div>
+<div class="stat"><b>7.5 vs 5.7</b>in-loop ScholarPeer vs held-out Stanford score (/10) — the circularity gap</div>
+</div>
+
+<div class="card">
+<h2>1 · Pipeline Simulator</h2>
+<p>Seven stages, end to end. Step through a simulated run, then flip the in-loop reviewer toggle: with ScholarPeer inside the drafting loop, the paper is revised until <i>that</i> reviewer accepts — and then that same reviewer is used as a primary evaluation metric.</p>
+<div id="stages"></div>
+<label><input type="checkbox" id="inloop" checked onchange="renderPipe()"> In-loop reviewer (ScholarPeer inside the drafting loop, also used to grade)</label>
+<button onclick="stepPipe()">Run next stage</button>
+<button onclick="resetPipe()">Reset</button>
+<div id="pipeOut" class="verdict"></div>
+</div>
+
+<div class="card">
+<h2>2 · Grader Circularity Checker</h2>
+<p>Who graded the papers? Pick a grader or a venue preset. ScholarPeer shares 2 authors with ScientistTwo and sits inside the loop — the authors themselves call it an “in-distribution evaluation” and say it is “not surprising” ScientistTwo scores well on it.</p>
+<label>Preset
+<select id="preset" onchange="renderGrader()">
+<option value="graders">The three graders (all 86 successes)</option>
+<option value="rebuttal">Rebuttal rounds — optimizing to the grader</option>
+<option value="icml">ICML 2026 spotlights (64 human, 49 AI)</option>
+<option value="neurips">NeurIPS 2025</option>
+<option value="iclr">ICLR 2026 (only 4 AI vs 5 human papers)</option>
+</select></label>
+<div id="graderOut"></div>
+</div>
+
+<div class="card">
+<h2>3 · Mean vs Median Decoder</h2>
+<p>25.2% mean vs 7.7% median, counting only the 86 wins. Drag the outlier slider: a few large wins pull the average up while the typical win barely moves. The 21 failures produce no paper — and no score in any review average.</p>
+<label>Size of the biggest wins (illustrative) <span id="outVal"></span>
+<input type="range" id="outlier" min="0" max="100" value="40" oninput="renderMean()"></label>
+<label><input type="checkbox" id="countFail" onchange="renderMean()"> Count the 21 failures as 0% gain (survivorship check)</label>
+<div id="meanOut"></div>
+<div class="row"><b>Citation audit:</b> without reference verification, 19 hallucinated references out of ~1,840. With verification, 0 of 1,814. It also caught and discarded 1 solution that gamed task rules (reward hacking). <span class="pill pass">verification works</span></div>
+</div>
+
+<div class="card">
+<h2>Counter-evidence baked in</h2>
+<div class="row">Preprint, not peer-reviewed (arXiv:2609.19644, 17 Sep 2026). No independent replication.</div>
+<div class="row">ScholarPeer shares 2 authors with ScientistTwo; authors call it “in-distribution”. It would also have rejected 40% of an ICLR 2026 sample, ~1/3 of NeurIPS 2025, ~1/5 of ICML 2026 spotlights — papers that passed human peer review.</div>
+<div class="row">Authors' own ceiling: does “not yet consistently achieve the caliber of spotlight or oral presentations”.</div>
+<div class="row">AI review scores are not acceptance: Stanford reviewer correlates with a human reviewer at Spearman 0.42; two humans correlate at 0.41. It reads only the first 15 pages of a PDF.</div>
+<div class="row"><b>Verdict:</b> benchmark gains are the strongest part — a benchmark number does not care who wrote the code. Never trust an AI review score as proof of publishability when the grader was in the loop. Always demand a held-out grader + human read.</div>
+</div>
+
+<script>
+function setTheme(t,btn){document.documentElement.setAttribute('data-theme',t);try{localStorage.setItem('scientisttwo-theme',t)}catch(e){}
+document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('active',b.dataset.t===t));}
+(function(){var t='paper';try{t=localStorage.getItem('scientisttwo-theme')||'paper'}catch(e){}setTheme(t);})();
+
+var STAGES=[
+["1 · Human gives problem","Accepted ICLR / ICML / NeurIPS paper + code + benchmarks."],
+["2 · Find limitations","Agents find limitations of the human SOTA method."],
+["3 · Seed ideas","Agents generate and rank seed ideas for novelty."],
+["4 · Idea experiments","Subset-first screening, then full-scale runs vs reproduced baseline, then vs original SOTA."],
+["5 · Idea evolution","Best-idea selection from traces."],
+["6 · Ablations","Isolate which component caused the gain."],
+["7 · Draft + simulated peer review","ScholarPeer reviews, Rebuttal Agent runs targeted supplementary experiments, Meta-Review Agent loops until acceptance criteria met. Output: manuscript + fully executable codebase."]];
+var stage=0;
+function renderPipe(){
+ var inloop=document.getElementById('inloop').checked;
+ document.getElementById('stages').innerHTML=STAGES.map(function(s,i){
+  return '<div class="row stage'+(i<stage?' on':'')+'"><b>'+s[0]+'</b><br>'+s[1]+'</div>';}).join('');
+ var out=document.getElementById('pipeOut');
+ if(stage<7){out.textContent=stage===0?'Ready. 107 problems, ~2.5 days and ~$3,765 per paper.':'Stage '+stage+' of 7 done.';out.className='verdict';return;}
+ if(inloop){out.innerHTML='Paper accepted by ScholarPeer: <b>7.5/10, 91.9% acceptance</b>. But the grader was inside the loop — and shares 2 authors with the system. <span class="fail">Circular grading.</span> Held-out Stanford reviewer: 5.7/10, 72.1%.';}
+ else{out.innerHTML='No in-loop grader: the draft is graded only by held-out reviewers — Stanford <b>5.7/10, 72.1%</b> predicted acceptance; humans 3.7/5 standalone, parity side-by-side, slight human edge on methodological rigor (2.9). <span class="ok">That is the number to trust.</span>';}
+ out.className='verdict';
+}
+function stepPipe(){if(stage<7)stage++;renderPipe();}
+function resetPipe(){stage=0;renderPipe();}
+renderPipe();
+
+function bar(label,val,max,cls,suffix){var pct=Math.max(2,Math.min(100,val/max*100));
+ return '<div class="row"><b>'+label+': '+val+suffix+'</b><div class="bar '+(cls||'')+'" style="width:'+pct+'%"></div></div>';}
+function renderGrader(){
+ var p=document.getElementById('preset').value,h='';
+ if(p==='graders'){
+  h+='<h3>Score (/10)</h3>'+bar('ScholarPeer — in-loop, shares 2 authors',7.5,10,'')+bar('Stanford Agentic Reviewer — held-out',5.7,10,'alt');
+  h+='<h3>Acceptance</h3>'+bar('ScholarPeer acceptance',91.9,100,'','%')+bar('Stanford predicted acceptance',72.1,100,'alt','%');
+  h+='<div class="row">Human evaluation: 9 experienced reviewers, 33 NeurIPS-derived papers — <b>3.7/5</b> standalone, parity (3.0 = no preference) vs human originals side-by-side, humans kept slight edge on methodological rigor (2.9).</div>';
+  h+='<div class="verdict fail">Same papers, three graders, three verdicts. The in-loop grader is the most generous — by construction.</div>';
+ }else if(p==='rebuttal'){
+  h+='<h3>After rebuttal round 1</h3>'+bar('ScholarPeer acceptance',79.6,100,'','%')+bar('Stanford acceptance',73.5,100,'alt','%');
+  h+='<h3>After rebuttal round 2</h3>'+bar('ScholarPeer acceptance',93.9,100,'','%')+bar('Stanford acceptance',69.4,100,'alt','%');
+  h+='<div class="verdict fail">The extra round made papers better at satisfying the in-loop reviewer (+14.3 pts) and slightly worse to the outside one (−4.1 pts). That is the signature of optimizing to the grader.</div>';
+ }else if(p==='icml'){
+  h+='<h3>Score (/10)</h3>'+bar('Human spotlight papers (64)',6.1,10,'alt')+bar('AI papers (49)',5.7,10,'');
+  h+='<h3>Acceptance</h3>'+bar('Human',96.9,100,'alt','%')+bar('AI',69.4,100,'','%');
+  h+='<div class="verdict warning">On the biggest held-out set, AI papers trail clearly — matching the authors’ own “not spotlight or oral caliber” ceiling.</div>';
+ }else if(p==='neurips'){
+  h+='<h3>Score (/10)</h3>'+bar('Human',5.5,10,'alt')+bar('AI',5.6,10,'');
+  h+='<h3>Acceptance</h3>'+bar('Human',76.3,100,'alt','%')+bar('AI',75.8,100,'','%');
+  h+='<div class="verdict">Near tie on NeurIPS 2025.</div>';
+ }else{
+  h+='<h3>Score (/10)</h3>'+bar('Human (5 papers)',5.2,10,'alt')+bar('AI (4 papers)',5.4,10,'');
+  h+='<div class="verdict warning">AI ahead — but on only 4 AI vs 5 human papers. Too small to generalize.</div>';
+ }
+ document.getElementById('graderOut').innerHTML=h;
+}
+renderGrader();
+
+function renderMean(){
+ var o=+document.getElementById('outlier').value;
+ document.getElementById('outVal').textContent='('+o+')';
+ // Illustrative distribution calibrated so the reported anchors stay visible:
+ // median fixed near 7.7, mean rises with outlier size toward/past 25.2.
+ var median=7.7, mean=+(7.7+o*0.4375).toFixed(1);
+ var cf=document.getElementById('countFail').checked;
+ var meanAll=cf?+(mean*86/107).toFixed(1):mean;
+ var h='<h3>Relative gain on the 86 wins</h3>'
+  +bar('Median win (typical paper)',median,60,'alt','%')
+  +bar('Mean win'+(cf?' — with 21 failures counted as 0%':''),meanAll,60,'','%');
+ h+='<div class="row">Reported: <b>25.2% mean vs 7.7% median</b>, mean counting only the 86 wins. Review averages likewise cover only the 86 successes — the 21 failures produced no paper and no score.</div>';
+ if(cf)h+='<div class="verdict warning">Counting failures as 0% drags the mean down — survivorship was flattering it. The median barely notices.</div>';
+ else if(o>=40)h+='<div class="verdict warning">A few large wins pull the average up. Quote the median when you mean “typical”.</div>';
+ else h+='<div class="verdict">With small outliers, mean and median agree. The reported gap says the wins are skewed.</div>';
+ document.getElementById('meanOut').innerHTML=h;
+}
+renderMean();
+</script>
+</body></html>
