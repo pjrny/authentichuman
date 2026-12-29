@@ -1732,7 +1732,53 @@ fn lab_body() -> String {
 <article class="card"><div class="tag">Evidence</div><h3>Observatory</h3><p>The open research catalog: every finding tracked on whether authenticity becomes the most valuable asset.</p><a class="more" href="../observatory/">Open the Observatory &rarr;</a></article>
 <article class="card"><div class="tag">Tools + tool Thoughts</div><h3>Workbench</h3><p>Free interactive tools, each combined with the Thought behind it — plus resources: data, free APIs and roundups (use the Resources filter).</p><a class="more" href="../tools/">Open the Workbench &rarr;</a></article>
 <article class="card"><div class="tag">Long-form</div><h3>Thoughts</h3><p>General long-form explainers in the author's own voice — the arguments, research and receipts. Tool Thoughts live in the Workbench.</p><a class="more" href="../thoughts/">Read the Thoughts &rarr;</a></article>
+<article class="card"><div class="tag">Free &bull; No login</div><h3>Protect — likeness tools</h3><p>Every free identity and likeness protection tool in one place: Identify, Verify, Protect, Monetize. No account, nothing uploaded.</p><a class="more" href="../protect/">Open Protect &rarr;</a></article>
 </div>
+</div></section></main>
+"##.to_string()
+}
+
+fn protect_body() -> String {
+    r##"<main>
+<section><div class="wrap">
+<div class="eyebrow">Protect &bull; Free &bull; No login</div>
+<h1 style="font-size:clamp(38px,6vw,60px)">Protect your identity and likeness</h1>
+<p class="lede">Every free tool we have for identity, likeness and creativity, in one place. No account, no login. Tools on this page run in your browser — your files are not uploaded. Missing provenance means <strong>no verification survived</strong>, not fake. Present provenance means a signer made claims, not that consent exists.</p>
+<p>Start here if something is wrong: a picture of you online, an impersonator, a cloned voice, a stolen identity. Work top to bottom — Identify, Verify, Protect, Monetize.</p>
+
+<h2 id="identify" style="margin-top:40px">Identify — find where you are used</h2>
+<div class="grid c3">
+<article class="card"><div class="tag">Free &bull; External</div><h3>Reverse image search</h3><p>Search where a picture of you appears. You run the search yourself; we never see the image.</p><a class="more" href="https://lens.google.com/">Google Lens &rarr;</a><br><a class="more" href="https://tineye.com/">TinEye &rarr;</a></article>
+<article class="card"><div class="tag">Free &bull; External</div><h3>Breach check</h3><p>Check whether your email appears in known data breaches, then freeze and rotate what leaked.</p><a class="more" href="https://haveibeenpwned.com/">Have I Been Pwned &rarr;</a></article>
+<article class="card"><div class="tag">Ours</div><h3>AssetID recognizer</h3><p>Registered likeness assets stay re-recognizable after platforms strip metadata — exact, resized, recompressed and screenshot copies.</p><a class="more" href="https://assetidprotocol.message-0ad.workers.dev/">AssetID registry &rarr;</a></article>
+</div>
+
+<h2 id="verify" style="margin-top:40px">Verify — prove what is yours</h2>
+<div class="grid c3">
+<article class="card"><div class="tag">Runs here</div><h3>Hash a file you own</h3><p>Compute the SHA-256 fingerprint of an original, locally. That hash is what AssetID intake registers — the file itself stays with you.</p><input type="file" id="hashfile"><p id="hashout" style="word-break:break-all"></p></article>
+<article class="card"><div class="tag">Ours &bull; Preview</div><h3>AssetID intake gate</h3><p>Hash-only registration: original, provenance, consent and decision on record. States from claimed to licensable; screenshots can never become licensable.</p><a class="more" href="https://authentic-human-intake.message-0ad.workers.dev/health">Intake preview status &rarr;</a></article>
+<article class="card"><div class="tag">Paper</div><h3>Your Face Is a Bearer Bond</h3><p>Why verified origin matters when copies are free — the research behind these tools, with the interactive workbench.</p><a class="more" href="../services/likeness-agent/bearer-bond/">Open the paper &rarr;</a></article>
+</div>
+
+<h2 id="protect-tools" style="margin-top:40px">Protect — consent, takedowns, vault</h2>
+<div class="grid c3">
+<article class="card"><div class="tag">Runs here</div><h3>Consent receipt generator</h3><p>Plain-language record of who consented to what, for which uses, until when — revocable. Fill, copy, keep with the asset.</p><input id="cname" placeholder="Your name"><input id="cscope" placeholder="Allowed uses (e.g. SFW images, paid license)"><input id="cexp" placeholder="Expires (YYYY-MM-DD)"><button type="button" id="cgen">Generate</button><pre id="cout" style="white-space:pre-wrap"></pre></article>
+<article class="card"><div class="tag">Runs here</div><h3>Takedown letter generator</h3><p>Impersonation, non-consensual image or copyright — a clear letter you can send to a platform.</p><input id="tname" placeholder="Your name"><input id="turl" placeholder="URL of the content"><button type="button" id="tgen">Generate</button><pre id="tout" style="white-space:pre-wrap"></pre></article>
+<article class="card"><div class="tag">Ours</div><h3>Lingua Mortalis vault</h3><p>Client-side encrypted vault for originals and builds. Your masters stay yours — we deliberately do not store likeness originals.</p><a class="more" href="../services/likeness-agent/">Likeness Agent &rarr;</a></article>
+</div>
+
+<h2 id="monetize" style="margin-top:40px">Monetize — earn from what is yours</h2>
+<div class="grid c3">
+<article class="card"><div class="tag">SFW first</div><h3>Make a Scene</h3><p>The first SFW output: your verified likeness in a scene, AssetID-registered, with a connect-with-me frame.</p><a class="more" href="../services/likeness-agent/">Likeness Agent &rarr;</a></article>
+<article class="card"><div class="tag">Research</div><h3>Observatory</h3><p>The evidence catalog behind Verify / Protect / Monetize — updated from daily research.</p><a class="more" href="../observatory/">Open the Observatory &rarr;</a></article>
+<article class="card"><div class="tag">Workbench</div><h3>All free tools</h3><p>Every interactive tool and resource, filterable — including the research calculators behind this page.</p><a class="more" href="../tools/">Open the Workbench &rarr;</a></article>
+</div>
+<p style="margin-top:32px">More tools land here weekly from our daily identity and likeness research. If you need help with a live case, <a href="../services/likeness-agent/">talk to the Likeness Agent team</a>.</p>
+<script>
+document.getElementById('hashfile').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;const b=await f.arrayBuffer();const d=await crypto.subtle.digest('SHA-256',b);document.getElementById('hashout').textContent='SHA-256: '+[...new Uint8Array(d)].map(x=>x.toString(16).padStart(2,'0')).join('')+' ('+f.size+' bytes, computed locally)';});
+document.getElementById('cgen').addEventListener('click',()=>{const n=document.getElementById('cname').value,s=document.getElementById('cscope').value,x=document.getElementById('cexp').value;document.getElementById('cout').textContent='CONSENT RECEIPT\nI, '+n+', consent to the following uses of my likeness: '+s+'.\nExpires: '+x+'. This consent is revocable at any time; revocation stops new generation and licensing.\nDate: '+new Date().toISOString().slice(0,10);});
+document.getElementById('tgen').addEventListener('click',()=>{const n=document.getElementById('tname').value,u=document.getElementById('turl').value;document.getElementById('tout').textContent='To the platform trust and safety team,\nI, '+n+', did not consent to the use of my likeness at: '+u+'\nPlease remove it and confirm removal. I can provide identity verification on request.\nDate: '+new Date().toISOString().slice(0,10);});
+</script>
 </div></section></main>
 "##.to_string()
 }
@@ -2957,6 +3003,11 @@ fn main() {
         "The Lab — Authentic Human",
         "The Authentic Human Lab: the paper Your Face Is a Bearer Bond, the Observatory, the Workbench and Thoughts.",
         "https://authentichuman.co/lab/", "../", false, &lab_body()));
+
+    add(&mut urls, "protect/index.html", page(
+        "Protect — Free Identity and Likeness Tools, No Login — Authentic Human",
+        "Every free Authentic Human identity and likeness protection tool in one place: Identify, Verify, Protect, Monetize. No login, nothing uploaded.",
+        "https://authentichuman.co/protect/", "../", false, &protect_body()));
 
 
     for s in SERVICES {
