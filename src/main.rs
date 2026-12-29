@@ -1750,7 +1750,7 @@ fn protect_body() -> String {
 <div class="grid c3">
 <article class="card"><div class="tag">Free &bull; External</div><h3>Reverse image search</h3><p>Search where a picture of you appears. You run the search yourself; we never see the image.</p><a class="more" href="https://lens.google.com/">Google Lens &rarr;</a><br><a class="more" href="https://tineye.com/">TinEye &rarr;</a></article>
 <article class="card"><div class="tag">Free &bull; External</div><h3>Breach check</h3><p>Check whether your email appears in known data breaches, then freeze and rotate what leaked.</p><a class="more" href="https://haveibeenpwned.com/">Have I Been Pwned &rarr;</a></article>
-<article class="card"><div class="tag">Ours</div><h3>AssetID recognizer</h3><p>Registered likeness assets stay re-recognizable after platforms strip metadata — exact, resized, recompressed and screenshot copies.</p><a class="more" href="https://assetidprotocol.message-0ad.workers.dev/">AssetID registry &rarr;</a></article>
+<article class="card"><div class="tag">Ours</div><h3>AssetID recognizer</h3><p>Registered likeness assets stay re-recognizable after platforms strip metadata — exact, resized, recompressed and screenshot copies.</p><a class="more" href="https://assetidprotocol.message-0ad.workers.dev/">AssetID registry &rarr;</a><br><a class="more" href="assetid-beta/">AssetID benchmark catalog (beta / WIP) &rarr;</a></article>
 </div>
 
 <h2 id="verify" style="margin-top:40px">Verify — prove what is yours</h2>
@@ -1790,6 +1790,27 @@ document.getElementById('hashfile').addEventListener('change',async e=>{const f=
 document.getElementById('cgen').addEventListener('click',()=>{const n=document.getElementById('cname').value,s=document.getElementById('cscope').value,x=document.getElementById('cexp').value;document.getElementById('cout').textContent='CONSENT RECEIPT\nI, '+n+', consent to the following uses of my likeness: '+s+'.\nExpires: '+x+'. This consent is revocable at any time; revocation stops new generation and licensing.\nDate: '+new Date().toISOString().slice(0,10);});
 document.getElementById('tgen').addEventListener('click',()=>{const n=document.getElementById('tname').value,u=document.getElementById('turl').value;document.getElementById('tout').textContent='To the platform trust and safety team,\nI, '+n+', did not consent to the use of my likeness at: '+u+'\nPlease remove it and confirm removal. I can provide identity verification on request.\nDate: '+new Date().toISOString().slice(0,10);});
 </script>
+</div></section></main>
+"##.to_string()
+}
+
+fn assetid_beta_body() -> String {
+    r##"<main>
+<section><div class="wrap">
+<div class="eyebrow">AssetID &bull; Beta / WIP &bull; Benchmark catalog</div>
+<h1 style="font-size:clamp(38px,6vw,60px)">AssetID benchmark catalog (beta)</h1>
+<p class="lede">First-run benchmark catalog for the unified AssetID build. Continuously updated resource: every stage, asset type and copy generation asks one question — can we still read who owns it, confidently enough to notify the owner their asset is being used? Soft binding recovers a candidate, never auto-assigns ownership. Similarity is not registration. Signatures authenticate records, not identity or consent.</p>
+<h2 style="margin-top:40px">Dimensions</h2>
+<p>Asset types: picture (current), video, audio, article/text, code, 3D/model, dataset. Stages: Identify, Verify, Protect, Recognize, Notify, Monetize. Generations: G0 original, G1 platform upload, G2 screenshot/re-encode, G3 edit, G4 derivative, G5 adversarial, G-clone synthetic clone, G-context asset inside other content, G1000 1000-generation lineage resilience.</p>
+<h2 style="margin-top:40px">First run results (synthetic, labelled)</h2>
+<div class="grid c3">
+<article class="card"><div class="tag">Picture &bull; Watermark</div><h3>Ownership read G0-G5</h3><p>10/10 at every synthetic generation, confidence ~0.999. Caveat: noise/quantization proxies are easy for spread-spectrum; real JPEG/resize/crop benchmark next.</p></article>
+<article class="card"><div class="tag">Picture &bull; Matcher v2</div><h3>Multi-hash separation</h3><p>Brightness, noise, quantize, resize50: same-image 0.98-1.00 vs different-image max 0.75. Full-frame crop fails; region variants exist for crops.</p></article>
+<article class="card"><div class="tag">Baseline</div><h3>PDQ comparison</h3><p>PDQ-style 256-bit baseline separates on synthetic, thinner margin than v2 here. Real-photo benchmark decides; no product claim yet.</p></article>
+</div>
+<h2 style="margin-top:40px">Standards pinned</h2>
+<p>C2PA 2.5 soft binding (candidate recovery only), ISO 24138 ISCC (similarity, not ownership), PDQ/TMK baselines, AudioSeal/OmniSeal references. Our watermark/blockhash are private soft bindings, not yet on the C2PA approved list (87 algorithms checked).</p>
+<p style="margin-top:32px">Internal version: AssetID unified v2.0.1-beta (recognizer multi-hash v2, watermark v1, benchmark catalog v1). Main AssetID Cloudflare/GitHub updates only when a version is worth promoting. <a href="../">Back to Protect</a></p>
 </div></section></main>
 "##.to_string()
 }
@@ -3019,6 +3040,10 @@ fn main() {
         "Protect — Free Identity and Likeness Tools, No Login — Authentic Human",
         "Every free Authentic Human identity and likeness protection tool in one place: Identify, Verify, Protect, Monetize. No login, nothing uploaded.",
         "https://authentichuman.co/protect/", "../", false, &protect_body()));
+    add(&mut urls, "protect/assetid-beta/index.html", page(
+        "AssetID Benchmark Catalog (Beta / WIP) — Authentic Human",
+        "First-run AssetID benchmark catalog: asset type x stage x generation, ownership-read and notify confidence. Beta, continuously updated.",
+        "https://authentichuman.co/protect/assetid-beta/", "../../", false, &assetid_beta_body()));
 
 
     for s in SERVICES {
