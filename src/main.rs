@@ -1810,6 +1810,35 @@ fn assetid_beta_body() -> String {
 </div>
 <h2 style="margin-top:40px">Standards pinned</h2>
 <p>C2PA 2.5 soft binding (candidate recovery only), ISO 24138 ISCC (similarity, not ownership), PDQ/TMK baselines, AudioSeal/OmniSeal references. Our watermark/blockhash are private soft bindings, not yet on the C2PA approved list (87 algorithms checked).</p>
+
+<h2 style="margin-top:40px">Use the beta now — fingerprint and compare, in your browser</h2>
+<p>Nothing is uploaded. Pick your original, get its SHA-256 and perceptual fingerprints. Pick a suspect copy, compare: near-duplicate score with the same separation logic as the benchmark. This recovers a candidate match; it does not assign ownership.</p>
+<div class="grid c3">
+<article class="card"><div class="tag">Runs here</div><h3>1. Your original</h3><input type="file" id="orig" accept="image/*"><pre id="origout" style="white-space:pre-wrap;word-break:break-all"></pre></article>
+<article class="card"><div class="tag">Runs here</div><h3>2. Suspect copy</h3><input type="file" id="sus" accept="image/*"><pre id="susout" style="white-space:pre-wrap;word-break:break-all"></pre></article>
+<article class="card"><div class="tag">Beta verdict</div><h3>Compare</h3><button type="button" id="cmp">Compare fingerprints</button><pre id="cmpout" style="white-space:pre-wrap"></pre></article>
+</div>
+<script>
+let F={};
+async function fp(file){const buf=await file.arrayBuffer();const d=await crypto.subtle.digest('SHA-256',buf);
+ const sha=[...new Uint8Array(d)].map(x=>x.toString(16).padStart(2,'0')).join('');
+ const bmp=await createImageBitmap(file);
+ const gray=(tw,th)=>{const c=document.createElement('canvas');c.width=tw;c.height=th;const x=c.getContext('2d');x.drawImage(bmp,0,0,tw,th);const px=x.getImageData(0,0,tw,th).data;const o=[];for(let i=0;i<px.length;i+=4)o.push(0.299*px[i]+0.587*px[i+1]+0.114*px[i+2]);return o;};
+ const hex=b=>{let s='';for(let i=0;i<b.length;i+=4)s+=((+b[i]<<3)|(+b[i+1]<<2)|(+b[i+2]<<1)|+b[i+3]).toString(16);return s;};
+ const g8=gray(8,8),mean=g8.reduce((a,b)=>a+b,0)/64,ahash=hex(g8.map(v=>v>mean));
+ const g9=gray(9,8),db=[];for(let y=0;y<8;y++)for(let x=0;x<8;x++)db.push(g9[y*9+x+1]>g9[y*9+x]);const dhash=hex(db);
+ const g16=gray(16,16),med=[...g16].sort((a,b)=>a-b)[128],blockhash=hex(g16.map(v=>v>med));
+ return{sha,ahash,dhash,blockhash};}
+const show=(id,f)=>document.getElementById(id).textContent='SHA-256 '+f.sha+'\naHash '+f.ahash+'\ndHash '+f.dhash+'\nblockhash '+f.blockhash;
+document.getElementById('orig').addEventListener('change',async e=>{F.orig=await fp(e.target.files[0]);show('origout',F.orig);});
+document.getElementById('sus').addEventListener('change',async e=>{F.sus=await fp(e.target.files[0]);show('susout',F.sus);});
+const ham=(a,b)=>{let n=0;for(let i=0;i<a.length;i++){let x=parseInt(a[i],16)^parseInt(b[i],16);while(x){n+=x&1;x>>=1;}}return n;};
+document.getElementById('cmp').addEventListener('click',()=>{const o=document.getElementById('cmpout');
+ if(!F.orig||!F.sus){o.textContent='Pick both images first.';return;}
+ if(F.orig.sha===F.sus.sha){o.textContent='Exact copy: SHA-256 identical.';return;}
+ const score=0.4*(1-ham(F.orig.dhash,F.sus.dhash)/64)+0.4*(1-ham(F.orig.blockhash,F.sus.blockhash)/256)+0.2*(1-ham(F.orig.ahash,F.sus.ahash)/64);
+ o.textContent='Near-duplicate score: '+score.toFixed(3)+'\n'+(score>=0.85?'Strong candidate match — hold for owner review, do not auto-assign ownership.':score>=0.7?'Possible match — review manually.':'No match at beta thresholds.');});
+</script>
 <p style="margin-top:32px">Internal version: AssetID unified v2.0.1-beta (recognizer multi-hash v2, watermark v1, benchmark catalog v1). Main AssetID Cloudflare/GitHub updates only when a version is worth promoting. <a href="../">Back to Protect</a></p>
 </div></section></main>
 "##.to_string()
