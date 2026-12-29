@@ -71,6 +71,18 @@ const THEMES: &[Theme] = &[
         bg: "#F6F5F0", fg: "#0A0A0A", accent: "#FF4D00", surface: "#FCFBF8", line: "#D8D4C8",
         font_display: "'Instrument Serif', Georgia, serif", font_body: "'Instrument Sans', system-ui, sans-serif",
         font_mono: "'IBM Plex Mono', ui-monospace, monospace", radius: "20px", extra: "" },
+    Theme { slug: "lava-snow", name: "Lava / Snow — Core", vibe: "Molten seam against blue snowfield",
+        bg: "#14070B", fg: "#F2F5FC", accent: "#FF4A1C", surface: "#221016", line: "#5A211B",
+        font_display: "'Syne', sans-serif", font_body: "'Space Grotesk', system-ui, sans-serif",
+        font_mono: "'JetBrains Mono', ui-monospace, monospace", radius: "18px", extra: ".btn.primary{background:#E63A17;border-color:#E63A17;color:#fff}.btn.primary:hover{background:#EEF3FB;border-color:#EEF3FB;color:#2A0A0E}.chip{background:#2A0E14;color:#FFB59D;border-color:#5A211B}h1{text-transform:uppercase;letter-spacing:-0.02em}" },
+    Theme { slug: "desert-snow", name: "Desert / Snow — Core", vibe: "Ochre dune against white salt flat",
+        bg: "#F4F6F8", fg: "#3A1E0C", accent: "#A6531D", surface: "#FFFFFF", line: "#D8C3A8",
+        font_display: "'Newsreader', Georgia, serif", font_body: "'Inter', system-ui, sans-serif",
+        font_mono: "'Courier Prime', 'Courier New', monospace", radius: "14px", extra: ".btn.primary{background:#A6531D;border-color:#A6531D;color:#fff}.btn.primary:hover{background:#3A1E0C;border-color:#3A1E0C;color:#F7E8D2}.chip{background:#FBF3E8;color:#8A4A1F}" },
+    Theme { slug: "thundercloud-wheat", name: "Thundercloud / Wheat — Core", vibe: "Cobalt storm over green-gold field",
+        bg: "#DFE9F5", fg: "#14306E", accent: "#2456B8", surface: "#F4F8FD", line: "#A9C2E4",
+        font_display: "'Fraunces', 'Instrument Serif', Georgia, serif", font_body: "'Instrument Sans', system-ui, sans-serif",
+        font_mono: "'IBM Plex Mono', ui-monospace, monospace", radius: "22px", extra: ".btn.primary{background:#2456B8;border-color:#2456B8;color:#fff}.btn.primary:hover{background:#1F7A3A;border-color:#1F7A3A}.chip{background:#FFF6D8;color:#7A5A00;border-color:#5DA244}" },
     Theme { slug: "maximalist", name: "Maximalist", vibe: "Lava over snow aerial — neon bleed",
         bg: "#FFF7E8", fg: "#1A0E00", accent: "#FF4D00", surface: "#FFEAD9", line: "#FFB98A",
         font_display: "'Syne', sans-serif", font_body: "'Space Grotesk', system-ui, sans-serif",
@@ -135,6 +147,10 @@ const THEMES: &[Theme] = &[
         bg: "#D9E6FF", fg: "#0B1E4B", accent: "#FF4D00", surface: "rgba(255,255,255,0.75)", line: "#9DB8EA",
         font_display: "'Orbitron', sans-serif", font_body: "'Space Grotesk', system-ui, sans-serif",
         font_mono: "'IBM Plex Mono', ui-monospace, monospace", radius: "22px", extra: "body{background:linear-gradient(180deg,#B8D2FF,#EAF2FF)}h1{text-shadow:0 2px 0 rgba(255,255,255,0.9)}" },
+    Theme { slug: "organizer-event", name: "Organizer / Event — Universal", vibe: "Black hero, gold rule, parchment cards, condensed headline",
+        bg: "#F7F0DF", fg: "#161616", accent: "#8F6A12", surface: "#FFFDF6", line: "#E5D9B8",
+        font_display: "'Oswald', 'Archivo Narrow', sans-serif", font_body: "'Inter', system-ui, sans-serif",
+        font_mono: "'IBM Plex Mono', ui-monospace, monospace", radius: "8px", extra: "header.site{background:#000;border-bottom:3px solid #A8842C}header.site .brand,header.site nav.main a,header.site .nav-group>summary,header.site .switcher{color:#fff}header.site nav.main a:hover,header.site .nav-group>summary:hover{color:#D8B45A}h1,h2{text-transform:uppercase;letter-spacing:.01em}.card,.tile{border-top:3px solid #B98A1E}.btn.primary{background:#000;border-color:#000;color:#fff}.btn.primary:hover{background:#A8842C;border-color:#A8842C}.chip{background:#F7EFDC;color:#161616;border-color:#A8842C}.eyebrow{color:#8F6A12;opacity:1}" },
     Theme { slug: "templeos", name: "TempleOS", vibe: "Pure black void — monospace only. PRESS [S] TO SWITCH REALITY",
         bg: "#000000", fg: "#FFFFFF", accent: "#FFFFFF", surface: "#000000", line: "#FFFFFF",
         font_display: "'IBM Plex Mono', ui-monospace, monospace", font_body: "'IBM Plex Mono', ui-monospace, monospace",
@@ -145,11 +161,11 @@ const THEMES: &[Theme] = &[
 // Shared CSS / JS / favicon assets
 // ---------------------------------------------------------------------------
 
-const FONTS_LINK: &str = "https://fonts.googleapis.com/css2?family=Anton&family=Archivo+Black&family=Archivo:wght@400;600&family=Courier+Prime:ital@0;1&family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Sans:wght@400;600&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;700&family=Newsreader:ital,opsz@0,6..72;1,6..72&family=Orbitron:wght@600;800&family=Space+Grotesk:wght@400;700&family=Space+Mono&family=Syne:wght@600;800&display=swap";
+const FONTS_LINK: &str = "https://fonts.googleapis.com/css2?family=Anton&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400;1,9..144,600&family=Oswald:wght@400;600&family=Playfair+Display:wght@600;700&family=Archivo+Black&family=Archivo:wght@400;600&family=Courier+Prime:ital@0;1&family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Sans:wght@400;600&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;700&family=Newsreader:ital,opsz@0,6..72;1,6..72&family=Orbitron:wght@600;800&family=Space+Grotesk:wght@400;700&family=Space+Mono&family=Syne:wght@600;800&display=swap";
 
 // Cache-bust version for generated assets; bump on CSS/JS changes so
 // returning visitors never pair new HTML with stale cached CSS/JS.
-const ASSET_V: &str = "20261229a";
+const ASSET_V: &str = "20261229h";
 
 const BASE_CSS: &str = r##"
 *{box-sizing:border-box}
@@ -281,12 +297,174 @@ body:has(.motion-bg) main>section:first-child>.wrap{background:color-mix(in srgb
 body:has(.motion-bg) footer.site{padding:26px 0 70px}
 @media (max-width:760px){body:has(.motion-bg) section>.wrap,body:has(.motion-bg) footer.site>.wrap{padding:28px 20px;margin:0 12px}.motion-bg .motion-cap{display:none}}
 @media (prefers-reduced-motion:reduce){.motion-bg canvas{opacity:0.9}}
+
+/* Menu + area scene icons 2026-12-29: small inline icons beside menu
+   items (no dock underneath); animated scene chips derived script-free
+   from style-pack Qwen scenes connect text blocks between sections. */
+.mi{display:inline-flex;vertical-align:-3px;margin-right:6px;color:var(--accent)}
+.mi svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;transition:transform .18s ease}
+nav.main a:hover .mi svg,nav.main summary:hover .mi svg{transform:scale(1.22) rotate(-4deg)}
+nav.main a[aria-current="page"]{color:var(--accent);font-weight:700}
+.area-scene{display:inline-flex;align-items:center;gap:10px;margin:0 0 18px;padding:6px 14px 6px 6px;border:1px solid var(--line);border-radius:999px;background:var(--surface);font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+.area-scene svg{width:64px;height:36px;border-radius:999px;display:block}
+.scene-bridge{position:relative;z-index:1;display:flex;align-items:center;gap:12px;max-width:1180px;margin:-8px auto;padding:0 20px;pointer-events:none}
+.scene-bridge .rail{flex:1;height:2px;background:linear-gradient(90deg,transparent,var(--accent),transparent);opacity:.55}
+.scene-bridge svg{width:86px;height:44px;border:1px solid var(--line);border-radius:999px;background:var(--surface);flex:none}
+.sc-flow{stroke-dasharray:7 6;animation:scdash 2.6s linear infinite}
+.sc-dot{animation:scfall 3.4s ease-in-out infinite}
+.sc-dot2{animation:scfall 4.6s ease-in-out -1.7s infinite}
+.sc-sway{transform-origin:50% 100%;animation:scsway 3.8s ease-in-out infinite}
+.sc-pulse{animation:scpulse 2.8s ease-in-out infinite}
+@keyframes scdash{to{stroke-dashoffset:-52}}
+@keyframes scfall{0%,100%{transform:translateY(-2px);opacity:.35}50%{transform:translateY(5px);opacity:1}}
+@keyframes scsway{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+@keyframes scpulse{0%,100%{opacity:.45}50%{opacity:1}}
+@media (max-width:760px){.scene-bridge svg{width:64px;height:34px}.area-scene svg{width:52px;height:30px}}
+@media (prefers-reduced-motion:reduce){.mi svg{transition:none}.sc-flow,.sc-dot,.sc-dot2,.sc-sway,.sc-pulse{animation:none}nav.main a:hover .mi svg{transform:none}}
+
+/* Qwen clear-overlay scenes 2026-12-29 (style pack v5): the three core
+   reality images are bounded scene cards, NOT full-page backgrounds.
+   Transparent SVG overlay sits over the image; one tiny full-phase
+   animation at a time; environment audio only after a user gesture.
+   Reality filtering recolors overlay + tints/filters the image. */
+.scene-section{padding:34px 0 8px;border-bottom:none}
+.scene-card{border:1px solid var(--line);border-radius:calc(var(--radius) + 6px);background:var(--bg);color:var(--fg);padding:14px;box-shadow:0 14px 36px rgba(0,0,0,.12)}
+.reality-stage{position:relative;overflow:hidden;isolation:isolate;border-radius:var(--radius);height:clamp(220px,38vh,340px);background:transparent}
+.reality-stage>.reality-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;filter:var(--reality-bg-filter,none);transition:filter .45s ease}
+.reality-stage::after{content:"";position:absolute;inset:0;z-index:1;background:var(--accent,#FF4D00);mix-blend-mode:soft-light;opacity:var(--reality-tint-opacity,.14);pointer-events:none;transition:background .45s ease,opacity .45s ease}
+.reality-stage>.qwen-overlay{position:absolute;inset:0;z-index:2;width:100%;height:100%;background:transparent!important}
+.qwen-overlay{display:block;background:transparent!important;cursor:pointer;touch-action:manipulation;outline:none;--field-a:#FF4D00;--field-b:#F6F5F0;--accent:#FF4D00;--surface:#FCFBF8;--line:#D8D4C8;--ink:#0A0A0A}
+.qwen-overlay:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.qwen-overlay .field-a{fill:var(--field-a)}.qwen-overlay .field-b{fill:var(--field-b)}.qwen-overlay .accent-fill{fill:var(--accent)}.qwen-overlay .pop-fill{fill:var(--ink)}
+.qwen-overlay .disc{opacity:.92;stroke:var(--line);stroke-width:1.4}
+.qwen-overlay .glyph-line{fill:none;stroke:var(--field-a);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.qwen-overlay .glyph-line.thick{stroke-width:5}
+.qwen-overlay .check{fill:none;stroke:var(--field-b);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.qwen-overlay .highlight{fill:var(--surface);opacity:0}
+.qwen-overlay .phase-ring{fill:none;stroke:var(--accent);stroke-width:2;stroke-dasharray:5 7;opacity:0}
+.qwen-overlay .singular-trail{fill:none;stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;opacity:0}
+.qwen-overlay .flavor-line{fill:none;stroke:var(--accent);stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}.qwen-overlay .flavor-line.thick{stroke-width:5}
+.qwen-overlay .flavor-shape{fill:var(--surface);stroke:var(--accent);stroke-width:2.4}.qwen-overlay .ink-shape{fill:var(--ink)}
+.qwen-overlay .singular-animation{filter:drop-shadow(0 2px 3px rgba(0,0,0,.20));pointer-events:none}
+.scene-meta{display:flex;gap:16px;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;padding:14px 4px 4px}
+.scene-meta h2{margin:0;font-size:clamp(24px,3vw,34px)}
+.scene-flavors{font-family:var(--font-mono);font-size:12.5px;margin:6px 0 2px;opacity:.85}
+.scene-controls{display:flex;gap:10px;flex-wrap:wrap}
+.scene-controls .btn{padding:10px 18px;font-size:13px;cursor:pointer;background:var(--bg);color:var(--fg)}
+.scene-controls .btn[aria-pressed="true"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+@media (max-width:760px){.reality-stage{height:230px}.scene-meta{align-items:flex-start}}
+@media (prefers-reduced-motion:reduce){.qwen-overlay .singular-trail{display:none}.reality-stage>.reality-bg{transition:none}}
+[data-ah-reality="minimalist"]{--field-a:#FF4D00;--field-b:#F6F5F0;--accent:#FF4D00;--surface:#FCFBF8;--line:#D8D4C8;--ink:#0A0A0A;--reality-bg-filter:sepia(.08) saturate(.92) contrast(1.02);--reality-tint-opacity:.10;}
+[data-ah-reality="minimalist"] .qwen-overlay{--field-a:#FF4D00;--field-b:#F6F5F0;--accent:#FF4D00;--surface:#FCFBF8;--line:#D8D4C8;--ink:#0A0A0A;}
+[data-ah-reality="maximalist"]{--field-a:#FF4D00;--field-b:#FFF7E8;--accent:#FF4D00;--surface:#FFEAD9;--line:#FFB98A;--ink:#1A0E00;--reality-bg-filter:saturate(1.35) contrast(1.08);--reality-tint-opacity:.18;}
+[data-ah-reality="maximalist"] .qwen-overlay{--field-a:#FF4D00;--field-b:#FFF7E8;--accent:#FF4D00;--surface:#FFEAD9;--line:#FFB98A;--ink:#1A0E00;}
+[data-ah-reality="brutalist"]{--field-a:#FF4D00;--field-b:#F2F2F2;--accent:#FF4D00;--surface:#FFFFFF;--line:#0A0A0A;--ink:#0A0A0A;--reality-bg-filter:grayscale(.82) contrast(1.28);--reality-tint-opacity:.08;}
+[data-ah-reality="brutalist"] .qwen-overlay{--field-a:#FF4D00;--field-b:#F2F2F2;--accent:#FF4D00;--surface:#FFFFFF;--line:#0A0A0A;--ink:#0A0A0A;}
+[data-ah-reality="glassmorphism"]{--field-a:#5B5BD6;--field-b:#E8E9F0;--accent:#5B5BD6;--surface:rgba(255,255,255,0.55);--line:rgba(20,22,31,0.18);--ink:#14161F;--reality-bg-filter:saturate(.82) brightness(1.08) contrast(.96);--reality-tint-opacity:.16;}
+[data-ah-reality="glassmorphism"] .qwen-overlay{--field-a:#5B5BD6;--field-b:#E8E9F0;--accent:#5B5BD6;--surface:rgba(255,255,255,0.55);--line:rgba(20,22,31,0.18);--ink:#14161F;}
+[data-ah-reality="neumorphism"]{--field-a:#8A6D3B;--field-b:#EDECE8;--accent:#8A6D3B;--surface:#EDECE8;--line:#D8D5CC;--ink:#2A2A26;--reality-bg-filter:saturate(.62) brightness(1.05) contrast(.92);--reality-tint-opacity:.10;}
+[data-ah-reality="neumorphism"] .qwen-overlay{--field-a:#8A6D3B;--field-b:#EDECE8;--accent:#8A6D3B;--surface:#EDECE8;--line:#D8D5CC;--ink:#2A2A26;}
+[data-ah-reality="retro"]{--field-a:#D97706;--field-b:#F5E9C9;--accent:#D97706;--surface:#FFF3D6;--line:#C9AE6A;--ink:#26200F;--reality-bg-filter:sepia(.45) saturate(1.08) contrast(1.02);--reality-tint-opacity:.18;}
+[data-ah-reality="retro"] .qwen-overlay{--field-a:#D97706;--field-b:#F5E9C9;--accent:#D97706;--surface:#FFF3D6;--line:#C9AE6A;--ink:#26200F;}
+[data-ah-reality="tumblr"]{--field-a:#C46A4A;--field-b:#FDF6EC;--accent:#C46A4A;--surface:#FFFFFF;--line:#E3D5C0;--ink:#33302A;--reality-bg-filter:sepia(.26) saturate(.94) brightness(1.04);--reality-tint-opacity:.14;}
+[data-ah-reality="tumblr"] .qwen-overlay{--field-a:#C46A4A;--field-b:#FDF6EC;--accent:#C46A4A;--surface:#FFFFFF;--line:#E3D5C0;--ink:#33302A;}
+[data-ah-reality="alternative"]{--field-a:#B8FF00;--field-b:#101010;--accent:#B8FF00;--surface:#1A1A16;--line:#33332C;--ink:#EDECE8;--reality-bg-filter:contrast(1.22) saturate(.78) hue-rotate(28deg);--reality-tint-opacity:.20;}
+[data-ah-reality="alternative"] .qwen-overlay{--field-a:#B8FF00;--field-b:#101010;--accent:#B8FF00;--surface:#1A1A16;--line:#33332C;--ink:#EDECE8;}
+[data-ah-reality="americana"]{--field-a:#B8860B;--field-b:#F8F6F0;--accent:#B8860B;--surface:#FFFFFF;--line:#D9CFB4;--ink:#1E2430;--reality-bg-filter:sepia(.20) saturate(.92) contrast(1.04);--reality-tint-opacity:.14;}
+[data-ah-reality="americana"] .qwen-overlay{--field-a:#B8860B;--field-b:#F8F6F0;--accent:#B8860B;--surface:#FFFFFF;--line:#D9CFB4;--ink:#1E2430;}
+[data-ah-reality="coquette"]{--field-a:#D6336C;--field-b:#FFEAF2;--accent:#D6336C;--surface:#FFF5F9;--line:#F3C2D4;--ink:#33141F;--reality-bg-filter:hue-rotate(-16deg) saturate(1.14) brightness(1.06);--reality-tint-opacity:.18;}
+[data-ah-reality="coquette"] .qwen-overlay{--field-a:#D6336C;--field-b:#FFEAF2;--accent:#D6336C;--surface:#FFF5F9;--line:#F3C2D4;--ink:#33141F;}
+[data-ah-reality="eurotrash"]{--field-a:#00FFFF;--field-b:#0C0C0B;--accent:#00FFFF;--surface:#171716;--line:#333330;--ink:#F2F2F2;--reality-bg-filter:hue-rotate(142deg) saturate(1.38) contrast(1.16);--reality-tint-opacity:.20;}
+[data-ah-reality="eurotrash"] .qwen-overlay{--field-a:#00FFFF;--field-b:#0C0C0B;--accent:#00FFFF;--surface:#171716;--line:#333330;--ink:#F2F2F2;}
+[data-ah-reality="glitter"]{--field-a:#FF00FF;--field-b:#0A0A0A;--accent:#FF00FF;--surface:#181018;--line:#3A2438;--ink:#FFF7FB;--reality-bg-filter:hue-rotate(252deg) saturate(1.48) contrast(1.10);--reality-tint-opacity:.22;}
+[data-ah-reality="glitter"] .qwen-overlay{--field-a:#FF00FF;--field-b:#0A0A0A;--accent:#FF00FF;--surface:#181018;--line:#3A2438;--ink:#FFF7FB;}
+[data-ah-reality="hyperpop"]{--field-a:#65A300;--field-b:#F4FFE8;--accent:#65A300;--surface:#FFFFFF;--line:#CBE8A6;--ink:#0F1A00;--reality-bg-filter:hue-rotate(52deg) saturate(1.42) contrast(1.06);--reality-tint-opacity:.20;}
+[data-ah-reality="hyperpop"] .qwen-overlay{--field-a:#65A300;--field-b:#F4FFE8;--accent:#65A300;--surface:#FFFFFF;--line:#CBE8A6;--ink:#0F1A00;}
+[data-ah-reality="punk"]{--field-a:#FF4D00;--field-b:#FFFFFF;--accent:#FF4D00;--surface:#FFFFFF;--line:#000000;--ink:#000000;--reality-bg-filter:grayscale(.38) contrast(1.32) saturate(1.12);--reality-tint-opacity:.12;}
+[data-ah-reality="punk"] .qwen-overlay{--field-a:#FF4D00;--field-b:#FFFFFF;--accent:#FF4D00;--surface:#FFFFFF;--line:#000000;--ink:#000000;}
+[data-ah-reality="regional-gothic"]{--field-a:#D97706;--field-b:#1A1A16;--accent:#D97706;--surface:#22221C;--line:#454338;--ink:#E7E0C6;--reality-bg-filter:sepia(.34) brightness(.84) contrast(1.12) saturate(.82);--reality-tint-opacity:.18;}
+[data-ah-reality="regional-gothic"] .qwen-overlay{--field-a:#D97706;--field-b:#1A1A16;--accent:#D97706;--surface:#22221C;--line:#454338;--ink:#E7E0C6;}
+[data-ah-reality="soundcloud"]{--field-a:#B26BFF;--field-b:#12081F;--accent:#B26BFF;--surface:#1D1030;--line:#3B2757;--ink:#F1E9FF;--reality-bg-filter:hue-rotate(232deg) saturate(1.24) brightness(.92) contrast(1.08);--reality-tint-opacity:.22;}
+[data-ah-reality="soundcloud"] .qwen-overlay{--field-a:#B26BFF;--field-b:#12081F;--accent:#B26BFF;--surface:#1D1030;--line:#3B2757;--ink:#F1E9FF;}
+[data-ah-reality="y2k"]{--field-a:#FF4D00;--field-b:#D9E6FF;--accent:#FF4D00;--surface:rgba(255,255,255,0.75);--line:#9DB8EA;--ink:#0B1E4B;--reality-bg-filter:hue-rotate(178deg) saturate(1.18) brightness(1.05);--reality-tint-opacity:.18;}
+[data-ah-reality="y2k"] .qwen-overlay{--field-a:#FF4D00;--field-b:#D9E6FF;--accent:#FF4D00;--surface:rgba(255,255,255,0.75);--line:#9DB8EA;--ink:#0B1E4B;}
+[data-ah-reality="templeos"]{--field-a:#FFFFFF;--field-b:#000000;--accent:#FFFFFF;--surface:#000000;--line:#FFFFFF;--ink:#FFFFFF;--reality-bg-filter:grayscale(1) contrast(1.42) brightness(.92);--reality-tint-opacity:.06;}
+[data-ah-reality="templeos"] .qwen-overlay{--field-a:#FFFFFF;--field-b:#000000;--accent:#FFFFFF;--surface:#000000;--line:#FFFFFF;--ink:#FFFFFF;}
+[data-ah-reality="lava-snow"]{--field-a:#FF4A1C;--field-b:#14070B;--accent:#FF4A1C;--surface:#221016;--line:#5A211B;--ink:#F2F5FC;--reality-bg-filter:hue-rotate(-14deg) saturate(1.24) contrast(1.13) brightness(.94);--reality-tint-opacity:.20;}
+[data-ah-reality="lava-snow"] .qwen-overlay{--field-a:#FF4A1C;--field-b:#14070B;--accent:#FF4A1C;--surface:#221016;--line:#5A211B;--ink:#F2F5FC;}
+[data-ah-reality="desert-snow"]{--field-a:#B45F24;--field-b:#F4F6F8;--accent:#B45F24;--surface:#FFFFFF;--line:#D8C3A8;--ink:#3A1E0C;--reality-bg-filter:sepia(.30) saturate(1.04) brightness(1.04) contrast(1.02);--reality-tint-opacity:.16;}
+[data-ah-reality="desert-snow"] .qwen-overlay{--field-a:#B45F24;--field-b:#F4F6F8;--accent:#B45F24;--surface:#FFFFFF;--line:#D8C3A8;--ink:#3A1E0C;}
+[data-ah-reality="thundercloud-wheat"]{--field-a:#2456B8;--field-b:#DFE9F5;--accent:#2456B8;--surface:#F4F8FD;--line:#A9C2E4;--ink:#14306E;--reality-bg-filter:saturate(1.13) contrast(1.06) hue-rotate(-6deg);--reality-tint-opacity:.16;}
+[data-ah-reality="thundercloud-wheat"] .qwen-overlay{--field-a:#2456B8;--field-b:#DFE9F5;--accent:#2456B8;--surface:#F4F8FD;--line:#A9C2E4;--ink:#14306E;}
+
 /* v4 cleanup 2026-12-29: Lab board, video cards, tool frame, flags */
 .flag{display:inline-block;border:1px solid var(--accent);color:var(--accent);border-radius:999px;padding:1px 8px;font-family:var(--font-mono);font-size:11px;white-space:nowrap}
 .lab-card .thought-video,.lab-card .thought-poster{width:100%;aspect-ratio:16/9;object-fit:cover;border:1px solid var(--line);border-radius:calc(var(--radius) - 4px);background:#000;margin-bottom:14px;display:block}
 .lab-group-head{grid-column:1/-1;font-family:var(--font-mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;opacity:.7;border-top:1px solid var(--line);padding-top:14px}
 .tool-frame{width:100%;height:min(920px,88vh);border:1px solid var(--line);border-radius:var(--radius);background:#070b14}
 @media (max-width:760px){.tool-frame{height:78vh}}
+
+/* Scroll realities + footer area icons + full-screen scene 2026-12-29e/h */
+body{transition:background-color .65s ease,color .65s ease}
+header.site{background:var(--bg);background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px)}
+.scene-bg{position:fixed;inset:-14% 0;z-index:0;pointer-events:none;overflow:hidden;opacity:.17;will-change:transform}
+.scene-bg .reality-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:var(--reality-bg-filter,none);transition:filter .65s ease}
+.scene-bg::after{content:"";position:absolute;inset:0;background:var(--accent);mix-blend-mode:soft-light;opacity:calc(var(--reality-tint-opacity,.16) + .22);transition:background-color .65s ease}
+.scene-bg .qwen-overlay{position:absolute;inset:0;width:100%;height:100%}
+main,footer.site{position:relative;z-index:1}
+main>section{border-bottom:none;padding:26px 0}
+main>section>.wrap,footer.site>.wrap{background:var(--bg);background:color-mix(in srgb,var(--bg) 87%,transparent);border:1px solid var(--line);border-radius:calc(var(--radius) + 6px);padding:38px 42px;box-shadow:0 18px 50px rgba(0,0,0,.14);transition:background-color .65s ease,border-color .65s ease}
+.card,.tile,.btn,.chip{transition:background-color .65s ease,color .65s ease,border-color .65s ease}
+@media (max-width:760px){main>section>.wrap,footer.site>.wrap{padding:26px 18px;margin:0 10px}.scene-bg{opacity:.13}}
+#brand-logo,.hero-logo{filter:grayscale(1) contrast(1.12) drop-shadow(0 0 7px var(--accent));transition:filter .65s ease}
+.footer-icons{display:flex;gap:8px;flex-wrap:wrap;padding:14px 0 4px}
+.crumb-icon{display:inline-flex;align-items:center;gap:7px;padding:7px 12px;border:1.5px solid var(--fg);border-radius:8px;background:var(--fg);color:var(--bg)!important;text-decoration:none;font-family:var(--font-mono);font-size:12px;transition:background-color .18s ease,color .18s ease,transform .18s ease}
+.crumb-icon svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.crumb-icon:hover,.crumb-icon:focus-visible,.crumb-icon:active,.crumb-icon[aria-current="page"]{background:var(--bg);color:var(--fg)!important;transform:translateY(-1px)}
+.card-icon{display:inline-flex;align-items:center;gap:6px;margin:0 0 10px;padding:5px 10px;border:1.5px solid var(--fg);border-radius:7px;background:var(--fg);color:var(--bg)!important;text-decoration:none;font-family:var(--font-mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;transition:background-color .18s ease,color .18s ease}
+.card-icon svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.card-icon:hover,.card-icon:focus-visible,.card-icon:active{background:var(--bg);color:var(--fg)!important}
+.menu-sound{cursor:pointer;border:1.5px solid var(--fg);background:var(--surface);color:var(--fg);border-radius:999px;padding:7px 13px;font-family:var(--font-mono);font-size:12px}
+.menu-sound[aria-pressed="true"]{background:var(--fg);color:var(--bg)}
+.icon-btn{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;padding:0;border:1.5px solid var(--fg);background:var(--surface);color:var(--fg);border-radius:999px;cursor:pointer;flex:none}
+.icon-btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.icon-btn .slash{display:none;stroke:var(--accent);stroke-width:2.6}
+.icon-btn[aria-pressed="false"] .slash{display:block}
+.icon-btn[aria-pressed="false"]{opacity:.72}
+.icon-btn:hover,.icon-btn:focus-visible{background:var(--fg);color:var(--bg)}
+.switcher-icon{display:inline-flex;align-items:center;color:var(--accent)}
+.switcher-icon svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.wa-btn{cursor:pointer;border:none;font-family:var(--font-mono);font-size:13px;text-transform:uppercase;letter-spacing:.08em}
+.scroll-toggle{display:inline-flex;align-items:center;gap:5px;font-size:11px;text-transform:none;letter-spacing:0;cursor:pointer}
+#scroll-reality{font-size:11px;opacity:.75;text-transform:none;letter-spacing:0}
+dialog.wa-dialog{border:1.5px solid var(--fg);border-radius:calc(var(--radius) + 4px);background:var(--surface);color:var(--fg);max-width:min(520px,92vw);width:520px;padding:26px;box-shadow:0 24px 70px rgba(0,0,0,.35)}
+dialog.wa-dialog::backdrop{background:rgba(0,0,0,.55)}
+.wa-dialog h2{font-size:28px}
+.wa-dialog label{display:block;font-family:var(--font-mono);font-size:12px;text-transform:uppercase;letter-spacing:.08em;margin:14px 0 5px}
+.wa-dialog input,.wa-dialog textarea,.wa-dialog select{width:100%;padding:11px 13px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--fg);font:inherit;font-size:15px}
+.wa-dialog .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.wa-dialog button{cursor:pointer}
+.btn.primary,.wa-btn{color:var(--bg)!important}
+.btn{display:inline-flex;align-items:center;gap:8px;cursor:pointer}
+.btn svg,.btn-icon svg{width:17px;height:17px;flex:none;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;transition:transform .18s ease}
+.btn:hover svg,.btn:focus-visible svg{transform:scale(1.15) rotate(-3deg)}
+.btn .btn-icon{display:inline-flex}
+a.more{display:inline-flex;align-items:center;gap:6px}
+a.more svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.sb-chip{display:inline-flex;align-items:center;gap:6px}
+.sb-chip svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.contact-cluster{display:inline-flex;align-items:center;gap:8px}
+.contact-cluster .contact-word{color:var(--fg);text-decoration:none}
+.contact-cluster .contact-word:hover{color:var(--accent)}
+.menu-icon-btn{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;padding:0;border:1.5px solid var(--fg);background:var(--surface);color:var(--fg)!important;border-radius:999px;cursor:pointer;flex:none;text-decoration:none}
+.menu-icon-btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;transition:transform .18s ease}
+.menu-icon-btn:hover,.menu-icon-btn:focus-visible{background:var(--fg);color:var(--bg)!important}
+.menu-icon-btn:hover svg{transform:scale(1.14) rotate(-3deg)}
+.menu-icon-btn.wa-icon-btn{background:var(--accent);border-color:var(--accent);color:var(--bg)!important}
+.menu-icon-btn.wa-icon-btn:hover,.menu-icon-btn.wa-icon-btn:focus-visible{background:var(--fg);color:var(--bg)!important}
+.switcher{gap:6px}
+@media (prefers-reduced-motion:reduce){.btn svg,.menu-icon-btn svg{transition:none}.btn:hover svg,.menu-icon-btn:hover svg{transform:none}}
+@media (max-width:760px){#scroll-reality{display:none}.footer-icons{flex-wrap:nowrap;overflow-x:auto;padding-bottom:10px}.crumb-icon{flex:none}.switcher{flex-wrap:wrap}}
+@media (prefers-reduced-motion:reduce){body,.card,.tile,main>section>.wrap{transition:none}.scene-bg{transform:none!important}.crumb-icon:hover{transform:none}}
 "##;
 
 const APP_JS: &str = r##"
@@ -338,8 +516,10 @@ const APP_JS: &str = r##"
   }
   function apply(slug) {
     if (!slug) return;
-    link.setAttribute("href", base() + "assets/themes/" + slug + ".css?v=20261229a");
+    link.setAttribute("href", base() + "assets/themes/" + slug + ".css?v=20261229f");
     document.documentElement.setAttribute("data-theme", slug);
+    document.documentElement.setAttribute("data-ah-reality", slug);
+    var sb=document.querySelector(".scene-bg"); if(sb)sb.setAttribute("data-ah-reality",slug);
     swapLogo(slug);
     try { localStorage.setItem(THEME_KEY, slug); } catch (e) {}
     if (select) select.value = slug;
@@ -350,6 +530,66 @@ const APP_JS: &str = r##"
   if (select) {
     select.addEventListener("change", function () { apply(select.value); });
   }
+  // Menu active state (small inline icons, no dock)
+  var navLinks=document.querySelectorAll("nav.main a");
+  for(var d=0;d<navLinks.length;d++){try{var u=new URL(navLinks[d].href);if(u.origin===location.origin&&u.pathname!=="/"&&location.pathname.indexOf(u.pathname)===0)navLinks[d].setAttribute("aria-current","page");}catch(e){}}
+  // Area scene icons + animated bridges between text blocks.
+  // Script-free mini scenes derived from style-pack Qwen SVG scenes
+  // (lava/desert/thunder) + organizer ticket; CSS animation only,
+  // disabled under prefers-reduced-motion via base.css.
+  var SCENES={
+    lava:'<svg viewBox="0 0 120 60" aria-hidden="true"><rect width="120" height="60" fill="#17100d"/><path d="M0 38 L34 18 L58 34 L86 14 L120 32 L120 60 L0 60Z" fill="#2b1a12"/><path class="sc-flow" d="M6 52 C34 40 48 48 66 34 C84 22 98 30 116 20" fill="none" stroke="#E63A17" stroke-width="5" stroke-linecap="round"/><circle class="sc-dot" cx="24" cy="14" r="2.4" fill="#fff"/><circle class="sc-dot2" cx="58" cy="10" r="2" fill="#fff"/><circle class="sc-dot" cx="94" cy="16" r="2.6" fill="#fff"/></svg>',
+    desert:'<svg viewBox="0 0 120 60" aria-hidden="true"><rect width="120" height="60" fill="#f3e7d3"/><path d="M0 40 C30 22 52 46 82 32 C98 25 110 30 120 26 L120 60 L0 60Z" fill="#A6531D"/><path class="sc-flow" d="M0 42 C30 26 54 48 84 34 C100 27 112 31 120 28" fill="none" stroke="#fff" stroke-width="3"/><circle class="sc-pulse" cx="96" cy="14" r="7" fill="#E8B34B"/><circle class="sc-dot" cx="30" cy="14" r="2.2" fill="#fff"/><circle class="sc-dot2" cx="62" cy="10" r="1.8" fill="#fff"/></svg>',
+    thunder:'<svg viewBox="0 0 120 60" aria-hidden="true"><rect width="120" height="60" fill="#dfe8dd"/><ellipse cx="42" cy="20" rx="30" ry="13" fill="#24566B"/><ellipse cx="72" cy="16" rx="24" ry="11" fill="#17394a"/><path class="sc-pulse" d="M58 24 L48 42 L58 42 L50 56 L72 36 L61 36 L68 24Z" fill="#E8B34B"/><g class="sc-sway" stroke="#8a6d1f" stroke-width="2.4" stroke-linecap="round"><path d="M18 60 V42M30 60 V46M96 60 V42M108 60 V47"/></g></svg>',
+    organizer:'<svg viewBox="0 0 120 60" aria-hidden="true"><rect width="120" height="60" fill="#111"/><rect y="42" width="120" height="18" fill="#F7F0DF"/><path class="sc-flow" d="M0 42 H120" stroke="#B98A2C" stroke-width="3"/><circle class="sc-pulse" cx="30" cy="21" r="9" fill="none" stroke="#B98A2C" stroke-width="3"/><path d="M52 14h52M52 24h38" stroke="#F7F0DF" stroke-width="4" stroke-linecap="round"/></svg>'
+  };
+  var path=location.pathname;
+  var area=/playbooks|blog|events/.test(path)?["organizer","Organizer / Event"]
+    :/lab|observatory|tools|simulation/.test(path)?["desert","Lab / Simulation"]
+    :/services|resources|governance/.test(path)?["thunder","Services / Resources"]
+    :["lava","Authentic Human"];
+  var first=document.querySelector("main > section .wrap");
+  if(first&&!first.querySelector(".area-scene")&&!document.querySelector(".scene-bg")){
+    var chip=document.createElement("div");chip.className="area-scene";chip.setAttribute("aria-hidden","true");
+    chip.innerHTML=SCENES[area[0]]+"<span>"+area[1]+"</span>";
+    first.insertBefore(chip,first.firstChild);
+  }
+  var secs=document.querySelectorAll("main > section");
+  for(var i=0;i<secs.length-1;i++){
+    var b=document.createElement("div");b.className="scene-bridge";b.setAttribute("aria-hidden","true");
+    b.innerHTML='<span class="rail"></span>'+SCENES[area[0]]+'<span class="rail"></span>';
+    secs[i].parentNode.insertBefore(b,secs[i].nextSibling);
+  }
+
+  // Qwen scene controls: explicit sound toggle + one-animation button.
+  // Audio itself starts only inside toggleAudio (user gesture here, or
+  // pointerdown/space on the overlay). Labels sync from data-sound.
+  function sceneByKind(kind){
+    var list=window.AHSingularScenes||[];
+    for(var i=0;i<list.length;i++) if(list[i].kind===kind) return list[i];
+    return null;
+  }
+  function syncSceneButtons(){
+    document.querySelectorAll("[data-scene-sound]").forEach(function(btn){
+      var sc=sceneByKind(btn.getAttribute("data-scene-sound"));
+      var on=!!(sc&&sc.enabled);
+      btn.textContent=on?"Sound on — stop":"Sound off — start";
+      btn.setAttribute("aria-pressed",on?"true":"false");
+    });
+  }
+  document.querySelectorAll("[data-scene-sound]").forEach(function(btn){
+    btn.addEventListener("click",function(){
+      var sc=sceneByKind(btn.getAttribute("data-scene-sound"));
+      if(sc){sc.toggleAudio();syncSceneButtons();}
+    });
+  });
+  document.querySelectorAll("[data-scene-one]").forEach(function(btn){
+    btn.addEventListener("click",function(){
+      var sc=sceneByKind(btn.getAttribute("data-scene-one"));
+      if(sc)sc.spawn({source:"click",at:{x:.5,y:.46}});
+    });
+  });
+  if(document.querySelector(".qwen-overlay")) setInterval(syncSceneButtons,600);
   document.addEventListener("keydown", function (ev) {
     var t = ev.target;
     if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.tagName === "SELECT")) return;
@@ -361,6 +601,202 @@ const APP_JS: &str = r##"
     var next = list[(list.indexOf(cur) + 1) % list.length];
     apply(next);
   });
+
+  // --- 2026-12-29e: icon breadcrumbs, card icons, menu sound,
+  // WhatsApp form, parallax scene, scroll reality colors (not fonts)
+  var ICONS={
+    identify:'<path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6z"/><circle cx="12" cy="12" r="3"/>',
+    verify:'<path d="M7 5a5 5 0 0 1 10 0v4"/><path d="M5 9a7 7 0 0 1 14 0v3"/><path d="M12 8v6a4 4 0 0 1-1 3"/><path d="M8.5 11.5V15a5 5 0 0 1-1.4 3.6"/><path d="M15.5 11.5V15a6 6 0 0 1-1.8 4.4"/>',
+    protect:'<path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="m9 12 2 2 4-4"/>',
+    likeness:'<circle cx="12" cy="12" r="9"/><path d="M10 8.5v7M14 8.5v7"/>',
+    lab:'<path d="M10 3h4M11 3v6l-5 9a2 2 0 0 0 2 3h8a2 2 0 0 0 2-3l-5-9V3"/><path d="M8 15h8"/>',
+    playbooks:'<path d="M12 6c-2-1.6-5-2-8-2v14c3 0 6 .4 8 2 2-1.6 5-2 8-2V4c-3 0-6 .4-8 2z"/><path d="M12 6v14"/>',
+    governance:'<path d="M12 4v16M6 20h12M12 6H5m7 0h7"/><path d="M5 6l-2.5 6a3.5 3.5 0 0 0 5 0zM19 6l-2.5 6a3.5 3.5 0 0 0 5 0z"/>',
+    profile:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 5-6 8-6s6.5 2 8 6"/><path d="m15.5 5.5 1.8 1.8 3.2-3.3"/>',
+    monetize:'<circle cx="12" cy="12" r="9"/><path d="M12 7v10M15 9.5c-.7-1-4.8-1.2-4.8 1 0 2.8 5.6 1.4 5.6 4 0 2.2-4.1 2-4.8 1"/>',
+    story:'<circle cx="12" cy="12" r="9"/><path d="M10 8.5v7l6-3.5z"/>',
+    ticket:'<path d="M4 8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v2a2 2 0 1 0 0 4v2a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-2a2 2 0 1 0 0-4z"/><path d="M14 6v12" stroke-dasharray="2 3"/>',
+    tool:'<path d="M14.5 6.5a4 4 0 0 1 5.6-3.6l-3 3 1.4 2.4 3.4-.6a4 4 0 0 1-5.3 4L7 21.2a2 2 0 0 1-2.8-2.8l9.5-9.5a4 4 0 0 1 .8-2.4z"/>'
+  };
+  var AREAS=[
+    [/likeness|oimo|mas\b|avatar|voice/,"likeness","Likeness","services/likeness-agent/"],
+    [/identify|identity verification|observatory|detector|provenance/,"identify","Identify","services/resources/identify/"],
+    [/protect|watermark|takedown|vault|assetid/,"protect","Protect","services/resources/protect/"],
+    [/monetiz|licens|nil\b|revenue/,"monetize","Monetize","services/resources/monetization/"],
+    [/governance|ethical|framework|policy/,"governance","Governance","governance/"],
+    [/story|creator|musician|influencer/,"story","Story","services/story-factory/"],
+    [/simulat|polisim|dbe|flywheel|forecast|scientific/,"lab","Lab","lab/"],
+    [/playbook|festival|event|ticket|organizer|patron journey|worldfest|campaign/,"ticket","Playbooks","playbooks/"],
+    [/local llm|replace-a-team|private ai|tool/,"tool","Tools","lab/?f=tool"],
+    [/internal|client login|profile|account/,"profile","Profile","https://info.authentichuman.co/"],
+    [/paper|bearer bond|thought|research|lab|university/,"lab","Lab","lab/"]
+  ];
+  document.querySelectorAll(".card,.tile").forEach(function(card){
+    if(card.querySelector(".card-icon"))return;
+    var text=(card.textContent||"").toLowerCase(), hit=null;
+    for(var i=0;i<AREAS.length;i++){if(AREAS[i][0].test(text)){hit=AREAS[i];break;}}
+    if(!hit)return;
+    var a=document.createElement("a");a.className="card-icon";
+    a.href=hit[3].indexOf("http")===0?hit[3]:base()+hit[3];
+    a.setAttribute("aria-label",hit[2]+" area");
+    a.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+ICONS[hit[1]]+'</svg>'+hit[2];
+    card.insertBefore(a,card.firstChild);
+  });
+
+  ICONS.whatsapp='<path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z"/><path d="M9 8.5c.3 3.4 3.1 6.2 6.5 6.5l1-2-2.5-1.2-1 .8a6.6 6.6 0 0 1-2.1-2.1l.8-1L10.5 7z"/>';
+  ICONS.email='<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>';
+  ICONS.book='<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19a2 2 0 0 1 2-2h13"/>';
+  ICONS.arrow='<path d="M5 12h14M13 6l6 6-6 6"/>';
+  ICONS.cancel='<path d="M6 6l12 12M18 6L6 18"/>';
+  ICONS.sound='<path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9.5a4 4 0 0 1 0 5M18.5 7a7.5 7.5 0 0 1 0 10"/>';
+  ICONS.play='<circle cx="12" cy="12" r="9"/><path d="M10 8.5v7l6-3.5z"/>';
+  // Icons on buttons wherever they naturally fit (not forced into menu):
+  // classify by href/text, prepend once. Menu keeps only its natural icons.
+  var BTN_RULES=[
+    [/wa\.me|whatsapp/,"whatsapp"],[/mailto:|email|quote/,"email"],
+    [/observatory|identify|identity|detector|provenance/,"identify"],
+    [/likeness|oimo|avatar|voice/,"likeness"],[/protect|watermark|takedown|assetid/,"protect"],
+    [/monetiz|licens|revenue/,"monetize"],[/governance|ethical|framework/,"governance"],
+    [/playbook|festival|event|ticket|organizer|campaign/,"ticket"],
+    [/story|creator|musician/,"story"],[/paper|bearer bond|thought|read|roundup|calibrate/,"book"],
+    [/sound|audio/,"sound"],[/cancel|close/,"cancel"],
+    [/tool|lab|simulat|polisim|dbe|forecast|scientific|research|university/,"lab"],
+    [/login|profile|account|internal|about/,"profile"],[/verify/,"verify"]
+  ];
+  document.querySelectorAll(".btn,.sb-chip,a.more,.scene-controls button").forEach(function(el){
+    if(el.querySelector("svg"))return;
+    var hay=((el.getAttribute("href")||"")+" "+(el.textContent||"")).toLowerCase(),key="arrow";
+    for(var i=0;i<BTN_RULES.length;i++){if(BTN_RULES[i][0].test(hay)){key=BTN_RULES[i][1];break;}}
+    var span=document.createElement("span");span.className="btn-icon";span.setAttribute("aria-hidden","true");
+    span.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+ICONS[key]+'</svg>';
+    el.insertBefore(span,el.firstChild);
+  });
+  // breadcrumb current area (inverse state)
+  var crumbKey=/playbooks|blog/.test(path)?"playbooks":/governance|ethical/.test(path)?"governance"
+    :/likeness/.test(path)?"likeness":/resources\/protect/.test(path)?"protect"
+    :/resources\/identify|observatory/.test(path)?"identify":/lab|tools|thoughts/.test(path)?"lab":null;
+  if(crumbKey){var ce=document.querySelector('[data-crumb="'+crumbKey+'"]');if(ce)ce.setAttribute("aria-current","page");}
+  // menu sound toggle (scene audio; starts only on this click)
+  var sceneBg=document.querySelector(".scene-bg");
+  var menuSound=document.getElementById("menu-sound");
+  function syncMenuSound(){
+    if(!menuSound||!sceneBg)return;
+    var sc=sceneByKind(sceneBg.getAttribute("data-kind"));
+    var on=!!(sc&&sc.enabled);
+    menuSound.setAttribute("aria-pressed",on?"true":"false");
+    menuSound.setAttribute("aria-label",on?"Environment sound on — turn off":"Environment sound off — turn on");
+    menuSound.title=on?"Environment sound on":"Environment sound off";
+  }
+  if(menuSound)menuSound.addEventListener("click",function(){
+    if(!sceneBg)return;
+    var sc=sceneByKind(sceneBg.getAttribute("data-kind"));
+    if(sc){sc.toggleAudio();if(sc.enabled)sc.spawn({source:"click",at:{x:.5,y:.46}});syncMenuSound();}
+  });
+  if(sceneBg)setInterval(syncMenuSound,600);
+  // WhatsApp form: every WhatsApp CTA opens it; submit builds the text
+  var waDialog=document.getElementById("wa-dialog");
+  function openWa(topic){
+    if(!waDialog)return;
+    var t=document.getElementById("wa-topic");
+    if(t&&topic)t.value=topic;
+    if(typeof waDialog.showModal==="function")waDialog.showModal();
+    var n=document.getElementById("wa-name");if(n)n.focus();
+  }
+  document.querySelectorAll("[data-wa-open]").forEach(function(b){
+    b.addEventListener("click",function(){openWa(document.title.replace(/\s*[—|].*$/,""));});
+  });
+  document.querySelectorAll('a[href*="wa.me/"]').forEach(function(a){
+    a.addEventListener("click",function(ev){
+      ev.preventDefault();
+      var topic="";
+      try{topic=new URL(a.href).searchParams.get("text")||"";}catch(e){}
+      openWa(topic||document.title.replace(/\s*[—|].*$/,""));
+    });
+  });
+  var waCancel=document.getElementById("wa-cancel");
+  if(waCancel)waCancel.addEventListener("click",function(){if(waDialog)waDialog.close();});
+  var waForm=document.getElementById("wa-form");
+  if(waForm)waForm.addEventListener("submit",function(ev){
+    ev.preventDefault();
+    var v=function(id){var el=document.getElementById(id);return el?el.value.trim():"";};
+    var lines=["Hi Authentic Human — I'm "+v("wa-name")+"."];
+    if(v("wa-about"))lines.push("About me / my project: "+v("wa-about"));
+    if(v("wa-topic"))lines.push("Topic: "+v("wa-topic"));
+    lines.push("What I want answered: "+v("wa-question"));
+    lines.push("(via authentichuman.co "+location.pathname+")");
+    window.open("https://wa.me/17134109994?text="+encodeURIComponent(lines.join("\n")),"","_blank");
+    if(waDialog)waDialog.close();
+  });
+  // parallax: scene moves up/down against scroll, very in background
+  var reduced=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var ticking=false;
+  function onScrollFx(){
+    if(ticking)return;ticking=true;
+    requestAnimationFrame(function(){
+      ticking=false;
+      var y=window.scrollY||0;
+      if(sceneBg&&!reduced)sceneBg.style.transform="translateY("+Math.max(-90,Math.min(90,-y*0.055))+"px)";
+      scrollColors(y);
+    });
+  }
+  // scroll reality colors only — fonts/logo file stay with manual reality;
+  // grayscale logo recolors via --accent. Manual switcher overrides.
+  var PALETTES={"minimalist":["Minimalist","#F6F5F0","#0A0A0A","#FF4D00","#FCFBF8","#D8D4C8"],"lava-snow":["Lava / Snow — Core","#14070B","#F2F5FC","#FF4A1C","#221016","#5A211B"],"desert-snow":["Desert / Snow — Core","#F4F6F8","#3A1E0C","#A6531D","#FFFFFF","#D8C3A8"],"thundercloud-wheat":["Thundercloud / Wheat — Core","#DFE9F5","#14306E","#2456B8","#F4F8FD","#A9C2E4"],"maximalist":["Maximalist","#FFF7E8","#1A0E00","#FF4D00","#FFEAD9","#FFB98A"],"brutalist":["Brutalist","#F2F2F2","#0A0A0A","#FF4D00","#FFFFFF","#0A0A0A"],"glassmorphism":["Glassmorphism","#E8E9F0","#14161F","#5B5BD6","rgba(255,255,255,0.55)","rgba(20,22,31,0.18)"],"neumorphism":["Neumorphism","#EDECE8","#2A2A26","#8A6D3B","#EDECE8","#D8D5CC"],"retro":["Retro","#F5E9C9","#26200F","#D97706","#FFF3D6","#C9AE6A"],"tumblr":["2014 Tumblr","#FDF6EC","#33302A","#C46A4A","#FFFFFF","#E3D5C0"],"alternative":["Alternative","#101010","#EDECE8","#B8FF00","#1A1A16","#33332C"],"americana":["Americana","#F8F6F0","#1E2430","#B8860B","#FFFFFF","#D9CFB4"],"coquette":["Coquette","#FFEAF2","#33141F","#D6336C","#FFF5F9","#F3C2D4"],"eurotrash":["Eurotrash","#0C0C0B","#F2F2F2","#00FFFF","#171716","#333330"],"glitter":["Glitter Graphics","#0A0A0A","#FFF7FB","#FF00FF","#181018","#3A2438"],"hyperpop":["Hyperpop","#F4FFE8","#0F1A00","#65A300","#FFFFFF","#CBE8A6"],"punk":["Punk Derivatives","#FFFFFF","#000000","#FF4D00","#FFFFFF","#000000"],"regional-gothic":["Regional Gothic","#1A1A16","#E7E0C6","#D97706","#22221C","#454338"],"soundcloud":["SoundCloud Rap","#12081F","#F1E9FF","#B26BFF","#1D1030","#3B2757"],"y2k":["Y2K","#D9E6FF","#0B1E4B","#FF4D00","rgba(255,255,255,0.75)","#9DB8EA"],"organizer-event":["Organizer / Event — Universal","#F7F0DF","#161616","#8F6A12","#FFFDF6","#E5D9B8"],"templeos":["TempleOS","#000000","#FFFFFF","#FFFFFF","#000000","#FFFFFF"]};
+  var order=slugs().filter(function(x){return PALETTES[x];});
+  var manual=false,zone=-1;
+  var scrollToggle=document.getElementById("scroll-colors");
+  var scrollLabel=document.getElementById("scroll-reality");
+  var scrollOn=true; // on by default
+  try{
+    var pref=localStorage.getItem("ah-scroll-colors");
+    if(pref!==null)scrollOn=pref==="1";
+    else if(reduced)scrollOn=false;
+  }catch(e){}
+  function syncScrollToggle(){
+    if(!scrollToggle)return;
+    scrollToggle.setAttribute("aria-pressed",scrollOn?"true":"false");
+    scrollToggle.setAttribute("aria-label",scrollOn?"Scroll reality colors on — turn off":"Scroll reality colors off — turn on");
+    scrollToggle.title=scrollOn?"Scroll reality colors on":"Scroll reality colors off";
+  }
+  syncScrollToggle();
+  function clearScrollColors(){
+    ["--bg","--fg","--accent","--surface","--line"].forEach(function(k){
+      document.documentElement.style.removeProperty(k);});
+    if(scrollLabel)scrollLabel.textContent="";
+    zone=-1;
+  }
+  function scrollColors(y){
+    if(manual||!scrollOn||!order.length)return;
+    var max=Math.max(1,document.documentElement.scrollHeight-window.innerHeight);
+    var frac=Math.min(1,Math.max(0,y/max));
+    var idx=Math.round(frac*(order.length-1));
+    // hysteresis: only switch well inside the neighbouring zone
+    if(zone>=0&&idx!==zone){
+      var boundary=(Math.min(idx,zone)+0.5)/(order.length-1);
+      if(Math.abs(frac-boundary)<0.02)return;
+    }
+    if(idx===zone)return;
+    zone=idx;
+    var slug=order[idx],pal=PALETTES[slug],root=document.documentElement;
+    root.style.setProperty("--bg",pal[1]);root.style.setProperty("--fg",pal[2]);
+    root.style.setProperty("--accent",pal[3]);root.style.setProperty("--surface",pal[4]);
+    root.style.setProperty("--line",pal[5]);
+    root.setAttribute("data-ah-reality",slug);
+    if(sceneBg)sceneBg.setAttribute("data-ah-reality",slug);
+    if(scrollLabel)scrollLabel.textContent="· "+pal[0]+" colors";
+  }
+  if(select)select.addEventListener("change",function(){
+    manual=true;clearScrollColors();
+    document.documentElement.setAttribute("data-ah-reality",select.value);
+  });
+  if(scrollToggle)scrollToggle.addEventListener("click",function(){
+    scrollOn=!scrollOn;syncScrollToggle();
+    try{localStorage.setItem("ah-scroll-colors",scrollOn?"1":"0");}catch(e){}
+    if(scrollOn){manual=false;zone=-1;onScrollFx();}
+    else clearScrollColors();
+  });
+  window.addEventListener("scroll",onScrollFx,{passive:true});
+  onScrollFx();
 })();
 "##;
 
@@ -699,7 +1135,7 @@ fn contact_cta(interest: &str, tag: &str) -> String {
     let subject = url_encode(&format!("Interested in: {}", interest));
     let body = url_encode(&format!("Hi Authentic Human,\n\nI'm interested in: {}\n\nWhat I want: \n\nMy budget: \n", interest));
     format!(
-        r##"<div class="cta-row"><a class="btn primary" href="https://wa.me/17134109994?text={wa}" target="_blank" rel="noopener">Text me on WhatsApp &rarr;</a><a class="btn" href="mailto:message+{tag}@pjrny.com?subject={subject}&amp;body={body}">Email me &rarr;</a></div><p class="texture">Both go straight to the founder. WhatsApp opens with what you clicked on pre-filled. The email opens addressed to message+{tag}@pjrny.com with a template — just add what you want and your budget.</p>"##,
+        r##"<div class="cta-row"><a class="btn primary" href="https://wa.me/17134109994?text={wa}" target="_blank" rel="noopener">WhatsApp us &rarr;</a><a class="btn" href="mailto:message+{tag}@pjrny.com?subject={subject}&amp;body={body}">Email me &rarr;</a></div><p class="texture">Both go straight to the founder. WhatsApp opens a short form — what you want answered, and a little about you. The email opens addressed to message+{tag}@pjrny.com with a template — just add what you want and your budget.</p>"##,
         wa = wa, tag = tag, subject = subject, body = body
     )
 }
@@ -1425,36 +1861,37 @@ fn header(prefix: &str) -> String {
 <header class="site"><div class="wrap header-in">
 <a class="brand" href="{p}"><img id="brand-logo" src="{p}assets/logo/logo-minimalist-head.webp" alt="Authentic Human blank-face logo"> Authentic&nbsp;Human</a>
 <nav class="main">
-<details class="nav-group"><summary>Services</summary><div class="nav-drop">
+<details class="nav-group"><summary><span class="mi" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="m9 12 2 2 4-4"/></svg></span>Services</summary><div class="nav-drop">
 <span class="nav-head">By segment / domain</span>
-<a href="{p}playbooks/events-festivals-ticketing/">Events, Festivals &amp; Ticketing</a>
-<a href="{p}playbooks/creators-musicians-likeness/">Creators, Musicians &amp; Likeness</a>
-<a href="{p}playbooks/research-labs-universities/">Research, Labs &amp; Universities</a>
-<a href="{p}playbooks/campaigns-public-decisions/">Campaigns &amp; Public Decisions</a>
+<a href="{p}playbooks/events-festivals-ticketing/"><span class="mi" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v2a2 2 0 1 0 0 4v2a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-2a2 2 0 1 0 0-4z"/><path d="M14 6v12" stroke-dasharray="2 3"/></svg></span>Events, Festivals &amp; Ticketing</a>
+<a href="{p}playbooks/creators-musicians-likeness/"><span class="mi" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M10 8.5v7l6-3.5z"/></svg></span>Creators, Musicians &amp; Likeness</a>
+<a href="{p}playbooks/research-labs-universities/"><span class="mi" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M10 3h4M11 3v6l-5 9a2 2 0 0 0 2 3h8a2 2 0 0 0 2-3l-5-9V3"/><path d="M8 15h8"/></svg></span>Research, Labs &amp; Universities</a>
+<a href="{p}playbooks/campaigns-public-decisions/"><span class="mi" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 4v16M6 20h12M12 6H5m7 0h7"/><path d="M5 6l-2.5 6a3.5 3.5 0 0 0 5 0zM19 6l-2.5 6a3.5 3.5 0 0 0 5 0z"/></svg></span>Campaigns &amp; Public Decisions</a>
 <span class="nav-head">By type</span>
-<a href="{p}services/resources/identify/">Identity Verification resources</a>
-<a href="{p}services/resources/protect/">Protect resources</a>
-<a href="{p}services/resources/monetization/">Monetization resources</a>
-<a href="{p}services/resources/simulation/">Simulation resources</a>
-<a href="{p}services/">All services</a>
+<a href="{p}services/resources/identify/"><span class="mi" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6z"/><circle cx="12" cy="12" r="3"/></svg></span>Identity Verification resources</a>
+<a href="{p}services/resources/protect/"><span class="mi" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="m9 12 2 2 4-4"/></svg></span>Protect resources</a>
+<a href="{p}services/resources/monetization/"><span class="mi" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M15 9.5c-.7-1-4.8-1.2-4.8 1 0 2.8 5.6 1.4 5.6 4 0 2.2-4.1 2-4.8 1"/></svg></span>Monetization resources</a>
+<a href="{p}services/resources/simulation/"><span class="mi" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M10 3h4M11 3v6l-5 9a2 2 0 0 0 2 3h8a2 2 0 0 0 2-3l-5-9V3"/><path d="M8 15h8"/></svg></span>Simulation resources</a>
+<a href="{p}services/"><span class="mi" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="m9 12 2 2 4-4"/></svg></span>All services</a>
 </div></details>
-<details class="nav-group"><summary>Lab</summary><div class="nav-drop">
-<a href="{p}services/likeness-agent/bearer-bond/">Paper — Your Face Is a Bearer Bond</a>
-<a href="{p}observatory/">Observatory</a>
-<a href="{p}lab/">Lab board</a>
-<a href="{p}lab/?f=tool">Tools</a>
-<a href="{p}lab/?f=thought">Thoughts — big picture</a>
-<a href="{p}lab/?f=internal">Internal projects</a>
-<a href="https://info.authentichuman.co/">Client login</a>
+<details class="nav-group"><summary><span class="mi" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M10 3h4M11 3v6l-5 9a2 2 0 0 0 2 3h8a2 2 0 0 0 2-3l-5-9V3"/><path d="M8 15h8"/></svg></span>Lab</summary><div class="nav-drop">
+<a href="{p}services/likeness-agent/bearer-bond/"><span class="mi" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19a2 2 0 0 1 2-2h13"/></svg></span>Paper — Your Face Is a Bearer Bond</a>
+<a href="{p}observatory/"><span class="mi" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6z"/><circle cx="12" cy="12" r="3"/></svg></span>Observatory</a>
+<a href="{p}lab/"><span class="mi" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M10 3h4M11 3v6l-5 9a2 2 0 0 0 2 3h8a2 2 0 0 0 2-3l-5-9V3"/><path d="M8 15h8"/></svg></span>Lab board</a>
+<a href="{p}lab/?f=tool"><span class="mi" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14.5 6.5a4 4 0 0 1 5.6-3.6l-3 3 1.4 2.4 3.4-.6a4 4 0 0 1-5.3 4L7 21.2a2 2 0 0 1-2.8-2.8l9.5-9.5a4 4 0 0 1 .8-2.4z"/></svg></span>Tools</a>
+<a href="{p}lab/?f=thought"><span class="mi" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19a2 2 0 0 1 2-2h13"/></svg></span>Thoughts — big picture</a>
+<a href="{p}lab/?f=internal"><span class="mi" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 5-6 8-6s6.5 2 8 6"/></svg></span>Internal projects</a>
+<a href="https://info.authentichuman.co/"><span class="mi" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 5-6 8-6s6.5 2 8 6"/></svg></span>Client login</a>
 </div></details>
-<a href="{p}about/">About</a>
-<a href="{p}about/#contact">Contact</a>
-<a class="wa-btn" href="https://wa.me/17134109994" target="_blank" rel="noopener" title="WhatsApp — text only">WhatsApp</a><span class="wa-note">text only</span>
+<a href="{p}about/"><span class="mi" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 5-6 8-6s6.5 2 8 6"/></svg></span>About</a>
+<span class="contact-cluster"><a class="contact-word" href="{p}about/#contact">Contact</a><a class="menu-icon-btn" href="mailto:message+contact@pjrny.com?subject=Contact%20Authentic%20Human" aria-label="Email Authentic Human" title="Email"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></a><button type="button" class="menu-icon-btn wa-icon-btn" data-wa-open aria-label="WhatsApp Authentic Human" title="WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z"/><path d="M9 8.5c.3 3.4 3.1 6.2 6.5 6.5l1-2-2.5-1.2-1 .8a6.6 6.6 0 0 1-2.1-2.1l.8-1L10.5 7z"/></svg></button></span>
+<button type="button" class="menu-sound icon-btn" id="menu-sound" aria-pressed="false" aria-label="Environment sound off — turn on" title="Environment sound"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9.5a4 4 0 0 1 0 5M18.5 7a7.5 7.5 0 0 1 0 10"/><path class="slash" d="M3 3l18 18"/></svg></button>
 </nav>
-<label class="switcher">Switch Reality
-<select id="theme-select" aria-label="Switch visual style (reality)">{options}</select>
+<label class="switcher"><span class="switcher-icon" aria-hidden="true" title="Switch Reality"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><ellipse cx="12" cy="12" rx="10" ry="4.2" transform="rotate(-24 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4.2" transform="rotate(52 12 12)"/><circle cx="20.5" cy="7.5" r="1.3" fill="currentColor" stroke="none"/></svg></span><select id="theme-select" aria-label="Switch visual style (reality)">{options}</select>
+<button type="button" class="icon-btn" id="scroll-colors" aria-pressed="true" aria-label="Scroll reality colors on — turn off" title="Scrolling switches reality colors only, not fonts"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="5"/><path d="M12 6v3.5"/><path d="m9.5 15.5 2.5 2.5 2.5-2.5"/><path class="slash" d="M3 3l18 18"/></svg></button>
+<span id="scroll-reality" aria-live="polite" hidden></span>
 </label>
-</div></header>
+</div></div></header>
 "##,
         p = prefix, options = theme_options()
     )
@@ -1466,9 +1903,21 @@ fn footer(prefix: &str) -> String {
 <p><strong>Authentic Human</strong> &bull; Houston, TX &bull; authentichuman.co &bull; Since 2018 &bull; Verify. Protect. Monetize.</p>
 <p>The human in the loop. Human-first AI that builds the tools that build you.</p>
 <p><a href="{p}services/">Services</a> &bull; <a href="{p}playbooks/">Playbooks</a> &bull; <a href="{p}lab/">Lab</a> &bull; <a href="{p}services/likeness-agent/bearer-bond/">Paper</a> &bull; <a href="{p}observatory/">Observatory</a> &bull; <a href="https://info.authentichuman.co/">Client login</a> &bull; <a href="https://github.com/pjrny">github.com/pjrny</a></p>
+<nav class="footer-icons" aria-label="Areas"><a class="crumb-icon" data-crumb="identify" href="{p}services/resources/identify/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6z"/><circle cx="12" cy="12" r="3"/></svg>Identify</a><a class="crumb-icon" data-crumb="verify" href="{p}services/likeness-agent/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5a5 5 0 0 1 10 0v4"/><path d="M5 9a7 7 0 0 1 14 0v3"/><path d="M12 8v6a4 4 0 0 1-1 3"/><path d="M8.5 11.5V15a5 5 0 0 1-1.4 3.6"/><path d="M15.5 11.5V15a6 6 0 0 1-1.8 4.4"/></svg>Verify</a><a class="crumb-icon" data-crumb="protect" href="{p}services/resources/protect/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="m9 12 2 2 4-4"/></svg>Protect</a><a class="crumb-icon" data-crumb="likeness" href="{p}services/likeness-agent/"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 8.5v7M14 8.5v7"/></svg>Likeness</a><a class="crumb-icon" data-crumb="lab" href="{p}lab/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3h4M11 3v6l-5 9a2 2 0 0 0 2 3h8a2 2 0 0 0 2-3l-5-9V3"/><path d="M8 15h8"/></svg>Lab</a><a class="crumb-icon" data-crumb="playbooks" href="{p}playbooks/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6c-2-1.6-5-2-8-2v14c3 0 6 .4 8 2 2-1.6 5-2 8-2V4c-3 0-6 .4-8 2z"/><path d="M12 6v14"/></svg>Playbooks</a><a class="crumb-icon" data-crumb="governance" href="{p}governance/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M6 20h12M12 6H5m7 0h7"/><path d="M5 6l-2.5 6a3.5 3.5 0 0 0 5 0zM19 6l-2.5 6a3.5 3.5 0 0 0 5 0z"/></svg>Governance</a><a class="crumb-icon" data-crumb="profile" href="https://info.authentichuman.co/"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 5-6 8-6s6.5 2 8 6"/><path d="m15.5 5.5 1.8 1.8 3.2-3.3"/></svg>Profile</a></nav>
 <p>Projects &amp; partners include Patron Journey (<a href="https://pjrny.com">pjrny.com</a>) — free ticketing, free websites and free event tools.</p>
 </div></footer>
 <a class="sticky-cta" href="{p}services/likeness-agent/">Verify My Likeness &rarr;</a>
+
+<dialog class="wa-dialog" id="wa-dialog" aria-labelledby="wa-dialog-title">
+<form id="wa-form" method="dialog">
+<h2 id="wa-dialog-title">WhatsApp us</h2>
+<p class="texture">Tell us what you want answered and a little about you — this builds your WhatsApp message, you press send there.</p>
+<label for="wa-name">Your name</label><input id="wa-name" name="name" autocomplete="name" required>
+<label for="wa-about">About you / your project</label><textarea id="wa-about" name="about" rows="2" placeholder="Who you are, what you run, where"></textarea>
+<label for="wa-topic">Topic</label><input id="wa-topic" name="topic" placeholder="Service, tool, or page you came from">
+<label for="wa-question">What do you want answered?</label><textarea id="wa-question" name="question" rows="4" required placeholder="Your question, goal, timeline, budget if you have one"></textarea>
+<div class="row"><button type="submit" class="btn primary">Open WhatsApp with this message &rarr;</button><button type="button" class="btn" id="wa-cancel">Cancel</button></div>
+</form></dialog>
 <script src="{p}assets/app.js?v={v}" defer></script>
 </body>
 </html>
@@ -1479,6 +1928,7 @@ fn footer(prefix: &str) -> String {
 
 // Motion mapping 2026-12-27 (approved spec): route -> mathematical motif.
 // Geometry is colorless; the active reality's ramps recolor it in motion.js.
+#[allow(dead_code)]
 fn motion_for(canonical: &str, prefix: &str) -> String {
     let route = canonical.trim_start_matches("https://authentichuman.co");
     let (motif, label) = match route {
@@ -1506,10 +1956,42 @@ fn motion_for(canonical: &str, prefix: &str) -> String {
         motif = motif, label = label, prefix = prefix, v = ASSET_V)
 }
 
+// Qwen clear-overlay scenes (style pack v5, 2026-12-29): three core
+// reality images as bounded scene cards — Landing lava/snow, Services
+// thundercloud/wheat, Lab desert/snow. The overlay SVGs ship WITHOUT
+// their embedded <script> (stripped at import); the reviewed script is
+// loaded once as an external asset. No full-page background image.
+const SCENE_JS: &str = include_str!("../assets/scenes/singular-overlay.js");
+const OVERLAY_LAVA: &str = include_str!("../assets/scenes/lava-snow.overlay.svg");
+const OVERLAY_DESERT: &str = include_str!("../assets/scenes/desert-snow.overlay.svg");
+const OVERLAY_THUNDER: &str = include_str!("../assets/scenes/thundercloud-wheat.overlay.svg");
+
+fn scene_for(canonical: &str, prefix: &str) -> String {
+    let route = canonical.trim_start_matches("https://authentichuman.co");
+    // (kind, alt, overlay) — full-screen, very-in-background layer;
+    // parallax + sound live in app.js / menu. No bounded preview card.
+    let (kind, alt, overlay) = if route == "/" || route == "/about/" {
+        ("lava-snow", "", OVERLAY_LAVA)
+    } else if route.starts_with("/lab") || route.starts_with("/observatory")
+        || route.starts_with("/tools") || route.starts_with("/thoughts")
+        || route.contains("simulation") || route.contains("scientific-simulator") {
+        ("desert-snow", "", OVERLAY_DESERT)
+    } else {
+        ("thundercloud-wheat", "", OVERLAY_THUNDER)
+    };
+    format!(
+        r##"<div class="scene-bg" data-kind="{kind}" data-ah-reality="{kind}" aria-hidden="true"><img class="reality-bg" src="{prefix}assets/scenes/{kind}-bg.svg?v={v}" alt="{alt}">{overlay}</div>
+<script src="{prefix}assets/singular-overlay.js?v={v}" defer></script>
+"##,
+        kind = kind, alt = alt, overlay = overlay, prefix = prefix, v = ASSET_V)
+}
+
 fn page(title: &str, desc: &str, canonical: &str, prefix: &str, jsonld: bool, body: &str) -> String {
     let mut s = head(title, desc, canonical, prefix, jsonld);
     s.push_str(&header(prefix));
-    s.push_str(&motion_for(canonical, prefix));
+    // Scene is a full-screen, low-opacity parallax background layer
+    // behind translucent content panels (2026-12-29e).
+    s.push_str(&scene_for(canonical, prefix));
     s.push_str(body);
     s.push_str(&footer(prefix));
     s
@@ -1667,7 +2149,7 @@ fn home_body() -> String {
 <article class="card"><div class="tag">Owned &bull; Simulator</div><h3>Festival Simulator</h3><p>Forecast your festival before you commit: attendance, revenue and risk scenarios for organizers.</p><a class="more" href="https://events-patronjourney.message-0ad.workers.dev/forecaster/">Open the Festival Simulator &rarr;</a></article>
 <article class="card"><div class="tag">Owned &bull; Public research</div><h3>Discovery Flywheel</h3><p>Our public research flywheel: open, version-tagged discovery runs where results are catalogued, checked, and fed back into the next round — the method behind the Lab.</p><a class="more" href="https://flywheel-overview.message-0ad.workers.dev/">Flywheel overview &rarr;</a><br><a class="more" href="https://github.com/pjrny/dynamic-discovery-flywheel">GitHub — dynamic-discovery-flywheel &rarr;</a></article>
 <article class="card"><div class="tag">Owned &bull; Live protocol</div><h3>AssetID Protocol</h3><p>Blind pedigree for assets, upstream and downstream: register an image, paper or code asset and recognise copies later from the fingerprint itself — resized, cropped, metadata stripped. Mint and register your own, camera included.</p><a class="more" href="https://assetidprotocol.message-0ad.workers.dev/">Register an asset &rarr;</a></article>
-<article class="card"><div class="tag">Client &amp; internal access</div><h3>Client login</h3><p>Sign-in required: admin workspace, your account, and the internal hub behind one door. No login yet? Request access by WhatsApp text.</p><a class="more" href="https://info.authentichuman.co">info.authentichuman.co — client login &rarr;</a></article>
+<article class="card"><div class="tag">Client &amp; internal access</div><h3>Client login</h3><p>Sign-in required: admin workspace, your account, and the internal hub behind one door. No login yet? Request access on WhatsApp.</p><a class="more" href="https://info.authentichuman.co">info.authentichuman.co — client login &rarr;</a></article>
 </div>
 </div></section>
 "##);
@@ -1871,8 +2353,8 @@ fn about_body() -> String {
 <section id="contact"><div class="wrap">
 <div class="eyebrow">Contact</div>
 <h2>Text us</h2>
-<p>Fastest is WhatsApp — <strong>text only</strong>, please. It goes straight to the founder in Houston, TX.</p>
-<div class="cta-row"><a class="btn primary" href="https://wa.me/17134109994" target="_blank" rel="noopener">WhatsApp (text only) &rarr;</a><a class="btn" href="mailto:message+about@pjrny.com">Email &rarr;</a></div>
+<p>Fastest is WhatsApp — tell us what you want answered and a little about you. It goes straight to the founder in Houston, TX.</p>
+<div class="cta-row"><a class="btn primary" href="https://wa.me/17134109994" target="_blank" rel="noopener">WhatsApp us &rarr;</a><a class="btn" href="mailto:message+about@pjrny.com">Email &rarr;</a></div>
 <p style="margin-top:18px"><strong>Talk to an agent instead?</strong> Our projects are built with AI agents working alongside the founder, connected through a private agent gateway. If you would rather contact an AI that is working on a project for us — or plug your own agent into ours — text or email us and ask for agent access; we will set up the connection.</p>
 </div></section>
 </main>
@@ -2362,6 +2844,13 @@ fn theme_ramps(t: &Theme) -> ([String; 4], [String; 4]) {
             ["#0A0A0A".into(), "#2B2B2B".into(), "#5A5A5A".into(), "#8A8A8A".into()],
             ["#B8B8B8".into(), "#D8D8D8".into(), "#F2F2F2".into(), "#FFFFFF".into()],
         );
+    }
+    match t.slug {
+        "lava-snow" => return (["#12060A".into(),"#A31612".into(),"#E63A17".into(),"#FF6A2A".into()],["#5A211B".into(),"#7D93B8".into(),"#B9C9E8".into(),"#EEF3FB".into()]),
+        "desert-snow" => return (["#3A1E0C".into(),"#8A4A1F".into(),"#B45F24".into(),"#D07A33".into()],["#D8C3A8".into(),"#CFD8DE".into(),"#F4F6F8".into(),"#FFFFFF".into()]),
+        "thundercloud-wheat" => return (["#14306E".into(),"#2456B8".into(),"#4A7FD4".into(),"#DFE9F5".into()],["#B7D96A".into(),"#5DA244".into(),"#1F7A3A".into(),"#FFF6D8".into()]),
+        "organizer-event" => return (["#000000".into(),"#2E2A22".into(),"#A8842C".into(),"#B98A1E".into()],["#E5D9B8".into(),"#F7EFDC".into(),"#F7F0DF".into(),"#FFFDF6".into()]),
+        _ => {}
     }
     if t.slug == "glassmorphism" {
         // line/surface are rgba(); B ramp from its body gradient instead.
@@ -2978,7 +3467,7 @@ fn sales_cta(name: &str, tag: &str) -> String {
     let subject = url_encode(&format!("Sales engineer quote: {}", name));
     let body = url_encode(&format!("Hi Authentic Human,\n\nI'd like a sales engineer quote for: {}\n\nWhat I want: \n\nMy budget: \n", name));
     format!(
-        r##"<div class="cta-row"><a class="btn primary" href="https://wa.me/17134109994?text={wa}" target="_blank" rel="noopener">Contact us — sales engineer quote (WhatsApp text) &rarr;</a><a class="btn" href="mailto:message+{tag}@pjrny.com?subject={subject}&amp;body={body}">Email for a quote &rarr;</a></div><p class="texture">No public resource or live link for this yet — a sales engineer scopes it with you and quotes it. WhatsApp is text-only and pre-filled; email goes to message+{tag}@pjrny.com.</p>"##,
+        r##"<div class="cta-row"><a class="btn primary" href="https://wa.me/17134109994?text={wa}" target="_blank" rel="noopener">Contact us — sales engineer quote on WhatsApp &rarr;</a><a class="btn" href="mailto:message+{tag}@pjrny.com?subject={subject}&amp;body={body}">Email for a quote &rarr;</a></div><p class="texture">No public resource or live link for this yet — a sales engineer scopes it with you and quotes it. WhatsApp opens a short form first, then your message; email goes to message+{tag}@pjrny.com.</p>"##,
         wa = wa, tag = tag, subject = subject, body = body)
 }
 
@@ -3602,6 +4091,13 @@ fn main() {
     write(&dist.join("assets/base.css"), BASE_CSS);
     write(&dist.join("assets/app.js"), APP_JS);
     write(&dist.join("assets/motion.js"), MOTION_JS);
+    write(&dist.join("assets/singular-overlay.js"), SCENE_JS);
+    for name in ["lava-snow", "desert-snow", "thundercloud-wheat"] {
+        let src = root.join(format!("assets/scenes/{}-bg.svg", name));
+        let dst = dist.join(format!("assets/scenes/{}-bg.svg", name));
+        if let Some(parent) = dst.parent() { fs::create_dir_all(parent).expect("scenes dir"); }
+        fs::copy(&src, &dst).expect("copy scene bg");
+    }
     for t in THEMES {
         write(&dist.join(format!("assets/themes/{}.css", t.slug)), &theme_css(t));
     }
@@ -3838,7 +4334,7 @@ fn main() {
     let mut nf = head("Page not found — Authentic Human",
         "That page does not exist. Authentic Human — Verify. Protect. Monetize.",
         "https://authentichuman.co/404.html", "/", false);
-    nf.push_str("<body><div class=\"motion-bg\" style=\"position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden\" data-motion=\"lorenz\" data-label=\"404 &bull; Lorenz chaos\" aria-hidden=\"true\"><canvas style=\"display:block;width:100%;height:100%\"></canvas><span class=\"motion-cap\">404 &bull; Lorenz chaos &mdash; lost trajectory</span></div><script src=\"/assets/motion.js?v=20261229a\" defer></script><main><section><div class=\"wrap\"><div class=\"eyebrow\">404</div><h1 style=\"font-size:clamp(38px,6vw,60px)\">Not found.</h1><p class=\"lede\">Thank you for looking. This human couldn't find that page either.</p><p><a class=\"btn primary\" href=\"/\">Back to Authentic Human</a></p></div></section></main></body></html>");
+    nf.push_str("<body><main><section><div class=\"wrap\"><div class=\"eyebrow\">404</div><h1 style=\"font-size:clamp(38px,6vw,60px)\">Not found.</h1><p class=\"lede\">Thank you for looking. This human couldn't find that page either.</p><p><a class=\"btn primary\" href=\"/\">Back to Authentic Human</a></p></div></section></main></body></html>");
     write(&dist.join("404.html"), &nf);
 
     // robots, sitemap, CNAME
