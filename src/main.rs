@@ -1767,6 +1767,17 @@ fn protect_body() -> String {
 <article class="card"><div class="tag">Ours</div><h3>Lingua Mortalis vault</h3><p>Client-side encrypted vault for originals and builds. Your masters stay yours — we deliberately do not store likeness originals.</p><a class="more" href="../services/likeness-agent/">Likeness Agent &rarr;</a></article>
 </div>
 
+<h2 id="open-stack" style="margin-top:40px">Open protection stack — free DIY building blocks</h2>
+<p>Open-source tools we catalog and build on. They run locally, so your originals never leave your machine. Perceptual hashes match near-duplicates, not identity or consent; watermarks can degrade under heavy edits. We benchmark before we claim robustness.</p>
+<div class="grid c3">
+<article class="card"><div class="tag">Open source &bull; BSD</div><h3>ImageHash</h3><p>Perceptual image hashes in Python — average, pHash, dHash, wavelet, color and crop-resistant. Tell whether two images look nearly identical.</p><a class="more" href="https://github.com/JohannesBuchner/imagehash">ImageHash on GitHub &rarr;</a></article>
+<article class="card"><div class="tag">Open source &bull; MIT</div><h3>Blockhash</h3><p>Block-mean perceptual hashing with a JavaScript implementation — fingerprint an image in the browser, no upload.</p><a class="more" href="https://github.com/commonsmachinery/blockhash">Blockhash on GitHub &rarr;</a></article>
+<article class="card"><div class="tag">Open source &bull; MIT</div><h3>Invisible Watermark</h3><p>Embed and extract invisible watermarks in Python (DWT/DCT and RivaGAN) — mark work before you post it.</p><a class="more" href="https://github.com/ShieldMnt/invisible-watermark">Invisible Watermark on GitHub &rarr;</a></article>
+<article class="card"><div class="tag">Open source &bull; Apache-2.0</div><h3>ISCC Semantic Image-Code</h3><p>Content-derived image codes from the ISCC project — a proof of concept for identifying images by what they show.</p><a class="more" href="https://github.com/iscc/iscc-sci">ISCC-SCI on GitHub &rarr;</a></article>
+<article class="card"><div class="tag">Benchmark</div><h3>TwinSpect</h3><p>Near-duplicate detection benchmark from ISCC — how we test hash and matcher thresholds honestly before making claims.</p><a class="more" href="https://eval.iscc.codes">TwinSpect evaluation &rarr;</a></article>
+<article class="card"><div class="tag">C2PA reference</div><h3>Soft Binding Algorithm List</h3><p>The C2PA list of watermarks and fingerprints that can recover a provenance manifest after metadata is stripped.</p><a class="more" href="https://c2pa.org/specifications/specifications/2.0/specs/C2PA_Specification.html#_soft_binding">C2PA soft binding &rarr;</a></article>
+</div>
+
 <h2 id="monetize" style="margin-top:40px">Monetize — earn from what is yours</h2>
 <div class="grid c3">
 <article class="card"><div class="tag">SFW first</div><h3>Make a Scene</h3><p>The first SFW output: your verified likeness in a scene, AssetID-registered, with a connect-with-me frame.</p><a class="more" href="../services/likeness-agent/">Likeness Agent &rarr;</a></article>
