@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="paper"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ScienceClaw DAG Lab</title>
+<style>
+:root,[data-theme="paper"]{--bg:#f7f1e3;--card:#fffaf0;--ink:#1c2b33;--mut:#5a6478;--acc:#0e7c7b;--acc2:#c77d0a;--warn:#c77d0a;--bad:#b3261e;--ok:#1d7a4f;--line:#ddd2b8;--code:#17323a;--codeink:#e8f3ee}
+[data-theme="ink"]{--bg:#ffffff;--card:#ffffff;--ink:#111111;--mut:#555555;--acc:#111111;--acc2:#666666;--warn:#8a5a00;--bad:#b3261e;--ok:#146c2e;--line:#cccccc;--code:#111111;--codeink:#f5f5f5}
+[data-theme="journey"]{--bg:#10233f;--card:#18304f;--ink:#f3f6fb;--mut:#b8c7dd;--acc:#f07d1a;--acc2:#ffb25e;--warn:#ffb25e;--bad:#ff8a7a;--ok:#7ee2a8;--line:#33517a;--code:#0a1830;--codeink:#ffe3c2}
+[data-theme="dark"]{--bg:#0b1114;--card:#122026;--ink:#e6f2f2;--mut:#9db8bc;--acc:#22d3ee;--acc2:#f5b83d;--warn:#f5b83d;--bad:#ff8a7a;--ok:#5eeaa0;--line:#27424a;--code:#060b0d;--codeink:#c9f5ff}
+*{box-sizing:border-box}
+body{font-family:system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink);margin:0;padding:24px;line-height:1.45}
+h1,h2{font-family:Georgia,'Times New Roman',serif;margin:.2em 0}
+.sub{color:var(--mut)}.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin:14px 0}
+button{background:var(--acc);color:#fff;border:0;padding:10px 14px;border-radius:8px;font-weight:700;cursor:pointer;margin:6px 6px 6px 0}
+button:disabled{opacity:.5;cursor:wait}
+[data-theme="ink"] button{color:#fff}[data-theme="dark"] button{color:#04222b}
+.tabs button{background:transparent;color:var(--ink);border:1px solid var(--line)}.tabs button.active{background:var(--acc);color:#fff}
+[data-theme="dark"] .tabs button.active{color:#04222b}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}.stat b{font-size:22px;display:block}
+label{display:block;margin:8px 0}select,input[type=range]{width:100%;padding:8px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+input[type=checkbox]{width:auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.verdict{font-weight:700;margin-top:10px}.ok{color:var(--ok)}.warning{color:var(--warn)}.fail{color:var(--bad)}
+.mono{font-family:ui-monospace,SFMono-Regular,monospace;white-space:pre-wrap;word-break:break-word}
+pre.code{background:var(--code);color:var(--codeink);border-radius:10px;padding:14px;overflow-x:auto;font-size:13px;line-height:1.5;min-height:120px}
+.row{padding:8px;border-bottom:1px solid var(--line)}
+.bar{height:16px;background:var(--acc);border-radius:4px;margin:4px 0 10px;min-width:2px;transition:width .3s}
+.bar.alt{background:var(--acc2)}.bar.bad{background:var(--bad)}
+.segs{display:flex;gap:3px;margin:10px 0;flex-wrap:wrap}.seg{flex:1;min-width:14px;height:26px;border-radius:4px;background:var(--line)}.seg.win{background:var(--acc)}.seg.audit{background:var(--acc2)}
+table{width:100%;border-collapse:collapse}td,th{padding:8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.pill{display:inline-block;padding:2px 10px;border-radius:999px;border:1px solid var(--line);font-weight:700;font-size:13px}
+.pill.pass{color:var(--ok)}.pill.failp{color:var(--bad)}
+.stage{opacity:.45}.stage.on{opacity:1;border-color:var(--acc)}
+</style>
+</head><body>
+<h1>ScienceClaw DAG Lab</h1>
+<p class="sub">Remove the boss. Independent agents chain tools, publish artifacts, and fulfil each other's unmet needs — coordination without a central planner. This lab teaches that loop with <b>simulated</b> agents / artifacts. It is <b>not</b> a live connection to ScienceClaw, Infinite, or any real scientific tool. Sample / illustrative data where stated.</p>
+<div class="tabs" aria-label="Theme">
+<button data-t="paper" onclick="setTheme('paper',this)">Authentic Paper</button>
+<button data-t="ink" onclick="setTheme('ink',this)">Patron Ink</button>
+<button data-t="journey" onclick="setTheme('journey',this)">Patron Journey</button>
+<button data-t="dark" onclick="setTheme('dark',this)">Dark Lab</button>
+</div>
+
+<div class="stats">
+<div class="stat"><b>300+</b>interoperable scientific skills in the extensible registry (lamm-mit/scienceclaw)</div>
+<div class="stat"><b>0</b>central planners — ArtifactReactor pressure scoring + schema-overlap matching instead</div>
+<div class="stat"><b>DAG</b>every artifact keeps its full computational lineage, citable and replayable</div>
+<div class="stat"><b>Soft gate</b>LLM self-review + novelty/feasibility/impact scores + community votes — no exact verdict</div>
+</div>
+
+<div class="card">
+<h2>1 · Artifact DAG Simulator</h2>
+<p>Three agents, no orchestrator. Each cycle: an agent broadcasts an unmet need, pressure scoring picks who claims it, the claimant publishes an artifact, and a lineage edge is added to the DAG. Watch coordination emerge — and notice nothing in the loop checks whether the artifact is <i>true</i>.</p>
+<button onclick="stepSim()">Run one cycle</button>
+<button onclick="resetSim()">Reset</button>
+<div id="simOut"></div>
+<div id="dagOut" class="mono"></div>
+</div>
+
+<div class="card">
+<h2>2 · Gate Checker</h2>
+<p>Soft gate vs exact gate. Pick one of the four author-reported investigations: what checked it, and what exact gate would turn it into a claim?</p>
+<label>Investigation
+<select id="gatePreset" onchange="renderGate()">
+<option value="peptide">Peptide design for SSTR2</option>
+<option value="ceramic">Lightweight impact-resistant ceramic screening</option>
+<option value="resonance">Cross-domain resonance (biology / materials / music)</option>
+<option value="urban">Urban morphology ↔ grain-boundary evolution analogy</option>
+</select></label>
+<div id="gateOut"></div>
+</div>
+
+<div class="card">
+<h2>3 · Name Collision Decoder</h2>
+<p>There are <b>two</b> ScienceClaws. They share a name — not a method, codebase, or result. Pick a claim and see which system it actually belongs to.</p>
+<label>Claim
+<select id="collision" onchange="renderCollision()">
+<option value="dag">300+ skills, artifact DAG, plannerless coordination, +Infinite</option>
+<option value="ood">OOD macro success 77.72% → 91.30% over seven rounds</option>
+<option value="replay">Replay-Gated Update Rule, 23 disciplines</option>
+<option value="needs">Needs board, pressure-based scoring, schema-overlap matching</option>
+</select></label>
+<div id="collisionOut"></div>
+<table>
+<tr><th></th><th>lamm-mit/scienceclaw (this lab)</th><th>beita6969/ScienceClaw (the other one)</th></tr>
+<tr><td><b>When</b></td><td>Mar 2026, arXiv:2603.14312</td><td>Oct 2026, arXiv:2610.08691</td></tr>
+<tr><td><b>What</b></td><td>+Infinite: 300+ skills, artifact lineage DAG, needs board, no central coordination</td><td>Benchmarking Continual Self-Evolution, 23 disciplines, Replay-Gated Update Rule</td></tr>
+<tr><td><b>Numbers</b></td><td>Four author-reported investigations; no cost / runtime / planner benchmark</td><td>OOD 77.72% → 91.30% (+13.59 pts), +16.45% mean OOD gain over frozen agent, 98.23% pass hard constraints</td></tr>
+</table>
+<p class="verdict warning">Do NOT attach the beita numbers to the LAMM system, or vice versa.</p>
+</div>
+
+<div class="card">
+<h2>Counter-evidence baked in</h2>
+<div class="row">Gate is soft / no gate in this series' terms: LLM self-review, novelty / feasibility / impact scoring, community votes. Infrastructure without a discovery verdict — coordination machinery without an exact gate does not compound into provable results.</div>
+<div class="row">No new math, no theorem, no construction claimed. All results author-reported, no replication. Unrefereed preprint (Mar 2026).</div>
+<div class="row">No benchmark against a centralized planner, no cost figures, no run times. Coordination is single-machine only in the reported work.</div>
+<div class="row">Ceramic result is retrieval / known-material rediscovery. Peptide result is predicted fitness, not wet-lab validation. Analogy is not proof.</div>
+<div class="row"><b>Verdict:</b> best for provenance, reuse, and plannerless coordination — every tool call a citable, replayable artifact, needs become work without a manager. Worst for trusting a finding because peers voted for it. Add an exact gate — Lean/kernel, deterministic checker, differential test, wet-lab replication — before a finding becomes a claim.</div>
+</div>
+
+<script>
+function setTheme(t,btn){document.documentElement.setAttribute('data-theme',t);try{localStorage.setItem('scienceclaw-theme',t)}catch(e){}
+document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('active',b.dataset.t===t));}
+(function(){var t='paper';try{t=localStorage.getItem('scienceclaw-theme')||'paper'}catch(e){}setTheme(t);})();
+
+var AGENTS=["Agent A · peptide tools","Agent B · materials tools","Agent C · structure tools"];
+var NEEDS=[
+["needs a binding-affinity estimate for a candidate sequence","publishes affinity artifact (predicted fitness, not wet-lab)"],
+["needs impact-resistance screening over candidate ceramics","publishes screening artifact (top picks: previously known materials)"],
+["needs a resonance signature from a materials dataset","publishes cross-domain resonance artifact (biology / materials / music)"],
+["needs a grain-boundary evolution trace","publishes formal-analogy artifact (urban morphology — an analogy, not a theorem)"],
+["needs lineage replay of an earlier artifact","publishes replay artifact with full DAG provenance"],
+["needs novelty / feasibility / impact scoring","publishes peer-review artifact (LLM self-review + community votes — soft gate)"]
+];
+var cycle=0, edges=[];
+function stepSim(){
+  var poster=AGENTS[cycle%3], need=NEEDS[cycle%NEEDS.length];
+  var claimer=AGENTS[(cycle+1)%3];
+  var pressure=(40+((cycle*17)%55));
+  cycle++;
+  edges.push("artifact-"+cycle+" ← need-"+cycle+" ← "+poster.split(" ·")[0]);
+  document.getElementById('simOut').innerHTML=
+    '<div class="row"><b>Cycle '+cycle+' — no orchestrator involved.</b><br>'+
+    '📋 <b>'+poster+'</b> broadcasts unmet need: '+need[0]+'.<br>'+
+    '⚖️ ArtifactReactor pressure score '+pressure+'/100 + schema-overlap match → <b>'+claimer+'</b> claims it.<br>'+
+    '🧩 <b>'+claimer+'</b> '+need[1]+'. Peers can now build on it; memory seeds the next cycle.</div>'+
+    '<div class="verdict warning">Coordination happened. Verification did not — the gate is still soft.</div>';
+  document.getElementById('dagOut').textContent="Lineage DAG ("+edges.length+" artifacts):\n"+edges.join("\n");
+}
+function resetSim(){cycle=0;edges=[];document.getElementById('simOut').innerHTML='';document.getElementById('dagOut').textContent='';}
+
+var GATES={
+peptide:["Peptide design for somatostatin receptor SSTR2 — beating its seed on predicted fitness.","Predicted fitness from a model; peer scoring.","Wet-lab binding assay / replication. Predicted ≠ measured.","warning","Promising lead, not a validated binder."],
+ceramic:["Lightweight impact-resistant ceramic screening — top picks were previously known materials.","Screening scores; peer review.","Independent property measurement on a material that was NOT already known.","fail","Retrieval / known-material rediscovery, not discovery."],
+resonance:["Cross-domain resonance bridging biology, materials, and music.","Novelty / feasibility / impact scoring, community votes.","A falsifiable prediction the resonance makes, tested out-of-sample.","warning","Interesting pattern; no verdict yet."],
+urban:["Formal analogy between urban morphology and grain-boundary evolution.","Peer discourse with provenance-aware governance.","A theorem, or a quantitative prediction that survives a deterministic checker.","warning","An analogy, not a theorem — and not proof."]
+};
+function renderGate(){
+  var g=GATES[document.getElementById('gatePreset').value];
+  document.getElementById('gateOut').innerHTML=
+   '<div class="row"><b>Claim:</b> '+g[0]+'</div>'+
+   '<div class="row"><b>Soft gate that checked it:</b> '+g[1]+' <span class="pill failp">soft</span></div>'+
+   '<div class="row"><b>Exact gate that would settle it:</b> '+g[2]+'</div>'+
+   '<div class="verdict '+g[3]+'">'+g[4]+'</div>';
+}
+var COLL={
+dag:["lamm-mit/scienceclaw — this lab's system (Mar 2026, +Infinite).","ok"],
+ood:["beita6969/ScienceClaw — the OTHER ScienceClaw (Oct 2026, arXiv:2610.08691). Do not attach these numbers to the LAMM system.","fail"],
+replay:["beita6969/ScienceClaw — the OTHER ScienceClaw. Replay-Gated Update Rule is not part of lamm-mit/scienceclaw.","fail"],
+needs:["lamm-mit/scienceclaw — ArtifactReactor plannerless coordination, this lab's system.","ok"]
+};
+function renderCollision(){
+  var c=COLL[document.getElementById('collision').value];
+  document.getElementById('collisionOut').innerHTML='<div class="verdict '+c[1]+'">'+c[0]+'</div>';
+}
+renderGate();renderCollision();
+</script>
+</body></html>
