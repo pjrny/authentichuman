@@ -1,0 +1,55 @@
+const assert = require('node:assert/strict');
+
+// Supply a Playwright page that already has the local HTML open.
+module.exports = async function testObservatory(page) {
+  const home = page.url().split('#')[0];
+  const one = selector => page.locator('.obs-shell ' + selector);
+  await page.goto(home + '#observatory');
+  await one('.obs-count').waitFor();
+  await one('.obs-toolbar .text').click();
+  assert.equal(await one('.obs-count').innerText(), '1–10 of 350 records');
+  assert.equal(await one('.obs-row').count(), 10);
+  await one('.obs-step').last().click();
+  assert.equal(await one('.obs-count').innerText(), '11–20 of 350 records');
+  await one('.obs-tab').nth(1).click();
+  assert.equal(await one('.obs-count').innerText(), '1–10 of 160 records');
+  await one('.obs-toolbar .text').click();
+  await one('.obs-control.obs-status select').selectOption('watch-pending');
+  assert.match(await one('.obs-count').innerText(), /147 records/);
+  await one('.obs-q input').fill('W160');
+  assert.equal(await one('.obs-row').count(), 1);
+  await one('.obs-row').click();
+  await one('.obs-caveat').waitFor();
+  assert.match(await one('.obs-caveat').innerText(), /review open/);
+  assert.equal(await one('.obs-raw dd').count(), 21);
+  assert.equal(await one('.obs-match').first().getAttribute('href'), '#observatory/W448');
+  assert.match(await one('.obs-ext').getAttribute('href'), /^https:\/\//);
+  assert.equal(await one('.obs-ext').getAttribute('rel'), 'noopener noreferrer');
+  await one('.obs-back').click();
+  assert.equal(await one('.obs-q input').inputValue(), 'W160');
+  assert.equal(await one('.obs-control.obs-status select').inputValue(), 'watch-pending');
+  await one('.obs-q input').fill('W1600000000');
+  assert.equal(await one('.obs-export').isDisabled(), true);
+  await one('.obs-empty button').click();
+  await one('.obs-control.obs-status select').selectOption('dossier');
+  const [download] = await Promise.all([page.waitForEvent('download'), one('.obs-export').click()]);
+  assert.equal(download.suggestedFilename(), 'likeness-observatory-3.tsv');
+  const chunks = [];
+  for await (const chunk of await download.createReadStream()) chunks.push(chunk);
+  const rows = Buffer.concat(chunks).toString('utf8').trimEnd().split(/\r?\n/);
+  assert.equal(rows.length, 4);
+  assert.equal(rows[0].split('\t').length, 21);
+  assert.match(rows[1], /^SEC-A\t/);
+  await one('.obs-toolbar .text').click();
+  await one('.obs-sort select').selectOption('oldest');
+  assert.match(await one('.obs-row').first().innerText(), /1879-01-01/);
+  await one('.obs-toolbar .text').click();
+  await page.goto(home + '#observatory/SEC-A');
+  await one('.obs-caveat').waitFor();
+  assert.match(await one('.obs-caveat').innerText(), /overview/);
+  await page.goto(home + '#observatory/W417');
+  await one('.obs-line .obs-meta').filter({hasText:'W417'}).waitFor();
+  assert.equal(await one('.obs-ext').count(), 0);
+  await page.goto(home + '#observatory');
+  await one('.obs-count').waitFor();
+}

@@ -1,0 +1,33 @@
+{
+  "base": "440da1f1c01dab4ef1f58f49efe56f51cd634ea4",
+  "sourceTSVGitBlob": "22f0bbdf3522fc22cb239ba865c725f751800d35",
+  "baseline": {
+    "compiler": "Muse 0.1.0 Python",
+    "manifestSHA256": "f47cded957276ddc9d618d7fee0c353f9901ebc571723da4d61c7ab6ddbe762a",
+    "projections": 1068,
+    "verification": "Original compiler run with Python 3.12.14 on the pinned checkout. Flat reconstruction independently matched in Node 24."
+  },
+  "generation1": {
+    "projections": 1068,
+    "exactStatuses": 1068,
+    "completeEvidenceDetails": 350,
+    "fieldsPerEvidenceDetail": 21,
+    "exactCells": 7350,
+    "nonemptyCells": 7311,
+    "declaredEffects": 0,
+    "desk": {
+      "total": 324,
+      "eligible": 4,
+      "blocked": 320,
+      "unknown": 108,
+      "singleEdits": 11,
+      "missedWithoutTraining": 8,
+      "rejectedDefinitions": 16,
+      "rejectedEdits": 8,
+      "mismatches": 0,
+      "externalGrants": 0
+    },
+    "verification": "Actual compiler, benchmark checkNew and desk fixtures evaluated on the pinned GitHub inputs in a V8 isolate with local assert and clone adapters. This receipt does not assert browser results."
+  },
+  "scope": "Counts and record fidelity, not live identity verification, market evidence, latency or rights enforcement."
+}

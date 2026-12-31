@@ -1,0 +1,168 @@
+.desk-ui {
+  --desk-pad: clamp(19px, 2.25vw, 29px);
+  padding-block: clamp(22px, 4vw, 48px) 34px;
+}
+.desk-ui, .desk-ui * { box-sizing: border-box; }
+.desk-ui :is(p, h1, h2, pre, ol, ul) { margin: 0; }
+.desk-ui :is(button, summary, select, label) { cursor: pointer; }
+.desk-ui :is(button, textarea, summary, select, a, input, pre):focus-visible {
+  outline: 3px solid #ce4f16;
+  outline-offset: 4px;
+}
+.desk-head, .desk-line, .desk-pay, .desk-links, .desk-row {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.desk-head { margin-bottom: 24px; align-items: flex-end; }
+.desk-head .eyebrow, .desk-line .eyebrow, .desk-summary .eyebrow { color: var(--green); }
+.desk-ui .desk-head h1 {
+  font-size: clamp(42px, 5vw, 66px);
+  line-height: 1.08;
+  padding-block: 7px 9px;
+}
+.desk-head p { max-width: 760px; color: var(--soft); }
+.desk-head button { margin-bottom: 3px; }
+.desk-grid {
+  display: grid;
+  grid-template-columns: minmax(0,1.15fr) minmax(0,1fr);
+  gap: clamp(16px,2vw,25px);
+  align-items: start;
+}
+.desk-grid > *, .desk-line > * { min-width: 0; }
+.desk-sheet {
+  background: var(--white);
+  border: 1px solid var(--rule);
+  border-radius: 16px;
+  overflow-wrap: anywhere;
+}
+.desk-pad { padding: var(--desk-pad); }
+.desk-cover {
+  position: relative;
+  isolation: isolate;
+  border-radius: 15px 15px 0 0;
+  overflow: hidden;
+  padding: 24px 32% 24px var(--desk-pad);
+  background: #133e34;
+  color: #fffefa;
+}
+.desk-cover .eyebrow, .desk-cover p { color: #dbeadf; }
+.desk-cover p { font-size: 15px; }
+.desk-ui .desk-cover h2 {
+  color: inherit;
+  margin-block: 17px 6px;
+  font-size: clamp(27px,3vw,38px);
+}
+.desk-art {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  right: 0;
+  top: 0;
+  width: 36%;
+  height: 100%;
+  z-index: -1;
+  background: repeating-radial-gradient(circle,transparent 0 7px,#b0c9a544 7.3px 8px);
+  mask-image: linear-gradient(90deg,transparent,#000 20%);
+}
+.desk-art::before {
+  content: "";
+  width: min(62%,118px);
+  aspect-ratio: 1;
+  position: absolute;
+  border-radius: 50%;
+  background: var(--hot);
+  box-shadow: 0 0 0 6px #133e34,0 0 0 7px #edd7ad;
+}
+.desk-ui .desk-art img { width: min(47%,86px); position: relative; mix-blend-mode: multiply; }
+#desk-fields { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px; }
+#desk-fields label { font-size: 14px; font-weight: 600; }
+#desk-fields label:last-child { grid-column: 1/-1; }
+#desk-fields select, #desk-edit {
+  display: block;
+  margin-top: 6px;
+  width: 100%;
+  padding: 10px;
+  background: var(--white);
+  border: 1px solid #b3bfb8;
+  border-radius: 7px;
+  min-height: 44px;
+  font: inherit;
+  font-size: 16px;
+  font-weight: 400;
+  color: var(--ink);
+}
+#desk-fields select:hover { border-color: var(--green); }
+.desk-pay { margin: 22px 0 10px; border-top: 1px solid var(--rule); padding-top: 17px; }
+#desk-amount { font: 400 clamp(34px,3.4vw,43px)/1.1 Georgia,serif; letter-spacing: -.04em; }
+#desk-math, .desk-ui .desk-muted { color: var(--soft); font-size: 13px; line-height: 1.55; }
+#desk-compare { text-align: left; }
+#desk-rev {
+  color: var(--soft);
+  font: 600 12px/1.5 Consolas,monospace;
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  padding: 3px 7px;
+}
+#desk-state, #desk-confirm-title { margin-block: 15px 8px; font-size: clamp(30px,3vw,38px); line-height: 1.1; }
+#desk-result p, #desk-dialog p { font-size: 15px; line-height: 1.55; color: var(--soft); }
+.desk-summary { background: #eff4ec; margin-block: 18px; padding: 16px 18px; border-radius: 10px; }
+.desk-summary .eyebrow { margin-bottom: 7px; }
+#desk-result .desk-summary p { color: var(--ink); }
+.desk-warn { background: #fbe9df; }
+.desk-warn .eyebrow, .desk-notice { color: #893418; }
+.desk-diff { margin-top: 16px; padding-left: 12px; font-size: 14px; border-left: 3px solid var(--hot); }
+.desk-diff strong { display: block; margin-top: 4px; }
+.desk-ui ul, .desk-ui ol { padding-left: 19px; font-size: 14px; line-height: 1.5; }
+.desk-ui li + li { margin-top: 6px; }
+.desk-check { display: flex; gap: 9px; font-size: 14px; align-items: flex-start; }
+.desk-check input { flex: none; width: 18px; height: 18px; min-height: 0; margin: 2px 0 0; accent-color: var(--green); }
+.desk-notice:not(:empty) { margin-top: 10px; font-size: 14px; font-weight: 600; }
+.desk-row { justify-content: flex-start; margin-top: 16px; }
+.desk-row .btn { min-height: 44px; }
+.desk-row .primary { flex: 1 1 auto; }
+#desk-actions:not(:empty) { margin: 0 0 14px; }
+.desk-ui details:not(.desk-machine) { border-top: 1px solid var(--rule); margin-top: 17px; padding-top: 13px; }
+.desk-ui summary { color: var(--green); font-size: 14px; font-weight: 600; }
+.desk-ui details[open] > summary { margin-bottom: 12px; }
+#desk-history { list-style: none; padding: 0; max-height: 230px; overflow: auto; }
+.desk-links { margin: 19px 0 24px; }
+.desk-machine { padding: 17px var(--desk-pad); }
+.desk-machine > summary { font-size: 16px; }
+.desk-machine p { font-size: 14px; color: var(--soft); margin-top: 8px; }
+#desk-edit, #desk-code {
+  resize: vertical;
+  font: 14px/1.55 Consolas,monospace;
+  margin-top: 12px;
+  overflow-wrap: anywhere;
+}
+#desk-code {
+  white-space: pre-wrap;
+  overflow: auto;
+  max-height: 335px;
+  background: #17382f;
+  color: #edf3df;
+  border-radius: 7px;
+  padding: 15px;
+}
+#desk-dialog { width: min(480px,92%); padding: var(--desk-pad); border-radius: 14px; border: 1px solid var(--rule); background: var(--white); color: var(--ink); }
+#desk-dialog::backdrop { background: #0e2924aa; }
+@media (max-width: 960px) {
+  .desk-ui { --desk-pad: 18px; }
+  #desk-fields { gap: 13px 9px; }
+  #desk-fields select { padding-inline: 6px; font-size: 14px; }
+}
+@media (max-width: 800px) {
+  .desk-grid { grid-template-columns: minmax(0,1fr); }
+  .desk-head { margin-bottom: 16px; }
+  #desk-fields select { font-size: 16px; }
+}
+@media (max-width: 490px) {
+  #desk-fields { grid-template-columns: minmax(0,1fr); }
+  .desk-ui .desk-cover h2 { font-size: 25px; }
+  .desk-cover p { font-size: 13px; }
+  .desk-cover { padding-block: 18px; }
+  .desk-line { gap: 6px; }
+}

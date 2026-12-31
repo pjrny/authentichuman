@@ -1,0 +1,32 @@
+{
+  "profile": "ah-demo/1",
+  "policy": "creator-review/1",
+  "asset": "Portrait 07",
+  "buyer": "Northline Studio",
+  "grossUSD": 1000,
+  "poolUSD": 650,
+  "fields": [
+    {"key":"use","label":"Requested media","values":["Still portrait","Portrait + voice","Synthetic replica"]},
+    {"key":"channel","label":"Placement","values":["Web editorial","Paid advertising","All channels"]},
+    {"key":"days","label":"Duration","values":["30 days","14 days","90 days","Perpetual"]},
+    {"key":"training","label":"AI training","values":["Excluded","Included","Unspecified"]},
+    {"key":"basis","label":"Creator share","values":["80% of gross","100% of talent pool","100% of unknown pool"]}
+  ],
+  "economics": [
+    {"base":"grossUSD","percent":80},
+    {"base":"poolUSD","percent":100},
+    {"base":"unknown","percent":100}
+  ],
+  "rules": [
+    {"key":"use","allow":[0],"reason":"Only the original still portrait is in scope."},
+    {"key":"channel","allow":[0],"reason":"Only web editorial use is in scope."},
+    {"key":"days","allow":[0,1],"reason":"Your limit is 30 days."},
+    {"key":"training","allow":[0],"reason":"Training must be explicitly excluded."}
+  ],
+  "skills": [
+    {"id":"terms","needs":[],"returns":"Terms","effects":[],"label":"Read the request","text":"Read one value per field. Keep the asset, buyer and currency with the terms.","refs":["W542","W555"]},
+    {"id":"fee","needs":["terms"],"returns":"AmountOrUnknown","effects":[],"label":"Compare compensation","text":"Calculate the creator amount only when both the percentage and its base are known.","refs":["W160","W448","W447"]},
+    {"id":"limits","needs":["terms"],"returns":"Reasons","effects":[],"label":"Check your limits","text":"Compare each use with the creator’s boundaries. Missing terms cannot grant permission.","refs":["W119","W417"]},
+    {"id":"review","needs":["fee","limits"],"returns":"ReviewState","effects":[],"label":"Review the exact draft","text":"A local decision covers one revision. Any edit starts a fresh review, even if the new terms still fit.","refs":["W435","W01"]}
+  ]
+}

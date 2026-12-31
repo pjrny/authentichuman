@@ -1,0 +1,14 @@
+{
+  "name": "authentic-human-likeness-gen1",
+  "version": "1.0.0",
+  "private": true,
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "benchmark": "node build.mjs --benchmark",
+    "test": "node build.mjs --benchmark && node tests/compiler.mjs && node tests/desk.cjs",
+    "test:browser": "node tests/browser.cjs"
+  }
+}

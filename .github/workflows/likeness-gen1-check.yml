@@ -1,0 +1,29 @@
+name: Likeness Generation 1 checks
+on:
+  push:
+    branches: [community-likeness-gen1]
+    paths:
+      - 'likeness-community/generation-1/**'
+      - '.github/workflows/likeness-gen1-check.yml'
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    defaults:
+      run:
+        working-directory: likeness-community/generation-1
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Verify equal corpus and test every local rule
+        run: npm test
+      - name: Browser checks with the runner's Chrome
+        run: |
+          npm install --prefix "$RUNNER_TEMP/ah-qa" --no-audit --no-fund --ignore-scripts playwright-core@1.55.1
+          NODE_PATH="$RUNNER_TEMP/ah-qa/node_modules" AH_CHROME="$(which google-chrome)" node tests/browser.cjs

@@ -1,0 +1,217 @@
+{
+  "language": "ah/1",
+  "policy": "public-read-local-review/1",
+  "modules": [
+    {
+      "key": "identify",
+      "name": "Check identity evidence",
+      "intro": "Find out which parts of an identity claim still need a human check.",
+      "action": "Review evidence",
+      "headline": "What can you actually confirm?",
+      "about": "An account, a file and permission to use a face are three different things. Mark the evidence you have seen to prepare your next questions.",
+      "outcome": "Evidence checklist",
+      "refs": ["W01", "W435", "W119"],
+      "fields": [
+        ["account", "check", "The account holder responded through a known channel."],
+        ["origin", "check", "I checked the source of the original media."],
+        ["authority", "check", "I have a record showing who can approve this use."],
+        ["scope", "check", "The record names the recipient, purpose and time limit."]
+      ],
+      "steps": [
+        ["basis", "all", "account", "origin"],
+        ["permission", "all", "authority", "scope"],
+        ["complete", "all", "basis", "permission"]
+      ],
+      "notes": [
+        [false, "account", "Contact the person through a channel you already trust."],
+        [false, "origin", "Ask for the original file and the context in which it was made."],
+        [false, "authority", "Establish who can decide for the person depicted."],
+        [false, "scope", "Ask for the precise use, recipient and dates."],
+        [true, "complete", "You have covered the four prompts. A person still needs to assess the evidence."]
+      ],
+      "limit": "Your selections are self-reported. This tool cannot identify a person or verify a document.",
+      "effects": [],
+      "related": []
+    },
+    {
+      "key": "protect",
+      "name": "Respond to unwanted use",
+      "intro": "Put the details of a possible misuse in order before deciding how to respond.",
+      "action": "Make a response plan",
+      "headline": "Where did your likeness appear?",
+      "about": "Choose what you have already recorded. Keep any screenshots and identifying details on your own device. This page does not need them.",
+      "outcome": "Response plan",
+      "refs": ["W119", "W466", "W417"],
+      "fields": [
+        ["link", "check", "I have the page address and date."],
+        ["original", "check", "I can locate the original photo, voice or video."],
+        ["terms", "check", "I have checked for any prior permission."],
+        ["sent", "check", "I have already reported this to the platform."]
+      ],
+      "steps": [
+        ["documented", "all", "link", "original", "terms"],
+        ["prepare", "all", "documented", "unsent"],
+        ["unsent", "not", "sent"]
+      ],
+      "notes": [
+        [false, "link", "Record the address, date and account where the material appeared."],
+        [false, "original", "Locate the source material and keep a separate copy if you can."],
+        [false, "terms", "Check the dates and scope of earlier agreements before drawing a conclusion."],
+        [true, "prepare", "Compare the use with the permission record and review the platform’s reporting options."],
+        [true, "sent", "Keep the confirmation number and any response. Record a follow-up date."]
+      ],
+      "limit": "No report is filed. The person affected decides whether, where and when to act.",
+      "effects": [],
+      "related": ["identify"]
+    },
+    {
+      "key": "monetize",
+      "name": "Compare licensing fees",
+      "intro": "See what two offers actually pay when their percentages use different bases.",
+      "action": "Compare offers",
+      "headline": "Which offer pays you more?",
+      "about": "Compare your share of a total fee with a share of a smaller talent pool. Use whole US dollars. The initial numbers are fictional.",
+      "outcome": "Creator amounts",
+      "refs": ["W160", "W448", "W447"],
+      "fields": [
+        ["gross", "usd", "Offer A · gross fee", 1000],
+        ["share", "percent", "Your share of the gross fee", 80],
+        ["pool", "usd", "Offer B · talent pool", 650],
+        ["rate", "percent", "Your share of the talent pool", 100]
+      ],
+      "steps": [
+        ["first", "share", "gross", "share"],
+        ["second", "share", "pool", "rate"],
+        ["gain", "minus", "first", "second"],
+        ["higher", "greater", "first", "second"],
+        ["lower", "greater", "second", "first"],
+        ["same", "equal", "first", "second"]
+      ],
+      "metrics": [
+        ["first", "Offer A"],
+        ["second", "Offer B"],
+        ["gain", "A minus B"]
+      ],
+      "notes": [
+        [true, "higher", "Offer A pays more before other costs."],
+        [true, "lower", "Offer B pays more before other costs."],
+        [true, "same", "The two amounts match. Compare the rights each buyer wants."]
+      ],
+      "limit": "Compare duration, territory, exclusivity and training terms separately. A higher payment may come with wider usage rights.",
+      "effects": [],
+      "related": []
+    },
+    {
+      "key": "likeness-agent",
+      "name": "Set an agent’s limits",
+      "intro": "Define what an assistant can prepare and what stays with you.",
+      "action": "Draft a brief",
+      "headline": "What can your assistant prepare?",
+      "about": "Select tasks for a fictional assistant. Your draft keeps external actions in your hands, even when you ask for them.",
+      "outcome": "Delegation brief",
+      "refs": ["W417", "W542", "W555"],
+      "fields": [
+        ["read", "check", "Summarize the proposed use."],
+        ["compare", "check", "Compare fees and terms."],
+        ["draft", "check", "Prepare a reply for my review."],
+        ["send", "check", "Contact the buyer for me."],
+        ["sign", "check", "Accept usage rights for me."]
+      ],
+      "steps": [
+        ["outside", "any", "send", "sign"],
+        ["inside", "any", "read", "compare", "draft"]
+      ],
+      "notes": [
+        [true, "read", "Prepare a summary of the requested media, audience and duration."],
+        [true, "compare", "Compare compensation on the same fee basis and flag changes in scope."],
+        [true, "draft", "Prepare a reply and leave it unsent for the creator."],
+        [false, "inside", "No preparation tasks have been selected."],
+        [true, "outside", "Withheld from the brief. Contacting a buyer or granting rights requires a separate human decision."]
+      ],
+      "limit": "This creates a local brief. No agent runs, receives your information or contacts a third party.",
+      "effects": [],
+      "related": ["protect", "monetize"]
+    },
+    {
+      "key": "assetid",
+      "name": "Compare file versions",
+      "intro": "Check whether a file matches a previously recorded digital fingerprint.",
+      "action": "Check a file",
+      "headline": "Are these the same bytes?",
+      "about": "Choose a local file to calculate its SHA-256 fingerprint. Optionally compare it with a value you recorded earlier. Files up to 25 MiB stay in this tab.",
+      "outcome": "File comparison",
+      "refs": ["W01", "W244", "W435"],
+      "fields": [
+        ["current", "filehash", "Select a file"],
+        ["previous", "digest", "Previous fingerprint (optional)"]
+      ],
+      "steps": [
+        ["provided", "present", "previous"],
+        ["matches", "equal", "current", "previous"],
+        ["changed", "not", "matches"],
+        ["different", "all", "provided", "changed"]
+      ],
+      "notes": [
+        [false, "provided", "Record this fingerprint with the original file to compare future versions."],
+        [true, "matches", "The fingerprints match. This is consistent with identical bytes."],
+        [true, "different", "The fingerprints differ. Even a change in metadata can cause this."]
+      ],
+      "limit": "This is a local comparison. It does not register the file with AssetID, establish ownership or give permission.",
+      "effects": [],
+      "related": []
+    },
+    {
+      "key": "bearer-bond",
+      "name": "Test an origin premium",
+      "intro": "Explore when an audience might pay more for work with a known origin.",
+      "action": "Open the workbench",
+      "headline": "Does a known origin carry a premium?",
+      "about": "Explore the paper’s D′ hypothesis. Compare like-for-like payments, then test its two proposed conditions. The starting amounts are illustrative.",
+      "outcome": "Scenario result",
+      "refs": ["W447", "W483", "W484"],
+      "fields": [
+        ["known", "usd", "Payment with disclosed origin", 1200],
+        ["other", "usd", "Payment for a comparable use", 1000],
+        ["visible", "check", "The buyer can tell who made the work."],
+        ["scarce", "check", "The person or expertise is hard to replace."]
+      ],
+      "steps": [
+        ["premium", "minus", "known", "other"],
+        ["positive", "greater", "known", "other"],
+        ["both", "all", "visible", "scarce"],
+        ["fit", "all", "both", "positive"],
+        ["absent", "not", "both"],
+        ["negative", "not", "positive"],
+        ["challenge", "all", "both", "negative"],
+        ["alternate", "all", "absent", "positive"],
+        ["nullcase", "all", "absent", "negative"]
+      ],
+      "metrics": [
+        ["premium", "Payment difference"]
+      ],
+      "notes": [
+        [true, "fit", "Both conditions are present and the example pays a premium. It is consistent with the hypothesis."],
+        [true, "challenge", "Both conditions are present but the example pays no premium. This would be a useful counterexample to investigate."],
+        [true, "alternate", "The premium occurs without both conditions. Check for other reasons the two payments differ."],
+        [true, "nullcase", "At least one condition is missing and the example shows no premium."]
+      ],
+      "limit": "A hypothetical pair cannot establish a market premium. Test the idea with comparable contracts, completed payments and independently reviewed evidence.",
+      "effects": [],
+      "related": ["monetize"]
+    }
+  ],
+  "curated": [
+    {
+      "id": "W435",
+      "question": "What does a detector score measure?"
+    },
+    {
+      "id": "W160",
+      "question": "Who approves a new use of your likeness?"
+    },
+    {
+      "id": "W448",
+      "question": "What does “100% of the fee” mean?"
+    }
+  ]
+}

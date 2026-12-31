@@ -1,0 +1,130 @@
+.obs-shell {
+  --obs-serif: Georgia, "Times New Roman", serif;
+  --obs-mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  padding-block: clamp(1.8rem, 5vw, 4rem) 5rem;
+  overflow-wrap: anywhere;
+}
+.obs-shell [hidden] {display: none}
+.obs-shell a {color: inherit}
+.obs-shell :is(button, select, summary) {cursor: pointer}
+.obs-shell :is(button, select, input) {font: inherit; color: inherit; min-width: 0}
+.obs-shell button:disabled {cursor: default; opacity: .45}
+.obs-shell :is(a,button,select,summary,input):focus-visible {outline: 2px solid var(--green); outline-offset: 3px}
+.obs-shell :is(h1,h2,p) {margin: 0; letter-spacing: normal}
+.obs-shell h1 {font: 400 clamp(2.65rem, 5.45vw, 4.85rem)/1.01 var(--obs-serif); letter-spacing: -.052em}
+.obs-shell h2 {font: 400 clamp(1.55rem, 2.65vw, 2.15rem)/1.13 var(--obs-serif); letter-spacing: -.03em}
+.obs-shell p {line-height: 1.55; max-width: none}
+.obs-intro {display: grid; grid-template-columns: 1.7fr 1fr; align-items: end; gap: 2rem}
+.obs-intro .eyebrow {margin-bottom: 1rem; letter-spacing: .095em}
+.obs-intro > p {font-size: 1.02rem; padding-bottom: .2rem}
+.obs-disclosure {margin: 1rem 0; font-size: .91rem; line-height: 1.6}
+.obs-disclosure summary {width: fit-content; color: var(--green); font-weight: 650; padding-block: .35rem}
+.obs-disclosure summary::marker {color: var(--hot)}
+.obs-disclosure p {max-width: 75ch; margin-top: .5rem}
+.obs-tabs {display: flex; border-bottom: 1px solid var(--rule); margin-top: 2rem; gap: clamp(.6rem, 3vw, 2.35rem)}
+.obs-shell .obs-tab {background: none; border: 0; border-bottom: 3px solid transparent; font-weight: 560; padding: .85rem .2rem .85rem 0; border-radius: 0; text-align: left}
+.obs-tab span {margin-left: .5em; font: .8rem var(--obs-mono); opacity: .74}
+.obs-tab[aria-pressed="true"] {border-color: var(--hot); color: var(--green); font-weight: 700}
+.obs-tab:hover {color: var(--green)}
+.obs-controls {display: grid; gap: .75rem; margin: 1.45rem 0 1.05rem; grid-template-columns: 2fr 1.16fr 1.18fr .9fr 1.15fr}
+.obs-control {min-width: 0; display: block}
+.obs-control > span {display: block; font: .75rem/1.3 var(--obs-mono); text-transform: uppercase; letter-spacing: .04em; margin-bottom: .5rem}
+.obs-shell .obs-control :is(input,select), .obs-shell .obs-pager select {
+  width: 100%; padding: .6rem .65rem; border-radius: .35rem; height: 2.85rem;
+  border: 1px solid var(--rule); background-color: var(--white); font-size: .97rem;
+}
+.obs-toolbar {display: flex; align-items: center; gap: .7rem; min-height: 3.65rem; margin-bottom: .45rem; scroll-margin-top: 7rem; flex-wrap: wrap}
+.obs-toolbar .obs-count {font-size: .95rem; font-weight: 600; margin-right: auto}
+.obs-toolbar .text {font-size: .94rem}
+.obs-shell .obs-export, .obs-shell .obs-step, .obs-shell .obs-tag {
+  border-radius: .35rem; line-height: 1.3; padding: .6rem .9rem; background: transparent;
+  border: 1px solid var(--rule); font-weight: 600; font-size: .9rem;
+}
+.obs-shell .obs-export {background: var(--green); border-color: var(--green); color: var(--white)}
+.obs-shell .obs-export:enabled:hover {background: var(--ink)}
+.obs-shell .obs-step:enabled:hover, .obs-shell .obs-tag:hover {background: var(--mint)}
+.obs-list {border-top: 1px solid var(--ink)}
+.obs-row {display: grid; align-items: start; gap: 1.65rem; padding: 1.6rem .5rem; border-bottom: 1px solid var(--rule);
+  grid-template-columns: 8.8rem minmax(0,1fr) 8.6rem 1.7rem; text-decoration: none; scroll-margin-top: 7rem}
+.obs-row:hover, .obs-match:hover {background: var(--mint)}
+.obs-key, .obs-meta {font: .76rem/1.55 var(--obs-mono); letter-spacing: .02em}
+.obs-key {display: grid; gap: .1rem}
+.obs-code {font-weight: 700; color: var(--green); font-size: .9rem}
+.obs-result strong,.obs-match strong {display: block; font: 400 clamp(1.28rem, 2vw, 1.58rem)/1.23 var(--obs-serif); letter-spacing: -.015em}
+.obs-result > span {display: block; font-size: .93rem; line-height: 1.48; margin-top: .5rem}
+span.obs-status {display: inline-flex; align-items: center; gap: .45rem; font-size: .82rem; line-height: 1.3; padding-block: .25rem; font-weight: 600}
+span.obs-status::before {content: ""; width: .46rem; height: .46rem; border-radius: 50%; background: var(--green); flex-shrink: 0}
+.obs-watch::before {background: var(--hot)}
+.obs-arrow {font-size: 1.28rem; color: var(--green); transition: transform .16s}
+.obs-row:hover .obs-arrow {transform: translateX(.18rem)}
+.obs-pager {display: flex; justify-content: space-between; gap: 1rem; align-items: center}
+.obs-pager:not(:empty) {margin-top: 1.35rem}
+.obs-shell .obs-pager select {width: auto; background-color: transparent; height: auto}
+.obs-note {font-size: .905rem; opacity: .85}
+.obs-export-note {margin-top: 1.5rem !important}
+.obs-empty {padding: 2.4rem .5rem; text-align: center}
+.obs-empty p {margin: .75rem auto 1.2rem}
+.obs-back,.obs-ext {display: inline-block; text-decoration: underline; text-underline-offset: .22em; font-weight: 600; font-size: .94rem}
+.obs-back:hover, .obs-ext:hover {text-decoration-thickness: .14em}
+.obs-detail-head {margin-top: 2rem; padding-bottom: 1.7rem; border-bottom: 1px solid var(--rule)}
+.obs-detail-head h1 {font-size: clamp(2.1rem, 4.4vw, 3.9rem); max-width: 34ch; margin: .85rem 0 1.35rem; letter-spacing: -.035em; line-height: 1.08}
+.obs-line {display: flex; align-items: center; flex-wrap: wrap; gap: .4rem 1.1rem}
+.obs-caveat {border-inline-start: .22rem solid var(--hot); padding-inline-start: .85rem; font-size: .98rem}
+.obs-layout {display: grid; grid-template-columns: 1.85fr 1fr; gap: clamp(1.25rem, 5vw, 4rem); margin-top: 2rem; align-items: start}
+.obs-layout > * {min-width: 0}
+.obs-body h2 {margin: 1.6rem 0 .65rem}
+.obs-body > p:not(.obs-note) {font-size: 1.08rem; line-height: 1.6}
+.obs-body .obs-finding {padding: 1.05rem 1.15rem; background: var(--mint); border-radius: .3rem}
+.obs-tags {display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1.3rem}
+.obs-shell .obs-tag {font-size: .86rem; font-weight: 500; padding: .5rem .8rem; max-width: 100%}
+.obs-body .obs-disclosure {border-top: 1px solid var(--rule); padding-top: .7rem}
+.obs-pre {white-space: pre-wrap; overflow-wrap: anywhere; font: .86rem/1.65 var(--obs-mono)}
+.obs-source {border-top: 3px solid var(--green); padding: 1.4rem; background: var(--white)}
+.obs-source .obs-byline {margin: 1rem 0 .65rem}
+.obs-source .obs-note {margin: .55rem 0 1.15rem}
+.obs-facts {margin: .85rem 0 0; display: grid; grid-template-columns: .95fr 1.05fr; font-size: .91rem; line-height: 1.45}
+.obs-facts > * {margin: 0; padding-block: .6rem; min-width: 0; border-top: 1px solid var(--rule)}
+.obs-facts dt {font-weight: 650; padding-inline-end: .6rem}
+.obs-raw {grid-template-columns: 9.8rem 1fr}
+.obs-raw dt {font: .8rem/1.5 var(--obs-mono)}
+.obs-related:not(:empty) {margin-top: 2.5rem; padding-top: 2rem; border-top: 1px solid var(--ink)}
+.obs-related .obs-note {margin: .65rem 0 1.2rem}
+.obs-matches {display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 1rem}
+.obs-match {display: flex; flex-direction: column; align-items: flex-start; gap: .7rem; text-decoration: none; padding: 1.1rem; border: 1px solid var(--rule)}
+.obs-match span.obs-status {margin-top: auto}
+@media(max-width: 970px) {
+  .obs-intro {grid-template-columns: 1fr; gap: 1rem}
+  .obs-intro > p {max-width: 65ch}
+  .obs-controls {grid-template-columns: repeat(4,minmax(0,1fr))}
+  .obs-q {grid-column: 1/-1}
+  .obs-row {gap: 1rem; grid-template-columns: 7.8rem minmax(0,1fr) 7.7rem 1rem}
+  .obs-layout {grid-template-columns: 1.45fr 1fr}
+  .obs-shell .obs-control :is(input,select) {font-size: 1rem}
+}
+@media(max-width: 740px) {
+  .obs-tabs {display: grid; grid-template-columns: 1fr 1fr; gap: 0 .8rem; margin-top: 1rem}
+  .obs-shell .obs-tab {font-size: .94rem}
+  .obs-tab span {font-size: .72rem; margin-left: .3em}
+  .obs-controls {grid-template-columns: repeat(2,minmax(0,1fr)); gap: .85rem .6rem}
+  .obs-toolbar {gap: .6rem; margin-bottom: .75rem}
+  .obs-toolbar .obs-count {font-size: .88rem}
+  .obs-row {grid-template-columns: 1fr auto; gap: .55rem .7rem; padding: 1.35rem .15rem}
+  .obs-key {display: flex; flex-wrap: wrap; gap: .2rem .9rem; align-items: center}
+  .obs-result {grid-column: 1/-1}
+  .obs-arrow {grid-column: 2; grid-row: 1}
+  span.obs-status {width: fit-content}
+  .obs-layout,.obs-matches {grid-template-columns: 1fr}
+  .obs-raw {grid-template-columns: 1fr}
+  .obs-raw dt {padding-bottom: .15rem}
+  .obs-raw dd {padding-top: .15rem; border-top: 0}
+  .obs-pager {gap: .4rem}
+  .obs-shell .obs-step, .obs-shell .obs-pager select {font-size: .86rem; padding: .65rem .5rem}
+  .obs-shell .obs-export {font-size: .86rem; padding: .6rem}
+}
+@media(max-width: 375px) {
+  .obs-pager {flex-wrap: wrap}
+  .obs-shell .obs-pager select {width: 100%; order: -1}
+  .obs-shell .obs-tab {font-size: .82rem}
+  .obs-toolbar .obs-count {flex-basis: 100%}
+}
+@media(prefers-reduced-motion: reduce) { .obs-arrow {transition: none} }
