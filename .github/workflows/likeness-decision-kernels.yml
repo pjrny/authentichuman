@@ -1,0 +1,35 @@
+name: Likeness decision kernels
+on:
+  push:
+    branches: [community-likeness-benchmark-lab]
+    paths:
+      - 'likeness-community/benchmark-lab/meta/**'
+      - '.github/workflows/likeness-decision-kernels.yml'
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: likeness-community/benchmark-lab/meta
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Check the oracle, native control, actual TSVs and original site
+        run: python3 compare.py --legacy
+      - name: Stage pinned Blood release on ephemeral runner
+        run: |
+          curl -fsSL --retry 2 https://raw.githubusercontent.com/anomalyco/blood/c3b7430d145ebedb7248e0b92a86780d14c8c211/tools/install/install.sh -o "$RUNNER_TEMP/blood-install.sh"
+          sh "$RUNNER_TEMP/blood-install.sh" --version 0.0.28 --root "$RUNNER_TEMP/blood"
+      - name: Gate Blood output and compare launch times
+        env:
+          AH_BLOOD: "1"
+          BLOOD_TOOLCHAIN: local
+          BLOOD_TOOLCHAIN_AUTO: "0"
+          BLOOD_OFFLINE: "1"
+        run: |
+          export PATH="$RUNNER_TEMP/blood/bin:$PATH"
+          python3 compare.py
