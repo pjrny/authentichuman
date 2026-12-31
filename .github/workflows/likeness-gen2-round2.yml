@@ -52,5 +52,6 @@ jobs:
       - name: Check validation channels and replay measured offline report
         run: |
           node rejection.cjs
+          node catalog.cjs "$RUNNER_TEMP/sample-packets"
           node report.cjs "$RUNNER_TEMP/report.html"
           NODE_PATH="$RUNNER_TEMP/qa/node_modules" AH_CHROME="$(which google-chrome)" node ui-test.cjs "$RUNNER_TEMP/report.html"
