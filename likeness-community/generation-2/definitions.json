@@ -1,0 +1,167 @@
+{
+  "outcome": {
+    "schema": "ah-boundary/1",
+    "community": "likeness",
+    "language": "ah/1",
+    "decision": "blood",
+    "generator": "rust",
+    "delivery": "lazy",
+    "externalEffects": [],
+    "human": "exact-revision",
+    "failure": "reject",
+    "groups": [
+      {
+        "name": "compile-community",
+        "ops": [
+          "read",
+          "lower"
+        ]
+      },
+      {
+        "name": "evaluate-policy",
+        "ops": [
+          "decide",
+          "confirm",
+          "bind"
+        ]
+      },
+      {
+        "name": "generate-site",
+        "ops": [
+          "render"
+        ]
+      },
+      {
+        "name": "deliver-research",
+        "ops": [
+          "delivery"
+        ]
+      }
+    ]
+  },
+  "tool": {
+    "schema": "ah-boundary/1",
+    "community": "likeness",
+    "language": "ah/1",
+    "decision": "blood",
+    "generator": "rust",
+    "delivery": "lazy",
+    "externalEffects": [],
+    "human": "exact-revision",
+    "failure": "reject",
+    "groups": [
+      {
+        "name": "ah1",
+        "ops": [
+          "read",
+          "lower"
+        ]
+      },
+      {
+        "name": "$engine",
+        "ops": [
+          "decide"
+        ]
+      },
+      {
+        "name": "js-desk",
+        "ops": [
+          "confirm",
+          "bind"
+        ]
+      },
+      {
+        "name": "rust",
+        "ops": [
+          "render"
+        ]
+      },
+      {
+        "name": "browser-split",
+        "ops": [
+          "delivery"
+        ]
+      }
+    ]
+  },
+  "bundle": {
+    "schema": "ah-boundary/1",
+    "community": "likeness",
+    "language": "ah/1",
+    "decision": "blood",
+    "generator": "rust",
+    "delivery": "lazy",
+    "externalEffects": [],
+    "human": "exact-revision",
+    "failure": "reject",
+    "groups": [
+      {
+        "name": "build-community",
+        "ops": [
+          "read",
+          "lower",
+          "decide",
+          "confirm",
+          "bind",
+          "render",
+          "delivery"
+        ]
+      }
+    ]
+  },
+  "operation": {
+    "schema": "ah-boundary/1",
+    "community": "likeness",
+    "language": "ah/1",
+    "decision": "blood",
+    "generator": "rust",
+    "delivery": "lazy",
+    "externalEffects": [],
+    "human": "exact-revision",
+    "failure": "reject",
+    "groups": [
+      {
+        "name": "read",
+        "ops": [
+          "read"
+        ]
+      },
+      {
+        "name": "lower",
+        "ops": [
+          "lower"
+        ]
+      },
+      {
+        "name": "decide",
+        "ops": [
+          "decide"
+        ]
+      },
+      {
+        "name": "confirm",
+        "ops": [
+          "confirm"
+        ]
+      },
+      {
+        "name": "bind",
+        "ops": [
+          "bind"
+        ]
+      },
+      {
+        "name": "render",
+        "ops": [
+          "render"
+        ]
+      },
+      {
+        "name": "delivery",
+        "ops": [
+          "delivery"
+        ]
+      }
+    ]
+  }
+}

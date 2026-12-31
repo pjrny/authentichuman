@@ -85,9 +85,16 @@ fn render(root: &Path, mut request: Value) -> (String, Vec<u8>) {
     assert!(!css.to_ascii_lowercase().contains("</style"), "unsafe CSS terminator");
     assert!(!js.to_ascii_lowercase().contains("</script"), "unsafe script terminator");
 
+    let js = if request["edition"] == "gen2" {
+        swap(&js,"community-likeness-gen1/likeness-community/generation-1",
+                 "community-likeness-gen2/likeness-community/generation-2")
+    } else { js };
     let template = swap(&src("template.html"), "connect-src 'none'", "connect-src 'self'");
     let template = swap(&template, "No sign-in or connection is required.",
                         "The catalog requires the accompanying local server.");
+    let template = if request["edition"] == "gen2" {
+        swap(&template, "Generation 1 · Likeness community", "Generation 2 · Likeness community")
+    } else { template };
     for slot in ["@@CSS@@", "@@DATA@@", "@@JS@@"] {
         assert_eq!(template.matches(slot).count(), 1, "missing or repeated template slot");
     }

@@ -26,10 +26,6 @@ jobs:
           package-manager-cache: false
       - name: Prepare Rust and Blood
         run: |
-          cargo generate-lockfile
-          echo START_LOCK
-          cat Cargo.lock
-          echo END_LOCK
           curl -fsSL --retry 2 https://raw.githubusercontent.com/anomalyco/blood/c3b7430d145ebedb7248e0b92a86780d14c8c211/tools/install/install.sh -o "$RUNNER_TEMP/blood-install.sh"
           sh "$RUNNER_TEMP/blood-install.sh" --version 0.0.28 --root "$RUNNER_TEMP/blood"
           echo "$RUNNER_TEMP/blood/bin" >> "$GITHUB_PATH"
@@ -39,13 +35,22 @@ jobs:
           BLOOD_TOOLCHAIN_AUTO: "0"
           BLOOD_OFFLINE: "1"
         run: |
-          (cd decision && blood build -o "$RUNNER_TEMP/decide")
+          python3 toolchains.py "$RUNNER_TEMP"
           node decision/test.cjs "$RUNNER_TEMP/decide"
       - name: Verify renderer parity
         run: |
           cargo test --locked
-          cargo build --release --locked
           node ../benchmark-lab/generate.cjs split ../generation-1 "$RUNNER_TEMP/js"
           node --input-type=module -e "import {build} from '../generation-1/build.mjs';import fs from 'node:fs';process.stdout.write(JSON.stringify({data:build().data,deskSource:fs.readFileSync('../generation-1/src/desk-engine.js','utf8')}))" | target/release/render ../generation-1 "$RUNNER_TEMP/rs"
           diff -q "$RUNNER_TEMP/js/index.html" "$RUNNER_TEMP/rs/index.html"
           diff -q "$RUNNER_TEMP/js/catalog.json" "$RUNNER_TEMP/rs/catalog.json"
+      - name: Measure six sites, verify replay and run browser tests
+        env:
+          BLOOD_TOOLCHAIN: local
+          BLOOD_TOOLCHAIN_AUTO: "0"
+          BLOOD_OFFLINE: "1"
+        run: |
+          npm install --prefix "$RUNNER_TEMP/qa" --ignore-scripts --no-audit --no-fund playwright-core@1.55.1
+          export NODE_PATH="$RUNNER_TEMP/qa/node_modules" AH_CHROME="$(which google-chrome)"
+          export AH_DECIDE="$RUNNER_TEMP/decide" AH_RUST_G1="$RUNNER_TEMP/site-g1"
+          AH_COMPILE="$(cat "$RUNNER_TEMP/compile.json")" node trial.cjs
