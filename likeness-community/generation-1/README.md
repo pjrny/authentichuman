@@ -48,7 +48,7 @@ The optional browser suite uses `playwright-core` and Chrome. Install it in a de
 | Nonempty analysis fields carried in the evidence detail | 0 of 320 | 320 of 320 |
 | Pending evidence entries carrying a legacy capability label | 145 | 0 |
 
-The baseline SHA-256 is `f47cded957276ddc9d618d7fee0c353f9901ebc571723da4d61c7ab6ddbe762a`. The independent replay reads the 356 prior packet files, rebuilds the 350 evidence packets from TSV, holds the six services constant and checks both manifest hashes. Generation 1 compares its output by source ID, surface, status and each of the 7,350 original cells. Its own hashes differ by design. See [the initial measurement](receipts/first-run.json) and [comparison code](benchmark.mjs).
+The baseline SHA-256 is `f47cded957276ddc9d618d7fee0c353f9901ebc571723da4d61c7ab6ddbe762a`. The independent replay reads the 356 prior packet files, rebuilds the 350 evidence packets from TSV, holds the six services constant and checks both manifest hashes. Generation 1 compares its output by source ID, surface, status and each of the 7,350 original cells. Its own hashes differ by design. See [the measured comparison](receipts/comparison.json), [policy fixtures](receipts/first-run.json) and [comparison code](benchmark.mjs).
 
 The 145 older labels are descriptions, not evidence that an external action ran. Similarly, empty effects arrays cannot prove production access control. Generation 1 supplies a website where the old community compiler supplied a manifest. A speed or model-quality comparison would require a different experiment.
 

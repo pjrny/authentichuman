@@ -35,7 +35,11 @@ assert.equal(corrected.manifest.views.filter((v,i)=>v.digest!==b.manifest.views[
 assert(!corrected.html.includes(cells[20]));
 assert.equal(corrected.data.records.find(r=>r.id==='W160').analysis,cells[20]);
 const mod=key=>b.services.find(s=>s.key===key);
-assert.deepEqual(Language.lower({...raw.spec.modules[1],steps:[...raw.spec.modules[1].steps].reverse()}),mod('protect'));
+const reordered=structuredClone(raw);
+reordered.spec.modules.find(m=>m.key==='protect').steps.reverse();
+const rebuilt=build(reordered);
+assert.deepEqual(rebuilt.services,b.services);
+assert.equal(rebuilt.html,b.html);
 const run=(key,input)=>Language.run(mod(key),input);
 const money={gross:1000,share:80,pool:650,rate:100};
 assert.deepEqual(run('monetize',money).amounts.map(row=>row[1]),[80000,65000,15000]);
@@ -52,5 +56,6 @@ for(const known of [10,20])for(const visible of [true,false]){
 assert.equal(answers.size,4);
 const receipt=benchmark(b);
 assert.equal(receipt.generation1.exactCells,7350);
+assert.deepEqual(receipt,JSON.parse(readFileSync(join(here,'receipts/comparison.json'),'utf8')));
 assert.throws(()=>benchmark(corrected));
 console.log('6 service programs, 15 invalid builds, correction trace, reordering, benchmark and snapshot passed.');

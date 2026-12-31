@@ -1,0 +1,79 @@
+{
+  "baselineCommit": "440da1f1c01dab4ef1f58f49efe56f51cd634ea4",
+  "corpus": {
+    "observatoryRows": 350,
+    "services": 6,
+    "surfaces": [
+      "menu",
+      "card",
+      "detail"
+    ],
+    "sections": {
+      "A": 160,
+      "B": 69,
+      "D": 121
+    },
+    "observatoryStatuses": {
+      "dossier": 3,
+      "paper": 197,
+      "watch-pending": 147,
+      "watch-skip": 3
+    },
+    "fields": 21
+  },
+  "legacy": {
+    "compiler": "0.1.0",
+    "publishedDigest": "f47cded957276ddc9d618d7fee0c353f9901ebc571723da4d61c7ab6ddbe762a",
+    "originalDigest": "f47cded957276ddc9d618d7fee0c353f9901ebc571723da4d61c7ab6ddbe762a",
+    "projections": 1068,
+    "evidenceDetailsWithCapabilityLabel": 341,
+    "pendingWithCapabilityLabel": 145,
+    "pendingLabels": {
+      "license-likeness": 50,
+      "seal-for-duration": 19,
+      "verify-origin": 76
+    },
+    "watchedRows": 150,
+    "reportedRuleZero": 150,
+    "reportedMutationChecks": {
+      "licence_gate_absent_capability": true,
+      "status_gate_absent_capability": true,
+      "schema_gate_raises": true,
+      "ceiling_gate_name_icon_only": true
+    }
+  },
+  "flatControl": {
+    "exactReconstructedPackets": 350,
+    "unchangedServicePackets": 6,
+    "comparedObservatoryViews": 1050,
+    "differingViews": 0,
+    "controlDigest": "f47cded957276ddc9d618d7fee0c353f9901ebc571723da4d61c7ab6ddbe762a",
+    "fieldsUsed": 13,
+    "unusedPopulated": {
+      "source_type": 350,
+      "peer_reviewed": 350,
+      "evidence": 350,
+      "country": 347,
+      "datasets": 350,
+      "mission_fit": 350,
+      "keep_digging": 350,
+      "analysis": 320
+    },
+    "method": "Fixed section mapping from TSV with six original services held constant. Both inputs use the same independent public projection."
+  },
+  "generation1": {
+    "projections": 1068,
+    "exactStatuses": 1068,
+    "completeEvidenceDetails": 350,
+    "fieldsPerEvidenceDetail": 21,
+    "exactCells": 7350,
+    "nonemptyCells": 7311,
+    "declaredEffects": 0
+  },
+  "limits": [
+    "Legacy capabilities are labels. The four legacy mutation checks are copied from the published receipt.",
+    "Empty effects lists establish a property of the records only. Runtime authorization requires separate tests.",
+    "Cell equality includes blanks and establishes fidelity to the pinned TSV, without validating the research claims.",
+    "The legacy compiler has no equivalent website output. Page size, runtime speed and model tokens are excluded."
+  ]
+}
