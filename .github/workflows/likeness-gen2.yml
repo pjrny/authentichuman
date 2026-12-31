@@ -1,0 +1,51 @@
+name: Generation 2 skill boundaries
+on:
+  push:
+    branches: [community-likeness-gen2]
+    paths:
+      - 'likeness-community/generation-2/**'
+      - '!likeness-community/generation-2/*.md'
+      - '!likeness-community/generation-2/results/**'
+      - '.github/workflows/likeness-gen2.yml'
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    defaults:
+      run:
+        working-directory: likeness-community/generation-2
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+          package-manager-cache: false
+      - name: Prepare Rust and Blood
+        run: |
+          cargo generate-lockfile
+          echo START_LOCK
+          cat Cargo.lock
+          echo END_LOCK
+          curl -fsSL --retry 2 https://raw.githubusercontent.com/anomalyco/blood/c3b7430d145ebedb7248e0b92a86780d14c8c211/tools/install/install.sh -o "$RUNNER_TEMP/blood-install.sh"
+          sh "$RUNNER_TEMP/blood-install.sh" --version 0.0.28 --root "$RUNNER_TEMP/blood"
+          echo "$RUNNER_TEMP/blood/bin" >> "$GITHUB_PATH"
+      - name: Check the finite policy
+        env:
+          BLOOD_TOOLCHAIN: local
+          BLOOD_TOOLCHAIN_AUTO: "0"
+          BLOOD_OFFLINE: "1"
+        run: |
+          (cd decision && blood build -o "$RUNNER_TEMP/decide")
+          node decision/test.cjs "$RUNNER_TEMP/decide"
+      - name: Verify renderer parity
+        run: |
+          cargo test --locked
+          cargo build --release --locked
+          node ../benchmark-lab/generate.cjs split ../generation-1 "$RUNNER_TEMP/js"
+          node --input-type=module -e "import {build} from '../generation-1/build.mjs';import fs from 'node:fs';process.stdout.write(JSON.stringify({data:build().data,deskSource:fs.readFileSync('../generation-1/src/desk-engine.js','utf8')}))" | target/release/render ../generation-1 "$RUNNER_TEMP/rs"
+          diff -q "$RUNNER_TEMP/js/index.html" "$RUNNER_TEMP/rs/index.html"
+          diff -q "$RUNNER_TEMP/js/catalog.json" "$RUNNER_TEMP/rs/catalog.json"

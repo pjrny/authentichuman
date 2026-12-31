@@ -1,0 +1,13 @@
+[package]
+name = "ah-render"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[[bin]]
+name = "render"
+path = "render.rs"
+
+[dependencies]
+serde_json = { version = "=1.0.145", features = ["preserve_order"] }
+sha2 = "=0.10.9"

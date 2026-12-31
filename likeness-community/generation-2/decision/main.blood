@@ -1,0 +1,37 @@
+namespace likeness_desk
+
+// Input v1: one version byte, 13 membership flags for the four limits,
+// then three fee bases (0 unknown, 1 gross, 2 pool). Never receives an
+// identity, offer amount or decision. Output order matches the AH/1 fields.
+pub fn main() -> u8 needs { std.sys.Stdio } fails { std.sys.IoError } {
+    let raw = std.sys.Stdio.read_all_bytes(17)?
+    let d = raw.view_of()
+    if d.len() != 17 { return 1 }
+    if d[0] != 1 { return 2 }
+    for i in 1u64..14 {
+        if d[i] > 1 { return 3 }
+    }
+    for i in 14u64..17 {
+        if d[i] > 2 { return 4 }
+    }
+    let masks = std.bytes.Bytes.with_capacity(324)
+    for media in 0u64..3 {
+        for channel in 0u64..3 {
+            for days in 0u64..4 {
+                for training in 0u64..3 {
+                    for basis in 0u64..3 {
+                        let mask: u8 = 0
+                        if d[1 + media] == 0 { mask += 1 }
+                        if d[4 + channel] == 0 { mask += 2 }
+                        if d[7 + days] == 0 { mask += 4 }
+                        if d[11 + training] == 0 { mask += 8 }
+                        if d[14 + basis] == 0 { mask += 16 }
+                        masks.push_byte(mask)
+                    }
+                }
+            }
+        }
+    }
+    std.sys.Stdio.write_out(masks)?
+    0
+}

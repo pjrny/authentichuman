@@ -1,0 +1,5 @@
+Package {
+    name: "likeness_desk"
+    entry: "likeness_desk.main"
+    caps: [.Stdio]
+}
