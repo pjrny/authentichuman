@@ -7,6 +7,9 @@ on:
       - 'likeness-community/benchmark-lab/*.js'
       - 'likeness-community/benchmark-lab/*.rs'
       - 'likeness-community/benchmark-lab/traditional.json'
+      - 'likeness-community/benchmark-lab/meta/gate.blood'
+      - 'likeness-community/benchmark-lab/meta/build-gate.py'
+      - 'likeness-community/benchmark-lab/meta/verify.cjs'
       - '.github/workflows/likeness-benchmark-lab.yml'
 permissions:
   contents: read
@@ -30,6 +33,17 @@ jobs:
           rustc --edition=2021 --test rust.rs -o "$RUNNER_TEMP/check-rust"
           "$RUNNER_TEMP/check-rust"
           npm install --prefix "$RUNNER_TEMP/ah-qa" --no-audit --no-fund --ignore-scripts playwright-core@1.55.1
+      - name: Build and test the native Meta Blood website validator
+        run: |
+          curl -fsSL --retry 2 https://raw.githubusercontent.com/anomalyco/blood/c3b7430d145ebedb7248e0b92a86780d14c8c211/tools/install/install.sh -o "$RUNNER_TEMP/blood-install.sh"
+          sh "$RUNNER_TEMP/blood-install.sh" --version 0.0.28 --root "$RUNNER_TEMP/blood"
+          export PATH="$RUNNER_TEMP/blood/bin:$PATH"
+          echo "$RUNNER_TEMP/blood/bin" >> "$GITHUB_PATH"
+          BLOOD_TOOLCHAIN=local BLOOD_TOOLCHAIN_AUTO=0 BLOOD_OFFLINE=1 python3 meta/build-gate.py "$RUNNER_TEMP/row-check"
       - name: Rebuild and exercise all variants
+        env:
+          BLOOD_TOOLCHAIN: local
+          BLOOD_TOOLCHAIN_AUTO: "0"
+          BLOOD_OFFLINE: "1"
         run: |
           NODE_PATH="$RUNNER_TEMP/ah-qa/node_modules" AH_CHROME="$(which google-chrome)" node run.cjs

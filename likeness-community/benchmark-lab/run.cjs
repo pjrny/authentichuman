@@ -41,10 +41,14 @@ function record(k,files){
 }
 async function run(){
  const local=process.argv.includes('--local-check');
- const keys=modes.filter(k=>!local||!k.startsWith('rust'));
- const order=Array.from({length:local?1:21},(_,i)=>keys.map((_,j)=>keys[(i+j*[1,3,5][Math.floor(i/keys.length)])%keys.length]));
+ const keys=modes.filter(k=>!local||(!k.startsWith('rust')&&k!=='blood'));
+ // All three strides are coprime to nine, so every round includes all sites.
+ const order=Array.from({length:local?1:21},(_,i)=>keys.map((_,j)=>keys[(i+j*[1,4,7][Math.floor(i/keys.length)])%keys.length]));
+ assert(order.every(round=>new Set(round).size===keys.length));
  const env={node:process.version,zlib:process.versions.zlib,os:os.platform(),arch:os.arch(),cpu:os.cpus()[0].model,commit:process.env.GITHUB_SHA||'local',run:process.env.GITHUB_RUN_ID||null};
  if(!local){
+   env.blood=command('blood',['--version']).trim();
+   env.bloodGateCompileMs=Number(process.env.AH_GATE_BUILD_MS)||null;
    env.rust=command('rustc',['--version']).trim();
    env.rustCompileMs=ms(()=>command('rustc',['--edition=2021','-O','rust.rs','-o',bin]));
  }
@@ -53,6 +57,7 @@ async function run(){
    console.log('Build',k);measure(k);
    variants[k]={files:record(k,files),build:[]};
    if(k==='gen1')assert.equal(variants[k].files['index.html'].sha256,'b5aa563460f9cea8c6d7482beed55d9bd3055c780053ba8dabfb8abb7d05cc5c');
+   if(k==='blood')assert.deepEqual(variants.blood.files,variants.gen1.files);
    if(k==='rustlazy')assert.deepEqual(variants.rustlazy.files,variants.lazy.files);
    if(k==='rust')assert.deepEqual(variants[k].files,variants.plain.files);
    assert.deepEqual(contents(k),contents('gen1'),k+' payload changed');

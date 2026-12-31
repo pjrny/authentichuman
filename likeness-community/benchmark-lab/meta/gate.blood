@@ -1,0 +1,16 @@
+// Appended to the imported v1 definitions by build-gate.py.
+// 350 rows, each a compact projection of seven integer fields.
+pub fn main() -> u8 needs { std.sys.Stdio } fails { std.sys.IoError } {
+    let raw = std.sys.Stdio.read_all_bytes(2450)?
+    let d = raw.view_of()
+    if d.len() != 2450 { return 1 }
+    for i in 0u64..350 {
+        let k = i * 7
+        if !row_valid(d[k].to_u64(), d[k+1].to_u64(), d[k+2].to_u64(),
+                      d[k+3].to_u64(), d[k+4].to_u64(), d[k+5].to_u64(), d[k+6].to_u64()) {
+            return 2
+        }
+    }
+    std.sys.Stdio.write_out("valid 350\n")?
+    0
+}

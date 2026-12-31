@@ -5,7 +5,7 @@ const read=file=>fs.readFileSync(file,'utf8').replaceAll('\r\n','\n');
 const safe=x=>JSON.stringify(x).replaceAll('<','\\u003c').replaceAll('>','\\u003e').replaceAll('&','\\u0026');
 const hash=x=>createHash('sha256').update(x).digest('hex');
 const twoFiles=mode=>['lazy','split','rustlazy'].includes(mode);
-const modes=['gen1','plain','rust','lazy','svg','index','split','rustlazy'];
+const modes=['gen1','plain','rust','lazy','svg','index','split','rustlazy','blood'];
 function swap(s,x,y){
  assert.equal(s.split(x).length,2,'Expected one insertion point '+x);
  return s.replace(x,()=>y);
@@ -48,7 +48,8 @@ async function generate(mode,root,out){
  fs.mkdirSync(out,{recursive:true});
  const direct=mode==='plain'||mode==='lazy';
  const built=direct?null:(await import(pathToFileURL(join(root,'build.mjs')).href)).build();
- if(mode==='gen1')return store('index.html',built.html);
+ if(mode==='blood')require('./meta/verify.cjs')(built.data.records);
+ if(mode==='gen1'||mode==='blood')return store('index.html',built.html);
  const src=f=>read(join(root,'src',f));
  const data=direct?conventional(root):built.data;
  const css=['site.css','desk.css','observatory.css'].map(src).join('\n');
