@@ -3,7 +3,7 @@ on:
   push:
     branches: [community-likeness-gen2]
     paths:
-      - 'likeness-community/generation-2/round-2/native/**'
+      - 'likeness-community/generation-2/round-2/**'
       - '.github/workflows/likeness-gen2-round2.yml'
 permissions:
   contents: read
@@ -26,3 +26,25 @@ jobs:
           BLOOD_TOOLCHAIN_AUTO: "0"
           BLOOD_OFFLINE: "1"
         run: python3 likeness-community/generation-2/round-2/native/trial.py
+  skills:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    defaults:
+      run:
+        working-directory: likeness-community/generation-2/round-2
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+          package-manager-cache: false
+      - name: Test six real skills, representations, exceptions and statements
+        run: node skills.cjs
+      - name: Install browser harness and Rust target
+        run: |
+          rustup target add wasm32-unknown-unknown
+          npm install --prefix "$RUNNER_TEMP/qa" --no-audit --no-fund --ignore-scripts playwright-core@1.55.1
+      - name: Compare the machine and browser paths
+        run: NODE_PATH="$RUNNER_TEMP/qa/node_modules" AH_CHROME="$(which google-chrome)" node browser.cjs
