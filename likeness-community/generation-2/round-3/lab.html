@@ -149,7 +149,7 @@ const data=/*--data--*/null;
  function calculate(){
   try{
    const r=Language.run(royalty,{basis:$('gross').valueAsNumber,rate:$('rate').valueAsNumber,received:$('paid').valueAsNumber});
-   put('royalty',`<h2>${usd(r.amounts[2][1])} difference</h2><p>${esc(r.notes[0])}</p>`+r.amounts.map(([k,v])=>row(esc(k),usd(v))).join(''));
+   put('royalty',`<h2>${usd(r.amounts[royalty.metrics.findIndex(([id])=>id==="difference")][1])} difference</h2><p>${esc(r.notes[0])}</p>`+r.amounts.map(([k,v])=>row(esc(k),usd(v))).join(''));
   }catch(e){txt('royalty',e.message)}
  }
  for(const id of ['gross','rate','paid'])$(id).oninput=calculate;
