@@ -4,6 +4,7 @@ on:
     branches: [community-likeness-gen2]
     paths:
       - 'likeness-community/generation-2/round-2/**'
+      - '!likeness-community/generation-2/round-2/*.md'
       - '.github/workflows/likeness-gen2-round2.yml'
 permissions:
   contents: read
@@ -48,3 +49,8 @@ jobs:
           npm install --prefix "$RUNNER_TEMP/qa" --no-audit --no-fund --ignore-scripts playwright-core@1.55.1
       - name: Compare the machine and browser paths
         run: NODE_PATH="$RUNNER_TEMP/qa/node_modules" AH_CHROME="$(which google-chrome)" node browser.cjs
+      - name: Check validation channels and replay measured offline report
+        run: |
+          node rejection.cjs
+          node report.cjs "$RUNNER_TEMP/report.html"
+          NODE_PATH="$RUNNER_TEMP/qa/node_modules" AH_CHROME="$(which google-chrome)" node ui-test.cjs "$RUNNER_TEMP/report.html"

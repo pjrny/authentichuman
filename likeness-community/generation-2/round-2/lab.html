@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Skill lab · Authentic Human</title>
+<link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}
+:root{--ink:#102f29;--pale:#f8f7f1;--line:#cbd8cd;--dim:#48665b;--teal:#0a6655;--sand:#f4eedc;--hot:#a5331d;--orange:#fa825c;--mint:#deeee3}
+body{margin:0;background:var(--pale);font:16px/1.48 system-ui,sans-serif;color:var(--ink);font-variant-numeric:tabular-nums}
+main,header,footer{width:min(1160px,92vw);margin:auto}
+header{padding:25px 0 0}
+footer{padding:20px 0 42px;border-top:1px solid var(--line)}
+footer,small,.muted{color:var(--dim);font-size:.88rem}
+a{color:var(--teal);text-underline-offset:3px}
+h1,h2,h3,p{margin:0 0 .55em}h1,h2{font:400 clamp(2.25rem,5vw,4.4rem)/1.04 Georgia,serif;letter-spacing:-.04em}
+h2{font-size:clamp(1.8rem,3.6vw,2.55rem)}h3{font-size:1.04rem}
+.brand,.label{font:700 12px/1.5 ui-monospace,monospace;letter-spacing:.09em;text-transform:uppercase}
+.brand{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:15px;margin-bottom:23px}
+.brand b:before{content:'';display:inline-block;border-radius:100%;width:11px;height:11px;margin-right:8px;background:var(--orange)}
+.label{color:var(--teal);display:block;margin-bottom:10px}
+nav,.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+nav{border-bottom:1px solid var(--line);padding-bottom:13px}
+button,input,select{font:inherit;color:inherit;max-width:100%;background:#fff;border:1px solid #9aafa2;border-radius:7px;padding:9px 12px}
+button,summary,select,input[type=checkbox]{cursor:pointer}
+button{font-size:.91rem;font-weight:650}button:hover{border-color:var(--teal);background:var(--mint)}
+button[aria-pressed=true],button.strong{background:var(--ink);color:#fff}
+button:disabled{opacity:.42;cursor:default}button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+select{min-width:0}select,input[type=number]{width:100%;min-height:43px}input[type=checkbox]{width:18px;height:18px;flex:none;accent-color:var(--teal)}
+label{display:block;font-weight:600;font-size:.91rem;margin:10px 0}label input,label select{margin-top:4px}label.check{display:flex;align-items:start;gap:8px;font-weight:500}
+section{padding:24px 0 34px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:15px 0}
+.grid>*{min-width:0}.panel{background:#fffefa;border:1px solid var(--line);padding:clamp(15px,2.2vw,27px);border-radius:13px;min-width:0}
+.ink{color:#ecf6ef;background:var(--ink);border:none}.ink .label,.ink .muted{color:#b8e5cf}
+.ink pre{background:#0b2521;color:#dcf2e6}
+pre,code{font:13px/1.52 ui-monospace,SFMono-Regular,Consolas,monospace;overflow-wrap:anywhere;white-space:pre-wrap;word-break:break-word}
+pre{background:#eef2ec;border-radius:9px;padding:13px;margin:10px 0 0;max-height:405px;overflow:auto}
+.summary{border-radius:9px;background:var(--mint);padding:14px;margin:10px 0}
+.summary.warn{background:#fce7dc;color:#812e1e}
+.tag{font:700 12px/1.6 ui-monospace,monospace;color:var(--teal)}
+.good,.bad{font-weight:700;color:var(--teal)}.bad{color:var(--hot)}
+.note{border-top:1px solid var(--line);padding:10px 0;display:grid;grid-template-columns:112px 1fr;gap:10px;font-size:.94rem}
+.note span{overflow-wrap:anywhere}
+.scroll{overflow-x:auto;margin:8px 0 13px}
+table{border-collapse:collapse;width:100%;text-align:right;font-size:.9rem;white-space:nowrap}
+th,td{padding:10px 9px;border-bottom:1px solid var(--line)}td:first-child,th:first-child{text-align:left}
+th{font-size:.78rem;color:var(--dim);font-weight:650}
+tr.pick{background:var(--mint)}td.em{background:var(--mint);color:var(--teal);font-weight:750}
+td button{font-size:.87rem;padding:5px 8px}
+summary{font-weight:700;margin:10px 0}details{margin-top:12px}ul{padding-left:1.2em}li{margin:.35em 0}
+.space{margin:24px 0 10px}
+.take{font:400 1.35rem/1.32 Georgia,serif;max-width:870px}
+.punch{font:400 2rem Georgia,serif;margin:0 0 9px}.compact{font-size:.9rem}
+@media(max-width:760px){.grid{grid-template-columns:1fr}.brand{font-size:10px;gap:8px}nav button{flex:auto;padding:8px}.note{grid-template-columns:92px 1fr}header{padding-top:17px}section{padding-top:18px}}
+@media print{nav,footer button{display:none}section[hidden]{display:block}.grid{grid-template-columns:1fr}.panel{break-inside:avoid}.scroll,pre{overflow:visible;max-height:none}body{font-size:12px}}
+</style></head>
+<body>
+<header>
+<div class="brand"><b>Authentic Human / Likeness</b><span>Generation 2 &nbsp;·&nbsp; Round 02</span></div>
+<h1>Inside a skill</h1>
+<nav aria-label="Lab views">
+<button data-tab="skills" aria-pressed="true">01 &nbsp; Six skills</button>
+<button data-tab="review" aria-pressed="false">02 &nbsp; Offers &amp; failures</button>
+<button data-tab="formats" aria-pressed="false">03 &nbsp; Seven formats</button>
+<button data-tab="speed" aria-pressed="false">04 &nbsp; Blood &amp; peers</button>
+</nav>
+</header>
+<main>
+<noscript>This offline lab needs JavaScript to display the simulated skills and measurements.</noscript>
+<section id="skills">
+<p class="take">Change an input. Follow the statements that compute a value and the conditions that decide which advice appears.</p>
+<div class="grid">
+<div class="panel"><span class="label">Human view</span><label>Choose a skill<select id="tool"></select></label><p id="intro" class="muted"></p><div id="fields"></div>
+<div aria-live="polite" id="human"></div><small id="limit"></small></div>
+<div class="panel ink"><span class="label">Machine view &nbsp; / &nbsp; AH/1</span><h2 id="skill-title"></h2>
+<p class="muted" id="wiring"></p><pre id="trace"></pre><details><summary>Read the output record</summary><pre id="receipt"></pre></details></div>
+</div>
+<div class="panel"><span class="label">Conditions · current input and test grid</span><div id="conditions"></div>
+<p class="muted">Each row is a separate rule. The count shows how often it fired in the test grid. Several can fire together.</p></div>
+<div class="space"><h2>What one call costs</h2><p>Microseconds per warm call in Node. Select a skill to inspect it above.</p></div>
+<div id="timings"></div><p class="muted">Handwritten JavaScript fixes the six tools in code. AH/1 interprets the program each time. Bound AH/1 resolves field reads, operators and output rules to numbered slots once. Invalid calls include throwing and catching a validation error. Nothing is sent.</p>
+<div id="moreTimes"></div>
+<div id="errors"></div>
+</section>
+<section id="review" hidden>
+<p class="take">Try a change after accepting a draft, then stop the decision provider. Watch what happens to the human decision and the machine record.</p>
+<div class="grid">
+<div class="panel"><span class="label">Human view &nbsp; / &nbsp; Portrait 07</span><div id="terms"></div>
+<div class="row"><button id="allowed">Reviewable example</button><button id="multi">Five problems</button></div>
+<div id="verdict" aria-live="polite"></div><div class="row"><button id="yes" class="strong">Accept locally</button><button id="no">Decline locally</button></div>
+<p class="muted" style="margin-top:12px">A simulation for Northline Studio. Decisions last for one revision in this page. There is no identity check, sending, payment or real grant of rights.</p></div>
+<div class="panel ink"><span class="label">Machine view &nbsp; / &nbsp; Decision record</span><p id="rev"></p><pre id="machine"></pre>
+<label style="color:#fff">Replay a tested build failure<select id="fault" style="color:#102f29"><option value="">No failure</option></select></label>
+<div id="stopinfo" class="muted"></div></div></div>
+<div class="panel"><h2>Why an offer stops</h2><div id="reasons"></div><div id="frequency"></div>
+<p class="muted">324 combinations, enumerated once each. Of the 320 blocks, 290 have several reasons. These counts describe the sample policy, not the likelihood of a real refusal.</p></div>
+<div id="sequence" class="space"></div>
+</section>
+<section id="formats" hidden>
+<h2>One meaning, seven ways to store it</h2>
+<p class="take">The compact form saves 653 bytes of logic. Once all six packets carry the same labels, rules and references, the saving after gzip is 66 bytes.</p>
+<div id="formatStats"></div><p class="muted">Bytes are summed over six individually framed files, gzip level 9 per file. Write and load are sums of six medians in µs. Load includes decoding and AH/1 validation. All seven use the same interpreter after loading.</p>
+<div class="grid"><div class="panel"><span class="label">Inspect a packet</span><label>Skill<select id="packetTool"></select></label><label>Program representation<select id="codec"></select></label><p id="codecDesc"></p><div id="singleSize"></div></div>
+<div class="panel ink"><span class="label">Actual payload · steps only</span><pre id="payload"></pre><small class="muted" id="packetNote"></small></div></div>
+<h3>What survived the round trip</h3>
+<p>42 programs came back with the same fields, dependencies, operation order, labels and rules. All 7,826 valid outputs matched the fixed JavaScript control. All 966 invalid inputs produced the expected error. The test also rejected 42 truncated envelopes and 42 unknown versions.</p>
+<p class="muted">These are prototype encodings of six small programs. Graphs describe dependencies and the tensor stores incidence. Neither runs a model. A changed byte differed from a separately computed digest in all 42 checks. Trust in that digest and migration to future semantics are separate problems.</p>
+</section>
+<section id="speed" hidden>
+<h2>Why Blood looked three times faster</h2>
+<p class="take">The old Rust program rebuilt eight fields from each row number. Blood used nested loops. Giving Rust the same traversal removed the large gap on both machines.</p>
+<div id="native"></div><div id="split"></div><div id="browser"></div>
+<details><summary>Earlier full-site controls · Generation 2, round 1</summary><div id="old"></div><p class="muted">Different run and scope. Whole-site generation and visible paint include far more work than the isolated decisions above.</p></details>
+</section>
+</main>
+<footer>Offline experiment · No model calls or external actions. &nbsp; <a id="source" href="https://github.com/pjrny/authentichuman/tree/community-likeness-gen2/likeness-community/generation-2/round-2">Source and receipts</a> &nbsp; <a href="https://github.com/pjrny/authentichuman/actions/runs/52919317389">Measured run</a> &nbsp; <a href="https://github.com/pjrny/authentichuman/actions/runs/52919039662">Independent native run</a></footer>
+<script>
+'use strict';
+/*--language--*/
+/*--desk--*/
+const DATA=/*--data--*/null;
+(function(){
+ const {modules,spec,skills:S,browser:B,native:N,first:F,before,examples,formats,rejection:R}=DATA;
+ const desk=DeskEngine.validateDesk(spec),D=S.desk;
+ const $=id=>document.getElementById(id);
+ const put=(id,html)=>$(id).innerHTML=html;
+ const txt=(id,str)=>$(id).textContent=str;
+ const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+ const js=x=>JSON.stringify(x,null,2);
+ const num=(x,d=3)=>x.toFixed(d);
+ const summary=a=>num(a[1])+' ('+num(a[0])+'–'+num(a[2])+')';
+ const row=(a,b)=>`<div class="note"><span>${a}</span><span>${b}</span></div>`;
+ const table=(cols,rows,pick=-1)=>`<div class="scroll"><table><thead><tr>${cols.map(c=>`<th scope="col">${c}</th>`).join('')}</tr></thead><tbody>${rows.map((r,i)=>`<tr class="${i===pick?'pick':''}">${r.map(v=>`<td>${v}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+ const option=(v,label)=>`<option value="${esc(v)}">${esc(label)}</option>`;
+ const tabs=[...document.querySelectorAll('[data-tab]')];
+ function show(id){for(const t of tabs){const active=t.dataset.tab===id;t.setAttribute('aria-pressed',String(active));$(t.dataset.tab).hidden=!active}}
+ for(const t of tabs)t.onclick=()=>show(t.dataset.tab);
+ for(const id of ['tool','packetTool'])put(id,modules.map(m=>option(m.key,m.name)).join(''));
+ const getTime=(key,path)=>S['time/'+key+'/'+path][0];
+ const med=(k,p)=>getTime(k,p)[1];
+ const timePaths=['plain/ok','ah1/ok','bound/ok','ah1/bad','bound/bad'];
+ const names=['Hand JS','AH/1','Bound','Invalid AH/1','Invalid bound'];
+ const selected=()=>modules.find(m=>m.key===$('tool').value);
+ function renderTool(){
+   const m=selected(),p=Language.lower(m),stat=S[m.key];
+   txt('intro',m.intro);txt('limit',m.limit);
+   txt('skill-title',m.key);
+   txt('wiring',`${p.fields.length} inputs → ${p.steps.length} statements → ${p.notes.length} conditions · ${stat.valid} test inputs`);
+   put('fields',m.fields.map(([id,k,label,start])=>{
+     const key='in-'+id;
+     if(k==='check')return `<label class="check"><input id="${key}" type="checkbox">${esc(label)}</label>`;
+     if(k==='filehash'||k==='digest')return `<label>${k==='filehash'?'Current sample fingerprint':'Prior sample fingerprint'}<select id="${key}">${k==='digest'?option('','Unknown'):''}${option('a'.repeat(64),'Sample A')+option('AB12'.repeat(16),'Sample B')}</select></label>`;
+     return `<label>${esc(label)}<input id="${key}" type="number" min="0" max="${k==='usd'?1e8:100}" step="1" value="${start}"></label>`;
+   }).join(''));
+   $('fields').oninput=runSkill;
+   put('timings',table(['Tool','Valid / invalid',...names,'Speedup¹'],modules.map((t,i)=>{
+     const k=t.key;
+     return [`<button data-skill="${k}">${esc(t.name)}</button>`,S[k].valid+' / '+S[k].invalid,...timePaths.map(path=>num(med(k,path))),num(med(k,'ah1/ok')/med(k,'bound/ok'),2)+'×'];
+   }),modules.indexOf(m))+'<small>¹ AH/1 time divided by bound time for a valid call. Each median uses 21 batches, after four warmups.</small>');
+   for(const button of document.querySelectorAll('[data-skill]'))button.onclick=()=>{$('tool').value=button.dataset.skill;renderTool();$('tool').focus();$('skills').scrollIntoView()};
+   put('moreTimes','<details><summary>Selected skill · setup, spread and reuse</summary>'+table(['Operation','Median (Q1–Q3), µs'],[...['lower','bind',...timePaths,'plain/bad'].map((path,i)=>[['Validate and order','Validate, order and bind',...names,'Invalid hand JS'][i],summary(getTime(m.key,path))])])+`<p>For ${esc(m.name)}, the extra setup cost is recovered after about ${Math.ceil((med(m.key,'bind')-med(m.key,'lower'))/(med(m.key,'ah1/ok')-med(m.key,'bound/ok')))} valid calls, using the differences of medians. This estimate excludes decoding, which both paths share.</p></details>`);
+   runSkill();
+ }
+ function runSkill(){
+   const m=selected(),p=Language.lower(m),stat=S[m.key];
+   const input=Object.fromEntries(m.fields.map(([id,k])=>{
+     const el=$('in-'+id);
+     return [id,k==='check'?el.checked:k==='usd'||k==='percent'?el.valueAsNumber:el.value];
+   }));
+   let result;
+   try{result=Language.run(p,input)}catch(e){
+     put('human','<div class="summary warn">'+esc(e.message)+'</div>');txt('conditions','Validation stopped before any rule ran.');
+     txt('trace','INPUT REJECTED\nNo statements executed.');txt('receipt',js({status:'invalid',reason:e.message,effects:[]}));return;
+   }
+   const money=cents=>(cents/100).toLocaleString('en-US',{style:'currency',currency:'USD'});
+   put('human','<div class="summary">'+result.amounts.map(([label,c])=>row(esc(label),money(c))).join('')+result.notes.map(n=>`<p>${esc(n)}</p>`).join('')+'</div>');
+   const bools=p.steps.filter(([k])=>p.types[k]==='bool').map(([k])=>[true,k,k]);
+   const metrics=p.steps.filter(([k])=>p.types[k]==='money').map(([k])=>[k,k]);
+   const probe=Language.run({...p,notes:bools,metrics},input);
+   const values={...input,...Object.fromEntries(probe.amounts)};
+   for(const [,k] of bools)values[k]=probe.notes.includes(k);
+   const steps=p.steps.map(([id,op,...args],i)=>{
+     const moneyOut=p.types[id]==='money';
+     return `${i+1}. ${id} ← ${op}(${args.join(', ')})\n   → ${values[id]}${moneyOut?' cents':'   ·   true in '+stat.statementTrue[id]+'/'+stat.valid}`;
+   });
+   txt('trace',steps.join('\n\n'));txt('receipt',js({skill:m.key,inputs:input,unit:'USD cents',...result}));
+   put('conditions',m.notes.map(([target,k,text],i)=>row(`<span class="${values[k]===target?'good':'muted'}">${values[k]===target?'Shown':'Skipped'}</span><br><small>${stat.noteHits[i]} / ${stat.valid}</small>`,`<code>${esc(k)} = ${target}</code><br>${esc(text)}`)).join(''));
+ }
+ $('tool').onchange=renderTool;$('tool').value='monetize';renderTool();
+ put('errors',`<div class="panel space"><span class="label">Separate input validation experiment</span><h2>What an expected error costs</h2>`+
+   table(['Input class','Cases','Return a result, µs','Throw and catch, µs'],[['Valid',R.valid],['Invalid',R.invalid]].map(([k,v])=>[k,v.cases,summary(v.typed.summary),summary(v.thrown.summary)]))+
+   `<p>Use an explicit reason for correctable inputs. An unexpected fault still stops execution in both versions.</p><small>Local ${esc(R.node)} · ${esc(R.cpu)} · 21 batches · median (Q1–Q3). Only the input reader ran here. The main table includes the full skill on another machine.</small></div>`);
+ let choice=DeskEngine.initialChoice(desk),revision=1,decision=null;
+ put('terms',D.fields.map(f=>`<label>${esc(f.label)}<select id="pick-${f.key}">${f.values.map((v,i)=>option(i,v)).join('')}</select></label>`).join(''));
+ for(const f of D.fields)$('pick-'+f.key).onchange=e=>{
+   const edit=['replace',desk.profile,revision,f.key,f.values[Number(e.target.value)]];
+   const changed=DeskEngine.applyEdit(desk,choice,revision,edit);
+   revision=changed.revision;choice=changed.choice;renderDesk();
+ };
+ for(const inj of D.failures.injections)$('fault').insertAdjacentHTML('beforeend',option(inj.at,'Provider failure at '+inj.at));
+ $('fault').insertAdjacentHTML('beforeend',option('tampered','Changed decision mask'));
+ $('fault').onchange=()=>{decision=null;renderDesk()};
+ function preset(block){
+   for(const f of D.fields){choice[f.key]=block?f.values.length-1:0;$('pick-'+f.key).value=String(choice[f.key])}
+   revision++;decision=null;$('fault').value='';renderDesk();
+ }
+ $('allowed').onclick=()=>preset(false);$('multi').onclick=()=>preset(true);
+ function answer(a){
+   if($('fault').value)return;
+   const v=DeskEngine.evaluate(desk,choice,revision);
+   if(v.state!=='review'||decision?.source===JSON.stringify(v.request))return;
+   decision={source:JSON.stringify(v.request),answer:a};renderDesk();
+ }
+ $('yes').onclick=()=>answer('yes');$('no').onclick=()=>answer('no');
+ function renderDesk(){
+   const fault=$('fault').value;
+   $('yes').disabled=$('no').disabled=true;
+   txt('rev',desk.policy+' · revision '+revision);
+   if(fault){
+     const record=D.failures.injections.find(u=>u.at===(fault==='tampered'?'confirm':fault));
+     const reason=fault==='tampered'?'The decision table disagreed with the original rules.':'The '+fault+' operation failed.';
+     put('verdict',`<div class="summary warn"><b>Build stopped</b><p>${reason} This attempt has no usable outcome. Correct the failure and run a fresh check.</p></div>`);
+     txt('machine',js({simulation:true,status:'fault',reason,...record,decision:null,effects:[]}));
+     txt('stopinfo','Recorded test replay. Later operations did not run. Prior writes may still exist. Choose “No failure” to check again.');
+     return;
+   }
+   const v=DeskEngine.evaluate(desk,choice,revision,decision);
+   const n=D.fields.reduce((i,f)=>i*f.values.length+choice[f.key],0),mask=D.masks[n];
+   const match=decision&&v.state!=='accepted'&&v.state!=='declined';
+   const captions={blocked:'Blocked by your conditions',review:'Ready for your review',accepted:'Accepted for this simulation',declined:'Declined for this simulation'};
+   const cents=v.request.fee.creatorCents;
+   $('yes').disabled=$('no').disabled=v.state!=='review';
+   put('verdict',`<div class="summary ${v.state==='blocked'?'warn':''}"><h3>${captions[v.state]}</h3><p>Creator amount &nbsp; <b>${cents===null?'Unknown':'$'+num(cents/100,2)}</b></p>${match?'<p>The earlier answer has expired. These terms need a new decision.</p>':''}${v.reasons.map(n=>`<p>${esc(n)}</p>`).join('')}</div>`);
+   txt('machine',js({index:n,mask,flags:D.conditions.filter(c=>mask&c.bit).map(c=>c.key),...v}));
+   txt('stopinfo','A block means the skill ran and found reasons. A zero mask still needs a human answer.');
+ }
+ renderDesk();
+ put('reasons',table(['Condition','Allows','Bit value','Blocks','Alone','With others'],D.conditions.map((c,i)=>[esc(c.label),c.allow.map(k=>esc(D.fields[i].values[k])).join(' or '),c.bit,c.hits,c.sole,c.overlap])));
+ put('frequency',table(['Reasons',0,1,2,3,4,5],[['Offers',...D.histogram]]));
+ put('sequence','<h2>The four offer skills</h2><div class="grid">'+D.statements.map(s=>`<div class="panel"><span class="label">${esc(s.id)} → ${esc(s.returns)}</span><h3>${esc(s.label)}</h3><p class="muted">${esc(s.inputs.join(' + '))}</p>${row('Test',esc(s.predicate))}${row('Pass',esc(s.onTrue))}${row('Otherwise',esc(s.onFalse))}${row('Human',esc(s.human))}<small>Source records ${esc(s.refs.join(', '))}</small></div>`).join('')+'</div><p>Seven build operations × four ways of grouping them. All 28 injected failures stopped later operations. Four invalid plans were rejected. A changed mask stopped at confirmation. These are local stop checks, with no rollback or external transaction test.</p>');
+ const fmtLabels=['AH/1','Symbolic','Algebra','Graph','Hypergraph','Tensor','Binary IDs'];
+ const descriptions=['The original ordered array of named operations and inputs.','A single character represents each operator. The operands keep their names.','An expression represents each assignment. Fees use integer cents and rounded shares.','A vertex represents each statement. Edges record the input slot, so order is preserved.','One directed, ordered hyperedge groups every argument with the operation and its output.','One-hot operators and a dense statement × argument position × source tensor store the connections.','A short dictionary assigns byte indices to operations and inputs. Output names remain intact.'];
+ const sum=fn=>modules.reduce((t,m)=>t+fn(m.key),0);
+ put('formatStats',table(['Encoding','Logic B','Total B','Gzip B','Write µs','Load µs'],formats.map((f,i)=>[fmtLabels[i],...['logic','bytes','gzip'].map(p=>sum(k=>S[k].formats[f][p])),...['write','load'].map(p=>num(sum(k=>med(k,f+'/'+p)),2))])));
+ put('codec',formats.map((f,i)=>option(f,fmtLabels[i])).join(''));
+ $('codec').value='algebra';$('packetTool').value='monetize';
+ function showBytes(){
+   const k=$('packetTool').value,f=$('codec').value,v=S[k].formats[f];
+   txt('codecDesc',descriptions[formats.indexOf(f)]);
+   txt('payload',examples[k][f]);
+   txt('packetNote',(['binary','tensor'].includes(f)?'Hexadecimal display':'UTF-8 text')+' · '+v.logic+' bytes');
+   put('singleSize',row('Full packet',v.bytes+' bytes · '+v.gzip+' gzip')+row('Write µs',summary(getTime(k,f+'/write')))+row('Load µs',summary(getTime(k,f+'/load'))));
+ }
+ $('packetTool').onchange=$('codec').onchange=showBytes;showBytes();
+ const engines=[['blood','Blood'],['rust','Rust · nested'],['mixed','Rust · mixed radix'],['clang','C · Clang'],['gcc','C · GCC']];
+ put('native',`<div class="grid">${[N,F].map(n=>`<div class="panel"><span class="label">${esc(n.cpu)}</span><div class="punch">${num(n.wall.fixedRust[1]/n.wall.fixedBlood[1],2)}× original gap</div><p>Blood ${num(n.wall.fixedBlood[1])} ms · original Rust ${num(n.wall.fixedRust[1])} ms</p><small>168,000 synthetic rows · checksum 261877425</small></div>`).join('')}</div>`+
+ table(['Runtime','AMD launch ms','AMD one pass ms','AMD sustained ms','Intel sustained ms'],engines.map(([k,v])=>[v,num(N.wall[k+'0'][1]),num(N.wall[k+'1'][1]),summary(N.perPass[k]),summary(F.perPass[k])]))+
+ '<p class="muted">31 shuffled trials per processor after three warmups. Launch includes a zero-work call and pipes. Sustained time is the median (Q1–Q3) of the 24-pass wall time minus a paired zero-pass call, divided by 24. It estimates work per pass. It is not a CPU profile.</p>');
+ put('split','<h2 class="space">A real policy is much smaller</h2>'+table(['Blood program','AMD ms','Intel ms'],[['launch','Empty process'],['transfer','Read 17 bytes and fill 324 bytes'],['desk','Compile all 324 masks']].map(([k,n])=>[n,summary(N.wall[k]),summary(F.wall[k])]))+
+ '<p>The 324-mask compiler finished within the spread of the empty and transfer controls. The separately estimated cost of the rule logic is too small to isolate here. Compile the policy once and reuse it.</p>');
+ put('browser','<h2 class="space">Machine and human browser</h2>'+table(['Host','JS kernel ms','Rust/Wasm ms','Desk rules µs','Desk lookup µs'],[['Node '+B.nodeVersion,B.node],['Chrome '+B.browserVersion,B.chrome]].map(([k,v])=>[k,...[v.kernelMs.summary.js,v.kernelMs.summary.rustWasm,v.deskUs.summary.reference,v.deskUs.summary.lookup].map(a=>summary(a))]))+
+ `<p>Middle half of samples in parentheses. Both hosts run the same procedure. In Chrome, Wasm was ${num(B.chrome.kernelMs.summary.js[1]/B.chrome.kernelMs.summary.rustWasm[1],2)}× faster on the large synthetic loop. For one real offer, the table saved ${num(B.chrome.deskUs.summary.reference[1]-B.chrome.deskUs.summary.lookup[1])} µs. That is too little by itself to justify a custom browser.</p><p class="muted">Separate ${esc(S.env.cpu)} runner · 31 warmed batches. Each batch covers 24 synthetic passes or 10,368 fresh offer evaluations. No layout, paint, I/O, inference or human wait is timed. Both desk paths use JavaScript.</p>`);
+ put('old',table(['Architecture','Skills','Build ms','First paint ms'],before.map(([k,n,b,t])=>[k,n,num(b,2),t])));
+})();
+</script>
+</body></html>
