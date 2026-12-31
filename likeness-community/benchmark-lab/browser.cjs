@@ -103,7 +103,7 @@ async function trial(browser,url,mode){
 }
 async function run(root,dir,files,order){
  const server=require('node:http').createServer((req,res)=>{
-   const body=files[req.url];
+   const body=files[req.url.split('?')[0]];
    if(!body){res.writeHead(404);return res.end()}
    res.writeHead(200,{'Content-Type':req.url.endsWith('.json')?'application/json':'text/html; charset=utf-8',
      'Content-Length':body.length,'Content-Encoding':'gzip','Cache-Control':'no-store'});res.end(body);
