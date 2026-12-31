@@ -1,0 +1,34 @@
+name: Likeness benchmark lab
+on:
+  push:
+    branches: [community-likeness-benchmark-lab]
+    paths:
+      - 'likeness-community/benchmark-lab/*.cjs'
+      - 'likeness-community/benchmark-lab/*.js'
+      - 'likeness-community/benchmark-lab/*.rs'
+      - 'likeness-community/benchmark-lab/traditional.json'
+      - '.github/workflows/likeness-benchmark-lab.yml'
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    defaults:
+      run:
+        working-directory: likeness-community/benchmark-lab
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check Rust units and install the browser driver
+        run: |
+          rustc --edition=2021 --test rust.rs -o "$RUNNER_TEMP/check-rust"
+          "$RUNNER_TEMP/check-rust"
+          npm install --prefix "$RUNNER_TEMP/ah-qa" --no-audit --no-fund --ignore-scripts playwright-core@1.55.1
+      - name: Rebuild and exercise all variants
+        run: |
+          NODE_PATH="$RUNNER_TEMP/ah-qa/node_modules" AH_CHROME="$(which google-chrome)" node run.cjs
