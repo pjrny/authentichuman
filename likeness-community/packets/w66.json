@@ -1,0 +1,40 @@
+{
+ "blocks": [
+  {
+   "confidence": "High",
+   "importance": 3,
+   "key_fact": "2.3 announced 9 Feb 2026; TikTok steering seat 27 Jul 2026; 6,000+ members/affiliates",
+   "section": "A",
+   "stance": "FOR",
+   "tags": [
+    "C2PA",
+    " Content Credentials 2.3",
+    " TikTok",
+    " steering committee",
+    " adoption"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "verify-origin",
+ "capability_target": "https://c2pa.org/the-c2pa-launches-content-credentials-2-3-and-celebrates-5-years-of-impact-across-the-digital-ecosystem/",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "identify",
+ "id": "obs/w66",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2026-02-09",
+  "licence": "catalogued-source-link-only",
+  "source": "C2PA \u2014 Content Credentials 2.3 launch (9 Feb 2026); C2PA welcomes TikTok to Steering Committee (27 Jul 2026)",
+  "url": "https://c2pa.org/the-c2pa-launches-content-credentials-2-3-and-celebrates-5-years-of-impact-across-the-digital-ecosystem/"
+ },
+ "segments": [
+  "identification"
+ ],
+ "status": "paper",
+ "summary": "C2PA Content Credentials 2.3 (announced 9 Feb 2026; spec Dec 2025) adds live video, plain-text and large-AVI support; TikTok upgraded from General Member to Steering Committee Member on 27 Jul 2026; C2PA says 6,000+ members/affiliates have live Content Credentials applications.",
+ "title": "C2PA 2.3 adds live video + TikTok joins steering committee"
+}

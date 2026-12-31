@@ -1,0 +1,39 @@
+{
+ "blocks": [
+  {
+   "confidence": "High",
+   "importance": 4,
+   "key_fact": "EER 4.05% vs 16.29%; 26,000h/42 corpora/>40 languages; best 16/20",
+   "section": "A",
+   "stance": "MIXED",
+   "tags": [
+    "voice-deepfake",
+    " detection",
+    " EER",
+    " benchmark"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "verify-origin",
+ "capability_target": "https://arxiv.org/abs/2612.23279",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "identify",
+ "id": "obs/w376",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2026-12-14",
+  "licence": "catalogued-source-link-only",
+  "source": "Borodin et al. arXiv:2612.23279",
+  "url": "https://arxiv.org/abs/2612.23279"
+ },
+ "segments": [
+  "identification"
+ ],
+ "status": "paper",
+ "summary": "W2V-BERT 2.0 + scaled AASIST trained 26,000h, 42 corpora, >40 languages; pooled EER 4.05% on 15 public sets vs 16.29% best released detector scored on all 15 (4.02x lower), best on 16/20 sets incl. new Arabic/Russian/dysarthric; without augmentation pooled EER rises 59% (derived ~6.44%). Open model/code/Arena. Public benchmarks, not field calls; no field false-accept rate; licence check needed before commercial use.",
+ "title": "Borodin et al. AASIST4 (arXiv:2612.23279): pooled voice-deepfake EER 4.05% vs 16.29% best prior on 15 public benchmarks"
+}

@@ -1,0 +1,38 @@
+{
+ "blocks": [
+  {
+   "confidence": "Medium",
+   "importance": 3,
+   "key_fact": "Launched 17 Nov 2026; 28-day review window in default mode",
+   "section": "D",
+   "stance": "FOR",
+   "tags": [
+    "platform-policy",
+    " likeness-rights",
+    " artist-protection"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "license-likeness",
+ "capability_target": "https://www.musicbusinessworldwide.com/spotify-expands-access-to-artist-profile-protection-letting-all-artists-remove-their-name-from-ai-fakes-and-other-misattributed-releases/",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "likeness",
+ "id": "obs/w39",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2026-11-17",
+  "licence": "catalogued-source-link-only",
+  "source": "Spotify for Artists (17 Nov 2026)",
+  "url": "https://www.musicbusinessworldwide.com/spotify-expands-access-to-artist-profile-protection-letting-all-artists-remove-their-name-from-ai-fakes-and-other-misattributed-releases/"
+ },
+ "segments": [
+  "monetization"
+ ],
+ "status": "paper",
+ "summary": "Spotify opens Artist Profile Protection to all artists: opt-in review or blocking of releases delivered under an artist's name. Caveat: default Review mode lets releases go live unless the artist acts within a 28-day window; Block mode is approval-gated.",
+ "title": "Spotify Artist Profile Protection opens to all artists"
+}

@@ -1,0 +1,41 @@
+{
+ "blocks": [
+  {
+   "confidence": "High",
+   "importance": 4,
+   "key_fact": "Effective 2027-01-01; two statutes",
+   "section": "D",
+   "stance": "FOR",
+   "tags": [
+    "likeness",
+    " digital-replica",
+    " synthetic-performer",
+    " disclosure",
+    " law",
+    " California"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "license-likeness",
+ "capability_target": "https://www.jdsupra.com/legalnews/u-s-ai-laws-2027-regulatory-calendar-2073622/",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "likeness",
+ "id": "obs/w230",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2027-01-01",
+  "licence": "catalogued-source-link-only",
+  "source": "MoFo 2027 regulatory calendar via JD Supra",
+  "url": "https://www.jdsupra.com/legalnews/u-s-ai-laws-2027-regulatory-calendar-2073622/"
+ },
+ "segments": [
+  "monetization"
+ ],
+ "status": "watch-pending",
+ "summary": "SB 1111 (signed 30 Sep 2026, Ch.862): Civil Code 3344 voice/likeness expressly includes digital replica, incidental-employee presumption deleted, Penal Code 540 false impersonation via replica. SB 1050 (signed 16 Sep 2026, Ch.246): Bus & Prof 17610 clear disclosure when ad prominently includes synthetic performer (not identifiable person); outlets must pull after court order.",
+ "title": "California SB 1111 + SB 1050 take effect 1 Jan 2027: digital replicas in publicity law, synthetic-performer ad disclosure"
+}

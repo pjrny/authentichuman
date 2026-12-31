@@ -1,0 +1,38 @@
+{
+ "blocks": [
+  {
+   "confidence": "High",
+   "importance": 3,
+   "key_fact": "Suno >2M paying subscribers; Q4 impact immaterial; call 19 Nov 2026",
+   "section": "D",
+   "stance": "FOR",
+   "tags": [
+    "licensing",
+    " AI-permissions",
+    " AI-music"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "license-likeness",
+ "capability_target": "https://www.nasdaq.com/articles/warner-music-wmg-q4-2026-earnings-call-transcript",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "likeness",
+ "id": "obs/w50",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2026-11-19",
+  "licence": "catalogued-source-link-only",
+  "source": "WMG Q4 earnings call transcript (Nasdaq, 19 Nov 2026)",
+  "url": "https://www.nasdaq.com/articles/warner-music-wmg-q4-2026-earnings-call-transcript"
+ },
+ "segments": [
+  "monetization"
+ ],
+ "status": "paper",
+ "summary": "On its Q4 earnings call, WMG says its Sureel AI-permissions tool is open to the whole music industry and Suno royalties become a material revenue line in FY2027 \u2014 the first major-label statement that AI licensing is a budgeted revenue line.",
+ "title": "WMG opens Sureel; Suno royalties material in FY2027"
+}

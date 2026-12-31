@@ -1,0 +1,41 @@
+{
+ "blocks": [
+  {
+   "confidence": "Medium",
+   "importance": 4,
+   "key_fact": "78.6% cannot revoke within 1h; only 33% majority owner-bound agents; n=2,551",
+   "section": "A",
+   "stance": "FOR",
+   "tags": [
+    "agent-identity",
+    " human-owner",
+    " revocation",
+    " human-in-loop",
+    " IAM",
+    " AI-governance"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "verify-origin",
+ "capability_target": "https://www.businesswire.com/news/home/20261207202597/en/RSA-Research-Nearly-80-of-Organizations-Need-More-than-an-Hour-to-Stop-a-Compromised-Agent",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "identify",
+ "id": "obs/w123",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2026-12-07",
+  "licence": "catalogued-source-link-only",
+  "source": "RSA 2027 ID IQ Report via Business Wire, 7 Dec 2026",
+  "url": "https://www.businesswire.com/news/home/20261207202597/en/RSA-Research-Nearly-80-of-Organizations-Need-More-than-an-Hour-to-Stop-a-Compromised-Agent"
+ },
+ "segments": [
+  "identification"
+ ],
+ "status": "watch-pending",
+ "summary": "RSA survey of 2,551 IT/security/AI/identity/compliance leaders in 9 countries (fielded 17 Sep-17 Oct 2026, released 7 Dec 2026): 40.7% say an AI agent already led to a security incident; 53.3% deploy agents faster than they can secure them (incident rate 60% vs 20% for those keeping pace); 78.6% need at least an hour to revoke a compromised agent or cannot at all; only 33% have over half their agents tied to an identifiable human owner with lifecycle controls; incident rate rises 19% (under 100 agents) to 64% (over 10,000); top buyer demand is human approval before high-impact agent actions (55.7%).",
+ "title": "RSA 2027 ID IQ: 78.6% cannot revoke a compromised AI agent within an hour"
+}

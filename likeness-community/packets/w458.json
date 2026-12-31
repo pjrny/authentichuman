@@ -1,0 +1,39 @@
+{
+ "blocks": [
+  {
+   "confidence": "High",
+   "importance": 4,
+   "key_fact": "BB84 1984; 2 conjugate bases; unconditional security proofs",
+   "section": "B",
+   "stance": "FOR",
+   "tags": [
+    "foundations",
+    " qkd",
+    " bb84",
+    " quantum-cryptography"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "seal-for-duration",
+ "capability_target": "https://archive.org/stream/arxiv-quant-ph0101098/quant-ph0101098_djvu.txt",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "protect",
+ "id": "obs/w458",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "1984-12-01",
+  "licence": "catalogued-source-link-only",
+  "source": "Bennett & Brassard 1984 via Gisin et al. review",
+  "url": "https://archive.org/stream/arxiv-quant-ph0101098/quant-ph0101098_djvu.txt"
+ },
+ "segments": [
+  "protection"
+ ],
+ "status": "paper",
+ "summary": "IEEE Int. Conf. Computers, Systems and Signal Processing, Bangalore 1984, pp175-179: quantum key distribution using two conjugate bases; eavesdropping disturbs states and is detectable, later proofs give unconditional security under quantum physics (Mayers). First demonstration 1989 over ~32cm. QKD secures key exchange only - not signatures, identity binding or archives.",
+ "title": "FOUNDATIONS: Bennett & Brassard 1984 BB84 - key distribution secured by physics, not computation"
+}

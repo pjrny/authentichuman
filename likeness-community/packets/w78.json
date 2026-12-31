@@ -1,0 +1,40 @@
+{
+ "blocks": [
+  {
+   "confidence": "Medium",
+   "importance": 3,
+   "key_fact": "20 named plaintiffs; 1st motion denied 25 Nov (procedural); 2nd motion filed 8 Dec 2026",
+   "section": "D",
+   "stance": "FOR",
+   "tags": [
+    "right-of-publicity",
+    " class-action",
+    " Suno",
+    " BIPA",
+    " voiceprint"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "license-likeness",
+ "capability_target": "https://www.digitalmusicnews.com/2026/12/08/suno-jason-isbell-lawsuit-move-to-dismiss/",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "likeness",
+ "id": "obs/w78",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2026-12-08",
+  "licence": "catalogued-source-link-only",
+  "source": "Digital Music News (9 Dec 2026); Music Business Worldwide (9 Dec 2026)",
+  "url": "https://www.digitalmusicnews.com/2026/12/08/suno-jason-isbell-lawsuit-move-to-dismiss/"
+ },
+ "segments": [
+  "monetization"
+ ],
+ "status": "paper",
+ "summary": "Lowery v. Suno (D. Mass. 1:26-cv-14005), the first major AI-music suit pleaded on identity rather than copyright (17 counts: state right-of-publicity laws in 14 states + Puerto Rico, plus Illinois BIPA voiceprint claims; no copyright claim): on 25 Nov Judge Angel Kelley denied Suno's first motion to dismiss 'in light of the amended complaint' \u2014 procedural, no merits ruling \u2014 after the plaintiffs grew to 20 named artists (The Chicks, Carl Craig, estates of Willie Colon and Sam Moore). On 8 Dec Suno filed a second motion to dismiss, arguing artist names are style shorthand, copyright preempts the claims, and its backend strips names to genres.",
+ "title": "Lowery v. Suno: identity-rights class action survives; Suno files second dismissal bid"
+}

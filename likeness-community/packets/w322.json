@@ -1,0 +1,40 @@
+{
+ "blocks": [
+  {
+   "confidence": "Medium",
+   "importance": 4,
+   "key_fact": "4-3 reversal; claims survive pleading stage only; remand to Business Court",
+   "section": "D",
+   "stance": "FOR",
+   "tags": [
+    "NIL",
+    " right-of-publicity",
+    " NCAA",
+    " likeness-licensing",
+    " limitations"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "license-likeness",
+ "capability_target": "https://trianglelocalnc.com/news/2026/12/raleigh-cardiac-pack-ncaa-lawsuit-revived-dec-18/",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "likeness",
+ "id": "obs/w322",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2026-12-18",
+  "licence": "catalogued-source-link-only",
+  "source": "WRAL / News & Observer reporting NC Supreme Court, 18 Dec 2026",
+  "url": "https://trianglelocalnc.com/news/2026/12/raleigh-cardiac-pack-ncaa-lawsuit-revived-dec-18/"
+ },
+ "segments": [
+  "monetization"
+ ],
+ "status": "watch-pending",
+ "summary": "North Carolina Supreme Court 18 Dec 2026 (Earls J, 4-3) reversed Aug 2025 Business Court dismissal of 10 members of NC State 1983 Cardiac Pack vs NCAA/CLC: misappropriation of name/likeness, unjust enrichment, unfair practices claims survive motion to dismiss to extent based on advertising use inside limitations period; each unauthorised advertising use is a separate wrong and likeness-in-advertising is not a Copyright Act-reserved right. Court expressly no view on proof; remanded. Slip opinion not located on court site at check - quotes via WRAL/News & Observer/Carolina Journal.",
+ "title": "NC Supreme Court 4-3 revives 1983 Cardiac Pack likeness suit vs NCAA: each ad use a separate wrong"
+}

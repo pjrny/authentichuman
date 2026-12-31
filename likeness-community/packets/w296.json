@@ -1,0 +1,40 @@
+{
+ "blocks": [
+  {
+   "confidence": "Medium",
+   "importance": 4,
+   "key_fact": "eIDAS 2.0; TEE + Shamir governance; proposal only",
+   "section": "B",
+   "stance": "MIXED",
+   "tags": [
+    "EUDI",
+    " SSI",
+    " identity-wallet",
+    " governance",
+    " zero-knowledge"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "seal-for-duration",
+ "capability_target": "https://arxiv.org/abs/2611.36952?context=cs",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "protect",
+ "id": "obs/w296",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2026-11-27",
+  "licence": "catalogued-source-link-only",
+  "source": "Sitouah & Bruschi, arXiv:2611.36952, 27 Nov 2026",
+  "url": "https://arxiv.org/abs/2611.36952?context=cs"
+ },
+ "segments": [
+  "protection"
+ ],
+ "status": "watch-pending",
+ "summary": "arXiv:2611.36952, 27 Nov 2026: EUDI Wallet under eIDAS 2.0 (Italian IT-Wallet) uses centralized trust federation rooted in trust anchors - security/liability/interoperability at expense of self-sovereignty. Proposes confidential verifier in Trusted Execution Environment plus smart contracts, decentralized governance via Shamir secret sharing enforced by auditable contracts, to integrate IT-Wallet credentials into SSI ecosystem. Architecture proposal, no deployment metrics in abstract.",
+ "title": "Sitouah & Bruschi (arXiv 2611.36952): SSI layer over EUDI/IT-Wallet via TEE verifier + ZK proofs"
+}

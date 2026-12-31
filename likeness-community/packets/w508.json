@@ -1,0 +1,39 @@
+{
+ "blocks": [
+  {
+   "confidence": "Medium",
+   "importance": 3,
+   "key_fact": "22 rescued; 6 arrested; losses undisclosed",
+   "section": "A",
+   "stance": "AGAINST",
+   "tags": [
+    "impersonation",
+    " deepfake-scam",
+    " law-enforcement-impersonation",
+    " trafficking"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "verify-origin",
+ "capability_target": "https://coinedition.com/philippines-busts-ai-scam-hub-using-deepfakes-to-impersonate-fbi-officers/",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "identify",
+ "id": "obs/w508",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2026-12-22",
+  "licence": "catalogued-source-link-only",
+  "source": "Coin Edition (NBI statements)",
+  "url": "https://coinedition.com/philippines-busts-ai-scam-hub-using-deepfakes-to-impersonate-fbi-officers/"
+ },
+ "segments": [
+  "identification"
+ ],
+ "status": "watch-pending",
+ "summary": "NBI Angeles City raid 22 Dec reported 25 Dec: 22 rescued, six Taiwanese nationals arrested; AI faces/manipulated voices plus staged authority settings allegedly used to demand payment from Americans over fabricated accusations; recruits allegedly trafficked under fake job offers. Victim count/losses undisclosed; Expanded Anti-Trafficking charges contemplated; FBI/HSI involved.",
+ "title": "Philippines NBI raid: 22 rescued, 6 arrested; forced FBI/US-police impersonation with AI faces/voices"
+}

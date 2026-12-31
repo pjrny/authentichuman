@@ -1,0 +1,39 @@
+{
+ "blocks": [
+  {
+   "confidence": "Medium",
+   "importance": 3,
+   "key_fact": "700 EUR/yr (467 to talent); 75% Nuva; up to 80% LiveClone",
+   "section": "D",
+   "stance": "MIXED",
+   "tags": [
+    "likeness-licensing",
+    " marketplace",
+    " pricing",
+    " voice-library"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "license-likeness",
+ "capability_target": "https://www.liveclone.ai/guides/sell-your-likeness-to-ai",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "likeness",
+ "id": "obs/w413",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2026-12-21",
+  "licence": "catalogued-source-link-only",
+  "source": "LiveClone guide 21 Dec 2026",
+  "url": "https://www.liveclone.ai/guides/sell-your-likeness-to-ai"
+ },
+ "segments": [
+  "monetization"
+ ],
+ "status": "watch-skip",
+ "summary": "Vendor guide read 21 Dec lists routes/prices: AlterCast standard 12-month face licence 700 EUR with 467 EUR to talent, industry approval, no training, delete model at end; Nuva talent 75% of licence fee, ID+selfie check; ElevenLabs voice library rewards; LiveClone creators up to 80% site revenue. Vendor-published, unaudited payouts.",
+ "title": "Likeness marketplace price points: AlterCast 700 EUR/yr, Nuva 75%, LiveClone up to 80%"
+}

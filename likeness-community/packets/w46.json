@@ -1,0 +1,38 @@
+{
+ "blocks": [
+  {
+   "confidence": "High",
+   "importance": 4,
+   "key_fact": "Effective 2 Dec 2026; fines up to 35M EUR or 7% of turnover",
+   "section": "A",
+   "stance": "FOR",
+   "tags": [
+    "EU-AI-Act",
+    " enforcement",
+    " labelling"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "verify-origin",
+ "capability_target": "https://ai.gov.gr/en/announcements/eu-ai-act-new-prohibitions-and-mandatory-marking-of-ai-generated-content-for-all-systems-apply-from-2-december/",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "identify",
+ "id": "obs/w46",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2026-12-02",
+  "licence": "catalogued-source-link-only",
+  "source": "EU AI Act / European Commission (2 Dec 2026)",
+  "url": "https://ai.gov.gr/en/announcements/eu-ai-act-new-prohibitions-and-mandatory-marking-of-ai-generated-content-for-all-systems-apply-from-2-december/"
+ },
+ "segments": [
+  "identification"
+ ],
+ "status": "paper",
+ "summary": "The date the dossier anticipated lands: the Article 50(2) legacy marking transition ends and the Article 5(1)(ba)/(bb) bans on NCII/CSAM-generating systems take effect, with DSA information requests to Google Play, Apple App Store, Google Search and Meta on day one. Matures W07/W32.",
+ "title": "EU AI Act Dec 2: transition ends, NCII/CSAM bans in force"
+}

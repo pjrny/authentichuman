@@ -1,0 +1,40 @@
+{
+ "blocks": [
+  {
+   "confidence": "Low",
+   "importance": 3,
+   "key_fact": "Launched 2 Dec; 5 platforms named; accuracy/price unpublished",
+   "section": "D",
+   "stance": "MIXED",
+   "tags": [
+    "likeness",
+    " monitoring",
+    " certified-persona",
+    " licensing",
+    " vendor"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "license-likeness",
+ "capability_target": "https://vsdaily.com/the-titan-project-launches-to-defend-creator-identities-and-monetize-certified-ai-personas/",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "likeness",
+ "id": "obs/w471",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2026-12-02",
+  "licence": "catalogued-source-link-only",
+  "source": "VSDaily / DownMyVid launch coverage, Dec 2026",
+  "url": "https://vsdaily.com/the-titan-project-launches-to-defend-creator-identities-and-monetize-certified-ai-personas/"
+ },
+ "segments": [
+  "monetization"
+ ],
+ "status": "watch-pending",
+ "summary": "Launched 2 Dec 2026: verification/monitoring layer claimed to scan major generative platforms (OpenAI, Anthropic, Meta, Google, Adobe Firefly named) for unauthorized voice/face/style replication, plus certified AI personas licensable to brands/agencies with direct creator compensation and logged deployments; 10% profits to music education claimed. Vendor/press coverage only; no independent detection-accuracy test and no pricing published in sources read.",
+ "title": "Titan Project launch: Human Shield likeness scanning + certified AI personas, no accuracy or price published"
+}

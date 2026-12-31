@@ -1,0 +1,41 @@
+{
+ "blocks": [
+  {
+   "confidence": "Medium",
+   "importance": 3,
+   "key_fact": "No interim order; 400-500 URLs; next 7 Jan 2027",
+   "section": "D",
+   "stance": "MIXED",
+   "tags": [
+    "personality-rights",
+    " likeness",
+    " deepfake",
+    " law",
+    " india",
+    " re-examine"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "license-likeness",
+ "capability_target": "https://digitalhuman.news/news/madhuri-dixit-delhi-high-court-personality-rights-ai-deepfakes",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "likeness",
+ "id": "obs/w463",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2026-12-23",
+  "licence": "catalogued-source-link-only",
+  "source": "DigitalHuman.news/LiveLaw summaries, 23 Dec 2026",
+  "url": "https://digitalhuman.news/news/madhuri-dixit-delhi-high-court-personality-rights-ai-deepfakes"
+ },
+ "segments": [
+  "monetization"
+ ],
+ "status": "watch-pending",
+ "summary": "Delhi High Court CS(COMM) 1345/2026, Justice Vikas Mahajan, 23 Dec 2026: no interim injunction/takedown granted; court noted ~400-500 disputed URLs need detailed examination, Meta sought time to verify; listed 7 Jan 2027. Suit seeks permanent injunction over name/voice/likeness/signature dance steps incl AI deepfakes, GIFs/memes. Secondary reporting (LiveLaw via summaries), allegations undecided.",
+ "title": "RE-EXAMINE Madhuri Dixit hearing 23 Dec: no interim order, 400-500 URLs to examine, next 7 Jan 2027"
+}

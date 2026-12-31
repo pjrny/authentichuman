@@ -1,0 +1,40 @@
+{
+ "blocks": [
+  {
+   "confidence": "Medium",
+   "importance": 4,
+   "key_fact": "0 certified wallets at 2026-12-24 deadline; 4 candidates",
+   "section": "B",
+   "stance": "FOR",
+   "tags": [
+    "eIDAS",
+    " EUDI-wallet",
+    " digital-identity",
+    " deadline-missed",
+    " re-examine"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "seal-for-duration",
+ "capability_target": "https://secnews.co.uk/2026/12/eu-digital-id-wallet-deadline-no-certified-wallet/",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "protect",
+ "id": "obs/w546",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2026-12-24",
+  "licence": "catalogued-source-link-only",
+  "source": "Commission register via SecNews/FintechPro",
+  "url": "https://secnews.co.uk/2026/12/eu-digital-id-wallet-deadline-no-certified-wallet/"
+ },
+ "segments": [
+  "protection"
+ ],
+ "status": "paper",
+ "summary": "24 Dec 2026 legal deadline for every member state to offer certified EUDI Wallet passed with zero certified wallets on Commission register (checked 25-26 Dec; signed list issued 7 Dec contains no entity; 4 candidates Spain/Luxembourg/Finland/Croatia; national apps live ~7 states, none certified; Germany d-you due 2 Jan 2027; private-sector acceptance duty 24 Dec 2027 unchanged). Strengthens W174 prediction.",
+ "title": "RE-EXAMINE W174: EUDI Wallet deadline passed with zero certified wallets on Commission register"
+}

@@ -1,0 +1,39 @@
+{
+ "blocks": [
+  {
+   "confidence": "Medium",
+   "importance": 4,
+   "key_fact": "69 percent voice clone; 67 percent brand impersonation; n=556",
+   "section": "A",
+   "stance": "FOR",
+   "tags": [
+    "impersonation",
+    " voice-clone",
+    " business-identity",
+    " survey"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "verify-origin",
+ "capability_target": "https://www.idtheftcenter.org/post/2026-business-impact-report-ai-attacks-spur-small-business-cyber-tax/",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "identify",
+ "id": "obs/w282",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2026-12-10",
+  "licence": "catalogued-source-link-only",
+  "source": "Identity Theft Resource Center, 10 Dec 2026",
+  "url": "https://www.idtheftcenter.org/post/2026-business-impact-report-ai-attacks-spur-small-business-cyber-tax/"
+ },
+ "segments": [
+  "identification"
+ ],
+ "status": "watch-pending",
+ "summary": "ITRC survey 556 US businesses under 500 employees (Sep-Oct 2026), released 10 Dec 2026: breaches fell 81 to 70 percent but 84 percent of breached had repeat attacks; attackers used cloned voices 69 percent and AI phishing 63 percent; 59 percent unauthorized loan/credit apps using business name/EIN, 67 percent brand impersonation via fake sites/accounts; 48 percent employees entered customer data into public AI, granting AI financial-account access associated with 95 percent breach rate. Nonprofit survey, Socure-supported.",
+ "title": "ITRC 2026 Business Impact: 69 percent cloned-voice attacks, 67 percent brand impersonation among SMBs"
+}

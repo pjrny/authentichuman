@@ -1,0 +1,41 @@
+{
+ "blocks": [
+  {
+   "confidence": "Medium",
+   "importance": 4,
+   "key_fact": "Released 24 Dec; comments to 2027-01-31; immediate tier proposed",
+   "section": "A",
+   "stance": "FOR",
+   "tags": [
+    "deepfake-takedown",
+    " labelling",
+    " provenance-metadata",
+    " platform-duties",
+    " consultation",
+    " law"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "verify-origin",
+ "capability_target": "https://www.communicationstoday.co.in/meity-seeks-public-feedback-on-ai-safety-tests-accountability-regulation/",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "identify",
+ "id": "obs/w504",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2026-12-24",
+  "licence": "catalogued-source-link-only",
+  "source": "MeitY consultation via Communications Today",
+  "url": "https://www.communicationstoday.co.in/meity-seeks-public-feedback-on-ai-safety-tests-accountability-regulation/"
+ },
+ "segments": [
+  "identification"
+ ],
+ "status": "watch-pending",
+ "summary": "Draft Online Safety Consultation Paper 24 Dec 2026 plus separate AI-regulation consultation; neither law, route open (new law/IT rules/commission). Deepfakes in most serious tier with CSAM/NCII/sextortion for immediate removal after complaint/quick review (current 2-hour rule per report); generators label conspicuously, embed permanent origin metadata, prevent removal, block unlawful generation at source; bot disclosure, recommender opt-out/audits, seller/messaging verification. Comments to 31 Jan 2027. Secondary summaries, primary not read.",
+ "title": "India MeitY consultation: immediate deepfake takedown, prominent AI labels, permanent origin metadata"
+}

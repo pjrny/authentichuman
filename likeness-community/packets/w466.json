@@ -1,0 +1,40 @@
+{
+ "blocks": [
+  {
+   "confidence": "Medium",
+   "importance": 4,
+   "key_fact": "5B+ labelled (vendor claim); 2 signals checked",
+   "section": "A",
+   "stance": "MIXED",
+   "tags": [
+    "c2pa",
+    " watermark",
+    " likeness-detection",
+    " platform-gate",
+    " vendor"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "verify-origin",
+ "capability_target": "https://www.tiktok.com/transparency",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "identify",
+ "id": "obs/w466",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2026-11-19",
+  "licence": "catalogued-source-link-only",
+  "source": "TikTok Newsroom 19-20 Nov 2026 via secondary explainers",
+  "url": "https://www.tiktok.com/transparency"
+ },
+ "segments": [
+  "identification"
+ ],
+ "status": "watch-pending",
+ "summary": "Announced 19-20 Nov 2026, Likeness Detection global rollout from 4 Dec per drop: public Transparency Centre checker, no account needed, checks only TikTok/ByteDance AI signals (C2PA + proprietary VeraDura watermark; CapCut/Dreamina/Pippit/Hypic named). Likeness Detection opt-in, eligible creators/public figures, ID verified via third party, alerts on possible unconsented likeness use. TikTok claims 5B+ AI videos labelled - company claim, unverified. No published error/false-alert rates; no-signal does not prove human.",
+ "title": "TikTok AI Content Checker + Likeness Detection: C2PA+VeraDura check, opt-in ID-verified likeness alerts"
+}

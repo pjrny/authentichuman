@@ -1,0 +1,40 @@
+{
+ "blocks": [
+  {
+   "confidence": "Medium",
+   "importance": 4,
+   "key_fact": "18 pages; ~12 agencies; 4 harm categories; 0 new requirements",
+   "section": "B",
+   "stance": "MIXED",
+   "tags": [
+    "AI-governance",
+    " liability",
+    " impersonation",
+    " enforcement",
+    " law"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "seal-for-duration",
+ "capability_target": "https://www.the-ledger.net/events/white-house-si-force-existing-law-enforcement-memo",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "protect",
+ "id": "obs/w530",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2026-12-22",
+  "licence": "catalogued-source-link-only",
+  "source": "White House memo via The Ledger",
+  "url": "https://www.the-ledger.net/events/white-house-si-force-existing-law-enforcement-memo"
+ },
+ "segments": [
+  "protection"
+ ],
+ "status": "paper",
+ "summary": "18-page memo Coordinating the Enforcement of Federal Law posted whitehouse.gov 22 Dec invoking EO 14409: vigorously enforce existing criminal/civil/regulatory law across children/families, fraud/financial crime incl identity theft and impersonation, cyber/critical infrastructure, national security. Use of AI does not alter principle people/organizations remain responsible; existing statutes can reach acts committed/facilitated through agentic SI systems; safeguarding facts may bear on knowing participation/willful blindness. No enforceable rights, deadlines, funding, reporting, or new identity/provenance duties.",
+ "title": "White House Super Intelligence Force memo: enforce existing law incl agentic systems, no new developer duties"
+}

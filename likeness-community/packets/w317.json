@@ -1,0 +1,40 @@
+{
+ "blocks": [
+  {
+   "confidence": "High",
+   "importance": 3,
+   "key_fact": "Effective 2027-01-01; 75+ establishment / 50+ layoff thresholds unchanged",
+   "section": "D",
+   "stance": "MIXED",
+   "tags": [
+    "disclosure",
+    " layoffs",
+    " Cal-WARN",
+    " AI-transparency",
+    " labor-law"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "license-likeness",
+ "capability_target": "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202520260SB951",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "likeness",
+ "id": "obs/w317",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2027-01-01",
+  "licence": "catalogued-source-link-only",
+  "source": "California SB 951 chaptered text, leginfo.legislature.ca.gov",
+  "url": "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202520260SB951"
+ },
+ "segments": [
+  "monetization"
+ ],
+ "status": "watch-pending",
+ "summary": "SB 951 (Stats. 2026 ch. 860, approved/chaptered 30 Sep 2026, effective 1 Jan 2027) amends Labor Code 1400.5/1401, adds 1402.7: Cal-WARN notice for mass layoff/relocation/termination caused in whole or substantial part by AI or automated technology replacing positions must state at top This notice is for a technology displacement and add number/classification/location of AI-attributable layoffs, job functions automated, and specific category/type of technology. Existing thresholds unchanged: covered establishment 75+ employees, mass layoff 50+ in 30 days, 60-day notice. EDD publishes notice summaries + quarterly statewide summary; EDD report to legislature by 1 Jan 2028 (repealed 1 Jan 2029). Drop framing (75+ employees, AI main cause) corrected: trigger is in whole or substantial part within existing Cal-WARN coverage. Provenance duties in same drop already W85.",
+ "title": "California SB 951: Cal-WARN notices must disclose AI-caused mass layoffs from 1 Jan 2027"
+}

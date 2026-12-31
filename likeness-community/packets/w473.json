@@ -1,0 +1,40 @@
+{
+ "blocks": [
+  {
+   "confidence": "High",
+   "importance": 5,
+   "key_fact": "433 U.S. 562; 5-4; entire 15s act",
+   "section": "D",
+   "stance": "FOR",
+   "tags": [
+    "foundations",
+    " right-of-publicity",
+    " law",
+    " compensation",
+    " first-amendment"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "license-likeness",
+ "capability_target": "https://www.law.cornell.edu/supremecourt/text/433/562",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "likeness",
+ "id": "obs/w473",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "1977-06-28",
+  "licence": "catalogued-source-link-only",
+  "source": "Zacchini v Scripps-Howard, Cornell LII opinion text",
+  "url": "https://www.law.cornell.edu/supremecourt/text/433/562"
+ },
+ "segments": [
+  "monetization"
+ ],
+ "status": "watch-pending",
+ "summary": "US Supreme Court 433 U.S. 562, 28 June 1977, 5-4: First/Fourteenth Amendments do not immunize news media broadcasting performer's entire 15-second human-cannonball act without consent; Constitution does not prevent state requiring compensation, right of publicity analogized to copyright/patent incentive. Ohio law defined it as exclusive control over commercial display/exploitation of personality and talents. Entire-act appropriation, not mere identity mention.",
+ "title": "FOUNDATIONS: Zacchini v Scripps-Howard 1977 - right of publicity survives First Amendment, state may require compensation"
+}

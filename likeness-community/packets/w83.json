@@ -1,0 +1,39 @@
+{
+ "blocks": [
+  {
+   "confidence": "Medium",
+   "importance": 3,
+   "key_fact": "131 cases; C2PA credentials played a role in detection in 0 of 131; one re-save deleted credentials",
+   "section": "A",
+   "stance": "FOR",
+   "tags": [
+    "C2PA",
+    " provenance-stripping",
+    " metadata",
+    " detection"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "verify-origin",
+ "capability_target": "https://sightova.com/blog/detection-report-december-2026",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "identify",
+ "id": "obs/w83",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2026-12-02",
+  "licence": "catalogued-source-link-only",
+  "source": "Sightova Detection Report (Dec 2026)",
+  "url": "https://sightova.com/blog/detection-report-december-2026"
+ },
+ "segments": [
+  "identification"
+ ],
+ "status": "paper",
+ "summary": "Sightova's December 2026 Detection Report (2 Dec 2026) documents 131 cases of AI images in publications, listings and stock libraries since late 2022, in none of which C2PA Content Credentials played a role in detection; one re-save deleted the Content Credentials and a screenshot/small thumbnail removed the watermark (single-image demonstration, explicitly 'one image, not a measured rate').",
+ "title": "Sightova December 2026 Detection Report: 131 cases, C2PA never the detection route"
+}

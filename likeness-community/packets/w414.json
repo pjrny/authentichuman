@@ -1,0 +1,39 @@
+{
+ "blocks": [
+  {
+   "confidence": "Medium",
+   "importance": 4,
+   "key_fact": "14 detectors; cross-generator/perturbation protocol",
+   "section": "A",
+   "stance": "FOR",
+   "tags": [
+    "deepfake-detection",
+    " benchmark",
+    " text-to-video",
+    " generalisation"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "verify-origin",
+ "capability_target": "https://arxiv.org/abs/2612.22041",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "identify",
+ "id": "obs/w414",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2026-12-14",
+  "licence": "catalogued-source-link-only",
+  "source": "Stamnas et al. arXiv:2612.22041",
+  "url": "https://arxiv.org/abs/2612.22041"
+ },
+ "segments": [
+  "identification"
+ ],
+ "status": "paper",
+ "summary": "arXiv:2612.22041 large-scale T2V/I2V fake-video dataset (thousands of videos, realistic misinformation-risk scenes); in/cross-generator, perturbation and cross-dataset protocol benchmarks 14 detectors exposing critical generalisation limits; TuneTIV visual-prompt-tuning baseline best nearly all settings. Preprint, abstract-level numbers.",
+ "title": "Stamnas et al. DecepTIV: T2V/I2V synthetic-video benchmark, 14 detectors generalisation limits"
+}

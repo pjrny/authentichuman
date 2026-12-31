@@ -1,0 +1,40 @@
+{
+ "blocks": [
+  {
+   "confidence": "Medium",
+   "importance": 4,
+   "key_fact": "AUC >99.3%; 11 unseen swaps; 2 datasets",
+   "section": "A",
+   "stance": "MIXED",
+   "tags": [
+    "watermark",
+    " face-swap",
+    " provenance",
+    " identity-bound",
+    " protection-aware"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "verify-origin",
+ "capability_target": "https://arxiv.org/abs/2612.33307v1",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "identify",
+ "id": "obs/w454",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2026-12-20",
+  "licence": "catalogued-source-link-only",
+  "source": "He et al. arXiv:2612.33307",
+  "url": "https://arxiv.org/abs/2612.33307v1"
+ },
+ "segments": [
+  "identification"
+ ],
+ "status": "watch-pending",
+ "summary": "Preprint 20 Dec 2026: two interrelated watermarks (non-facial provenance + facial identity-bound authentication) with hierarchical check - protection evidence first, so missing watermark = unverifiable not forged, intact watermark with identity mismatch = swap detected; AUC above 99.3% on CelebA-HQ and FFHQ across 11 unseen swapping methods, no training on swapped samples per review summary. Abstract-level; adaptive attack preserving MagFace embedding within threshold named as evasion route in machine review; no recompression/platform arm reported.",
+ "title": "GateMark (arXiv:2612.33307): protection-aware watermark pair, AUC above 99.3% on 11 unseen face-swaps"
+}

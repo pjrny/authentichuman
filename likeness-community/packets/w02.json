@@ -1,0 +1,38 @@
+{
+ "blocks": [
+  {
+   "confidence": "High",
+   "importance": 4,
+   "key_fact": "Manifest stripped on 4/4 platforms; watermark decoded 5/5 images on every platform",
+   "section": "A",
+   "stance": "FOR",
+   "tags": [
+    "C2PA",
+    " platform-stripping",
+    " watermarking"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "verify-origin",
+ "capability_target": "https://modelia.ai/blog/c2pa-survival-matrix-instagram-linkedin-x-whatsapp",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "identify",
+ "id": "obs/w02",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2026-10-27",
+  "licence": "catalogued-source-link-only",
+  "source": "Modelia \u2014 The C2PA Survival Matrix",
+  "url": "https://modelia.ai/blog/c2pa-survival-matrix-instagram-linkedin-x-whatsapp"
+ },
+ "segments": [
+  "identification"
+ ],
+ "status": "paper",
+ "summary": "Certified AI images posted to Instagram, LinkedIn, X and WhatsApp lost their signed C2PA manifest on all four platforms; the invisible watermark survived everywhere. LinkedIn and X still showed a label on the post itself.",
+ "title": "Modelia C2PA survival matrix"
+}

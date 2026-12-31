@@ -1,0 +1,40 @@
+{
+ "blocks": [
+  {
+   "confidence": "Medium",
+   "importance": 4,
+   "key_fact": "AUC 0.85-0.91 from task outputs alone; erasure ineffective",
+   "section": "A",
+   "stance": "FOR",
+   "tags": [
+    "re-identification",
+    " biometric-leakage",
+    " embeddings",
+    " erasure",
+    " driver-monitoring"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "verify-origin",
+ "capability_target": "https://arxiv.org/abs/2612.19637v1",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "identify",
+ "id": "obs/w313",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2026-12-12",
+  "licence": "catalogued-source-link-only",
+  "source": "Ornelas, Ng and Greer (UC Merced), arXiv:2612.19637, 12 Dec 2026",
+  "url": "https://arxiv.org/abs/2612.19637v1"
+ },
+ "segments": [
+  "identification"
+ ],
+ "status": "watch-pending",
+ "summary": "arXiv:2612.19637 (12 Dec 2026): using only 154 emotion/age/gaze/pose/action outputs of multitask face/body models, learned attacker verifies CelebA identities AUC 0.85-0.91 (full 1024-D embedding 0.89-0.94); public FaceXFormer/Hulk leak AUC 0.92 on out-of-training identities; four hard class labels give 0.69-0.76. Linear subspace removal, gradient reversal, nonlinear erasers leave AUC >=0.86 wherever utility kept or break tasks; cosine audits hide leak (0.53-0.58 cosine vs 0.74-0.86 learned attacker).",
+ "title": "Ornelas et al.: identity leaks through multitask model outputs, task heads verify at AUC 0.85-0.91, erasure fails"
+}

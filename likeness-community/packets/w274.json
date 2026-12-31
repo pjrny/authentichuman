@@ -1,0 +1,40 @@
+{
+ "blocks": [
+  {
+   "confidence": "High",
+   "importance": 5,
+   "key_fact": "3 layers; default-on; MC1575972 2 Dec 2026",
+   "section": "A",
+   "stance": "FOR",
+   "tags": [
+    "provenance",
+    " C2PA",
+    " watermark",
+    " choke-point",
+    " vendor"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "verify-origin",
+ "capability_target": "https://learn.microsoft.com/en-us/copilot/manage/content-provenance-ai-generated",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "identify",
+ "id": "obs/w274",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2026-12-02",
+  "licence": "catalogued-source-link-only",
+  "source": "Microsoft Learn content provenance; MC1575972 2 Dec 2026",
+  "url": "https://learn.microsoft.com/en-us/copilot/manage/content-provenance-ai-generated"
+ },
+ "segments": [
+  "identification"
+ ],
+ "status": "paper",
+ "summary": "Rollout mid-Nov to Dec 2026, Learn 1 Dec: (1) C2PA signed for Word/Excel/PowerPoint created in Copilot app and unaltered; (2) Office provenance marker GUID in new XML part for files created/edited with Copilot, preserved through M365 edit/co-authoring; (3) imperceptible watermark in model-generated text. No admin toggle described. C2PA does not yet support Office editing/co-authoring; GUID strips on rewrite/conversion/non-preserving apps and does not show which parts AI wrote; watermark statistical, no survival rate published.",
+ "title": "Microsoft Copilot/Office 3-layer provenance default-on: C2PA + Office GUID marker + text watermark (MC1575972)"
+}

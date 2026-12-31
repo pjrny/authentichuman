@@ -1,0 +1,39 @@
+{
+ "blocks": [
+  {
+   "confidence": "High",
+   "importance": 4,
+   "key_fact": "Effective 21 Dec 2026; fine up to $3,000 + fees; AG/DA only",
+   "section": "A",
+   "stance": "FOR",
+   "tags": [
+    "disclosure",
+    " advertising",
+    " law",
+    " synthetic-content"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "verify-origin",
+ "capability_target": "https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?txtType=PDF&SessYr=2026&SessInd=0&ActNum=0099",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "identify",
+ "id": "obs/w379",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2026-12-21",
+  "licence": "catalogued-source-link-only",
+  "source": "PA Act 99 of 2026 via secondary summaries",
+  "url": "https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?txtType=PDF&SessYr=2026&SessInd=0&ActNum=0099"
+ },
+ "segments": [
+  "identification"
+ ],
+ "status": "watch-pending",
+ "summary": "SB 806 signed 22 Oct 2026, effective 21 Dec 2026: clear disclosure when AI-generated/significantly AI-modified synthetic ad content creates false perception of nature/origin/authenticity of goods/services; text-only exempt per secondary summaries; AG/DA enforcement, injunction + civil fine up to $3,000 plus fees/costs; cap unit (per ad/airing/case) unstated, no AG guidance located. Secondary summaries of statute text.",
+ "title": "Pennsylvania AI Deceptive Advertising Act (Act 99 of 2026) effective 21 Dec 2026: disclosure, up to $3,000"
+}

@@ -1,0 +1,40 @@
+{
+ "blocks": [
+  {
+   "confidence": "High",
+   "importance": 4,
+   "key_fact": "Deprecate 2030 / disallow 2035; all strengths",
+   "section": "B",
+   "stance": "FOR",
+   "tags": [
+    "PQC",
+    " migration",
+    " deprecation",
+    " signatures",
+    " NIST"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "seal-for-duration",
+ "capability_target": "https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "protect",
+ "id": "obs/w231",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2026-10-27",
+  "licence": "catalogued-source-link-only",
+  "source": "NIST IR 8547 (primary PDF)",
+  "url": "https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf"
+ },
+ "segments": [
+  "protection"
+ ],
+ "status": "watch-pending",
+ "summary": "NIST IR 8547 final Oct 2026 (approved 21 Oct): deprecate RSA/ECDSA/EdDSA/DH/ECDH after 2030, disallow after 2035 at every approved strength (2024 draft exempted stronger sets to 2035; final does not). Federal high-value systems: PQC key establishment by 31 Dec 2030, signatures 31 Dec 2031, TLS 1.3 by 2 Jan 2030 (EO 14412/OMB M-26-15).",
+ "title": "NIST IR 8547 final: quantum-vulnerable crypto deprecated after 2030, disallowed after 2035, all strengths"
+}

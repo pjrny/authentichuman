@@ -1,0 +1,40 @@
+{
+ "blocks": [
+  {
+   "confidence": "Medium",
+   "importance": 3,
+   "key_fact": "5 principles; readiness 76.04% / 54 agencies; no mandate",
+   "section": "B",
+   "stance": "MIXED",
+   "tags": [
+    "ai-first",
+    " human-in-the-loop",
+    " public-sector",
+    " ethics-tag",
+    " data-sovereignty"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "seal-for-duration",
+ "capability_target": "https://siagentnews.com/articles/saudi-data-authority-sdaia-issues-ai-first-policy-for-public-bodies-d25edf.html",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "protect",
+ "id": "obs/w545",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2026-12-27",
+  "licence": "catalogued-source-link-only",
+  "source": "SDAIA announcement via SIAgent News",
+  "url": "https://siagentnews.com/articles/saudi-data-authority-sdaia-issues-ai-first-policy-for-public-bodies-d25edf.html"
+ },
+ "segments": [
+  "protection"
+ ],
+ "status": "paper",
+ "summary": "SDAIA + Digital Government Authority AI-First policy 27 Dec: public bodies should weigh AI first in staffing/service design/procurement only where suitable, feasible, measurably valuable, compliant. Guidance not mandate: no spending target or rollout date. June draft: tasks may go wholly/partly to AI but people review/approve output; each body AI unit; applications expected to earn AI ethics tags. 5 principles incl human empowerment, data sovereignty; 48% AI-adopting entities >10% efficiency gains; readiness 76.04% across 54 agencies (emerging tech broadly).",
+ "title": "Saudi SDAIA AI-First policy for public entities: guidance, human approval retained, no deadline"
+}

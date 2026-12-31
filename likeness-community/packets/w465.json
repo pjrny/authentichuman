@@ -1,0 +1,39 @@
+{
+ "blocks": [
+  {
+   "confidence": "High",
+   "importance": 4,
+   "key_fact": "97.79% Celeb-DF; 94.80% Veo-3; 15/pass",
+   "section": "A",
+   "stance": "MIXED",
+   "tags": [
+    "deepfake-detection",
+    " optical-computing",
+    " throughput",
+    " first-stage-screen"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "verify-origin",
+ "capability_target": "https://arxiv.org/abs/2605.19360",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "identify",
+ "id": "obs/w465",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2026-09-23",
+  "licence": "catalogued-source-link-only",
+  "source": "Kashani et al., eLight 2026",
+  "url": "https://arxiv.org/abs/2605.19360"
+ },
+ "segments": [
+  "identification"
+ ],
+ "status": "watch-pending",
+ "summary": "Kashani, Chen & Ozcan, eLight 23 Sep 2026 (arXiv:2605.19360): hybrid digital front-end + spatially multiplexed optical back-end, 15+ video streams per optical pass. Celeb-DF accuracy 97.79%, sensitivity 99.86%, specificity 95.72% (15/pass; 96.13% at 18/pass). Veo-3 generated videos 94.80% accuracy, 97.61% sensitivity with minimal fine-tuning per drop. Lab hardware, face-swap centred, no adversarial-transfer or platform test, no cost/latency vs GPU.",
+ "title": "UCLA optical-neural (eLight): 15 videos/pass, Celeb-DF 97.79%, Veo-3 94.80%"
+}

@@ -1,0 +1,40 @@
+{
+ "blocks": [
+  {
+   "confidence": "Medium",
+   "importance": 3,
+   "key_fact": "Talent 70-80%; Mirai $50/$120; Twinnin $500-5,000",
+   "section": "D",
+   "stance": "MIXED",
+   "tags": [
+    "likeness-licensing",
+    " marketplace",
+    " pricing",
+    " revenue-share",
+    " vendor"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "license-likeness",
+ "capability_target": "https://mirai.inc/compare",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "likeness",
+ "id": "obs/w447",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2026-12-19",
+  "licence": "catalogued-source-link-only",
+  "source": "Verified Human / Mirai / Twinnin vendor pages Dec 2026",
+  "url": "https://mirai.inc/compare"
+ },
+ "segments": [
+  "monetization"
+ ],
+ "status": "watch-pending",
+ "summary": "Vendor pages read Dec 2026, unaudited list prices not transactions: Verified Human $1 protection, $9.99 ID registration, Vault free platform keeps 30% (talent 70%), Shield $9.99/mo keeps 20% (talent 80%), creator $50 deposit, Stripe Connect. Mirai compare checked 13-19 Dec: digital image $50 and print $120 per 6 months worldwide, generation separate, talent 80% per model release. Twinnin licences $500-$5,000, talent keeps 75% direct, 36h to decline. No volume, payout, or verified-vs-unverified clearing gap published.",
+ "title": "Likeness price lists Dec 2026: Verified Human talent 70/80%, Mirai $50 digital/$120 print at 80%, Twinnin $500-5,000 at 75%"
+}

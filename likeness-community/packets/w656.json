@@ -1,0 +1,40 @@
+{
+ "blocks": [
+  {
+   "confidence": "Medium",
+   "importance": 4,
+   "key_fact": "No omnibus injunction; platform action within 3 hours of court order under IT Rules as amended",
+   "section": "D",
+   "stance": "MIXED",
+   "tags": [
+    "personality-rights",
+    "deepfake",
+    "injunction",
+    "platform-liability",
+    "law"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "license-likeness",
+ "capability_target": "https://law.asia/india-personality-rights-deepfake-injunctions/",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "likeness",
+ "id": "obs/w656",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2026-12-28",
+  "licence": "catalogued-source-link-only",
+  "source": "Law.asia analysis of Kriti Sanon v BBE Marketing (2026) and Abhishek Sharma v Ashok Kumar (2026)",
+  "url": "https://law.asia/india-personality-rights-deepfake-injunctions/"
+ },
+ "segments": [
+  "monetization"
+ ],
+ "status": "watch-pending",
+ "summary": "Delhi HC clarified personality rights is not a single cause of action; publicity, passing off, privacy, defamation, trademark and copyright must be pleaded separately; intermediaries are parties for compliance not wrongdoers; rights belong to every person in a deepfake, fame not required",
+ "title": "Delhi HC limits personality-rights injunctions: no omnibus right, fame not requisite (Kriti Sanon / Abhishek Sharma)"
+}

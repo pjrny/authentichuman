@@ -1,0 +1,39 @@
+{
+ "blocks": [
+  {
+   "confidence": "Medium",
+   "importance": 4,
+   "key_fact": "61 percent real holder; synthetic 1st to 5th; n=500+",
+   "section": "A",
+   "stance": "MIXED",
+   "tags": [
+    "identity-fraud",
+    " synthetic-identity",
+    " account-takeover",
+    " survey"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "verify-origin",
+ "capability_target": "https://www.morningstar.com/news/pr-newswire/20261214ny17488/account-takeover-and-payment-scams-now-lead-financial-fraud-even-as-ai-has-become-standard-in-prevention-new-alloy-report-finds",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "identify",
+ "id": "obs/w281",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2026-12-14",
+  "licence": "catalogued-source-link-only",
+  "source": "Alloy 2027 State of Fraud via PR Newswire, 14 Dec 2026",
+  "url": "https://www.morningstar.com/news/pr-newswire/20261214ny17488/account-takeover-and-payment-scams-now-lead-financial-fraud-even-as-ai-has-become-standard-in-prevention-new-alloy-report-finds"
+ },
+ "segments": [
+  "identification"
+ ],
+ "status": "watch-pending",
+ "summary": "Alloy survey 500+ US bank/credit-union/fintech fraud decision-makers (Harris Poll Aug-Oct 2026), released 14 Dec 2026: account takeover and APP scams now most common, synthetic identity fraud fell from first to fifth, 61 percent of attempted fraud involves real account holder coerced or knowing, 90 percent see more AI financial crime, 58 percent saw attempts rise (vs 67 percent prior), 92 percent say AI improved prevention. Vendor survey, self-reported.",
+ "title": "Alloy 2027 State of Fraud: 61 percent of attempted fraud involves real account holder, synthetic identity falls to fifth"
+}

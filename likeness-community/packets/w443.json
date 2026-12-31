@@ -1,0 +1,40 @@
+{
+ "blocks": [
+  {
+   "confidence": "Medium",
+   "importance": 4,
+   "key_fact": "36/59 labelled (61%); 33% systemic deepfakes labelled",
+   "section": "A",
+   "stance": "FOR",
+   "tags": [
+    "provenance",
+    " platform-labelling",
+    " stripping",
+    " eu-ai-act",
+    " audit"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "verify-origin",
+ "capability_target": "https://arxiv.org/html/2609.38571v1",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "identify",
+ "id": "obs/w443",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2026-09-29",
+  "licence": "catalogued-source-link-only",
+  "source": "Rijsbosch et al. arXiv:2609.38571",
+  "url": "https://arxiv.org/html/2609.38571v1"
+ },
+ "segments": [
+  "identification"
+ ],
+ "status": "paper",
+ "summary": "Legally grounded audit Instagram/TikTok/X/YouTube under EU DSA/AI Act: controlled uploads 21 Sep 2026, 17 files from 10 generators, 15/17 with detectable provenance; platforms labelled 36/59 uploads (61%: Instagram 14/17, TikTok 10/17, X 7/17, YouTube 5/8) and commonly strip original signals after upload; only 33% of expert-identified deepfakes in systemic-risk contexts carried a platform AI label at median 160,000 views. Preprint under submission, one account/one day snapshot, no per-platform stripping percentage.",
+ "title": "Rijsbosch et al. Drowning in AI Slop (arXiv:2609.38571): platforms labelled 61% of provenance-carrying uploads, strip signals"
+}

@@ -1,0 +1,39 @@
+{
+ "blocks": [
+  {
+   "confidence": "Medium",
+   "importance": 2,
+   "key_fact": "195 participants; overall accuracy 0.76; no strategy combination reliably beat others for deepfake detection",
+   "section": "A",
+   "stance": "FOR",
+   "tags": [
+    "deepfake-detection",
+    " human-detection",
+    " multimodal",
+    " CHI-2026"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "verify-origin",
+ "capability_target": "https://arxiv.org/html/2602.01284v1/",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "identify",
+ "id": "obs/w88",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2026-04-13",
+  "licence": "catalogued-source-link-only",
+  "source": "Chen & Goh, CHI 2026 (arXiv:2602.01284)",
+  "url": "https://arxiv.org/html/2602.01284v1/"
+ },
+ "segments": [
+  "identification"
+ ],
+ "status": "paper",
+ "summary": "Chen & Goh, 'Seeing, Hearing, and Knowing Together: Multimodal Strategies in Deepfake Videos Detection' (CHI 2026, Barcelona, 13-17 Apr 2026): 195 participants aged 21-40 judged real vs deepfake videos; overall accuracy 0.76 (real 0.79 vs deepfake 0.72); humans used visual, audio and knowledge strategies together in ~80% of trials - but no strategy combination reliably beat others for detecting deepfakes (no significant effect of strategy grouping on deepfake accuracy).",
+ "title": "Chen & Goh (CHI 2026): humans use visual, audio and knowledge cues together on deepfake videos"
+}

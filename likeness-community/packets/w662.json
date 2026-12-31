@@ -1,0 +1,39 @@
+{
+ "blocks": [
+  {
+   "confidence": "High",
+   "importance": 5,
+   "key_fact": "3 pattern types; permanence + uniqueness claim",
+   "section": "A",
+   "stance": "MIXED",
+   "tags": [
+    "foundations",
+    "fingerprint",
+    "biometrics",
+    "identification"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "verify-origin",
+ "capability_target": "https://www.britannica.com/science/biometrics",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "identify",
+ "id": "obs/w662",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "1892-01-01",
+  "licence": "catalogued-source-link-only",
+  "source": "Galton, Finger Prints (1892), via Britannica Biometrics history",
+  "url": "https://www.britannica.com/science/biometrics"
+ },
+ "segments": [
+  "identification"
+ ],
+ "status": "watch-pending",
+ "summary": "Galton published fingerprint classification (loops, whorls, arches) arguing no two fingerprints alike and prints remain same throughout life; Henry system built on it replaced Bertillonage in early 1900s",
+ "title": "FOUNDATIONS: Galton Finger Prints (1892) - permanence and uniqueness, loops/whorls/arches"
+}

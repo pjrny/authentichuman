@@ -1,0 +1,40 @@
+{
+ "blocks": [
+  {
+   "confidence": "High",
+   "importance": 5,
+   "key_fact": "41/127 and 106/128 recovered; PRR 98.6% of 1024",
+   "section": "A",
+   "stance": "FOR",
+   "tags": [
+    "watermark",
+    "removal",
+    "recovery",
+    "provenance",
+    "evaluation"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "verify-origin",
+ "capability_target": "https://arxiv.org/abs/2612.05397",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "identify",
+ "id": "obs/w658",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2026-12-03",
+  "licence": "catalogued-source-link-only",
+  "source": "arXiv:2612.05397 Yam & Lau",
+  "url": "https://arxiv.org/abs/2612.05397"
+ },
+ "segments": [
+  "identification"
+ ],
+ "status": "watch-pending",
+ "summary": "On 128 SDXL images, cheap verifier re-tests (different inversion steps, sign-flip, recompression) refind watermark in 41/127 images Imprint appeared to clean; alignment refinds 106/128 NFPA-cleaned; pathway-restricted regeneration via DINOv2 passes every test on 98.6% of 1024 outputs across 4 Gaussian Shading/Tree-Ring settings while keeping subject",
+ "title": "Yam & Lau: native evasion is not watermark removal - recovery-aware tests refind latent watermarks"
+}

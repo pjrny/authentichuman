@@ -1,0 +1,40 @@
+{
+ "blocks": [
+  {
+   "confidence": "Medium",
+   "importance": 4,
+   "key_fact": "PLN 30,000 + 17,280; apology 45 days; not final",
+   "section": "D",
+   "stance": "FOR",
+   "tags": [
+    "voice",
+    " likeness-rights",
+    " personal-rights",
+    " law",
+    " advertising"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "license-likeness",
+ "capability_target": "https://jklaw.pl/en/ai-cloned-voice-the-first-judgment-of-its-kind-in-poland-what-should-businesses-know/",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "likeness",
+ "id": "obs/w452",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2026-11-13",
+  "licence": "catalogued-source-link-only",
+  "source": "JKLAW/Global Law Experts summaries of Warsaw judgment, Dec 2026",
+  "url": "https://jklaw.pl/en/ai-cloned-voice-the-first-judgment-of-its-kind-in-poland-what-should-businesses-know/"
+ },
+ "segments": [
+  "monetization"
+ ],
+ "status": "paper",
+ "summary": "Regional Court Warsaw judgment 13 Nov 2026, XXII GW 724/25 (reported Dec, not final): AI model of voice-over artist Jaroslaw Lukomski used in sewage-treatment ads without consent infringes personal rights under Civil Code Art 23 (voice protected for every individual, famous or not, no exact-match required); removal + future-use ban, apology 45 days Facebook/14 days website, PLN 30,000 non-pecuniary + PLN 17,280 damages (claimed PLN 50k/102k, cut over loss methodology). Tool terms shifting responsibility to user no defence.",
+ "title": "Warsaw court: every person's voice is a protected personal right, AI ad clone costs PLN 47,280"
+}

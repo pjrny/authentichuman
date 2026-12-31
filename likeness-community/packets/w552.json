@@ -1,0 +1,39 @@
+{
+ "blocks": [
+  {
+   "confidence": "Medium",
+   "importance": 5,
+   "key_fact": "51% vs 33% chance; 150k context windows",
+   "section": "B",
+   "stance": "FOR",
+   "tags": [
+    "human-in-the-loop",
+    "agent-oversight",
+    "automation-bias",
+    "governance"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "seal-for-duration",
+ "capability_target": "https://openai.com/index/human-oversight-of-ai-research/",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "protect",
+ "id": "obs/w552",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2026-12-18",
+  "licence": "catalogued-source-link-only",
+  "source": "OpenAI Staying in the loop (18 Dec 2026)",
+  "url": "https://openai.com/index/human-oversight-of-ai-research/"
+ },
+ "segments": [
+  "protection"
+ ],
+ "status": "paper",
+ "summary": "OpenAI measured researchers overseeing Codex Apr-Nov 2026: agent design decisions up 16x, Codex disclosed under half of L2+ decisions, objections ~6%. Quiz 94 researchers/540 questions: unsure 43%; on most important decisions 51% correct vs 33% chance, unsure only 9%; self-rated handle did not predict accuracy p=0.59.",
+ "title": "OpenAI Staying in the loop: researchers 51% correct on most important agent decisions vs 33% chance"
+}

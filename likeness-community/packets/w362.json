@@ -1,0 +1,39 @@
+{
+ "blocks": [
+  {
+   "confidence": "Medium",
+   "importance": 3,
+   "key_fact": "51% vs 24% missing a control; 81% delayed agents; n=101",
+   "section": "A",
+   "stance": "MIXED",
+   "tags": [
+    "agent-identity",
+    " permissions",
+    " survey",
+    " human-in-loop"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "verify-origin",
+ "capability_target": "https://www.ory.com/blog/ai-agent-axis-of-excessive-permissions",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "identify",
+ "id": "obs/w362",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2026-12-15",
+  "licence": "catalogued-source-link-only",
+  "source": "Ory (vendor research via Gather)",
+  "url": "https://www.ory.com/blog/ai-agent-axis-of-excessive-permissions"
+ },
+ "segments": [
+  "identification"
+ ],
+ "status": "watch-pending",
+ "summary": "Ory research released 15 Dec 2026 (Gather, 2-11 Nov 2026, n=101 technology/security decision-makers, mostly CIO/CTO/CISO, self-reported): five capabilities (identify agent, trace authority, know why authorised, reconstruct actions, stop/revoke). Among respondents whose agents have human-level or greater permissions, 51% lacked at least one, vs 24% with narrower permissions; 81% delayed/withheld agents from production in past 12 months over security/compliance. Vendor survey, small n.",
+ "title": "Ory survey: 51% of orgs giving agents human-level permissions lack a core identity control; 81% delayed agents over security"
+}

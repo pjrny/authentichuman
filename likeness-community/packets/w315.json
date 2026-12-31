@@ -1,0 +1,40 @@
+{
+ "blocks": [
+  {
+   "confidence": "High",
+   "importance": 4,
+   "key_fact": "White-box 84.96% compressed; black-box 78.33% compressed attack success",
+   "section": "A",
+   "stance": "FOR",
+   "tags": [
+    "foundations",
+    " adversarial-examples",
+    " deepfake-detection",
+    " compression-robustness",
+    " black-box"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "verify-origin",
+ "capability_target": "https://cse.ucsd.edu/about/news/deepfake-detectors-can-be-defeated-computer-scientists-show-first-time",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "identify",
+ "id": "obs/w315",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2021-01-09",
+  "licence": "catalogued-source-link-only",
+  "source": "Hussain et al., WACV 2021 (UC San Diego release 8 Feb 2021)",
+  "url": "https://cse.ucsd.edu/about/news/deepfake-detectors-can-be-defeated-computer-scientists-show-first-time"
+ },
+ "segments": [
+  "identification"
+ ],
+ "status": "watch-pending",
+ "summary": "Hussain, Neekhara, Jere, Koushanfar & McAuley (UC San Diego), WACV 2021: imperceptible adversarial examples inserted into every frame defeat state-of-the-art deepfake detectors; robust (expectation-over-transforms) attack success >99% uncompressed and 84.96% compressed white-box, 86.43% uncompressed and 78.33% compressed black-box (query-only). Drop recycles this as Dec 2026 explainer; its FAKE 0.97 to REAL 0.91 single-frame figures were not located in primary source and are not catalogued. Detectors tested are 2021 research models (XceptionNet/MesoNet era), not current commercial systems; code withheld by authors.",
+ "title": "FOUNDATIONS: Hussain et al. (WACV 2021) adversarial examples defeat deepfake detectors, survive compression and black-box access"
+}

@@ -1,0 +1,38 @@
+{
+ "blocks": [
+  {
+   "confidence": "High",
+   "importance": 3,
+   "key_fact": "Announced 26 Oct 2026; Apple support page 5 Nov 2026",
+   "section": "A",
+   "stance": "MIXED",
+   "tags": [
+    "watermarking",
+    " SynthID",
+    " platform-adoption"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "verify-origin",
+ "capability_target": "https://support.apple.com/en-us/149520",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "identify",
+ "id": "obs/w03",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2026-10-26",
+  "licence": "catalogued-source-link-only",
+  "source": "Apple \u2014 iOS 27.2 / support page",
+  "url": "https://support.apple.com/en-us/149520"
+ },
+ "segments": [
+  "identification"
+ ],
+ "status": "paper",
+ "summary": "Apple ships Google's SynthID watermarking in iOS 27.2 \u2014 provenance marking at operating-system level. A watermark, however, is not verification.",
+ "title": "Apple ships SynthID watermarking in iOS 27.2"
+}

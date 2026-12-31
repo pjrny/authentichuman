@@ -1,0 +1,36 @@
+{
+ "blocks": [
+  {
+   "effect": [
+    "registry-or-ledger-write-gated"
+   ],
+   "pure": [
+    "display",
+    "local-compare"
+   ],
+   "skill": "verify-origin",
+   "type": "skill"
+  }
+ ],
+ "capability": "live-link",
+ "capability_target": "https://areyouan.authentichuman.co/services/likeness-agent/bearer-bond/",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "likeness",
+ "id": "service/bearer-bond",
+ "kind": "service",
+ "provenance": {
+  "date": "2026-12-29",
+  "licence": "own-work",
+  "source": "Authentic Human site v4",
+  "url": "https://areyouan.authentichuman.co/services/likeness-agent/bearer-bond/"
+ },
+ "segments": [
+  "likeness"
+ ],
+ "status": "paper",
+ "summary": "Bearer Bond Workbench \u2014 likeness community service packet.",
+ "title": "Bearer Bond Workbench"
+}

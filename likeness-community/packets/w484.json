@@ -1,0 +1,40 @@
+{
+ "blocks": [
+  {
+   "confidence": "High",
+   "importance": 4,
+   "key_fact": "13 experiments; >5,000 participants; pooled n=4,093",
+   "section": "D",
+   "stance": "FOR",
+   "tags": [
+    "disclosure",
+    " trust",
+    " legitimacy",
+    " hiring",
+    " label-tax"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "license-likeness",
+ "capability_target": "https://news.arizona.edu/node/31718",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "likeness",
+ "id": "obs/w484",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2025-05-01",
+  "licence": "catalogued-source-link-only",
+  "source": "Schilke & Reimann, OBHDP 2025 via Univ. of Arizona summary",
+  "url": "https://news.arizona.edu/node/31718"
+ },
+ "segments": [
+  "monetization"
+ ],
+ "status": "paper",
+ "summary": "Organizational Behavior and Human Decision Processes 188:104405, May 2025: 13 preregistered experiments, >5,000 participants (pooled meta-analysis 4,093 obs), US panels/students: disclosing AI use lowers trust across grading, hiring, investing, creative/design, scheduling email; six disclosure framings incl human-reviewed/proofreading-only do not remove penalty; mandatory vs voluntary both penalized; third-party exposure penalized more than self-disclosure (tax advisor 2.49 exposed vs 3.15 disclosed vs 4.02 silent, secondary summary). Vignettes/strangers, established relationships untested.",
+ "title": "Schilke & Reimann OBHDP 2025: 13 experiments, AI disclosure erodes trust via legitimacy, exposure worse than disclosure"
+}

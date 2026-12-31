@@ -1,0 +1,40 @@
+{
+ "blocks": [
+  {
+   "confidence": "High",
+   "importance": 4,
+   "key_fact": "Avatar recall 44.7% vs >94%; AUC 0.829->0.896 with OFIQ fusion",
+   "section": "A",
+   "stance": "MIXED",
+   "tags": [
+    "deepfake-detection",
+    " face-quality",
+    " OFIQ",
+    " ISO-29794",
+    " blind-spot"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "verify-origin",
+ "capability_target": "https://yamagishilab.org/publication/face-quality-evidence-for-diagnosing-and-recovering-black-box-deepfake-detector-failures/",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "identify",
+ "id": "obs/w365",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2026-12-08",
+  "licence": "catalogued-source-link-only",
+  "source": "Yamagishi Lab / IEEE WIFS 2026",
+  "url": "https://yamagishilab.org/publication/face-quality-evidence-for-diagnosing-and-recovering-black-box-deepfake-detector-failures/"
+ },
+ "segments": [
+  "identification"
+ ],
+ "status": "watch-pending",
+ "summary": "Naga et al., IEEE WIFS 2026 (listed 8 Dec 2026): frozen commercial SynthetiQ Vision v2 on identity-disjoint DeepSpeak v2, ROC AUC 0.829, avatar-based deepfake recall 44.7% vs >94% other generator families. Fusing scores with ISO/IEC 29794-5 OFIQ face-quality features (LightGBM/GRU) raised AUC to 0.896, fake recall 66.8% to 81.5%, avatar recall to 72.9%, modest specificity loss. Authors: standardised quality metrics diagnose/mitigate known-family blind spots, do not solve unseen-family generalisation.",
+ "title": "Naga et al. (IEEE WIFS 2026): commercial deepfake detector recalls 44.7% of avatar fakes vs >94% other families; OFIQ fusion lifts AUC 0.829 to 0.896"
+}

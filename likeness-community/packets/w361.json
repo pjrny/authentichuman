@@ -1,0 +1,40 @@
+{
+ "blocks": [
+  {
+   "confidence": "Medium",
+   "importance": 4,
+   "key_fact": "Distinct principal + registry + deny-unregistered; per-task short-lived credentials",
+   "section": "A",
+   "stance": "FOR",
+   "tags": [
+    "agent-identity",
+    " non-human-identity",
+    " IAM",
+    " governance",
+    " Five-Eyes"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "verify-origin",
+ "capability_target": "https://nerl0.com/blog/agentic-iam-five-eyes-agentic-ai-guidance",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "identify",
+ "id": "obs/w361",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2026-12-11",
+  "licence": "catalogued-source-link-only",
+  "source": "nerl0 summary of Five Eyes guidance (ASD ACSC/CISA/NSA et al.)",
+  "url": "https://nerl0.com/blog/agentic-iam-five-eyes-agentic-ai-guidance"
+ },
+ "segments": [
+  "identification"
+ ],
+ "status": "watch-pending",
+ "summary": "ASD ACSC with CISA, NSA, Canadian Centre for Cyber Security, NZ and UK NCSCs updated joint guidance Careful adoption of agentic AI services 11 Dec 2026 (first 1 May 2026; NZ NCSC republished 14 Dec). Each agent distinct principal with own cryptographic identity, trusted registry reconciled against running agents, deny unregistered, mutual TLS/signed requests, least privilege no more than delegator, short-lived per-task credentials, approvals enforced outside model; outsourcing agent service does not outsource risk. Adds harness explanation and sandbox-escape case study. Guidance, not law.",
+ "title": "Five Eyes agentic AI guidance update: every agent a distinct registered principal, approvals outside the model"
+}

@@ -1,0 +1,40 @@
+{
+ "blocks": [
+  {
+   "confidence": "Medium",
+   "importance": 5,
+   "key_fact": "81 articles / 6 chapters; first reading 2026-12-28; no penalties in official summary",
+   "section": "B",
+   "stance": "MIXED",
+   "tags": [
+    "AI-governance",
+    " classification",
+    " liability",
+    " critical-AI",
+    " law"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "seal-for-duration",
+ "capability_target": "https://www.sanctity.ai/signal/china-ai-law-first-reading-e180",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "protect",
+ "id": "obs/w528",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2026-12-28",
+  "licence": "catalogued-source-link-only",
+  "source": "Xinhua via Sanctity AI",
+  "url": "https://www.sanctity.ai/signal/china-ai-law-first-reading-e180"
+ },
+ "segments": [
+  "protection"
+ ],
+ "status": "paper",
+ "summary": "State Council draft Artificial Intelligence Law submitted 28 Dec to 26th session 14th NPC Standing Committee (to 31 Dec) for initial review: six chapters incl tiered/classified governance, ethics principles in statute, special provisions for critical AI, legal liability for failing safety obligations causing risk/serious consequences and for endangering AI systems. Full text, critical-AI definition, tier thresholds, penalties not published; generally three readings before vote.",
+ "title": "China draft AI Law first reading: 81 articles, tiered governance, critical AI, safety liability; text unpublished"
+}

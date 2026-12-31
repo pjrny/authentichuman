@@ -1,0 +1,39 @@
+{
+ "blocks": [
+  {
+   "confidence": "High",
+   "importance": 4,
+   "key_fact": "1879 system; displaced by fingerprints early 1900s",
+   "section": "A",
+   "stance": "MIXED",
+   "tags": [
+    "foundations",
+    "anthropometry",
+    "identification",
+    "measurement-error"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "verify-origin",
+ "capability_target": "https://www.britannica.com/science/biometrics",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "identify",
+ "id": "obs/w663",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "1879-01-01",
+  "licence": "catalogued-source-link-only",
+  "source": "Bertillon anthropometry, via Britannica Biometrics history",
+  "url": "https://www.britannica.com/science/biometrics"
+ },
+ "segments": [
+  "identification"
+ ],
+ "status": "watch-pending",
+ "summary": "Paris police Alphonse Bertillon system identified people by head/body measurements, ear/eye/brow/mouth shape, tattoos/scars; cards filed by measurement so search by body not name; weakness measurement error between clerks and growth in young people",
+ "title": "FOUNDATIONS: Bertillonage (1879) - identity by body measurement, not stated name"
+}

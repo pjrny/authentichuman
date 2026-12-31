@@ -1,0 +1,39 @@
+{
+ "blocks": [
+  {
+   "confidence": "Medium",
+   "importance": 4,
+   "key_fact": "N=2,760 experiments + 1,800 listings; framing halves penalty",
+   "section": "D",
+   "stance": "FOR",
+   "tags": [
+    "disclosure-penalty",
+    " authenticity",
+    " willingness-to-pay",
+    " provenance"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "license-likeness",
+ "capability_target": "https://onlinelibrary.wiley.com/doi/10.1002/cb.70262?cookieSet=1",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "likeness",
+ "id": "obs/w162",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2026-10-16",
+  "licence": "catalogued-source-link-only",
+  "source": "Sreejesh, Journal of Consumer Behaviour (Wiley), first published 16 Oct 2026",
+  "url": "https://onlinelibrary.wiley.com/doi/10.1002/cb.70262?cookieSet=1"
+ },
+ "segments": [
+  "monetization"
+ ],
+ "status": "watch-pending",
+ "summary": "Identical products valued less when AI is designer (agentic) vs tool for human designer (assistive), mediated by perceived authenticity of creative intention. Six studies: 1,800 marketplace listings + five pre-registered experiments, experimental N=2,760; penalty larger when AI visible and in expressive vs functional domains; creative-intent framing narrows agentic penalty by about half.",
+ "title": "Sreejesh (J Consumer Behaviour 2026): agentic-AI provenance discounts WTP; creative-intent framing halves penalty"
+}

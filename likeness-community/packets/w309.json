@@ -1,0 +1,40 @@
+{
+ "blocks": [
+  {
+   "confidence": "High",
+   "importance": 4,
+   "key_fact": "JEEA 1(4):990-1029",
+   "section": "D",
+   "stance": "MIXED",
+   "tags": [
+    "foundations",
+    " two-sided-markets",
+    " platform-pricing",
+    " rent-division",
+    " creator-compensation"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "license-likeness",
+ "capability_target": "https://academic.oup.com/jeea/issue/1/4",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "likeness",
+ "id": "obs/w309",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2003-06-01",
+  "licence": "catalogued-source-link-only",
+  "source": "Rochet and Tirole, Journal of the European Economic Association 2003",
+  "url": "https://academic.oup.com/jeea/issue/1/4"
+ },
+ "segments": [
+  "monetization"
+ ],
+ "status": "paper",
+ "summary": "Price structure across sides, not just total price level, determines equilibrium volume and surplus division; platforms subsidise one side and extract from the other, so creator compensation is a platform design choice, not a market-clearing price for the work. JEEA 1(4):990-1029, DOI 10.1162/154247603322493212.",
+ "title": "FOUNDATIONS: Rochet and Tirole (2003) Platform Competition in Two-Sided Markets"
+}

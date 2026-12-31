@@ -1,0 +1,38 @@
+{
+ "blocks": [
+  {
+   "confidence": "Medium",
+   "importance": 3,
+   "key_fact": "Deal 18 Nov 2026; verified via MBW + Sonilo's own licensing page",
+   "section": "D",
+   "stance": "FOR",
+   "tags": [
+    "licensing",
+    " opt-in",
+    " training-data"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "license-likeness",
+ "capability_target": "https://www.musicbusinessworldwide.com/11m-backed-ai-startup-sonilo-founded-by-tiktok-veterans-inks-licensing-deal-with-symphonic-to-train-its-model-on-opted-in-indie-recordings/",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "likeness",
+ "id": "obs/w51",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2026-11-18",
+  "licence": "catalogued-source-link-only",
+  "source": "Sonilo-Symphonic licence (18 Nov 2026)",
+  "url": "https://www.musicbusinessworldwide.com/11m-backed-ai-startup-sonilo-founded-by-tiktok-veterans-inks-licensing-deal-with-symphonic-to-train-its-model-on-opted-in-indie-recordings/"
+ },
+ "segments": [
+  "monetization"
+ ],
+ "status": "paper",
+ "summary": "Sonilo trains its video-to-music model only on opted-in Symphonic recordings, with attribution reporting \u2014 the indie-side counterpart to the major-label licensed path. Financial terms and opt-in count undisclosed. Resolves the Nov 30 flagged Sonilo lead.",
+ "title": "Sonilo-Symphonic opt-in training licence"
+}

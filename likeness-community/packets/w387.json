@@ -1,0 +1,39 @@
+{
+ "blocks": [
+  {
+   "confidence": "High",
+   "importance": 4,
+   "key_fact": "EER 0.026% to 9.689% unseen (372x); TCSE 3.323%",
+   "section": "A",
+   "stance": "MIXED",
+   "tags": [
+    "audio",
+    " stereo",
+    " spatial-provenance",
+    " unseen-generator"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "verify-origin",
+ "capability_target": "https://arxiv.org/abs/2612.17016v1",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "identify",
+ "id": "obs/w387",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2026-12-10",
+  "licence": "catalogued-source-link-only",
+  "source": "Guo et al. arXiv:2612.17016",
+  "url": "https://arxiv.org/abs/2612.17016v1"
+ },
+ "segments": [
+  "identification"
+ ],
+ "status": "paper",
+ "summary": "Mono-to-stereo reconstruction keeps speech content authentic, alters spatial provenance; SRDF 88,993 real stereo segments + 622,951 reconstructions from 7 systems, source-disjoint/unseen-generator protocols; AASIST EER 0.026% seen to 9.689% unseen, Stereo-Mel 15.361%, TCSE inter-channel features 3.323% unseen. Preprint; EER not deployment error.",
+ "title": "Guo et al. SRDF (arXiv:2612.17016): stereo reconstruction forgery, AASIST EER 0.026% seen to 9.689% unseen"
+}

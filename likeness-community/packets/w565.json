@@ -1,0 +1,40 @@
+{
+ "blocks": [
+  {
+   "confidence": "Medium",
+   "importance": 4,
+   "key_fact": "50% vs 80% share; 3/3 adult perpetual rights",
+   "section": "D",
+   "stance": "MIXED",
+   "tags": [
+    "likeness-licensing",
+    "revenue-share",
+    "perpetual-licence",
+    "revocation",
+    "consent"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "license-likeness",
+ "capability_target": "https://aiafterdarkwire.com/guides/ai-clone-licensing-for-creators",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "likeness",
+ "id": "obs/w565",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2026-12-28",
+  "licence": "catalogued-source-link-only",
+  "source": "AI After Dark Wire terms audit 28 Dec 2026",
+  "url": "https://aiafterdarkwire.com/guides/ai-clone-licensing-for-creators"
+ },
+ "segments": [
+  "monetization"
+ ],
+ "status": "paper",
+ "summary": "28 Dec read of 5 platforms terms: JustSext 50%, Fanvue/OnlyFans 80% gross, Delphi per-SOW, ElevenLabs usage-based. All 3 adult services publish perpetual irrevocable licence surviving closure; only Delphi limits to service provision with deletion. No standard rate, exit terms largely unpublished.",
+ "title": "AI-clone licensing audit: 50-80% creator share but perpetual rights at all 3 adult platforms"
+}

@@ -1,0 +1,40 @@
+{
+ "blocks": [
+  {
+   "confidence": "High",
+   "importance": 5,
+   "key_fact": "Summons served 9 Dec 2026; remedy sought includes model ban; >4,000 creators + 2,500 supporters",
+   "section": "D",
+   "stance": "FOR",
+   "tags": [
+    "AI-training",
+    " shadow-libraries",
+    " collective-licensing",
+    " model-ban",
+    " consent-transparency-payment"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "license-likeness",
+ "capability_target": "https://nvj.nl/actueel/meta-voor-de-rechter-om-misbruik-van-teksten-voor-ai-training",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "likeness",
+ "id": "obs/w131",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2026-12-09",
+  "licence": "catalogued-source-link-only",
+  "source": "NVJ/Lira/Auteursbond joint announcement, 9 Dec 2026",
+  "url": "https://nvj.nl/actueel/meta-voor-de-rechter-om-misbruik-van-teksten-voor-ai-training"
+ },
+ "segments": [
+  "monetization"
+ ],
+ "status": "watch-pending",
+ "summary": "Stichting Lira, backed by NVJ (journalists' union) and Auteursbond, served a summons on Meta on 9 Dec 2026 asking a Dutch court to declare training AI on copyrighted works taken from illegal shadow libraries (e.g. LibGen) unlawful and to ban offering AI models trained partly on those works; stated end-goal is a collective regime of consent, transparency and fair payment for freelance writers/journalists/translators. Over 4,000 writers/journalists/translators plus 2,500 supporters behind the campaign; no damages claim, no hearing date announced, summons not public, Meta had not publicly responded when checked 9 Dec.",
+ "title": "Lira v Meta (Netherlands): writers seek ban on models trained on shadow-library works"
+}

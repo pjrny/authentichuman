@@ -1,0 +1,40 @@
+{
+ "blocks": [
+  {
+   "confidence": "High",
+   "importance": 5,
+   "key_fact": "4 states; 4 functions; 1967",
+   "section": "A",
+   "stance": "FOR",
+   "tags": [
+    "foundations",
+    " privacy",
+    " identity",
+    " consent",
+    " anonymity"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "none",
+ "capability_target": "",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "identify",
+ "id": "obs/w264",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "1967-01-01",
+  "licence": "catalogued-source-link-only",
+  "source": "Westin, Privacy and Freedom, Athenaeum 1967",
+  "url": ""
+ },
+ "segments": [
+  "identification"
+ ],
+ "status": "watch-pending",
+ "summary": "Alan F. Westin, Privacy and Freedom (Athenaeum, 1967): privacy is claim of individuals/groups/institutions to determine when, how, to what extent information about them is communicated to others; four states solitude, intimacy, anonymity, reserve; four functions incl personal autonomy and limited/protected communication.",
+ "title": "FOUNDATIONS: Westin (1967) privacy as self-determination over communication, four states"
+}

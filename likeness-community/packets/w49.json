@@ -1,0 +1,38 @@
+{
+ "blocks": [
+  {
+   "confidence": "Medium",
+   "importance": 4,
+   "key_fact": "30 Nov-5 Dec 2026; Cloudflare PQC target 2029 -> 2027; 5 Dec OpenAI/Anthropic statement flags undisclosed weaknesses in in-use crypto (algorithms unnamed, unverifiable)",
+   "section": "B",
+   "stance": "FOR",
+   "tags": [
+    "post-quantum",
+    " lattices",
+    " migration"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "seal-for-duration",
+ "capability_target": "https://labs.cloudsecurityalliance.org/research/csa-research-note-structured-lattice-monoculture-pqc-2026120/",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "protect",
+ "id": "obs/w49",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2026-11-30",
+  "licence": "catalogued-source-link-only",
+  "source": "Anthropic; CIRG; NSA/ONCD/CISA; NIST (Nov-Dec 2026)",
+  "url": "https://labs.cloudsecurityalliance.org/research/csa-research-note-structured-lattice-monoculture-pqc-2026120/"
+ },
+ "segments": [
+  "protection"
+ ],
+ "status": "paper",
+ "summary": "Anthropic's four lattice papers (Lean-4 formalised) present a quasi-polynomial quantum algorithm against structured lattices \u2014 galactic at deployed sizes; CIRG confirms ML-KEM/ML-DSA uncompromised, while NSA/CISA urge acceleration and NIST promises a tougher deprecation timeline.",
+ "title": "The lattice week: PQC standards survive AI-assisted cryptanalysis"
+}

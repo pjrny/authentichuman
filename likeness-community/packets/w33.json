@@ -1,0 +1,38 @@
+{
+ "blocks": [
+  {
+   "confidence": "High",
+   "importance": 4,
+   "key_fact": "3/1,331 images (0.2%); only 1 hash still matched; 0/123 on backers' own sites",
+   "section": "A",
+   "stance": "FOR",
+   "tags": [
+    "C2PA",
+    " prevalence",
+    " platform-stripping"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "verify-origin",
+ "capability_target": "https://getproofsnap.com/posts/c2pa-content-credentials-study-2026.html",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "identify",
+ "id": "obs/w33",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2026-11-08",
+  "licence": "catalogued-source-link-only",
+  "source": "ProofSnap prevalence test (8 Nov 2026)",
+  "url": "https://getproofsnap.com/posts/c2pa-content-credentials-study-2026.html"
+ },
+ "segments": [
+  "identification"
+ ],
+ "status": "paper",
+ "summary": "ProofSnap's wild-web prevalence test finds C2PA manifests on 0.2% of images across 55 major sites \u2014 and none on the standard's own backers' sites. An independent twin of the dossier's 0/11 platform finding.",
+ "title": "ProofSnap: 3 of 1,331 images carry a C2PA manifest"
+}

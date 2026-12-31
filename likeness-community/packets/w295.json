@@ -1,0 +1,39 @@
+{
+ "blocks": [
+  {
+   "confidence": "High",
+   "importance": 5,
+   "key_fact": "e^epsilon bound; Laplace scale sensitivity/epsilon; 2006",
+   "section": "B",
+   "stance": "FOR",
+   "tags": [
+    "foundations",
+    " differential-privacy",
+    " privacy",
+    " data-protection"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "seal-for-duration",
+ "capability_target": "https://journalprivacyconfidentiality.org/index.php/jpc/article/download/405/388",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "protect",
+ "id": "obs/w295",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2006-01-01",
+  "licence": "catalogued-source-link-only",
+  "source": "Dwork et al. TCC 2006; JPC 2017 version",
+  "url": "https://journalprivacyconfidentiality.org/index.php/jpc/article/download/405/388"
+ },
+ "segments": [
+  "protection"
+ ],
+ "status": "paper",
+ "summary": "Dwork, McSherry, Nissim, Smith, Calibrating Noise to Sensitivity in Private Data Analysis, TCC 2006 (J Privacy Confidentiality 2017): epsilon-differential privacy - output probability shifts by at most e^epsilon when one record added/removed, worst-case over adversary side knowledge; Laplace mechanism noise scale = sensitivity/epsilon; privacy budget composes across queries. Godel Prize 2017. Epsilon choice is policy, not math; large epsilon gives weak guarantee.",
+ "title": "FOUNDATIONS: Dwork et al. (2006) differential privacy - epsilon bounds what one record can reveal"
+}

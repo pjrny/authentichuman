@@ -1,0 +1,39 @@
+{
+ "blocks": [
+  {
+   "confidence": "Medium",
+   "importance": 4,
+   "key_fact": "In force 20 Feb 2026; Meta restricted 5.44M items in India H1 2026, ~130x the prior half",
+   "section": "A",
+   "stance": "FOR",
+   "tags": [
+    "labelling",
+    " takedown",
+    " India",
+    " regulation"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "verify-origin",
+ "capability_target": "https://law.asia/india-it-rules-2026-ai-synthetic-media-compliance/",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "identify",
+ "id": "obs/w35",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2026-02-20",
+  "licence": "catalogued-source-link-only",
+  "source": "India IT (Intermediary Guidelines) Amendment Rules 2026; Reuters explainer",
+  "url": "https://law.asia/india-it-rules-2026-ai-synthetic-media-compliance/"
+ },
+ "segments": [
+  "identification"
+ ],
+ "status": "paper",
+ "summary": "India's IT (Intermediary Guidelines) Amendment Rules 2026 define synthetic content, mandate labelling, cut takedown to 3 hours (was 36) and NCII complaints to 2 hours (was 24). This resolves the long-carried flagged India item \u2014 now verified.",
+ "title": "India IT Amendment Rules 2026 in force"
+}

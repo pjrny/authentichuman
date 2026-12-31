@@ -1,0 +1,40 @@
+{
+ "blocks": [
+  {
+   "confidence": "High",
+   "importance": 5,
+   "key_fact": "SIAM 1989; QR/QNR protocols; simulator definition",
+   "section": "B",
+   "stance": "FOR",
+   "tags": [
+    "foundations",
+    " zero-knowledge",
+    " cryptography",
+    " identity",
+    " privacy"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "seal-for-duration",
+ "capability_target": "https://mit6875.github.io/FA23HANDOUTS/GMR-zero-knowledge.pdf",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "protect",
+ "id": "obs/w294",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "1989-02-01",
+  "licence": "catalogued-source-link-only",
+  "source": "Goldwasser, Micali & Rackoff, SIAM J Comput 1989 (primary PDF)",
+  "url": "https://mit6875.github.io/FA23HANDOUTS/GMR-zero-knowledge.pdf"
+ },
+ "segments": [
+  "protection"
+ ],
+ "status": "paper",
+ "summary": "Goldwasser, Micali, Rackoff, The Knowledge Complexity of Interactive Proof Systems, SIAM J Comput 18(1):186-208, Feb 1989 (STOC 1985): zero-knowledge proof conveys no additional knowledge beyond correctness of proposition, even against cheating verifier; simulator definition (verifier view reproducible without prover secret); perfect ZK for quadratic residuosity, statistical ZK for nonresiduosity. GMW 1991 later: every NP statement has ZK proof assuming one-way functions.",
+ "title": "FOUNDATIONS: Goldwasser, Micali & Rackoff (1989) zero-knowledge proofs - convince, reveal nothing else"
+}

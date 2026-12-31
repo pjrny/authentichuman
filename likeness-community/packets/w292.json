@@ -1,0 +1,40 @@
+{
+ "blocks": [
+  {
+   "confidence": "Medium",
+   "importance": 5,
+   "key_fact": "Filed 16 Dec 2026; 4 states; 16 entities; PI responses due 30 Dec",
+   "section": "B",
+   "stance": "FOR",
+   "tags": [
+    "governance",
+    " liability",
+    " human-in-loop",
+    " oversight",
+    " law"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "seal-for-duration",
+ "capability_target": "https://www.usatoday.com/story/tech/2026/12/16/attorneys-general-sue-ai-companies/93259977007/",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "protect",
+ "id": "obs/w292",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2026-12-16",
+  "licence": "catalogued-source-link-only",
+  "source": "USA Today/AP/WSJ reporting 16 Dec 2026; Cogent Law docket summary of complaint 1:26-cv-00944",
+  "url": "https://www.usatoday.com/story/tech/2026/12/16/attorneys-general-sue-ai-companies/93259977007/"
+ },
+ "segments": [
+  "protection"
+ ],
+ "status": "paper",
+ "summary": "16 Dec 2026 AGs of Rhode Island, Kentucky, New Mexico, New Hampshire (bipartisan) sued 16 entities tied to OpenAI, Anthropic, Google/Alphabet, Meta, SpaceX plus Alibaba, DeepSeek, Moonshot, Z.ai in D.R.I. No. 1:26-cv-00944 (111pp complaint); expedited preliminary injunction (77pp) vs five US companies only: court-approved independent monitors with access, halt training/release of high-risk models until safety established, restrict AI-replacing-humans in development, whistleblower/confidentiality limits; no financial penalties sought; declarants incl Stuart Russell, Helen Toner, Hany Farid; responses due 30 Dec 2026, no ruling/hearing date. Reuters headline said five states incl Louisiana - complaint caption/reporting majority say four; verify.",
+ "title": "Four state AGs sue AI labs (1:26-cv-00944 D.R.I.): independent monitors, halt high-risk training/release"
+}

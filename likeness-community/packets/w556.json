@@ -1,0 +1,39 @@
+{
+ "blocks": [
+  {
+   "confidence": "Medium",
+   "importance": 4,
+   "key_fact": "31 states enacted; bans fall, narrow disclosure may survive",
+   "section": "A",
+   "stance": "MIXED",
+   "tags": [
+    "election-deepfake",
+    "First-Amendment",
+    "disclosure",
+    "law"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "verify-origin",
+ "capability_target": "https://superintelligencecompliance.ai/guides/ai-political-ads",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "identify",
+ "id": "obs/w556",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2026-12-04",
+  "licence": "catalogued-source-link-only",
+  "source": "NCSL count via secondary trackers Dec 2026",
+  "url": "https://superintelligencecompliance.ai/guides/ai-political-ads"
+ },
+ "segments": [
+  "identification"
+ ],
+ "status": "paper",
+ "summary": "NCSL counted 31 states with deepfake political-messaging laws 4 Dec 2026, mostly disclosure. Federal courts blocked broad bans (Kohls v Bonta CA 2025; Babylon Bee v Lopez Hawaii Jan 2026 permanently enjoined) while narrow Vermont disclosure upheld 22 Dec (W470). No federal AI political-ad disclosure statute.",
+ "title": "Election deepfakes: 31 state laws, courts split ban vs disclosure"
+}

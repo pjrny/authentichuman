@@ -1,0 +1,38 @@
+{
+ "blocks": [
+  {
+   "confidence": "High",
+   "importance": 3,
+   "key_fact": "63.3% to 68.0% FakeAVCeleb; N=110",
+   "section": "A",
+   "stance": "MIXED",
+   "tags": [
+    "human-detection",
+    " training",
+    " feedback"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "verify-origin",
+ "capability_target": "https://arxiv.org/abs/2611.27080v1",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "identify",
+ "id": "obs/w243",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2026-11-20",
+  "licence": "catalogued-source-link-only",
+  "source": "arXiv 2611.27080",
+  "url": "https://arxiv.org/abs/2611.27080v1"
+ },
+ "segments": [
+  "identification"
+ ],
+ "status": "watch-pending",
+ "summary": "110 participants, FakeAVCeleb 63.30% to 67.98%, DFDC 59.52% to 68.16% with repeated exposure + corrective feedback; reversals 27.6%/32.9%, overconfidence ~12pp. Same items reused, fixed order confound.",
+ "title": "Hashmi et al. Fooling the Mind Twice (arXiv 2611.27080): feedback lifts human detection to ~68%, still unreliable"
+}

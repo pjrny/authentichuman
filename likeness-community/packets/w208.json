@@ -1,0 +1,40 @@
+{
+ "blocks": [
+  {
+   "confidence": "High",
+   "importance": 5,
+   "key_fact": "Key extraction in seconds; 32-bit plaintext code; no secure enclave",
+   "section": "B",
+   "stance": "MIXED",
+   "tags": [
+    "C2PA",
+    " provenance",
+    " signing-key",
+    " hardware-root-of-trust",
+    " capture-time"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "seal-for-duration",
+ "capability_target": "https://www.da.vidbuchanan.co.uk/blog/sony-backdoor.html",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "protect",
+ "id": "obs/w208",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2026-12-11",
+  "licence": "catalogued-source-link-only",
+  "source": "David Buchanan blog (primary researcher)",
+  "url": "https://www.da.vidbuchanan.co.uk/blog/sony-backdoor.html"
+ },
+ "segments": [
+  "protection"
+ ],
+ "status": "paper",
+ "summary": "Buchanan (11 Dec 2026): Sony A7 IV C2PA signing in software, key protected only by obfuscation, no secure enclave/HSM or secure boot, model-wide eMMC key, BootROM backdoor with 32-bit plaintext code bypassable. Physical access extracts key+certs in seconds, enabling valid authenticity signatures on arbitrary images. No Sony statement at reporting.",
+ "title": "Sony A7 IV C2PA signing key extractable in seconds - capture provenance has no hardware root"
+}

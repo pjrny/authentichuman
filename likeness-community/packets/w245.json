@@ -1,0 +1,38 @@
+{
+ "blocks": [
+  {
+   "confidence": "High",
+   "importance": 5,
+   "key_fact": "AUC 99.86 to 75.26; EER 1.02% to 31.01% (30.4x)",
+   "section": "A",
+   "stance": "FOR",
+   "tags": [
+    "detector-collapse",
+    " diffusion",
+    " generator-shift"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "verify-origin",
+ "capability_target": "https://www.epj-conferences.org/articles/epjconf/abs/2026/53/epjconf_r3eit2026_03007/epjconf_r3eit2026_03007.html",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "identify",
+ "id": "obs/w245",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2026-12-08",
+  "licence": "catalogued-source-link-only",
+  "source": "EPJ Web of Conferences 397, 03007",
+  "url": "https://www.epj-conferences.org/articles/epjconf/abs/2026/53/epjconf_r3eit2026_03007/epjconf_r3eit2026_03007.html"
+ },
+ "segments": [
+  "identification"
+ ],
+ "status": "paper",
+ "summary": "FakeAVCeleb-trained ResNet-50 zero-shot on Talking-HeadBench; oracle threshold F1 68.99 vs frozen 69.59, so feature degradation not prior shift; small diffusion adaptation recovers AUC to 98.59% unevenly. One backbone/dataset/benchmark.",
+ "title": "Ziani et al. (EPJ Web Conf 397, 03007): GAN-trained detector collapses 99.86% to 75.26% AUC on diffusion, EER 1.02% to 31.01%"
+}

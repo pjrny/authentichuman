@@ -1,0 +1,39 @@
+{
+ "blocks": [
+  {
+   "confidence": "Medium",
+   "importance": 3,
+   "key_fact": "Concealed-AI songs ~3x the plays of same artist's credited songs; causal penalty ~5% of plays after mandate",
+   "section": "D",
+   "stance": "FOR",
+   "tags": [
+    "disclosure-penalty",
+    " music-streaming",
+    " selection-effect",
+    " AI-crediting"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "license-likeness",
+ "capability_target": "https://minxia-chen.com/pdfs/Minxia%20Chen%20-%20Working%20Paper%20-%20The%20Selection%20Behind%20the%20Penalty%20-%20v4%20-%202026-11-13%200850.pdf",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "likeness",
+ "id": "obs/w96",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2026-08-27",
+  "licence": "catalogued-source-link-only",
+  "source": "Kang, Tan, Chen, Niu & Huang, working paper (27 Aug 2026)",
+  "url": "https://minxia-chen.com/pdfs/Minxia%20Chen%20-%20Working%20Paper%20-%20The%20Selection%20Behind%20the%20Penalty%20-%20v4%20-%202026-11-13%200850.pdf"
+ },
+ "segments": [
+  "monetization"
+ ],
+ "status": "paper",
+ "summary": "Kang, Tan, Chen, Niu & Huang, 'The Selection Behind the Penalty: Strategic and Mandatory AI Disclosure in Music Streaming' (working paper, 27 Aug 2026; v4 13 Nov 2026): on a leading music-streaming platform with voluntary AI crediting, concealed-AI songs outdraw the same artist's credited songs roughly threefold; artists disclose selectively - crediting AI on songs entering new genres or with more visible human contribution, concealing elsewhere; DiD estimate of the causal listener penalty after the 18 Sep 2025 mandate is ~5% of plays, concentrated at discovery and borne mainly by lower-status artists. Platform and tool pseudonymized (XMusic / Harmony.ai).",
+ "title": "Kang, Tan, Chen et al. (2026): concealed-AI songs outdraw credited songs ~3x on a music platform"
+}

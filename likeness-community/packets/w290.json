@@ -1,0 +1,40 @@
+{
+ "blocks": [
+  {
+   "confidence": "High",
+   "importance": 4,
+   "key_fact": "Reported substitute 15 Dec 2026; Senate-passed 20 May 2026; not law",
+   "section": "A",
+   "stance": "FOR",
+   "tags": [
+    "provenance",
+    " watermark",
+    " replica",
+    " identity-fraud",
+    " law"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "verify-origin",
+ "capability_target": "https://www.legislature.ohio.gov/legislation/136/SB163",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "identify",
+ "id": "obs/w290",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2026-12-15",
+  "licence": "catalogued-source-link-only",
+  "source": "Ohio Legislature SB 163 primary text/status; GovBuddy tracker verified 16 Dec 2026",
+  "url": "https://www.legislature.ohio.gov/legislation/136/SB163"
+ },
+ "segments": [
+  "identification"
+ ],
+ "status": "watch-pending",
+ "summary": "Ohio Sub. SB 163 (136th GA) passed Senate 20 May 2026; House Technology and Innovation Committee reported substitute 15 Dec 2026 (trackers mislabelled as passed chamber 16 Dec). As passed Senate: generative AI systems must place distinctive visible watermark on generated image/video, covered providers include provenance data, bar knowing watermark removal / false authenticity statements with intent to deceive, extend child-sexual-material offences to artificially generated depictions, prohibit identity fraud using replica of a person. Not law; needs House floor + governor.",
+ "title": "Ohio SB 163 reported as House substitute: AI watermark + provenance data + replica identity-fraud ban"
+}

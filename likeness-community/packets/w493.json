@@ -1,0 +1,40 @@
+{
+ "blocks": [
+  {
+   "confidence": "Medium",
+   "importance": 3,
+   "key_fact": "88.0% ID; TAR 83.6%@0.1%; -8.4pp real",
+   "section": "A",
+   "stance": "MIXED",
+   "tags": [
+    "biometrics",
+    " face-recognition",
+    " occlusion",
+    " fairness",
+    " identity-verification"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "verify-origin",
+ "capability_target": "https://www.frontiersin.org/journals/computer-science/articles/10.3389/fcomp.2026.1970625/pdf",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "identify",
+ "id": "obs/w493",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2026-12-21",
+  "licence": "catalogued-source-link-only",
+  "source": "Hidri, Frontiers in Computer Science 2026",
+  "url": "https://www.frontiersin.org/journals/computer-science/articles/10.3389/fcomp.2026.1970625/pdf"
+ },
+ "segments": [
+  "identification"
+ ],
+ "status": "watch-pending",
+ "summary": "Hidri, Front Comput Sci 8:1970625: shallow CNN periocular + MobileNetV2. Mask-status 96.5% (MaskedFace-Net), closed-set masked ID 88.0% (synthetic MillionCelebs), TAR 83.6% @ FAR 0.1%, EER 6.2%, 43.5 FPS. Drops up to 8.4pp on real masked faces (RMFD), largest subgroup gap 7.2pp age, single-run ablations, author: research framework not deployment-ready.",
+ "title": "HyDraFace masked-face ID: 88.0% closed-set, TAR 83.6% @FAR 0.1%, -8.4pp real masks"
+}

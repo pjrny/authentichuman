@@ -1,0 +1,40 @@
+{
+ "blocks": [
+  {
+   "confidence": "Medium",
+   "importance": 4,
+   "key_fact": "564 comments; silence defaults favour AI use",
+   "section": "D",
+   "stance": "MIXED",
+   "tags": [
+    "training-data",
+    " data-rights",
+    " consent-default",
+    " benefit-sharing",
+    " China"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "license-likeness",
+ "capability_target": "https://trustthebench.com/news/china-nda-ai-training-data-rules",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "likeness",
+ "id": "obs/w519",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2026-12-25",
+  "licence": "catalogued-source-link-only",
+  "source": "China NDA via CCTV/Xinhua reports",
+  "url": "https://trustthebench.com/news/china-nda-ai-training-data-rules"
+ },
+ "segments": [
+  "monetization"
+ ],
+ "status": "paper",
+ "summary": "NDA said 25 Dec will speed 26 Nov draft Several Opinions (12 points, 564 comments, consultation closed 6 Dec): lawfully obtained data usable training/inference; purpose-silent purchased data usable; derived data usable; providers train on client/device/cloud data only explicit authorisation; payment/benefit-sharing encouraged no rate; registration certificates due-care evidence. No final text/date/pilots; state-media reports, NDA announcement not opened.",
+ "title": "China NDA to fast-track AI training-data rules: silent contracts default permitted, processors need explicit client consent"
+}

@@ -1,0 +1,41 @@
+{
+ "blocks": [
+  {
+   "confidence": "High",
+   "importance": 4,
+   "key_fact": "House 218-205; ~$48.8M/school cap; Jan 3 deadline",
+   "section": "D",
+   "stance": "MIXED",
+   "tags": [
+    "NIL",
+    " legislation",
+    " antitrust",
+    " revenue-share-cap",
+    " owner-rights",
+    " law"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "license-likeness",
+ "capability_target": "https://www.usatoday.com/story/sports/college/2026/12/15/protect-college-sports-act-house-votes-to-approve-bill-senate-next-trump-ncaa/93251808007/",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "likeness",
+ "id": "obs/w307",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2026-12-15",
+  "licence": "catalogued-source-link-only",
+  "source": "USA Today reporting House roll-call vote, 15 Dec 2026 (roll calls 361/363/364 cited in legal summary)",
+  "url": "https://www.usatoday.com/story/sports/college/2026/12/15/protect-college-sports-act-house-votes-to-approve-bill-senate-next-trump-ncaa/93251808007/"
+ },
+ "segments": [
+  "monetization"
+ ],
+ "status": "paper",
+ "summary": "Five days after Dec 10 procedural defeat catalogued W157 (likely dead), House passed amended Protect College Sports Act (S.4668) 218-205 on 15 Dec, back to Senate (passed 77-22 in September). National NIL/revenue-sharing framework preempting state laws, limited antitrust exemption for NCAA/conferences, per-school athlete spending cap ~$48.8M/yr, NIL payments to recruits restricted, cap enforcement delayed to 1 Jan 2028. Dies 3 Jan 2027 if Senate does not concur.",
+ "title": "RE-EXAMINE W157: Protect College Sports Act passes House 218-205 on second try"
+}

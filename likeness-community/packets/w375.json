@@ -1,0 +1,39 @@
+{
+ "blocks": [
+  {
+   "confidence": "Low",
+   "importance": 3,
+   "key_fact": "Approval rights + royalties; terms undisclosed",
+   "section": "D",
+   "stance": "MIXED",
+   "tags": [
+    "likeness-licensing",
+    " creator",
+    " AI-presenter",
+    " royalties"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "license-likeness",
+ "capability_target": "https://episodo.ai/blog/creators-can-now-license-their-face-to-an-ai-presenter",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "likeness",
+ "id": "obs/w375",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2026-12-01",
+  "licence": "catalogued-source-link-only",
+  "source": "Episodo summary of Forbes/press reports",
+  "url": "https://episodo.ai/blog/creators-can-now-license-their-face-to-an-ai-presenter"
+ },
+ "segments": [
+  "monetization"
+ ],
+ "status": "watch-pending",
+ "summary": "Early Dec 2026 Forbes/press via Episodo summary: Kateryna Butenko (@milevskate, Dubai) built licensable AI double (face/voice/mannerisms) via Milev Media, recruits other creators; HIT.com representation agreement built character Katana on her likeness (Higgsfield image/video, ElevenLabs voice), approval over use, synthetic-presenter disclosure. Royalty terms/standardisation unknown; secondary summary, verify Forbes primary.",
+ "title": "Butenko/Milev Media: Dubai creator licenses AI likeness for presenter/game use with approval rights and royalties"
+}

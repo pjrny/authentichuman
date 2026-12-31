@@ -1,0 +1,40 @@
+{
+ "blocks": [
+  {
+   "confidence": "Medium",
+   "importance": 3,
+   "key_fact": "EER ITW 0.355 vs 0.413; ADD23 0.081 vs 0.188; N=200/corpus",
+   "section": "A",
+   "stance": "MIXED",
+   "tags": [
+    "audio-deepfake",
+    " quantum-kernel",
+    " svm",
+    " eer",
+    " small-data"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "verify-origin",
+ "capability_target": "https://arxiv.org/abs/2512.18797v1",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "identify",
+ "id": "obs/w482",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2025-12-21",
+  "licence": "catalogued-source-link-only",
+  "source": "Amin & Janeja arXiv:2512.18797",
+  "url": "https://arxiv.org/abs/2512.18797v1"
+ },
+ "segments": [
+  "identification"
+ ],
+ "status": "watch-pending",
+ "summary": "Preprint 21 Dec 2025, ICDM 2025-MLC workshop: identical mel-spectrogram + SVM, only kernel swapped, kernel computed on conventional computer, balanced N=200 per corpus, stratified 5-fold CV. QSVM vs classical EER: ASVspoof5 0.183 vs 0.299, ADD23 0.081 vs 0.188, ASVspoof2019 0.346 vs 0.399, In-the-Wild 0.355 vs 0.413. Small N, high absolute EER, no held-out generator, latency/calibration untested. Quantum-inspired classifier, not quantum forgery (not Section B evidence).",
+ "title": "Amin & Janeja QSVM (arXiv:2512.18797): quantum-kernel EER cuts 14-57% relative, ITW still 35.5%, simulated not quantum hardware"
+}

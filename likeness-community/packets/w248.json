@@ -1,0 +1,38 @@
+{
+ "blocks": [
+  {
+   "confidence": "Medium",
+   "importance": 4,
+   "key_fact": "56,570 deals; $775.11M cleared",
+   "section": "D",
+   "stance": "FOR",
+   "tags": [
+    "NIL",
+    " clearinghouse",
+    " power-law"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "license-likeness",
+ "capability_target": "https://www.on3.com/nil/news/college-sports-commission-nil-go-cleared-more-than-190-million-deals-september-october-2026/",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "likeness",
+ "id": "obs/w248",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2026-10-31",
+  "licence": "catalogued-source-link-only",
+  "source": "College Sports Commission NIL Go report Sep-Oct 2026 via secondary",
+  "url": "https://www.on3.com/nil/news/college-sports-commission-nil-go-cleared-more-than-190-million-deals-september-october-2026/"
+ },
+ "segments": [
+  "monetization"
+ ],
+ "status": "paper",
+ "summary": "Updates W180 (34,195/$355.24M to 30 June). Mean cleared deal ~$13,702 vs median deal ~$60 in drop, mean/median ~228x; cleared is contract value not paid amount.",
+ "title": "CSC NIL Go cumulative to 31 Oct 2026: 56,570 deals cleared, $775.11M; 2,877 not cleared, $177.14M"
+}

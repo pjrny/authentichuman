@@ -1,0 +1,39 @@
+{
+ "blocks": [
+  {
+   "confidence": "High",
+   "importance": 3,
+   "key_fact": "Super-recognizers +15% vs typical, +7% vs controls, d=0.55; n=36+89",
+   "section": "A",
+   "stance": "FOR",
+   "tags": [
+    "super-recognizers",
+    " synthetic-faces",
+    " averageness-cue",
+    " trainable-detection"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "verify-origin",
+ "capability_target": "https://pubmed.ncbi.nlm.nih.gov/41705896/",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "identify",
+ "id": "obs/w137",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2026-02-18",
+  "licence": "catalogued-source-link-only",
+  "source": "Dunn et al., British Journal of Psychology 117(4) (2026)",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/41705896/"
+ },
+ "segments": [
+  "identification"
+ ],
+ "status": "watch-pending",
+ "summary": "Dunn et al., Too good to be true, British Journal of Psychology 117(4):1279-1294 (epub 18 Feb 2026, DOI 10.1111/bjop.70063): 36 super-recognizers outperformed typical sample by 15% and 89 motivated controls by 7% (d=0.55); neural-network analysis found AI faces more centrally distributed (hyper-average) in face-space, a cue super-recognizers used.",
+ "title": "Dunn et al. (Br. J. Psychol. 2026): synthetic faces hyper-average; super-recognizers exploit centrality cue"
+}

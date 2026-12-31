@@ -1,0 +1,36 @@
+{
+ "blocks": [
+  {
+   "confidence": "High",
+   "importance": 4,
+   "key_fact": "36 studies, 51 experiments, 13,197 participants; 56.1% overall, 62.2% improvement subgroup, high heterogeneity",
+   "section": "A",
+   "stance": "FOR",
+   "tags": [
+    "human-detection,meta-analysis,still-faces"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "none",
+ "capability_target": "",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "identify",
+ "id": "obs/w522",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2026",
+  "licence": "catalogued-source-link-only",
+  "source": "Computers in Human Behavior: Artificial Humans (DOI 10.1016/j.chbah.2026.100332)",
+  "url": ""
+ },
+ "segments": [
+  "identification"
+ ],
+ "status": "paper",
+ "summary": "Humans barely above chance on static deepfake faces; training/aids help but stay unreliable",
+ "title": "Stockner et al. meta-analysis: humans 56.1% on still deepfake faces, 62.2% in improvement designs"
+}

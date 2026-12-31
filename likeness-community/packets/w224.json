@@ -1,0 +1,38 @@
+{
+ "blocks": [
+  {
+   "confidence": "Medium",
+   "importance": 3,
+   "key_fact": "+70% net key same data, 4D parameters",
+   "section": "B",
+   "stance": "FOR",
+   "tags": [
+    "QKD",
+    " quantum-communications",
+    " protection"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "seal-for-duration",
+ "capability_target": "https://arxiv.org/abs/2612.16702",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "protect",
+ "id": "obs/w224",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2026-12-10",
+  "licence": "catalogued-source-link-only",
+  "source": "Chaturvedi et al., arXiv",
+  "url": "https://arxiv.org/abs/2612.16702"
+ },
+ "segments": [
+  "protection"
+ ],
+ "status": "watch-pending",
+ "summary": "Second sifting step choosing key dimension after measurement removes intrinsic trade-off confining HD-QKD to short distance; composable finite-key security decoy-state BB84-like. arXiv:2612.16702, theoretical.",
+ "title": "Decoupling physical/key dimensions: high-dimensional QKD +70% net key, longer range"
+}

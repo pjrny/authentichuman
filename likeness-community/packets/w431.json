@@ -1,0 +1,40 @@
+{
+ "blocks": [
+  {
+   "confidence": "Medium",
+   "importance": 4,
+   "key_fact": "Bill 2222905 in committee; 30yr post-mortem; 300M won max",
+   "section": "D",
+   "stance": "FOR",
+   "tags": [
+    "likeness-rights",
+    " digital-replica",
+    " law",
+    " post-mortem",
+    " well-known"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "license-likeness",
+ "capability_target": "https://uncanny.news/stories/south-korea-likeness-bill-ai-face-voice-copies/",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "likeness",
+ "id": "obs/w431",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2026-11-17",
+  "licence": "catalogued-source-link-only",
+  "source": "Uncanny News 22 Dec 2026 citing MOIP + Assembly record",
+  "url": "https://uncanny.news/stories/south-korea-likeness-bill-ai-face-voice-copies/"
+ },
+ "segments": [
+  "monetization"
+ ],
+ "status": "paper",
+ "summary": "National Assembly bill proposed 17 Nov 2026, in committee, ministry briefing 22 Dec: would ban unfair commercial use of AI digital representations (face/voice/signature/movement recognisable as person) where features widely known in Korea and economically valuable; protection 30 years after death via designee/heirs; max 3 years prison or 300M won fine; not law, effect 1 year after promulgation if passed.",
+ "title": "South Korea bill 2222905: AI digital representation of well-known persons, 30 years post-mortem"
+}

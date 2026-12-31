@@ -1,0 +1,38 @@
+{
+ "blocks": [
+  {
+   "confidence": "Medium",
+   "importance": 3,
+   "key_fact": "5 models; 7/7 re-save tools stripped the manifest",
+   "section": "A",
+   "stance": "FOR",
+   "tags": [
+    "C2PA",
+    " platform-stripping",
+    " measured-test"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "verify-origin",
+ "capability_target": "https://blocksandcolors.de/en/blog/content-credentials-ai-images",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "identify",
+ "id": "obs/w48",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2026-12-03",
+  "licence": "catalogued-source-link-only",
+  "source": "blocksandcolors web-export test (3 Dec 2026)",
+  "url": "https://blocksandcolors.de/en/blog/content-credentials-ai-images"
+ },
+ "segments": [
+  "identification"
+ ],
+ "status": "paper",
+ "summary": "A blocksandcolors test of five current image models: every original carried signed C2PA; every copy re-saved through web tools as JPEG/WebP/PNG had lost it. Caveat: one image per model, presence-only check (signature validity not tested). An independent wild-web twin of W33.",
+ "title": "C2PA lost in 7 of 7 web re-saves"
+}

@@ -1,0 +1,40 @@
+{
+ "blocks": [
+  {
+   "confidence": "Medium",
+   "importance": 4,
+   "key_fact": "6 countries; Nigeria ~830k intl + 2.47M domestic applications cited, unverified",
+   "section": "B",
+   "stance": "AGAINST",
+   "tags": [
+    "passport",
+    " biometric",
+    " border",
+    " third-party-custody",
+    " law"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "seal-for-duration",
+ "capability_target": "https://www.afridevmonitor.co.za/post/prince-harry-meghan-modi-and-altman-named-in-massive-passport-data-leak-cybersecurity-news-al-jazeera",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "protect",
+ "id": "obs/w209",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2026-12-10",
+  "licence": "catalogued-source-link-only",
+  "source": "Al Jazeera syndication / UK govt statements",
+  "url": "https://www.afridevmonitor.co.za/post/prince-harry-meghan-modi-and-altman-named-in-massive-passport-data-leak-cybersecurity-news-al-jazeera"
+ },
+ "segments": [
+  "protection"
+ ],
+ "status": "watch-pending",
+ "summary": "Zveare Black Hat Europe 10 Dec 2026: flaws in Nigeria, Ethiopia, Ghana, Zambia, Fiji, Sri Lanka immigration systems allegedly exposed passport/visa/travel and some fingerprint records, could approve/reject visas. UK urgently investigating 11 Dec, no UK breach; Nigeria says 2025, addressed. Scale not independently verified.",
+ "title": "Six-country border-system flaws allegedly exposed passport/biometric records; UK investigating"
+}

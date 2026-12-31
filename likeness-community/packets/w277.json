@@ -1,0 +1,40 @@
+{
+ "blocks": [
+  {
+   "confidence": "Medium",
+   "importance": 4,
+   "key_fact": "1,141 items; 7 victims; 18 months upheld",
+   "section": "D",
+   "stance": "FOR",
+   "tags": [
+    "likeness",
+    " deepfake",
+    " law",
+    " criminal",
+    " sentencing"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "license-likeness",
+ "capability_target": "https://en.sedaily.com/society/2026/12/15/chinese-student-gets-prison-term-on-appeal-over-1000",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "likeness",
+ "id": "obs/w277",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2026-12-15",
+  "licence": "catalogued-source-link-only",
+  "source": "Seoul Economic Daily English, 15 Dec 2026",
+  "url": "https://en.sedaily.com/society/2026/12/15/chinese-student-gets-prison-term-on-appeal-over-1000"
+ },
+ "segments": [
+  "monetization"
+ ],
+ "status": "watch-pending",
+ "summary": "Seoul Northern District Court Criminal Appeals Division 15 Dec 2026 dismissed both defendant and prosecution appeals, upholding 18 months prison, 40 hours sexual-violence treatment, 5-year employment ban; defendant composited faces of 7 lab colleagues into 1,141 sexual deepfake items over ~6 months from Nov 2025 under Sexual Violence Punishment Act. Prosecution had sought 3 years.",
+ "title": "Seoul appeals court upholds 18-month sentence for 1,141 deepfake sexual images of 7 lab colleagues"
+}

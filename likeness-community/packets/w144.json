@@ -1,0 +1,39 @@
+{
+ "blocks": [
+  {
+   "confidence": "Medium",
+   "importance": 4,
+   "key_fact": "AI ads up to +19% CTR blind; disclosure up to -31.5%",
+   "section": "D",
+   "stance": "FOR",
+   "tags": [
+    "advertising",
+    " disclosure-penalty",
+    " blind-vs-disclosed",
+    " field-experiment"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "license-likeness",
+ "capability_target": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5638311",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "likeness",
+ "id": "obs/w144",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2025-11-03",
+  "licence": "catalogued-source-link-only",
+  "source": "Lee et al., SSRN working paper (2025); NYU Stern summary",
+  "url": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5638311"
+ },
+ "segments": [
+  "monetization"
+ ],
+ "status": "watch-pending",
+ "summary": "Lee, Todri, Adamopoulos & Ghose, The Impact of Visual Generative AI on Advertising Effectiveness (manuscript 21 Oct 2025, SSRN 3 Nov 2025, rev. 11 Dec 2025; NYU Stern summary 6 Nov 2025): fully AI-generated ads raised click-through up to 19% vs human expert ads in field setting; disclosing AI involvement reduced effectiveness/CTR up to 31.5%; AI-modified human ads no significant improvement.",
+ "title": "Lee et al.: fully-AI ads up to +19% CTR unlabeled, disclosure cuts effectiveness up to 31.5%"
+}

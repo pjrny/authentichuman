@@ -1,0 +1,38 @@
+{
+ "blocks": [
+  {
+   "confidence": "Medium",
+   "importance": 3,
+   "key_fact": "Deepfake fraud +31% YoY; overall fraud rate 2.2% to 1.6%; >5.8M samples",
+   "section": "A",
+   "stance": "FOR",
+   "tags": [
+    "deepfake-fraud",
+    " vendor-telemetry",
+    " identity-verification"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "verify-origin",
+ "capability_target": "https://prnewswire.co.uk/news-releases/europe-records-the-worlds-highest-deepfake-fraud-rate-as-ai-agents-and-cross-border-networks-rise-302941828.html",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "identify",
+ "id": "obs/w135",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2026-11-17",
+  "licence": "catalogued-source-link-only",
+  "source": "Sumsub Identity Fraud Report 2026-2027 via PR Newswire, 17 Nov 2026",
+  "url": "https://prnewswire.co.uk/news-releases/europe-records-the-worlds-highest-deepfake-fraud-rate-as-ai-agents-and-cross-border-networks-rise-302941828.html"
+ },
+ "segments": [
+  "identification"
+ ],
+ "status": "watch-pending",
+ "summary": "Sumsub (17 Nov 2026, sixth annual report): detected deepfake fraud up 31% worldwide year over year in 2026 (Europe +41%) while Sumsub global identity-fraud rate fell 28%, 2.2% (2025) to 1.6% (2026); based on >5.8M fraud samples from Sumsub internal verification/user-activity data plus surveys.",
+ "title": "Sumsub Identity Fraud Report 2026-2027: detected deepfake fraud +31% YoY while overall fraud rate fell"
+}

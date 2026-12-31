@@ -1,0 +1,38 @@
+{
+ "blocks": [
+  {
+   "confidence": "Medium",
+   "importance": 3,
+   "key_fact": "274 compositions; up to $48.6M; filed 23 Oct 2026, N.D. Cal.",
+   "section": "D",
+   "stance": "FOR",
+   "tags": [
+    "litigation",
+    " training-data",
+    " provenance"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "license-likeness",
+ "capability_target": "https://www.musicbusinessworldwide.com/rightsholders-behind-elvis-presleys-hits-sue-anthropic-for-more-than-48-6m-alleging-it-scraped-lyrics-to-274-songs-and-stripped-songwriter-credits-to-train-claude/",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "likeness",
+ "id": "obs/w27",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2026-10-23",
+  "licence": "catalogued-source-link-only",
+  "source": "ABG EPE IP LLC et al. v. Anthropic, N.D. Cal.",
+  "url": "https://www.musicbusinessworldwide.com/rightsholders-behind-elvis-presleys-hits-sue-anthropic-for-more-than-48-6m-alleging-it-scraped-lyrics-to-274-songs-and-stripped-songwriter-credits-to-train-claude/"
+ },
+ "segments": [
+  "monetization"
+ ],
+ "status": "paper",
+ "summary": "ABG EPE IP LLC et al. v. Anthropic: 274 Elvis Presley compositions allegedly copied without licence to train Claude, with sections 1201/1202 credit-stripping (CMI) claims \u2014 a provenance case, not just a training case. (A different 274 from W26.)",
+ "title": "Elvis catalog owners sue Anthropic"
+}

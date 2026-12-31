@@ -1,0 +1,41 @@
+{
+ "blocks": [
+  {
+   "confidence": "Medium",
+   "importance": 5,
+   "key_fact": "Launch 2 Jan 2027; BSI substantial not high; alleged loan exposure 20,000 euro",
+   "section": "B",
+   "stance": "AGAINST",
+   "tags": [
+    "EUDI-wallet",
+    "credential-lending",
+    "relay-attack",
+    "revocation",
+    "holder-binding",
+    "law"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "seal-for-duration",
+ "capability_target": "https://secnews.co.uk/2026/12/d-you-wallet-researcher-cease-and-desist-40c3-cma-defence/",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "protect",
+ "id": "obs/w562",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2026-12-27",
+  "licence": "catalogued-source-link-only",
+  "source": "40C3 talk 27 Dec via heise secondary",
+  "url": "https://secnews.co.uk/2026/12/d-you-wallet-researcher-cease-and-desist-40c3-cma-defence/"
+ },
+ "segments": [
+  "protection"
+ ],
+ "status": "paper",
+ "summary": "27 Dec 40C3 sandbox demo: disguised app can relay victim eID NFC+PIN to attacker wallet creating valid identity in victim name; proofs tied to wallet/cloud-HSM not holder, lending possible, holder cannot detect copies, revocation code to activator. Launch 2 Jan 2027 BSI substantial only, 30-40% excluded per Kastl. Developer counters theoretical/sandbox, live adds device binding.",
+ "title": "RE-EXAMINE W174/W546: Germany d-you wallet credential lending/theft demo at 40C3"
+}

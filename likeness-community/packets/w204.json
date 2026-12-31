@@ -1,0 +1,40 @@
+{
+ "blocks": [
+  {
+   "confidence": "Medium",
+   "importance": 4,
+   "key_fact": "Pay-at-generation + streaming; split undisclosed",
+   "section": "D",
+   "stance": "FOR",
+   "tags": [
+    "licensed-remix",
+    " attribution",
+    " pay-at-generation",
+    " K-pop",
+    " provenance"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "license-likeness",
+ "capability_target": "https://www.recordoftheday.com/news-and-press/neutune-signs-new-licensing-agreement-with-rbw-and-launches-pilot-project-with-beyond-music-asias-largest-music-ip-investment-company",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "likeness",
+ "id": "obs/w204",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2026-12-10",
+  "licence": "catalogued-source-link-only",
+  "source": "Neutune release via Record of the Day, 10 Dec 2026",
+  "url": "https://www.recordoftheday.com/news-and-press/neutune-signs-new-licensing-agreement-with-rbw-and-launches-pilot-project-with-beyond-music-asias-largest-music-ip-investment-company"
+ },
+ "segments": [
+  "monetization"
+ ],
+ "status": "watch-pending",
+ "summary": "Neutune licenses RBW/DSP Media/WM Entertainment catalogues for MixAudio remixing; rights holders credited at generation, compensated at generation and on streaming of source+remix, proportional to logged use; no training on catalogue claimed. Beyond Music pilot >35,000 songs; KOMCA/Korea Copyright Commission talks. Artist share undisclosed.",
+ "title": "Neutune x RBW: licensed AI remix, pay at generation and again on streaming"
+}

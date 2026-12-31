@@ -1,0 +1,38 @@
+{
+ "blocks": [
+  {
+   "confidence": "High",
+   "importance": 2,
+   "key_fact": "Calendar No. 446 as of 5 Nov 2026; expiry 3 Jan 2027",
+   "section": "D",
+   "stance": "MIXED",
+   "tags": [
+    "NO-FAKES",
+    " likeness-rights",
+    " legislation"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "license-likeness",
+ "capability_target": "https://www.govinfo.gov/bulkdata/xml/BILLS/119/2/s/BILLS-119s4591rs.xml",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "likeness",
+ "id": "obs/w06",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2026-11-05",
+  "licence": "catalogued-source-link-only",
+  "source": "U.S. Senate calendar (S. 4591)",
+  "url": "https://www.govinfo.gov/bulkdata/xml/BILLS/119/2/s/BILLS-119s4591rs.xml"
+ },
+ "segments": [
+  "monetization"
+ ],
+ "status": "paper",
+ "summary": "The NO FAKES Act remains stalled on the Senate calendar (No. 446) with no floor action; the bills die on 3 Jan 2027 if unpassed.",
+ "title": "NO FAKES still stalled (status update)"
+}

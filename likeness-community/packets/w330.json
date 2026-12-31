@@ -1,0 +1,39 @@
+{
+ "blocks": [
+  {
+   "confidence": "High",
+   "importance": 3,
+   "key_fact": "10-point framework; zero legal force today; resolution vote early 2027",
+   "section": "B",
+   "stance": "MIXED",
+   "tags": [
+    "AI-governance",
+    " human-in-loop",
+    " deepfake-rights",
+    " framework"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "seal-for-duration",
+ "capability_target": "https://democraticleader.house.gov/sites/evo-subsites/democraticleader.house.gov/files/evo-media-document/ai-bill-of-rights-a-framework-for-the-future.pdf",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "protect",
+ "id": "obs/w330",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2026-12-16",
+  "licence": "catalogued-source-link-only",
+  "source": "AI Bill of Rights framework PDF, democraticleader.house.gov, 16 Dec 2026",
+  "url": "https://democraticleader.house.gov/sites/evo-subsites/democraticleader.house.gov/files/evo-media-document/ai-bill-of-rights-a-framework-for-the-future.pdf"
+ },
+ "segments": [
+  "protection"
+ ],
+ "status": "watch-pending",
+ "summary": "House Democratic Commission on AI and Innovation Economy framework released 16 Dec 2026 (Jeffries; co-chairs Lieu/Gottheimer/Foushee): 10 rights incl. mandatory time-bound government review before frontier deployment (no self-policing), notice + human decision-maker on request for consequential AI decisions, data privacy and protection from deepfakes/fraud/surveillance pricing, IP protection from scraping bots, human-in-loop healthcare. Principles only, not bill text or law; nonbinding resolution vote promised early 120th Congress (from 3 Jan 2027).",
+ "title": "House Democrats AI Bill of Rights: mandatory pre-deployment review, human decision-maker on request, deepfake protection right"
+}

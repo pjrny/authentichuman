@@ -1,0 +1,39 @@
+{
+ "blocks": [
+  {
+   "confidence": "High",
+   "importance": 4,
+   "key_fact": "$10/track recoupable; 25% of net; >30,000 artists",
+   "section": "D",
+   "stance": "MIXED",
+   "tags": [
+    "music-licensing",
+    " opt-in",
+    " training-data",
+    " revenue-share"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "license-likeness",
+ "capability_target": "https://www.globenewswire.com/news-release/2026/12/10/3419407/0/en/landr-opens-its-fair-trade-ai-program-to-artists-across-all-distributors-offering-10-advances-per-eligible-track.html",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "likeness",
+ "id": "obs/w159",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2026-12-10",
+  "licence": "catalogued-source-link-only",
+  "source": "LANDR via GlobeNewswire, 10 Dec 2026",
+  "url": "https://www.globenewswire.com/news-release/2026/12/10/3419407/0/en/landr-opens-its-fair-trade-ai-program-to-artists-across-all-distributors-offering-10-advances-per-eligible-track.html"
+ },
+ "segments": [
+  "monetization"
+ ],
+ "status": "paper",
+ "summary": "Opt-in AI-training licensing for independent musicians now distributor-agnostic: submit released tracks, keep ownership, $10 recoupable advance per eligible track, artists collectively share 25% of net AI licensing revenue allocated by dataset contribution; >30,000 artists signed up; ElevenLabs named licensee; requires 100% ownership of recording and composition; advance-takers locked until recouped or 24 months.",
+ "title": "LANDR Fair Trade AI opens to all distributors: $10/track advance, 25% net pool"
+}

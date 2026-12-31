@@ -1,0 +1,40 @@
+{
+ "blocks": [
+  {
+   "confidence": "Medium",
+   "importance": 4,
+   "key_fact": "~70,000 initial records; non-match deletion <2s; start Feb 2027",
+   "section": "A",
+   "stance": "AGAINST",
+   "tags": [
+    "facial-recognition",
+    " biometric-breach",
+    " consent",
+    " retail-surveillance",
+    " watchlist"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "verify-origin",
+ "capability_target": "https://www.monoscoops.com/story/bunnings-facial-recognition-privacy-oaic-south-australia-d39cf332/",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "identify",
+ "id": "obs/w531",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2026-12-27",
+  "licence": "catalogued-source-link-only",
+  "source": "ABC News via MonoScoops; OAIC statement",
+  "url": "https://www.monoscoops.com/story/bunnings-facial-recognition-privacy-oaic-south-australia-d39cf332/"
+ },
+ "segments": [
+  "identification"
+ ],
+ "status": "paper",
+ "summary": "ABC 27 Dec: Bunnings confirms FRT switches on South Australia Feb 2027, national from mid-2027, despite 9 Dec breach (names/addresses/emails/phones ~70,000; 26-27 Dec emailed all online customers data may have been accessed, total unconfirmed; no biometric data stated, system not yet running). OAIC: high-privacy-risk, biometric characteristics cannot readily be changed if compromised, mosaic effect, Feb 2026 tribunal exemption (2018-21 use contravened privacy law, no consent/notice) is not a green light. Safeguards: encrypted watchlist, non-match deleted <2s, 2-staff alert review, alert data deleted 72h; 8,066 threatening/violent incidents 2025-26 (+161% vs 2021-22), repeat offenders 28%.",
+ "title": "Bunnings keeps Feb 2027 facial-recognition rollout after 70,000-record breach widens; OAIC: biometric traits cannot be reissued"
+}

@@ -1,0 +1,40 @@
+{
+ "blocks": [
+  {
+   "confidence": "High",
+   "importance": 5,
+   "key_fact": "15/20 corpora single-feature EER <=35%; commercial FP 2.1%->20.1% at 1s",
+   "section": "A",
+   "stance": "FOR",
+   "tags": [
+    "audio-deepfake",
+    " shortcut-learning",
+    " dataset-audit",
+    " voice-detection",
+    " false-positives"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "verify-origin",
+ "capability_target": "https://arxiv.org/abs/2612.07089",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "identify",
+ "id": "obs/w314",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2026-12-04",
+  "licence": "catalogued-source-link-only",
+  "source": "M\u00fcller et al., arXiv:2612.07089, 4 Dec 2026 (accepted AAAI-2027)",
+  "url": "https://arxiv.org/abs/2612.07089"
+ },
+ "segments": [
+  "identification"
+ ],
+ "status": "paper",
+ "summary": "arXiv:2612.07089 (4 Dec 2026, v2 7 Dec; accepted AAAI-2027 per Resemble AI summary): audit of 20 widely used audio-deepfake corpora (2.9M files) finds trivial single features (duration, silence, loudness, spoken content) strongly correlate with real/fake label - in 15 of 20 corpora one feature alone reaches EER <=35% (best 2.9%, leading silence, MLAAD/M-AILABS; FakeOrReal duration band 0.8-3.1s alone 16.1% EER). Three academic detectors (AASIST, TCM-ADD, Nes2Net) trained on FakeOrReal show 86-100% false positives on real speech truncated to 1s out of domain; duration-normalising preprocessing does not remove effect. Black-box commercial detector: false positives on real CommonVoice rise 2.1% to 20.1% when truncated 4s to 1s (short=fake prior). Co-authors include Resemble AI (vendor) with Fraunhofer AISEC and universities - vendor caveat. Fraud cases in drop (Arup etc.) already in paper, not part of this finding.",
+ "title": "M\u00fcller et al.: audio deepfake detectors learn trivial shortcuts - duration/silence/loudness, commercial detector FP 2.1% to 20.1% on truncation"
+}

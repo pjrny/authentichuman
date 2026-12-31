@@ -1,0 +1,40 @@
+{
+ "blocks": [
+  {
+   "confidence": "High",
+   "importance": 5,
+   "key_fact": "$319B / 2.3M reports = 46% of 2025 BSA filings; ATO +425% value 2019-2025",
+   "section": "A",
+   "stance": "FOR",
+   "tags": [
+    "identity-fraud",
+    " BSA",
+    " account-takeover",
+    " FinCEN",
+    " verification-failure"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "verify-origin",
+ "capability_target": "https://home.treasury.gov/news/press-releases/sb0718",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "identify",
+ "id": "obs/w319",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2026-12-18",
+  "licence": "catalogued-source-link-only",
+  "source": "FinCEN Financial Trend Analysis via Treasury press release sb0718, 18 Dec 2026",
+  "url": "https://home.treasury.gov/news/press-releases/sb0718"
+ },
+ "segments": [
+  "identification"
+ ],
+ "status": "paper",
+ "summary": "FinCEN Financial Trend Analysis 18 Dec 2026 (BSA data 2019-2025, ~16M identity-related reports, >$2.1T): in 2025 ~2.3M identity-related reports (46% of ~5M BSA reports) flagged ~$319B suspicious activity (just over 1% of GDP); suspected fraud ~2M reports / ~$243B. Account takeover ~237,000 reports / >$25B in 2025, value +425% 2019-2025; cyber-incident value +333%, volume +242%. Amounts are flagged suspicious value, not proven losses - can include attempts, both-direction flows, lawful funds; deepfake tag (created Nov 2024) on only ~450 reports in 2025 per secondary table read, so deepfake share is a floor set by filer wording. Distinct from W172 FinCEN deepfake/KYC notice.",
+ "title": "FinCEN: $319B identity-related suspicious activity in 2025, 46% of all BSA reports, account takeover value +425% since 2019"
+}

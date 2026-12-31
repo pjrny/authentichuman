@@ -1,0 +1,39 @@
+{
+ "blocks": [
+  {
+   "confidence": "Medium",
+   "importance": 4,
+   "key_fact": "Deepfake detections +165% YoY; injection attacks +224%; ~1 deepfake attack every 3 minutes",
+   "section": "A",
+   "stance": "FOR",
+   "tags": [
+    "identity-fraud",
+    " deepfake-detection",
+    " injection-attacks",
+    " vendor-telemetry"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "verify-origin",
+ "capability_target": "https://www.morningstar.com/news/business-wire/20261116407063/entrust-2027-identity-fraud-report-professional-fraud-networks-drive-record-growth-in-ai-fortified-and-human-targeted-attacks",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "identify",
+ "id": "obs/w80",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2026-11-17",
+  "licence": "catalogued-source-link-only",
+  "source": "Entrust 2027 Identity Fraud Report (17 Nov 2026); CFO Dive coverage 25 Nov 2026",
+  "url": "https://www.morningstar.com/news/business-wire/20261116407063/entrust-2027-identity-fraud-report-professional-fraud-networks-drive-record-growth-in-ai-fortified-and-human-targeted-attacks"
+ },
+ "segments": [
+  "identification"
+ ],
+ "status": "paper",
+ "summary": "Entrust's 2027 Identity Fraud Report (data 1 Sep 2025-31 Aug 2026, >1bn verifications, 195 countries; released 17 Nov 2026) finds deepfake detections in identity checks up 165% year on year and injection attacks up 224%, about one detected deepfake attack every three minutes - materially worse than the 2026 report's 1-in-5 biometric attempts and +40% injection growth already in the paper.",
+ "title": "Entrust 2027 Identity Fraud Report: deepfake detections +165%, injection attacks +224%"
+}

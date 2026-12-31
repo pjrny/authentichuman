@@ -1,0 +1,24 @@
+{
+ "reproducibility": {
+  "projections": 1068,
+  "hash_equal": true,
+  "manifest_hash": "f47cded957276ddc9d618d7fee0c353f9901ebc571723da4d61c7ab6ddbe762a"
+ },
+ "fail_closed": {
+  "licence_gate_absent_capability": true,
+  "status_gate_absent_capability": true,
+  "schema_gate_raises": true,
+  "ceiling_gate_name_icon_only": true
+ },
+ "rule0": {
+  "packets_where_packet_structure_changes_output": 150,
+  "total_packets": 356,
+  "verdict": "non-cosmetic"
+ },
+ "crosswalk": {
+  "authored_records": 356,
+  "surfaces_per_packet": 3,
+  "projections": 1068,
+  "facts_authored_twice": 0
+ }
+}

@@ -1,0 +1,40 @@
+{
+ "blocks": [
+  {
+   "confidence": "High",
+   "importance": 3,
+   "key_fact": "Aggregation reliably improved accuracy; bad AI advice was followed despite prevalence cues",
+   "section": "A",
+   "stance": "FOR",
+   "tags": [
+    "deepfake-detection",
+    " human-detection",
+    " aggregation",
+    " AI-advice",
+    " psychology"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "verify-origin",
+ "capability_target": "https://link.springer.com/content/pdf/10.1186/s41235-026-00758-2_reference.pdf",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "identify",
+ "id": "obs/w86",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2026-09-22",
+  "licence": "catalogued-source-link-only",
+  "source": "Kramer & Lister, Cognitive Research: Principles and Implications (2026)",
+  "url": "https://link.springer.com/content/pdf/10.1186/s41235-026-00758-2_reference.pdf"
+ },
+ "segments": [
+  "identification"
+ ],
+ "status": "paper",
+ "summary": "Kramer & Lister, 'Improving human performance in deepfake detection: limits of aggregation and human-AI collaboration', Cognitive Research: Principles and Implications (accepted 22 Sep 2026, Article in Press): across 4 experiments with YouTube clips vs deepfakes, humans were above chance but modest and error-prone; aggregating responses across the full sample reliably improved accuracy (wisdom of crowds); simulated algorithmic guidance helped when highly accurate, but participants followed incorrect advice, unaffected by deepfake prevalence.",
+ "title": "Kramer & Lister: aggregation helps deepfake detection, bad AI advice hurts (Cogn. Res. 2026)"
+}

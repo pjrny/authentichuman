@@ -1,0 +1,40 @@
+{
+ "blocks": [
+  {
+   "confidence": "High",
+   "importance": 5,
+   "key_fact": "ML-DSA-44/65/87 allowed in C2PA 2.5; c2patool verification lagging Dec 2026",
+   "section": "B",
+   "stance": "FOR",
+   "tags": [
+    "C2PA",
+    " ML-DSA",
+    " PQC",
+    " provenance-signatures",
+    " archival"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "seal-for-duration",
+ "capability_target": "https://spec.c2pa.org/specifications/specifications/2.5/specs/C2PA_Specification.html",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "protect",
+ "id": "obs/w139",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2026-10-09",
+  "licence": "catalogued-source-link-only",
+  "source": "C2PA Technical Specification 2.5 (Oct 2026); IBC2026 Q-Stream; Provemark verifier docs",
+  "url": "https://spec.c2pa.org/specifications/specifications/2.5/specs/C2PA_Specification.html"
+ },
+ "segments": [
+  "protection"
+ ],
+ "status": "paper",
+ "summary": "C2PA Technical Specification 2.5 (Oct 2026, PDF dated 9 Oct 2026) s.12.3.1 permits ML-DSA-44/-65/-87 (FIPS 204) claim signatures, COSE ids -48/-49/-50, optional alongside classical algorithms; signature sizes approx 2,420/3,309/4,627 bytes. IBC2026 Q-Stream demo (11-14 Sep 2026, before spec date) showed live C2PA signed with ML-DSA. Dec 2026 third-party verifier docs state c2patool did not yet verify ML-DSA claim signatures.",
+ "title": "C2PA 2.5 allows ML-DSA claim signatures; verifier ecosystem lags"
+}

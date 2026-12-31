@@ -1,0 +1,39 @@
+{
+ "blocks": [
+  {
+   "confidence": "High",
+   "importance": 5,
+   "key_fact": "87 percent claimed; 63 percent Golle re-estimate",
+   "section": "A",
+   "stance": "FOR",
+   "tags": [
+    "foundations",
+    " re-identification",
+    " quasi-identifiers",
+    " anonymity"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "verify-origin",
+ "capability_target": "https://dataprivacylab.org/projects/identifiability/paper1.pdf",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "identify",
+ "id": "obs/w285",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2000-01-01",
+  "licence": "catalogued-source-link-only",
+  "source": "Sweeney CMU WP3 2000; Golle WPES 2006",
+  "url": "https://dataprivacylab.org/projects/identifiability/paper1.pdf"
+ },
+ "segments": [
+  "identification"
+ ],
+ "status": "paper",
+ "summary": "Latanya Sweeney, Simple Demographics Often Identify People Uniquely, CMU Data Privacy Working Paper 3 (2000): using 1990 Census summary data, 87 percent (216M/248M) likely unique on 5-digit ZIP, gender, full date of birth; 53 percent on place+gender+DOB. Working paper not peer-reviewed, method undocumented; Golle WPES 2006 on 2000 Census found 63 percent and 61 percent for 1990, discrepancy unexplained.",
+ "title": "FOUNDATIONS: Sweeney (2000) ZIP+gender+DOB likely unique for 87 percent; Golle re-estimate 63 percent"
+}

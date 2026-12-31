@@ -1,0 +1,41 @@
+{
+ "blocks": [
+  {
+   "confidence": "Medium",
+   "importance": 4,
+   "key_fact": "Rules eff. 2027-01-14; review 45d; HITL not exemption",
+   "section": "B",
+   "stance": "FOR",
+   "tags": [
+    "human-in-the-loop",
+    " AI-governance",
+    " automated-decisions",
+    " consumer-rights",
+    " law",
+    " classification"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "seal-for-duration",
+ "capability_target": "https://www.jdsupra.com/legalnews/a-human-in-the-loop-and-colorado-s-admt-5641013/",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "protect",
+ "id": "obs/w492",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2026-12-25",
+  "licence": "catalogued-source-link-only",
+  "source": "Colorado Dept of Law 4 CCR 904-6 via JD Supra",
+  "url": "https://www.jdsupra.com/legalnews/a-human-in-the-loop-and-colorado-s-admt-5641013/"
+ },
+ "segments": [
+  "protection"
+ ],
+ "status": "paper",
+ "summary": "SB 26-189 ADMT Act applies consequential decisions from 1 Jan 2027 (education, employment, housing, lending, insurance, health, essential gov). Rules adopted 19 Nov, AG-approved 9 Dec, published Colorado Register 25 Dec, effective 14 Jan 2027, enforcement pause to ~14 Apr. ADMT output reviewed/screened by deployer presumed materially influential: human-in-loop does not remove scope. Pre-use notice, adverse explanation 30d, info requests 15d, access/correction 45d, meaningful human review ack 10d/complete 45d by reviewer with primary evidence+training capable of changing outcome. Law-firm summaries.",
+ "title": "Colorado ADMT rules final: meaningful human review must be able to change outcome"
+}

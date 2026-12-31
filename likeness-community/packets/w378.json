@@ -1,0 +1,39 @@
+{
+ "blocks": [
+  {
+   "confidence": "High",
+   "importance": 3,
+   "key_fact": "Dual marking default-on, every output (vendor claim)",
+   "section": "A",
+   "stance": "FOR",
+   "tags": [
+    "C2PA",
+    " SynthID",
+    " default-on",
+    " provenance"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "verify-origin",
+ "capability_target": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "identify",
+ "id": "obs/w378",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2026-12-08",
+  "licence": "catalogued-source-link-only",
+  "source": "Google blog (vendor)",
+  "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/"
+ },
+ "segments": [
+  "identification"
+ ],
+ "status": "watch-pending",
+ "summary": "Google announced 8 Dec 2026 every image generated or edited with Nano Banana 3 carries imperceptible SynthID watermark and C2PA Content Credentials, checkable in Gemini app/Search/Chrome/SynthID Detector. Vendor announcement; no survival-through-distribution test; SynthID Google-only.",
+ "title": "Google Nano Banana 3: every generated/edited image carries SynthID + C2PA"
+}

@@ -1,0 +1,41 @@
+{
+ "blocks": [
+  {
+   "confidence": "High",
+   "importance": 5,
+   "key_fact": "$1B penalty; default-on from May 2025",
+   "section": "B",
+   "stance": "FOR",
+   "tags": [
+    "consent",
+    " default-on",
+    " COPPA",
+    " parental-control",
+    " data-deletion",
+    " AI-governance"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "seal-for-duration",
+ "capability_target": "https://www.ftc.gov/news-events/news/press-releases/2026/12/ftc-will-require-google-pay-record-1-billion-settle-charges-it-violated-childrens-privacy-law",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "protect",
+ "id": "obs/w303",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2026-12-16",
+  "licence": "catalogued-source-link-only",
+  "source": "FTC press release, Dec 2026",
+  "url": "https://www.ftc.gov/news-events/news/press-releases/2026/12/ftc-will-require-google-pay-record-1-billion-settle-charges-it-violated-childrens-privacy-law"
+ },
+ "segments": [
+  "protection"
+ ],
+ "status": "paper",
+ "summary": "FTC announced 16 Dec 2026 Google pays $1B, largest COPPA Rule penalty ever, settling charges it turned Gemini chatbot and Gemini-in-Search on by default for under-13s without clear parental notice/verifiable consent despite parental-control promises; proposed stipulated order (N.D. Cal., 2-0 Commission vote, needs judge signature) requires chatbot-free Search option at no extra price, on/off parental controls, deletion of children's Gemini personal information absent consent, COPPA compliance programme. Allegations not admitted.",
+ "title": "FTC v Google: record $1B COPPA settlement, Gemini default-on for under-13s"
+}

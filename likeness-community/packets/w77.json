@@ -1,0 +1,40 @@
+{
+ "blocks": [
+  {
+   "confidence": "Medium",
+   "importance": 3,
+   "key_fact": "Filed 15 Sep 2026; motion to dismiss 4 Dec 2026; 1,000 named recordings; $150k/work max",
+   "section": "D",
+   "stance": "FOR",
+   "tags": [
+    "AI-slop",
+    " distributor-liability",
+    " UMG",
+    " DistroKid",
+    " copyright"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "license-likeness",
+ "capability_target": "https://www.aimusicpreneur.com/knowledge-base/legal/umg-distrokid-ai-distribution-case/",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "likeness",
+ "id": "obs/w77",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2026-12-04",
+  "licence": "catalogued-source-link-only",
+  "source": "UMG v. DistroKid, D. Del. 1:26-cv-01156; motion reported THR 4 Dec 2026",
+  "url": "https://www.aimusicpreneur.com/knowledge-base/legal/umg-distrokid-ai-distribution-case/"
+ },
+ "segments": [
+  "monetization"
+ ],
+ "status": "paper",
+ "summary": "UMG (with Capitol) sued DistroKid in Delaware on 15 Sep 2026 (1:26-cv-01156), alleging deceptive trade practices and copyright infringement over ~1,000-2,000 named recordings, including AI-generated 'slop' passed off as human artist releases and speed-altered copies; up to $150,000 per work. DistroKid moved to dismiss on 4 Dec, arguing UMG named only 5 unflagged tracks among tens of millions and that UMG's own CD Baby, FUGA and Soundrop run similar distribution platforms. No ruling yet; UMG replies mid-Jan 2027.",
+ "title": "UMG v. DistroKid: first distributor-liability test for AI slop"
+}

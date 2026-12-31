@@ -1,0 +1,42 @@
+{
+ "blocks": [
+  {
+   "confidence": "Medium",
+   "importance": 4,
+   "key_fact": "3 payment streams; rates undisclosed; songwriter opt-out default",
+   "section": "D",
+   "stance": "MIXED",
+   "tags": [
+    "licensing",
+    " royalties",
+    " attribution",
+    " training-data",
+    " prompt-reference",
+    " opt-in-opt-out",
+    " music"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "license-likeness",
+ "capability_target": "https://mubert.com/blog/spotify-ai-remix-payments-artists-training-streaming",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "likeness",
+ "id": "obs/w306",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2026-12-16",
+  "licence": "catalogued-source-link-only",
+  "source": "Kobalt songwriter email + Merlin partner message via Billboard, 16 Dec 2026; Spotify spokesperson confirmed licensing details; Mubert summary 17 Dec",
+  "url": "https://mubert.com/blog/spotify-ai-remix-payments-artists-training-streaming"
+ },
+ "segments": [
+  "monetization"
+ ],
+ "status": "watch-pending",
+ "summary": "Spotify forthcoming AI remix/cover tool pays rightsholders three ways: model training, per prompt-reference/inference use, and normal streaming royalties on saved/shared outputs tied to original recording; outputs watermarked, attributed, locked inside Spotify. Artists opt-in, but Kobalt/peermusic songwriters included opt-out by default. No rates disclosed; publisher/label parity on training only. Reported $4-5/month Premium add-on, Q1 2027 launch (FT, unconfirmed). Every rightsholder on a song must approve fan remix use.",
+ "title": "Spotify AI remix: three-stream payment architecture (training / prompt-reference / streaming)"
+}

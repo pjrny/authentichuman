@@ -1,0 +1,39 @@
+{
+ "blocks": [
+  {
+   "confidence": "High",
+   "importance": 4,
+   "key_fact": "No consistent AI penalty across 47 studies; only 10 tested disclosure cues directly",
+   "section": "D",
+   "stance": "MIXED",
+   "tags": [
+    "disclosure-penalty",
+    " journalism",
+    " systematic-review",
+    " trust"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "license-likeness",
+ "capability_target": "https://www.frontiersin.org/journals/artificial-intelligence/articles/10.3389/frai.2026.1815243/full",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "likeness",
+ "id": "obs/w94",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2026-05-05",
+  "licence": "catalogued-source-link-only",
+  "source": "Licenji & Hoxha, Front. Artif. Intell. 9:1815243 (2026)",
+  "url": "https://www.frontiersin.org/journals/artificial-intelligence/articles/10.3389/frai.2026.1815243/full"
+ },
+ "segments": [
+  "monetization"
+ ],
+ "status": "paper",
+ "summary": "Licenji & Hoxha, 'When news is written by artificial intelligence', Frontiers in Artificial Intelligence 9:1815243 (5 May 2026; PRISMA, 492 records to 290 screened to 47 studies): no consistent 'AI penalty' for AI-involved journalism; reactions shifted with topic, baseline trust, source/outlet cues, and whether human oversight was signalled; disclosure-cue evidence limited to 10 studies, dominated by null/conditional findings.",
+ "title": "Licenji & Hoxha (2026): systematic review of 47 studies finds no consistent AI penalty in journalism"
+}

@@ -1,0 +1,39 @@
+{
+ "blocks": [
+  {
+   "confidence": "Medium",
+   "importance": 4,
+   "key_fact": "10,217 images; C2PA systematically stripped by X CDN",
+   "section": "A",
+   "stance": "FOR",
+   "tags": [
+    "C2PA-stripping",
+    " platform-CDN",
+    " GPT-Image-2",
+    " provenance-survival"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "verify-origin",
+ "capability_target": "https://arxiv.org/abs/2604.25370?context=cs",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "identify",
+ "id": "obs/w140",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2026-04-28",
+  "licence": "catalogued-source-link-only",
+  "source": "Zewde et al., arXiv:2604.25370 (2026)",
+  "url": "https://arxiv.org/abs/2604.25370?context=cs"
+ },
+ "segments": [
+  "identification"
+ ],
+ "status": "watch-pending",
+ "summary": "Zewde et al., GPT-Image-2 in the Wild, arXiv:2604.25370 (28 Apr 2026, v3 25 Oct 2026): 10,217 GPT-Image-2 images curated within six days from 27,662 collected X records; X/Twitter CDN systematically removes C2PA Content Credentials on upload.",
+ "title": "Zewde et al.: 10,217 GPT-Image-2 images from X, C2PA stripped by CDN on upload"
+}

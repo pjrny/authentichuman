@@ -1,0 +1,40 @@
+{
+ "blocks": [
+  {
+   "confidence": "High",
+   "importance": 4,
+   "key_fact": "~3M images / ~23k child-appearing in 11 days (CCDH, cited); OR $25k, VA $2,500 per willful violation",
+   "section": "B",
+   "stance": "FOR",
+   "tags": [
+    "deepfake",
+    " consumer-protection",
+    " state-AG",
+    " likeness",
+    " law"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "seal-for-duration",
+ "capability_target": "https://superchargeddaily.com/dispatch/grok-virginia-oregon-lawsuits.html",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "protect",
+ "id": "obs/w360",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2026-11-23",
+  "licence": "catalogued-source-link-only",
+  "source": "Supercharged Daily / Le Latent reporting AG releases and complaints",
+  "url": "https://superchargeddaily.com/dispatch/grok-virginia-oregon-lawsuits.html"
+ },
+ "segments": [
+  "protection"
+ ],
+ "status": "watch-pending",
+ "summary": "Oregon AG Dan Rayfield (Multnomah County, Unlawful Trade Practices Act, penalties up to $25,000 per willful violation) and Virginia AG Jay Jones (Richmond Circuit Court, Consumer Protection Act, up to $2,500 per willful violation) filed coordinated suits 22-23 Nov 2026 against SpaceX Super Intelligence, X Corp. and SpaceX, alleging Grok was marketed as safe while generating non-consensual sexual images. Both cite CCDH estimate ~3M sexualised images 29 Dec 2025-8 Jan 2026 incl. ~23,000 appearing to depict children. Allegations only, no ruling, no response reported as of Dec updates; first state enforcement aimed at generator design/safety claims rather than individual users.",
+ "title": "Oregon and Virginia sue SpaceX over Grok sexual images under consumer-protection law, not an AI statute"
+}

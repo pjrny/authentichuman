@@ -1,0 +1,41 @@
+{
+ "blocks": [
+  {
+   "confidence": "High",
+   "importance": 5,
+   "key_fact": "Appeal dismissed 3-0; weights-as-copy route closed in UK; training was outside UK",
+   "section": "D",
+   "stance": "AGAINST",
+   "tags": [
+    "copyright",
+    " model-weights",
+    " training-data",
+    " transparency",
+    " creator-rights",
+    " liability"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "license-likeness",
+ "capability_target": "https://wtbx.com/2026/12/10/getty-images-loses-appeal-in-uk-copyright-lawsuit-over-ai-image-generator/",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "likeness",
+ "id": "obs/w120",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2026-12-10",
+  "licence": "catalogued-source-link-only",
+  "source": "Reuters via wtbx.com, 10 Dec 2026 (judgment [2026] EWCA Civ 1599)",
+  "url": "https://wtbx.com/2026/12/10/getty-images-loses-appeal-in-uk-copyright-lawsuit-over-ai-image-generator/"
+ },
+ "segments": [
+  "monetization"
+ ],
+ "status": "paper",
+ "summary": "UK Court of Appeal dismissed Getty Images' appeal on 10 Dec 2026 ([2026] EWCA Civ 1599, unanimous 3-0, per Reuters reporting): importing/downloading Stable Diffusion, trained partly on Getty images outside the UK, was not secondary copyright infringement; ss.22-23 CDPA 'article' means a tangible object, and a model is an infringing copy only if it contains a copy of the work. Getty called for stronger government transparency requirements on training-data use.",
+ "title": "Getty loses UK appeal: model weights are not an infringing copy"
+}

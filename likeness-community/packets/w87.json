@@ -1,0 +1,40 @@
+{
+ "blocks": [
+  {
+   "confidence": "High",
+   "importance": 3,
+   "key_fact": "Mean accuracy nearly doubled after training (triplets 41.4% to 81.1%); N=45",
+   "section": "A",
+   "stance": "FOR",
+   "tags": [
+    "deepfake-detection",
+    " human-detection",
+    " training",
+    " AI-faces",
+    " psychology"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "verify-origin",
+ "capability_target": "https://www.pnas.org/doi/10.1073/pnas.2602122123",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "identify",
+ "id": "obs/w87",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2026-06-29",
+  "licence": "catalogued-source-link-only",
+  "source": "Dawel et al., PNAS 123(27) e2602122123 (2026)",
+  "url": "https://www.pnas.org/doi/10.1073/pnas.2602122123"
+ },
+ "segments": [
+  "identification"
+ ],
+ "status": "paper",
+ "summary": "Dawel et al., PNAS 123(27):e2602122123 (epub 29 Jun 2026): rigorous pre-post training design with untrained test faces (N=45); all participants improved and mean accuracy nearly doubled - triplets task 41.4% to 81.1%; single faces real 51.6% to 78.0%, AI 47.1% to 80.6%. Training targeted six holistic perceptual qualities, with no explicit artifact instruction.",
+ "title": "Dawel et al. (PNAS 2026): training nearly doubles accuracy detecting AI faces (N=45)"
+}

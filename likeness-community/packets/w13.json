@@ -1,0 +1,38 @@
+{
+ "blocks": [
+  {
+   "confidence": "Medium",
+   "importance": 3,
+   "key_fact": "AI voice licensing continues indefinitely past 2029",
+   "section": "D",
+   "stance": "MIXED",
+   "tags": [
+    "likeness-rights",
+    " voice-cloning",
+    " contracts"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "license-likeness",
+ "capability_target": "https://www.musicbusinessworldwide.com/hybe-responds-to-nyt-report-on-newjeans-contracts-says-leaked-agreements-are-being-used-as-a-means-to-attack-the-k-pop-industry/",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "likeness",
+ "id": "obs/w13",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2026-11-05",
+  "licence": "catalogued-source-link-only",
+  "source": "ADOR / NewJeans contract reporting (5 Nov 2026)",
+  "url": "https://www.musicbusinessworldwide.com/hybe-responds-to-nyt-report-on-newjeans-contracts-says-leaked-agreements-are-being-used-as-a-means-to-attack-the-k-pop-industry/"
+ },
+ "segments": [
+  "monetization"
+ ],
+ "status": "paper",
+ "summary": "NewJeans' contracts with ADOR license AI versions of the members' voices indefinitely beyond the group's term \u2014 likeness monetisation on the label's terms, not the artists'.",
+ "title": "NewJeans' ADOR contracts license AI voices past 2029"
+}

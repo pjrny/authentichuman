@@ -1,0 +1,39 @@
+{
+ "blocks": [
+  {
+   "confidence": "Medium",
+   "importance": 3,
+   "key_fact": "5 commissioners; 30-day registration; $10M max penalty",
+   "section": "B",
+   "stance": "MIXED",
+   "tags": [
+    "AI-governance",
+    " licensing",
+    " registration",
+    " federal-agency"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "seal-for-duration",
+ "capability_target": "https://landsman.house.gov/media/press-releases/landsman-bill-would-create-independent-federal-ai-agency",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "protect",
+ "id": "obs/w304",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2026-12-16",
+  "licence": "catalogued-source-link-only",
+  "source": "Office of Rep. Greg Landsman press release, Dec 2026",
+  "url": "https://landsman.house.gov/media/press-releases/landsman-bill-would-create-independent-federal-ai-agency"
+ },
+ "segments": [
+  "protection"
+ ],
+ "status": "watch-pending",
+ "summary": "Rep. Greg Landsman introduced Federal AI Regulator Act 16 Dec 2026: independent 5-member Senate-confirmed commission to register all general-purpose models within 30 days, review/license frontier models, set safety/efficacy benchmarks, investigate incidents, revoke licences, penalties up to $10M. No bill number in release; 119th Congress ends 3 Jan 2027, reintroduction required.",
+ "title": "Landsman FAIR Act: FDA-style federal AI licensing commission proposed"
+}

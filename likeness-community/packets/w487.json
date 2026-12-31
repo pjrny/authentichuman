@@ -1,0 +1,40 @@
+{
+ "blocks": [
+  {
+   "confidence": "High",
+   "importance": 3,
+   "key_fact": "Norms n=23,902 online + 182 lab; free screening",
+   "section": "A",
+   "stance": "FOR",
+   "tags": [
+    "tool",
+    " super-recognizers",
+    " screening",
+    " human-layer",
+    " foundations"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "verify-origin",
+ "capability_target": "https://Journals.Plos.org/plosone/article?id=10.1371/journal.pone.0241747",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "identify",
+ "id": "obs/w487",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2020-11-16",
+  "licence": "catalogued-source-link-only",
+  "source": "Dunn et al., PLOS ONE 2020",
+  "url": "https://Journals.Plos.org/plosone/article?id=10.1371/journal.pone.0241747"
+ },
+ "segments": [
+  "identification"
+ ],
+ "status": "watch-pending",
+ "summary": "PLOS ONE 15(11):e0241747, 16 Nov 2020: free screening test for super-recognizers in large online cohorts, normative data 3 internet cohorts n=23,902 + 2 lab cohorts n=182; captures identification memory + perceptual matching, face-specific; stricter selection boosts subsequent-test accuracy. Screens face-recognition aptitude, not fake detection directly; complement not replacement for confirmatory tests.",
+ "title": "FOUNDATIONS/TOOL: UNSW Face Test (Dunn et al. PLOS ONE 2020) screens super-recognizers, norms n=23,902 online"
+}

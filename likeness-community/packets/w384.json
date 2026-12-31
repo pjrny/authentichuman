@@ -1,0 +1,39 @@
+{
+ "blocks": [
+  {
+   "confidence": "Medium",
+   "importance": 3,
+   "key_fact": "N=1,037; interaction DE only; India null",
+   "section": "D",
+   "stance": "MIXED",
+   "tags": [
+    "disclosure",
+    " trust",
+    " cross-cultural",
+    " science"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "license-likeness",
+ "capability_target": "https://www.psyarxiv.org/preprint/fgqsu/v1",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "likeness",
+ "id": "obs/w384",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2026-12-08",
+  "licence": "catalogued-source-link-only",
+  "source": "Hedderich et al. PsyArXiv",
+  "url": "https://www.psyarxiv.org/preprint/fgqsu/v1"
+ },
+ "segments": [
+  "monetization"
+ ],
+ "status": "paper",
+ "summary": "Three experiments DE N=121, US N=422, India N=494 (total 1,037): Germany showed predicted AI Use x Disclosure interaction, US AI use lower trust + disclosure higher trust, India neither significant; standards-adherence associated with trust, moderated mediation unsupported. Preprint, vignette trust, small DE cell.",
+ "title": "Hedderich et al. (PsyArXiv): AI disclosure trust effects do not replicate across Germany/US/India"
+}

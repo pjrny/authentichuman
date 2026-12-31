@@ -1,0 +1,40 @@
+{
+ "blocks": [
+  {
+   "confidence": "High",
+   "importance": 4,
+   "key_fact": "Hosting duty operative 2027-01-01; $5,000/violation; per-day clause omits hosting platforms",
+   "section": "A",
+   "stance": "FOR",
+   "tags": [
+    "California",
+    "hosting-platform",
+    "disclosure",
+    "choke-point",
+    "law"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "none",
+ "capability_target": "",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "identify",
+ "id": "obs/w654",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2027-01-01",
+  "licence": "catalogued-source-link-only",
+  "source": "California Bus. & Prof. Code 22757.1(h), 22757.3.2, 22757.4; SB 1000 Ch.861/2026 context",
+  "url": ""
+ },
+ "segments": [
+  "identification"
+ ],
+ "status": "watch-pending",
+ "summary": "From 1 Jan 2027 a GenAI hosting platform (site/app making model weights or source code downloadable by CA residents, BPC 22757.1(h)) shall not knowingly make available a GenAI system that does not place 22757.3 disclosures (22757.3.2, added by AB 853 Ch.674/2025, not SB 1000); civil penalty $5,000/violation under 22757.4, but per-day separate-violation clause lists covered providers, large platforms and capture-device makers, not hosting platforms",
+ "title": "California GenAI hosting-platform duty operative 1 Jan 2027 (BPC 22757.3.2)"
+}

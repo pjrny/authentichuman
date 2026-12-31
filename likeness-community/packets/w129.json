@@ -1,0 +1,40 @@
+{
+ "blocks": [
+  {
+   "confidence": "High",
+   "importance": 5,
+   "key_fact": "Polynomial-time factoring + discrete log; SIAM J. Comput. 26(5), 1997",
+   "section": "B",
+   "stance": "FOR",
+   "tags": [
+    "foundations",
+    " Shor",
+    " RSA",
+    " ECC",
+    " discrete-logarithm"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "seal-for-duration",
+ "capability_target": "https://arxiv.org/abs/quant-ph/9508027",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "protect",
+ "id": "obs/w129",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "1997-10-01",
+  "licence": "catalogued-source-link-only",
+  "source": "Shor, SIAM Journal on Computing 26(5):1484-1509, Oct 1997 (arXiv:quant-ph/9508027)",
+  "url": "https://arxiv.org/abs/quant-ph/9508027"
+ },
+ "segments": [
+  "protection"
+ ],
+ "status": "paper",
+ "summary": "Shor's efficient randomized quantum algorithms factor integers and solve discrete logarithms in steps polynomial in input size - the load-bearing result making RSA, Diffie-Hellman and elliptic-curve identity/encryption systems quantum-vulnerable at any key size once a cryptographically relevant quantum computer exists. Preliminary FOCS version Nov 1994; journal version SIAM Journal on Computing 26(5):1484-1509, October 1997.",
+ "title": "FOUNDATIONS: Shor - factoring and discrete logarithms in polynomial time"
+}

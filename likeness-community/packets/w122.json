@@ -1,0 +1,40 @@
+{
+ "blocks": [
+  {
+   "confidence": "Medium",
+   "importance": 4,
+   "key_fact": "Deadline 9 Dec 2026; software/AI = products; only 6 of 27 states notified",
+   "section": "B",
+   "stance": "MIXED",
+   "tags": [
+    "product-liability",
+    " AI-liability",
+    " disclosure",
+    " burden-of-proof",
+    " software-as-product"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "seal-for-duration",
+ "capability_target": "https://www.kennedyslaw.com/en/thought-leadership/article/2026/eu-s-revised-product-liability-directive-deadline-day-is-here-but-are-member-states-and-stakeholders-ready/",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "protect",
+ "id": "obs/w122",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2026-12-09",
+  "licence": "catalogued-source-link-only",
+  "source": "Kennedys Law analysis of Commission register/FAQ, 9 Dec 2026",
+  "url": "https://www.kennedyslaw.com/en/thought-leadership/article/2026/eu-s-revised-product-liability-directive-deadline-day-is-here-but-are-member-states-and-stakeholders-ready/"
+ },
+ "segments": [
+  "protection"
+ ],
+ "status": "watch-pending",
+ "summary": "9 Dec 2026 was the transposition deadline for Directive (EU) 2024/2853; the revised regime applies to products placed on the market after 8 Dec 2026 and extends strict liability to software including AI systems (Commission FAQ: AI chatbots in scope where they qualify as software), with enhanced disclosure duties, rebuttable presumptions of defect/causation, psychological harm and data destruction as compensable damage, the 500 EUR threshold removed, and a 25-year longstop for latent personal injury. Only 6 member states (Germany, Croatia, Italy, Lithuania, Hungary, Slovakia) had notified transposition measures in the Commission register.",
+ "title": "EU revised Product Liability Directive: transposition deadline passes, only 6 states notified"
+}

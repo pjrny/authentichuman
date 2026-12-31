@@ -1,0 +1,39 @@
+{
+ "blocks": [
+  {
+   "confidence": "High",
+   "importance": 4,
+   "key_fact": "Images human 49% vs CNN 97%; video human 63% vs models 49%/39%",
+   "section": "A",
+   "stance": "MIXED",
+   "tags": [
+    "human-detection",
+    " modality-split",
+    " deepfake",
+    " machine-detection"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "verify-origin",
+ "capability_target": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12779810/",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "identify",
+ "id": "obs/w136",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2026-01-07",
+  "licence": "catalogued-source-link-only",
+  "source": "Pehlivanoglu et al., Cognitive Research: Principles and Implications 11:3 (2026)",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12779810/"
+ },
+ "segments": [
+  "identification"
+ ],
+ "status": "paper",
+ "summary": "Pehlivanoglu et al., Is this real? Susceptibility to deepfakes in machines and humans, Cognitive Research 11:3 (7 Jan 2026, DOI 10.1186/s41235-025-00700-y): images (n=2,203, 200 faces) human accuracy 49%, AUC 0.53, CNN 97%, frequency-domain 79%, human false-positive rate 69%; videos (n=1,901, 70 videos) human 63%, FaceForensics 49%, RNN 39%.",
+ "title": "Pehlivanoglu et al. (Cogn. Res. 2026): humans chance on images, 63% on video; machines inverse"
+}

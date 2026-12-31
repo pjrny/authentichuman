@@ -1,0 +1,43 @@
+{
+ "blocks": [
+  {
+   "confidence": "High",
+   "importance": 4,
+   "key_fact": "19 May 2026; SynthID in Gemini used 50M times; 100B+ images/videos watermarked",
+   "section": "A",
+   "stance": "FOR",
+   "tags": [
+    "C2PA",
+    " SynthID",
+    " OpenAI",
+    " Google",
+    " verification",
+    " Search",
+    " Chrome",
+    " watermarking"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "verify-origin",
+ "capability_target": "https://openai.com/index/advancing-content-provenance/",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "identify",
+ "id": "obs/w67",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2026-05-19",
+  "licence": "catalogued-source-link-only",
+  "source": "OpenAI, 'Advancing content provenance' (19 May 2026); Google, 'Tools to understand how content was created' (19 May 2026)",
+  "url": "https://openai.com/index/advancing-content-provenance/"
+ },
+ "segments": [
+  "identification"
+ ],
+ "status": "paper",
+ "summary": "On 19 May 2026 OpenAI became a C2PA Conforming Generator, began embedding Google DeepMind SynthID watermarks in images from ChatGPT/Codex/API, and previewed a public verification tool; the same day Google announced SynthID verification in Gemini (50M uses) expanding to Search and Chrome, and C2PA verification in Gemini then Search/Chrome.",
+ "title": "OpenAI adopts C2PA conformance + SynthID; Google puts verification in Search/Chrome"
+}

@@ -1,0 +1,39 @@
+{
+ "blocks": [
+  {
+   "confidence": "High",
+   "importance": 4,
+   "key_fact": "Provenance detection/display + anti-stripping duties for large platforms from 1 Jan 2027; C2PA never named",
+   "section": "A",
+   "stance": "FOR",
+   "tags": [
+    "California-AI-Transparency-Act",
+    " provenance",
+    " legislation",
+    " C2PA"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "verify-origin",
+ "capability_target": "https://leginfo.legislature.ca.gov/faces/codes_displayText.xhtml?lawCode=BPC&division=8.&title=&part=&chapter=25.&article=",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "identify",
+ "id": "obs/w85",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2027-01-01",
+  "licence": "catalogued-source-link-only",
+  "source": "California Bus. & Prof. Code section 22757.3.1 (leginfo)",
+  "url": "https://leginfo.legislature.ca.gov/faces/codes_displayText.xhtml?lawCode=BPC&division=8.&title=&part=&chapter=25.&article="
+ },
+ "segments": [
+  "identification"
+ ],
+ "status": "paper",
+ "summary": "California's AI Transparency Act (Bus. & Prof. Code sections 22757-22757.6; section 22757.3.1 via AB 2713), operative 1 Jan 2027: large online platforms (>2M unique monthly users) must detect provenance data, show via UI whether content was GenAI-generated/substantially altered or device-captured, let users inspect it, and 'shall not, to the extent technically feasible, knowingly strip any system provenance data or digital signature.' The statute never names C2PA; duties attach only to data compliant with 'widely adopted specifications issued by an established standards-setting body.'",
+ "title": "California AI Transparency Act: provenance duties operative 1 Jan 2027"
+}

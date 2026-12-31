@@ -1,0 +1,39 @@
+{
+ "blocks": [
+  {
+   "confidence": "Medium",
+   "importance": 4,
+   "key_fact": "AUC 92.0 vs 79.6; TPR@1%FPR 58.3 vs 37.7",
+   "section": "A",
+   "stance": "MIXED",
+   "tags": [
+    "deepfake-detection",
+    " diffusion-inversion",
+    " held-out-generators",
+    " tpr-fpr"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "verify-origin",
+ "capability_target": "https://arxiv.org/abs/2612.32017",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "identify",
+ "id": "obs/w424",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2026-12-19",
+  "licence": "catalogued-source-link-only",
+  "source": "Zhang et al. arXiv:2612.32017",
+  "url": "https://arxiv.org/abs/2612.32017"
+ },
+ "segments": [
+  "identification"
+ ],
+ "status": "watch-pending",
+ "summary": "Diffusion-inversion geometry detector (trajectory posture + spatial drift, log-odds sum, no learned fusion): train/val 25K real ImageNet + 25K synthetic SD1.4/SD3.5/Flux.1; across 8 held-out generators + Chameleon mean AUC 92.0% and mean TPR 58.3% at 1% FPR vs strongest baseline DTAD 79.6%/37.7%. Preprint; still misses 41.7% of fakes at 1% FPR; no sensitivity-weighted, JPEG, or C2PA-combined arm.",
+ "title": "Zhang et al. Manifold Signatures (arXiv:2612.32017): mean AUC 92.0%, TPR 58.3% at 1% FPR held-out"
+}

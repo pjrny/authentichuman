@@ -1,0 +1,39 @@
+{
+ "blocks": [
+  {
+   "confidence": "Medium",
+   "importance": 2,
+   "key_fact": "AUC 0.882 vs 0.876 (+0.006, within band); excluded 0.669 vs 0.659",
+   "section": "A",
+   "stance": "MIXED",
+   "tags": [
+    "deepfake-detection",
+    " CLIP",
+    " leakage",
+    " exploratory"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "verify-origin",
+ "capability_target": "https://arxiv.org/abs/2612.12587",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "identify",
+ "id": "obs/w377",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2026-12-08",
+  "licence": "catalogued-source-link-only",
+  "source": "Pandey et al. arXiv:2612.12587",
+  "url": "https://arxiv.org/abs/2612.12587"
+ },
+ "segments": [
+  "identification"
+ ],
+ "status": "watch-pending",
+ "summary": "MDFF macro AUC 0.882+/-0.006 vs CLIP-only 0.876+/-0.001; ordering reverses in one seed, lower frame-weighted accuracy/F1, excluded-dataset AUC 0.669 vs 0.659. Authors: small margin does not establish descriptor benefit; exploratory - some final test videos informed preliminary tuning, sampling selected after test inspection.",
+ "title": "Pandey et al. MDFF (arXiv:2612.12587): +0.006 macro AUC over frozen CLIP, exploratory with tuning leakage"
+}

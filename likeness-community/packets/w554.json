@@ -1,0 +1,40 @@
+{
+ "blocks": [
+  {
+   "confidence": "Medium",
+   "importance": 3,
+   "key_fact": "10,000 yuan; 67 links examined",
+   "section": "B",
+   "stance": "FOR",
+   "tags": [
+    "liability",
+    "human-in-the-loop",
+    "defamation",
+    "AI-content",
+    "law"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "seal-for-duration",
+ "capability_target": "https://shoghlena.com/en/news/guangzhou-court-ai-article-liability/",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "protect",
+ "id": "obs/w554",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2026-12-26",
+  "licence": "catalogued-source-link-only",
+  "source": "CCTV 26 Dec 2026 via secondary write-up",
+  "url": "https://shoghlena.com/en/news/guangzhou-court-ai-article-liability/"
+ },
+ "segments": [
+  "protection"
+ ],
+ "status": "watch-pending",
+ "summary": "Finance blogger published 10,000-char AI article from unverified 1,700-char input with leading prompt, no checking, falsely alleging fraud. Court rejected tool-wrote-it defence, professional standing raises duty of care, apology + 10,000 yuan; 500,000 yuan claim rejected. Court examined 67 source links.",
+ "title": "Guangzhou Internet Court: publisher liable for unchecked AI article, tool defence rejected"
+}

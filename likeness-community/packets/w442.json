@@ -1,0 +1,40 @@
+{
+ "blocks": [
+  {
+   "confidence": "Medium",
+   "importance": 4,
+   "key_fact": "35.6% T1; voice 7.5% vs video 43.6%; held-out 78.3%",
+   "section": "A",
+   "stance": "MIXED",
+   "tags": [
+    "deepfake-detection",
+    " audio-video",
+    " voice",
+    " modality-paired",
+    " held-out-generator"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "verify-origin",
+ "capability_target": "https://arxiv.org/html/2611.31301",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "identify",
+ "id": "obs/w442",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2026-11-21",
+  "licence": "catalogued-source-link-only",
+  "source": "Raza et al. arXiv:2611.31301",
+  "url": "https://arxiv.org/html/2611.31301"
+ },
+ "segments": [
+  "identification"
+ ],
+ "status": "watch-pending",
+ "summary": "Modality-paired AV benchmark, 137,745 clips from 15,014 source pairs, 1,000 VoxCeleb2 identities, all real/fake video x audio combinations plus vocoded control. Best of 12 MLLMs (Gemini 3.1 Pro) 35.6% on four-way T1 (chance 25%), catches 43.6% video-only vs 7.5% voice-only fakes; trained detectors 98.4% T1 in-domain, best falls to 78.3% with face-swap generator held out; LoRA raises explanation scores. Preprint v3 26 Nov; one voice converter, short 224x224 clips, zero-shot MLLM is not a trained-detector claim.",
+ "title": "Raza et al. MOZAIC (arXiv:2611.31301): best MLLM 35.6% four-way, voice-only fakes caught 7.5% vs video-only 43.6%"
+}

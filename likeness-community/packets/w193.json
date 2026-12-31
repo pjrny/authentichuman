@@ -1,0 +1,40 @@
+{
+ "blocks": [
+  {
+   "confidence": "Medium",
+   "importance": 4,
+   "key_fact": "Fines $50k/violation platform, $10k user; proposal only",
+   "section": "A",
+   "stance": "MIXED",
+   "tags": [
+    "KYC",
+    " model-distribution",
+    " anonymity",
+    " open-weights",
+    " identity-mandate"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "verify-origin",
+ "capability_target": "https://idtechwire.com/trace-act-would-require-ai-model-platforms-to-collect-ids-from-uploaders-and-register-downloaders/",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "identify",
+ "id": "obs/w193",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2026-12-09",
+  "licence": "catalogued-source-link-only",
+  "source": "ID Tech Wire, 11 Dec 2026",
+  "url": "https://idtechwire.com/trace-act-would-require-ai-model-platforms-to-collect-ids-from-uploaders-and-register-downloaders/"
+ },
+ "segments": [
+  "identification"
+ ],
+ "status": "watch-pending",
+ "summary": "Bipartisan TRACE Act introduced 9 Dec 2026 (Gottheimer, Moolenaar) would require platforms (Hugging Face, GitHub named) to collect downloader identity data and government ID from individual uploaders (formation docs/EIN/beneficial owners for orgs) for foundation models/agents/tools from foreign entities of concern or derivatives above Commerce threshold. Data cannot be sold/used for ads/training; delete within 2 years; disclosure only via legal process.",
+ "title": "TRACE Act: KYC identity checks for uploading/downloading covered AI models"
+}

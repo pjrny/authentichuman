@@ -1,0 +1,39 @@
+{
+ "blocks": [
+  {
+   "confidence": "Medium",
+   "importance": 3,
+   "key_fact": "Private beta; zero disclosed licensors/revenue",
+   "section": "D",
+   "stance": "FOR",
+   "tags": [
+    "likeness-licensing",
+    " rights-marketplace",
+    " C2PA",
+    " approval-workflow"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "license-likeness",
+ "capability_target": "https://todayinmarcom.com/article/960345030-lights-camera-licensed-jollywood-brings-recognizable-ip-to-ai-creation",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "likeness",
+ "id": "obs/w214",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2026-12-11",
+  "licence": "catalogued-source-link-only",
+  "source": "EIN Presswire via Today in Marcom",
+  "url": "https://todayinmarcom.com/article/960345030-lights-camera-licensed-jollywood-brings-recognizable-ip-to-ai-creation"
+ },
+ "segments": [
+  "monetization"
+ ],
+ "status": "watch-pending",
+ "summary": "Jollywood (NY, EFFX) private beta 11 Dec 2026: rights holders list characters/likenesses/brands, set allowed uses/restricted themes/approval before release; creators license by use; outputs carry license certificate + Security ID; watermark + C2PA + invisible fingerprinting; model-agnostic, no training on holder IP claimed. No roster/pricing/volume disclosed.",
+ "title": "Jollywood private beta: licensed likeness/IP for AI creation with C2PA + license certificate"
+}

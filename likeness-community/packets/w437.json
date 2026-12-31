@@ -1,0 +1,40 @@
+{
+ "blocks": [
+  {
+   "confidence": "High",
+   "importance": 5,
+   "key_fact": "249 DOF; 9.1M comparisons; no false matches",
+   "section": "A",
+   "stance": "FOR",
+   "tags": [
+    "foundations",
+    " biometrics",
+    " iris",
+    " entropy",
+    " identification"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "verify-origin",
+ "capability_target": "https://www.cl.cam.ac.uk/~jgd1000/iris_recognition.html",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "identify",
+ "id": "obs/w437",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "1993-11-01",
+  "licence": "catalogued-source-link-only",
+  "source": "Daugman IEEE TPAMI 1993; Cambridge iris page",
+  "url": "https://www.cl.cam.ac.uk/~jgd1000/iris_recognition.html"
+ },
+ "segments": [
+  "identification"
+ ],
+ "status": "paper",
+ "summary": "IEEE TPAMI 15(11):1148-1161: iris phase texture encoded by multi-scale Gabor wavelets; failure of independence test gives high-confidence identification; later 9.1M comparisons, ~249 degrees of freedom, ~3.2 bits/mm2, no false matches in several million trials (2004 account).",
+ "title": "FOUNDATIONS: Daugman 1993 iris recognition - identity as statistical independence test, 249 DOF"
+}

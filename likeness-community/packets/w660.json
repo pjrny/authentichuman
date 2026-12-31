@@ -1,0 +1,40 @@
+{
+ "blocks": [
+  {
+   "confidence": "High",
+   "importance": 4,
+   "key_fact": "Exclusive licence; $5/image, $8/10s starting price; perpetual or 10yr content rights",
+   "section": "D",
+   "stance": "MIXED",
+   "tags": [
+    "likeness-licence",
+    "exclusive",
+    "perpetual",
+    "pricing",
+    "consent"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "license-likeness",
+ "capability_target": "https://mirai.inc/legal/likeness-licence",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "likeness",
+ "id": "obs/w660",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2026-12-26",
+  "licence": "catalogued-source-link-only",
+  "source": "Mirai Likeness Licence v6.2 primary terms",
+  "url": "https://mirai.inc/legal/likeness-licence"
+ },
+ "segments": [
+  "monetization"
+ ],
+ "status": "watch-pending",
+ "summary": "Mirai Talent Inc licence v6.2 (26 Dec 2026) expands licensable work (games, virtual presenters, live, apps, education, virtual try-on, future formats each with card approval); Mirai holds exclusive AI-likeness licence and owns Likeness Content with perpetual/irrevocable/worldwide rights where home law allows, else 10 years renewable; v6.1 platform sets starting price $5/image and $8/10s video, can raise with demand; Stop on 30 days notice",
+ "title": "Mirai Likeness Licence v6.2: exclusive AI-likeness licence, perpetual content rights, platform-set starting price"
+}

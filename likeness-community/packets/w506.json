@@ -1,0 +1,41 @@
+{
+ "blocks": [
+  {
+   "confidence": "Medium",
+   "importance": 4,
+   "key_fact": "Clone consent yes / training opt-out no (BFFS); filing unconfirmed",
+   "section": "D",
+   "stance": "MIXED",
+   "tags": [
+    "voice-rights",
+    " training-consent",
+    " personality-rights",
+    " GDPR",
+    " performer-rights",
+    " monetization"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "license-likeness",
+ "capability_target": "https://curiouslm.com/blog/netflix-ai-voice-training-lawsuit-matti-klemm-german-dubbing",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "likeness",
+ "id": "obs/w506",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2026-12-26",
+  "licence": "catalogued-source-link-only",
+  "source": "BBC via CuriousLM summary",
+  "url": "https://curiouslm.com/blog/netflix-ai-voice-training-lawsuit-matti-klemm-german-dubbing"
+ },
+ "segments": [
+  "monetization"
+ ],
+ "status": "watch-pending",
+ "summary": "Matti Klemm (German voice of Jason Momoa) refused Netflix 2026 AI-training clause, data-access request reply allegedly showed voice already processed for AI training (per GFF backing him); seeks cessation, damages finding, disclosure on personality-rights/copyright/data-protection grounds. Netflix: cannot comment, AI use complies with law; no case number/complaint published, hearing Jan 2027. Nov BFFS union deal from 1 Jan 2027 requires separate explicit consent + higher royalties for generating a clone but no right to object to training on recordings.",
+ "title": "Klemm v Netflix: German voice actor, voice allegedly AI-trained without consent; clone consent vs training consent split"
+}

@@ -1,0 +1,38 @@
+{
+ "blocks": [
+  {
+   "confidence": "High",
+   "importance": 4,
+   "key_fact": "+6.29 Final AP max; 50 generators; no generator IDs",
+   "section": "A",
+   "stance": "MIXED",
+   "tags": [
+    "continual-learning",
+    " deepfake-detection",
+    " maintenance"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "verify-origin",
+ "capability_target": "https://arxiv.org/abs/2612.23897",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "identify",
+ "id": "obs/w382",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2026-12-15",
+  "licence": "catalogued-source-link-only",
+  "source": "Wang et al. arXiv:2612.23897",
+  "url": "https://arxiv.org/abs/2612.23897"
+ },
+ "segments": [
+  "identification"
+ ],
+ "status": "watch-pending",
+ "summary": "GenStream benchmark 50 generators, blurry boundaries, single-pass, binary labels only; RACE tracks shift, spawns residual experts, routes by feature signatures; Final AP up to +6.29 points over strongest continual baseline, small replay buffer. Benchmark AP, not deployed false-positive rate; up-to is best protocol.",
+ "title": "Wang et al. RACE/GenStream (arXiv:2612.23897, AAAI 2027): continual detector adapts without generator IDs, +6.29 AP"
+}

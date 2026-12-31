@@ -1,0 +1,39 @@
+{
+ "blocks": [
+  {
+   "confidence": "Medium",
+   "importance": 2,
+   "key_fact": "19/19 models watermarked; completion 19 Nov 2026; non-default temperature/top_p/top_k can disable the mark on older models",
+   "section": "A",
+   "stance": "FOR",
+   "tags": [
+    "watermarking",
+    " C2PA",
+    " Claude",
+    " Art-50"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "verify-origin",
+ "capability_target": "https://support.claude.com/en/articles/16266773-how-claude-marks-ai-generated-content",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "identify",
+ "id": "obs/w58",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2026-11-19",
+  "licence": "catalogued-source-link-only",
+  "source": "Anthropic support article (marking table rev. 19 Nov 2026)",
+  "url": "https://support.claude.com/en/articles/16266773-how-claude-marks-ai-generated-content"
+ },
+ "segments": [
+  "identification"
+ ],
+ "status": "paper",
+ "summary": "Anthropic's help-centre marking table (revision 19 Nov 2026) ticks text watermarking for all 19 Claude models including 2024 Opus 3 \u2014 no unwatermarked Claude remains on its own apps; every model also attaches C2PA Content Credentials to generated files; detection API still in private preview.",
+ "title": "Anthropic completes Claude text-watermark rollout to all 19 models"
+}

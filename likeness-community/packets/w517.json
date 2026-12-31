@@ -1,0 +1,40 @@
+{
+ "blocks": [
+  {
+   "confidence": "Medium",
+   "importance": 4,
+   "key_fact": "EER to 88.4% at temp 0.01 vs <=25.5% default",
+   "section": "A",
+   "stance": "AGAINST",
+   "tags": [
+    "voice-cloning",
+    " anti-spoofing",
+    " detector-robustness",
+    " sampling-temperature",
+    " benchmark-gap"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "verify-origin",
+ "capability_target": "https://arxiv.org/abs/2612.35993",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "identify",
+ "id": "obs/w517",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2026-12-21",
+  "licence": "catalogued-source-link-only",
+  "source": "Subramani et al. arXiv:2612.35993",
+  "url": "https://arxiv.org/abs/2612.35993"
+ },
+ "segments": [
+  "identification"
+ ],
+ "status": "paper",
+ "summary": "GenVariSpoof 178,495 spoofed + 34,502 bonafide clips, 10 zero-shot voice cloners, 8 temperatures: four detectors on E2-TTS EER 12.2-25.5% default temperature, 62.1-88.4% at 0.01. System-specific (9/10 no jump this size, one easier); low temp degrades clone similarity 0.857 to 0.636 one voice/sentence no listening test; detectors 2019-era training, bonafide ~2 speakers. Abstract-level.",
+ "title": "Subramani et al. (arXiv:2612.35993): one sampling-temperature knob collapses speech-deepfake detectors EER 12-26% to 62-88%"
+}

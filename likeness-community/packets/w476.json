@@ -1,0 +1,40 @@
+{
+ "blocks": [
+  {
+   "confidence": "Medium",
+   "importance": 4,
+   "key_fact": "First payments 9 Dec; 0 agreements with named studios; amounts undisclosed",
+   "section": "D",
+   "stance": "MIXED",
+   "tags": [
+    "style",
+    " royalty",
+    " licensing",
+    " generation-point",
+    " vendor"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "license-likeness",
+ "capability_target": "https://www.morningstar.com/news/pr-newswire/20261209la15485/vn-launches-payments-initiative-for-studios-whose-creative-styles-are-requested-by-users-inviting-them-to-set-the-terms",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "likeness",
+ "id": "obs/w476",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2026-12-09",
+  "licence": "catalogued-source-link-only",
+  "source": "VN.AI PR Newswire release 9 Dec 2026 via Morningstar",
+  "url": "https://www.morningstar.com/news/pr-newswire/20261209la15485/vn-launches-payments-initiative-for-studios-whose-creative-styles-are-requested-by-users-inviting-them-to-set-the-terms"
+ },
+ "segments": [
+  "monetization"
+ ],
+ "status": "paper",
+ "summary": "VN.AI announcement 9 Dec 2026 (PR Newswire via Morningstar): made first payments to rights holders behind most-requested styles incl. A24, Pixar, Studio Ghibli although none has agreement with or endorsed VN; royalty triggered when user request references recognizable style at generation point; rights holders may instead block style requests; independent creators can register assets for monitoring/royalties when referenced/reproduced. Payment amounts, rates, acceptance by recipients not disclosed in source.",
+ "title": "VN.AI unilateral style royalties: first payments to A24/Pixar/Ghibli styles with no agreement or endorsement"
+}

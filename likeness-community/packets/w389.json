@@ -1,0 +1,39 @@
+{
+ "blocks": [
+  {
+   "confidence": "High",
+   "importance": 3,
+   "key_fact": "N=1,022; positive weakened, negative intact",
+   "section": "D",
+   "stance": "MIXED",
+   "tags": [
+    "disclosure",
+    " sincerity",
+    " asymmetry",
+    " communication"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "license-likeness",
+ "capability_target": "https://news.umich.edu/ai-written-anger-seems-genuine-gratitude-less-so/",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "likeness",
+ "id": "obs/w389",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2026-12-01",
+  "licence": "catalogued-source-link-only",
+  "source": "Kang & Molnar via Univ. of Michigan release",
+  "url": "https://news.umich.edu/ai-written-anger-seems-genuine-gratitude-less-so/"
+ },
+ "segments": [
+  "monetization"
+ ],
+ "status": "watch-pending",
+ "summary": "Two preregistered experiments N=1,022 US: AI-labelled positive messages (gratitude/friendliness) seen as less genuine, negative messages (anger/criticism) equally authentic labelled or not; diagnosticity mediation. December 2026 issue, DOI 10.1016/j.chbr.2026.101444; secondary university release.",
+ "title": "Kang & Molnar (Computers in Human Behavior Reports): AI disclosure weakens positive, not negative, social inferences"
+}

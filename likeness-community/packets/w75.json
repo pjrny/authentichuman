@@ -1,0 +1,40 @@
+{
+ "blocks": [
+  {
+   "confidence": "High",
+   "importance": 4,
+   "key_fact": "7 laws; 'The Internet was built without a way to know who and what you are connecting to'",
+   "section": "A",
+   "stance": "FOR",
+   "tags": [
+    "foundations",
+    " digital-identity",
+    " user-control",
+    " consent",
+    " metasystem"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "verify-origin",
+ "capability_target": "https://www.identityblog.com/stories/2005/05/13/TheLawsOfIdentity.pdf",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "identify",
+ "id": "obs/w75",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2005-05-12",
+  "licence": "catalogued-source-link-only",
+  "source": "Kim Cameron, The Laws of Identity, Microsoft (12 May 2005)",
+  "url": "https://www.identityblog.com/stories/2005/05/13/TheLawsOfIdentity.pdf"
+ },
+ "segments": [
+  "identification"
+ ],
+ "status": "paper",
+ "summary": "Kim Cameron (Microsoft, Architect of Identity) states the seven Laws of Identity \u2014 user control and consent, minimal disclosure for constrained use, justifiable parties, directed identity, pluralism of operators and technologies, human integration, consistent experience across contexts \u2014 as the design rules for the Internet's missing identity layer and a unifying identity metasystem. The paper frames its laws as testable hypotheses from observed successes and failures since the 1970s.",
+ "title": "FOUNDATIONS: Kim Cameron \u2014 The Laws of Identity (2005)"
+}

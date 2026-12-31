@@ -1,0 +1,40 @@
+{
+ "blocks": [
+  {
+   "confidence": "High",
+   "importance": 5,
+   "key_fact": "8 principles; least privilege + complete mediation",
+   "section": "B",
+   "stance": "FOR",
+   "tags": [
+    "foundations",
+    " cybersecurity",
+    " least-privilege",
+    " access-control",
+    " agent-identity"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "seal-for-duration",
+ "capability_target": "http://www.cse.unsw.edu.au/~cs9242/15/papers/Saltzer_Schroeder_75.pdf",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "protect",
+ "id": "obs/w417",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "1975-09-01",
+  "licence": "catalogued-source-link-only",
+  "source": "Saltzer & Schroeder, Proc IEEE 1975",
+  "url": "http://www.cse.unsw.edu.au/~cs9242/15/papers/Saltzer_Schroeder_75.pdf"
+ },
+ "segments": [
+  "protection"
+ ],
+ "status": "paper",
+ "summary": "Proc IEEE 63(9) 1278-1308: economy of mechanism, fail-safe defaults, complete mediation, open design, separation of privilege, least privilege, least common mechanism, psychological acceptability. Least privilege limits damage from accident/error and audit scope.",
+ "title": "FOUNDATIONS: Saltzer & Schroeder 1975 eight protection principles, least privilege"
+}

@@ -1,0 +1,39 @@
+{
+ "blocks": [
+  {
+   "confidence": "Medium",
+   "importance": 4,
+   "key_fact": "SynthID 100% to 2.5-5%; C2PA to 0%; Revelio 100% sensitivity (vendor)",
+   "section": "A",
+   "stance": "MIXED",
+   "tags": [
+    "C2PA",
+    " watermark",
+    " stripping",
+    " vendor-test"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "verify-origin",
+ "capability_target": "https://identifai.net/news/a-multi-layered-approach-to-ai-image-transparency-and-detection",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "identify",
+ "id": "obs/w385",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2026-12-01",
+  "licence": "catalogued-source-link-only",
+  "source": "identifAI white paper (vendor)",
+  "url": "https://identifai.net/news/a-multi-layered-approach-to-ai-image-transparency-and-detection"
+ },
+ "segments": [
+  "identification"
+ ],
+ "status": "watch-pending",
+ "summary": "Vendor-run study, 8 datasets of Gemini images: SynthID detected 100% originals, 5% then 2.5% after sequential removal; MetaSeal ~90% to 4.17-6.67%; C2PA 100% signed, 0% after metadata stripping (no soft-binding recovery tested); identifAI Revelio classified 100% artificial in all 8 conditions - sensitivity on known-AI single-generator images, no specificity on real photos, no independent replication.",
+ "title": "identifAI vendor white paper: SynthID 100% to 2.5-5%, C2PA 100% to 0% after removal; own detector 100% sensitivity"
+}

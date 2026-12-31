@@ -1,0 +1,39 @@
+{
+ "blocks": [
+  {
+   "confidence": "Medium",
+   "importance": 4,
+   "key_fact": "46.85% to 52.93%; StyleGAN2 d-prime ~0; N=426",
+   "section": "A",
+   "stance": "FOR",
+   "tags": [
+    "human-detection",
+    " faces",
+    " reflection",
+    " chance"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "verify-origin",
+ "capability_target": "https://www.psyarxiv.org/preprint/wf997",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "identify",
+ "id": "obs/w383",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2026-12-18",
+  "licence": "catalogued-source-link-only",
+  "source": "Ivory & Nightingale PsyArXiv via secondary summary",
+  "url": "https://www.psyarxiv.org/preprint/wf997"
+ },
+ "segments": [
+  "identification"
+ ],
+ "status": "watch-pending",
+ "summary": "Preregistered (13 Aug 2026) two-response study, N=426 analysed (3 short of 429 minimum), 96 faces (FFHQ/StyleGAN2/diffusion): 200ms accuracy 46.85%, untimed second look 52.93%; real called human 68.52% to 65.76%, diffusion recognised 43.75% to 58.05%, StyleGAN2 28.26% to 34.99%, d-prime StyleGAN2 -0.13 to 0.01. Preprint; second look not independent (anchoring).",
+ "title": "Ivory & Nightingale (PsyArXiv): second look lifts AI-face detection 46.85% to 52.93%, StyleGAN2 at chance"
+}

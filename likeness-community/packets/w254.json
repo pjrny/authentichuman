@@ -1,0 +1,38 @@
+{
+ "blocks": [
+  {
+   "confidence": "Medium",
+   "importance": 5,
+   "key_fact": "4 launch countries; US-only checkout",
+   "section": "A",
+   "stance": "FOR",
+   "tags": [
+    "agent-delegation",
+    " checkout",
+    " identity"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "verify-origin",
+ "capability_target": "https://www.macrumors.com/2026/12/14/gemini-ios-agent/",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "identify",
+ "id": "obs/w254",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2026-12-14",
+  "licence": "catalogued-source-link-only",
+  "source": "Google announcement 14 Dec 2026 via secondary coverage",
+  "url": "https://www.macrumors.com/2026/12/14/gemini-ios-agent/"
+ },
+ "segments": [
+  "identification"
+ ],
+ "status": "watch-pending",
+ "summary": "Announced 14 Dec 2026; checkout US only, UCP on eligible products soon, calls disclose AI; no published delegation-receipt standard, challenge or abuse rates.",
+ "title": "Google Gemini agent rolls out free (US/CA/AU/KR): background errands, Password Manager sign-in, Google Pay checkout, calls businesses"
+}

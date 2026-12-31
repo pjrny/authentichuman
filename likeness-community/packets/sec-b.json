@@ -1,0 +1,39 @@
+{
+ "blocks": [
+  {
+   "confidence": "High",
+   "importance": 5,
+   "key_fact": "GRI 2025: CRQC probability 28-49% within 10 years (n=26 experts); Google (Mar 2026) cut ECDLP-256 to <1,200 logical / <500k physical qubits",
+   "section": "B",
+   "stance": "MIXED",
+   "tags": [
+    "post-quantum",
+    " signature-lifetimes",
+    " archives",
+    " migration"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "seal-for-duration",
+ "capability_target": "https://globalriskinstitute.org/publication/quantum-threat-timeline-report-2025b/",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "protect",
+ "id": "obs/sec-b",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2026-10-30",
+  "licence": "catalogued-source-link-only",
+  "source": "Authentic Human research scan \u2014 section dossier (30 Oct 2026)",
+  "url": "https://globalriskinstitute.org/publication/quantum-threat-timeline-report-2025b/"
+ },
+ "segments": [
+  "protection"
+ ],
+ "status": "dossier",
+ "summary": "Verdict split by horizon: post-quantum migration is forced now for archives and roots with decades-long horizons (NIST deprecates RSA/ECC after 2030, disallows after 2035); ordinary credentials face no such deadline, and classical failures still dominate real-world signature failures.",
+ "title": "Section B baseline \u2014 Protection / Quantum"
+}

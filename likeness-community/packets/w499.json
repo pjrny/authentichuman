@@ -1,0 +1,41 @@
+{
+ "blocks": [
+  {
+   "confidence": "Medium",
+   "importance": 4,
+   "key_fact": "Capture 75-100%; failure at most 25%; 13.8% full capture 2024",
+   "section": "A",
+   "stance": "MIXED",
+   "tags": [
+    "biometrics",
+    " facial-recognition",
+    " border",
+    " passive-capture",
+    " opt-out",
+    " overstay"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "verify-origin",
+ "capability_target": "https://www.biometricupdate.com/202612/cbp-seeks-to-link-facial-biometrics-with-license-plates-at-us-border-exits",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "identify",
+ "id": "obs/w499",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2026-12-18",
+  "licence": "catalogued-source-link-only",
+  "source": "Biometric Update reporting CBP RFI",
+  "url": "https://www.biometricupdate.com/202612/cbp-seeks-to-link-facial-biometrics-with-license-plates-at-us-border-exits"
+ },
+ "segments": [
+  "identification"
+ ],
+ "status": "watch-pending",
+ "summary": "CBP RFI BIOVEHEXIT_2026 (18 Dec, reported 22 Dec): cameras through windshields to 25 mph, third row, no stopping/looking, TVS one-to-many gallery tied to plate vehicle package for departure/overstay. Asks 75-100% capture, combined failure at most 25%, no target for actually identified; citizen decline open. Market research, responses due 22 Jan 2027. 2024 Mariposa evaluation 94,748 travelers: best system captured everyone in 13.8% of 4+ person vehicles.",
+ "title": "CBP RFI: passive face capture all vehicle occupants at land-border exits, no ID-rate target"
+}

@@ -1,0 +1,40 @@
+{
+ "blocks": [
+  {
+   "confidence": "Medium",
+   "importance": 5,
+   "key_fact": "Effective 16 Dec 2026; perpetual licence; no US opt-out",
+   "section": "D",
+   "stance": "AGAINST",
+   "tags": [
+    "consent",
+    " training-data",
+    " licensing",
+    " platform-terms",
+    " creator-rights"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "license-likeness",
+ "capability_target": "https://www.notfortraining.ai/blog/etsy-ai-training-terms",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "likeness",
+ "id": "obs/w287",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2026-12-16",
+  "licence": "catalogued-source-link-only",
+  "source": "notfortraining.ai / listingsafe analyses of Etsy Terms, 16 Dec 2026",
+  "url": "https://www.notfortraining.ai/blog/etsy-ai-training-terms"
+ },
+ "segments": [
+  "monetization"
+ ],
+ "status": "paper",
+ "summary": "Etsy revised Terms of Use effective 16 Dec 2026 (published 26 Oct, AI clause revised 23 Nov after seller pushback): Etsy and partners/vendors may use seller content to develop/train/test/improve AI for services, licence perpetual/irrevocable/sublicensable, anti-copycat promise added, opt-out wording dropped, no specific US opt-out mechanism found by reviewers; using Etsy after date accepts, alternative is close account. Secondary analyses of terms text.",
+ "title": "Etsy terms effective 16 Dec: perpetual irrevocable AI-training licence over seller content, no US opt-out"
+}

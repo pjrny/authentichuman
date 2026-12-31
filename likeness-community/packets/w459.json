@@ -1,0 +1,40 @@
+{
+ "blocks": [
+  {
+   "confidence": "Medium",
+   "importance": 3,
+   "key_fact": "SD1.5 to SD2.1/FLUX transfer; dual-signal redundancy",
+   "section": "B",
+   "stance": "MIXED",
+   "tags": [
+    "watermark",
+    " cloaking",
+    " generative-editing",
+    " traceability",
+    " dual-protection"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "seal-for-duration",
+ "capability_target": "https://arxiv.org/abs/2612.03810",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "protect",
+ "id": "obs/w459",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2026-12-02",
+  "licence": "catalogued-source-link-only",
+  "source": "Li et al. arXiv:2612.03810",
+  "url": "https://arxiv.org/abs/2612.03810"
+ },
+ "segments": [
+  "protection"
+ ],
+ "status": "watch-pending",
+ "summary": "Preprint 2 Dec 2026: low-frequency watermark for post-edit traceability plus high-frequency adversarial perturbation cloaking against generative editing, image-specific mask and spatial-frequency gradient coordination; authors report stronger watermark-recovery/editing-disruption balance than baselines, cross-model generalization SDv1.5 surrogate to SDv2.1/FLUX editors, robustness under distortions/geometric/multi-stage attacks, targeted removal of either signal leaves other effective. Abstract-level, no headline metric in abstract, no platform-recompression arm named.",
+ "title": "TWICE (arXiv:2612.03810): watermark + cloaking unified, each signal survives weakening of the other"
+}

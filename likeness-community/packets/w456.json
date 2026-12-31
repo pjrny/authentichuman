@@ -1,0 +1,40 @@
+{
+ "blocks": [
+  {
+   "confidence": "Medium",
+   "importance": 4,
+   "key_fact": "1M+ rounds vs 7ms surface-code life, same chip",
+   "section": "B",
+   "stance": "MIXED",
+   "tags": [
+    "quantum",
+    " error-correction",
+    " silicon",
+    " logical-qubit",
+    " timeline"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "seal-for-duration",
+ "capability_target": "https://www.quantum-brief.com/blog/news-2026-12-22-silicon-qec-million-rounds/",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "protect",
+ "id": "obs/w456",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2026-12-18",
+  "licence": "catalogued-source-link-only",
+  "source": "Quantum Brief summary of arXiv:2612.31343, 22 Dec 2026",
+  "url": "https://www.quantum-brief.com/blog/news-2026-12-22-silicon-qec-million-rounds/"
+ },
+ "segments": [
+  "protection"
+ ],
+ "status": "paper",
+ "summary": "IBM Silicon Spin Qubit Team/HRL preprint 18 Dec 2026, 54 quantum dots in 3 rails: one encoded bit held through over a million error-correction rounds (~2 minutes) under flexible code choice, while distance-3 surface code on 14 qubits of same chip had logical error 0.0167/round at 119.7us/round, expected life ~60 rounds/~7ms; Steane code 0.0908/round, concatenated Shor 0.0231. Mean SWAP error 6e-4, CNOT 1.6e-3. Preprint, single device with 2 broken sites, secondary summary read.",
+ "title": "IBM silicon spin qubits (arXiv:2612.31343): million QEC rounds for one code, 7ms logical life for surface code on same chip"
+}

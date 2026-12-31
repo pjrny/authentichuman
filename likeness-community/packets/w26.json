@@ -1,0 +1,38 @@
+{
+ "blocks": [
+  {
+   "confidence": "Medium",
+   "importance": 3,
+   "key_fact": "274 agreements; 26 key music deals; 0 of 13 settled deals disclose a price",
+   "section": "D",
+   "stance": "FOR",
+   "tags": [
+    "licensing",
+    " AI-music",
+    " market-data"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "license-likeness",
+ "capability_target": "https://www.MusicWeek.com/labels/read/bpi-report-uk-is-on-cusp-of-ai-licensing-boom/094121",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "likeness",
+ "id": "obs/w26",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2026-11-01",
+  "licence": "catalogued-source-link-only",
+  "source": "BPI / WPI Economics, Driving UK Growth (Nov 2026)",
+  "url": "https://www.MusicWeek.com/labels/read/bpi-report-uk-is-on-cusp-of-ai-licensing-boom/094121"
+ },
+ "segments": [
+  "monetization"
+ ],
+ "status": "paper",
+ "summary": "BPI / WPI Economics count 274 commercial AI licensing agreements across creative sectors as of 2026 (26 key music deals). Caveat: none of the 13 settled/announced music deals discloses a per-deal price \u2014 this evidences licensing volume, not a price premium. (A different 274 from W27.)",
+ "title": "AI licensing market counted: 274 commercial agreements"
+}

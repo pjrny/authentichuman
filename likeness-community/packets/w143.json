@@ -1,0 +1,39 @@
+{
+ "blocks": [
+  {
+   "confidence": "High",
+   "importance": 4,
+   "key_fact": "AI disclosure harms reputation at top and bottom; denial = silence",
+   "section": "D",
+   "stance": "FOR",
+   "tags": [
+    "disclosure-penalty",
+    " reputation",
+    " scarce-identity",
+    " creative-work"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "license-likeness",
+ "capability_target": "https://doi.org/10.5465/amd.2024.0277",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "likeness",
+ "id": "obs/w143",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2026-02-24",
+  "licence": "catalogued-source-link-only",
+  "source": "Benegal, Vincent & Carnevale, Academy of Management Discoveries 12(3) (2026)",
+  "url": "https://doi.org/10.5465/amd.2024.0277"
+ },
+ "segments": [
+  "monetization"
+ ],
+ "status": "paper",
+ "summary": "Benegal, Vincent & Carnevale, Creative or Contrived?, Academy of Management Discoveries 12(3):403-422 (2026, DOI 10.5465/amd.2024.0277; FIU release 24 Feb 2026): same composition attributed to Hans Zimmer or a first-year student, with/without AI collaboration - AI disclosure worsened prestige/competence ratings in both; second experiment, respected advertising employee: explicitly denying AI use gave no advantage over silence, disclosure harmed. Admin-only AI use mitigated but did not eliminate.",
+ "title": "Benegal et al. (Acad. Manage. Discoveries 2026): AI disclosure damages even top creative reputations; denial no advantage"
+}

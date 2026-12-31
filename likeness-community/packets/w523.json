@@ -1,0 +1,36 @@
+{
+ "blocks": [
+  {
+   "confidence": "Medium",
+   "importance": 3,
+   "key_fact": "9,878 trials, 26 participants, AUC 0.5607 (CI 0.5384-0.5821), balanced accuracy 53.96%",
+   "section": "A",
+   "stance": "MIXED",
+   "tags": [
+    "eeg,implicit-detection,stylegan2"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "verify-origin",
+ "capability_target": "https://www.mdpi.com/2076-3417/16/24/12566",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "identify",
+ "id": "obs/w523",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2026-12-18",
+  "licence": "catalogued-source-link-only",
+  "source": "Applied Sciences 16(24):12566",
+  "url": "https://www.mdpi.com/2076-3417/16/24/12566"
+ },
+ "segments": [
+  "identification"
+ ],
+ "status": "paper",
+ "summary": "Implicit brain signal separates real/AI faces cross-subject, explicit judgment does not",
+ "title": "Mengozzi & Proverbio EEG: single-trial neural separability real vs StyleGAN2 faces AUC 0.5607"
+}

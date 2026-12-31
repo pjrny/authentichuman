@@ -1,0 +1,38 @@
+{
+ "blocks": [
+  {
+   "confidence": "Medium",
+   "importance": 3,
+   "key_fact": "UMG, Merlin, Kobalt signed; launch Q1 2027",
+   "section": "D",
+   "stance": "FOR",
+   "tags": [
+    "licensing",
+    " AI-music",
+    " likeness-rights"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "license-likeness",
+ "capability_target": "https://newsroom.spotify.com/2026-10-20/believe-spotify-licensing-agreement-fan-made-covers-remixes/",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "likeness",
+ "id": "obs/w05",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2026-10-20",
+  "licence": "catalogued-source-link-only",
+  "source": "Spotify / Believe licensing announcement (20 Oct 2026)",
+  "url": "https://newsroom.spotify.com/2026-10-20/believe-spotify-licensing-agreement-fan-made-covers-remixes/"
+ },
+ "segments": [
+  "monetization"
+ ],
+ "status": "paper",
+ "summary": "Spotify and Believe sign AI-remix licensing with UMG, Merlin and Kobalt (Sony/Warner negotiating) \u2014 licensed, verified-origin AI content monetising through rights deals ahead of a Q1 2027 launch.",
+ "title": "Spotify + Believe AI-remix licensing"
+}

@@ -1,0 +1,40 @@
+{
+ "blocks": [
+  {
+   "confidence": "Medium",
+   "importance": 4,
+   "key_fact": "Deadline 2027-01-31; urging since Mar 2024",
+   "section": "A",
+   "stance": "MIXED",
+   "tags": [
+    "biometric-fallback",
+    " facial-recognition",
+    " iris",
+    " financial-inclusion",
+    " fingerprint-failure"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "verify-origin",
+ "capability_target": "https://khabarwire.com/blog/nadra-biometric-verification-deadline-2026-12-28/",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "identify",
+ "id": "obs/w541",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2026-12-27",
+  "licence": "catalogued-source-link-only",
+  "source": "KhabarWire citing Express Tribune/APP/Dawn",
+  "url": "https://khabarwire.com/blog/nadra-biometric-verification-deadline-2026-12-28/"
+ },
+ "segments": [
+  "identification"
+ ],
+ "status": "paper",
+ "summary": "Interior Minister directed every fingerprint-checking institution (banks, mobile operators, government) to offer facial or iris recognition by 31 Jan 2027 after NADRA said institutional delay, not its database, locks out citizens with worn fingerprints. No compliance checker, penalty, adopter list published. NADRA urging since Mar 2024; iris recording began 2025; Rs20 facial-verification certificate valid 7 days.",
+ "title": "Pakistan NADRA: facial/iris fallback deadline 31 Jan 2027 for banks, telecoms, government"
+}

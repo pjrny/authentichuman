@@ -1,0 +1,41 @@
+{
+ "blocks": [
+  {
+   "confidence": "High",
+   "importance": 4,
+   "key_fact": ">10^26 FLOPs; >$500M revenue; audits from 2028",
+   "section": "B",
+   "stance": "FOR",
+   "tags": [
+    "frontier-model",
+    " disclosure",
+    " third-party-audit",
+    " incident-reporting",
+    " compute-threshold",
+    " law"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "seal-for-duration",
+ "capability_target": "https://www.ilga.gov/legislation/ILCS/details?ActID=4689",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "protect",
+ "id": "obs/w543",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2027-01-01",
+  "licence": "catalogued-source-link-only",
+  "source": "Illinois statute 430 ILCS 185 via Worldframe",
+  "url": "https://www.ilga.gov/legislation/ILCS/details?ActID=4689"
+ },
+ "segments": [
+  "protection"
+ ],
+ "status": "paper",
+ "summary": "SB 315 / Public Act 104-0538 effective 1 Jan 2027: no large frontier developer may develop/deploy/operate frontier model in Illinois without current disclosure statement filed IEMA-OHS. Published frontier framework + annual independent third-party audits from 1 Jan 2028; critical-incident report 72h (24h imminent death/serious injury). Frontier >10^26 FLOPs; large developer >$500M prior-year gross revenue; catastrophic risk >50 deaths/serious injuries or >$1B damage; penalties <=$1M first / <=$3M subsequent; disclosure failure $1,000/day. Senate 52-5, House 110-0.",
+ "title": "Illinois Artificial Intelligence Safety Measures Act: disclosure duty starts 1 Jan 2027, audits 2028"
+}

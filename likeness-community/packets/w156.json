@@ -1,0 +1,41 @@
+{
+ "blocks": [
+  {
+   "confidence": "High",
+   "importance": 4,
+   "key_fact": "$1M/day compute fine; $1M per CSAM penalty; proposal only",
+   "section": "B",
+   "stance": "FOR",
+   "tags": [
+    "deepfake",
+    " likeness-rights",
+    " private-right-of-action",
+    " compute-controls",
+    " strict-liability",
+    " state-law"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "seal-for-duration",
+ "capability_target": "https://www.governor.virginia.gov/newsroom/news-releases/2026/december-releases/name-1131019-en.html",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "protect",
+ "id": "obs/w156",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2026-12-10",
+  "licence": "catalogued-source-link-only",
+  "source": "Office of the Governor of Virginia, 10 Dec 2026",
+  "url": "https://www.governor.virginia.gov/newsroom/news-releases/2026/december-releases/name-1131019-en.html"
+ },
+ "segments": [
+  "protection"
+ ],
+ "status": "watch-pending",
+ "summary": "Gov. Spanberger 10 Dec 2026 package for 2027 General Assembly: civil action for people depicted in a materially deceptive manner by photorealistic deepfakes; platform strict liability for model-generated CSAM, AG penalties up to $1M each; governor may restrict compute to dangerous models under declared State of Emergency, $1M/day fine; criminalize stripping open-weight safeguards; ban surveillance-data wage/price setting. Session begins 13 Jan 2027.",
+ "title": "Virginia AI package: private action for deceptive photorealistic deepfakes + compute-restriction power"
+}

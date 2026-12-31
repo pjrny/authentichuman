@@ -1,0 +1,40 @@
+{
+ "blocks": [
+  {
+   "confidence": "High",
+   "importance": 4,
+   "key_fact": "60 local agent types; lifecycle GA, most controls preview",
+   "section": "A",
+   "stance": "FOR",
+   "tags": [
+    "agent-identity",
+    " non-human-identity",
+    " sponsor",
+    " revocation",
+    " passkey"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "verify-origin",
+ "capability_target": "https://techcommunity.microsoft.com/blog/microsoft-entra-blog/whats-new-in-microsoft-entra-december-2026/4556459",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "identify",
+ "id": "obs/w211",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2026-12-03",
+  "licence": "catalogued-source-link-only",
+  "source": "Microsoft Tech Community",
+  "url": "https://techcommunity.microsoft.com/blog/microsoft-entra-blog/whats-new-in-microsoft-entra-december-2026/4556459"
+ },
+ "segments": [
+  "identification"
+ ],
+ "status": "watch-pending",
+ "summary": "Entra Agent ID lifecycle policies GA (sponsor reconfirmation, minimum sponsors, inactivity flag/disable/delete); Defender/Global Secure Access preview discover 60 local agent types (Claude Code, Codex, Copilot CLI) each issued own Agent ID distinct from user; digital teammates own account+ID preview. Passkey issuance paired with partner identity verification.",
+ "title": "Microsoft Entra Dec 2026: Agent ID lifecycle GA, 60 local agent types discovered"
+}

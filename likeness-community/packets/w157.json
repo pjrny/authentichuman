@@ -1,0 +1,40 @@
+{
+ "blocks": [
+  {
+   "confidence": "High",
+   "importance": 4,
+   "key_fact": "205-220 House; Senate 77-22; $27.5M pool / $21.6M cap",
+   "section": "D",
+   "stance": "MIXED",
+   "tags": [
+    "NIL",
+    " likeness-monetization",
+    " antitrust",
+    " athlete-rights",
+    " compensation-cap"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "license-likeness",
+ "capability_target": "https://www.thescore.com/ncaaf/news/3680533",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "likeness",
+ "id": "obs/w157",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2026-12-10",
+  "licence": "catalogued-source-link-only",
+  "source": "Associated Press via theScore, 10 Dec 2026 (Reuters/FOS corroborating)",
+  "url": "https://www.thescore.com/ncaaf/news/3680533"
+ },
+ "segments": [
+  "monetization"
+ ],
+ "status": "watch-pending",
+ "summary": "House voted 205-220 against advancing Protect College Sports Act (Senate passed 77-22 in September): limited NCAA antitrust exemption for national NIL/eligibility/transfer rules, $27.5M school retention pool atop existing $21.6M cap, endorsement-deal reporting. 12 Republicans joined 208 Democrats; Rules Committee reconvenes 14 Dec, Congress adjourns 18 Dec.",
+ "title": "Protect College Sports Act fails House procedural vote 205-220; NIL cap/antitrust exemption likely dead"
+}

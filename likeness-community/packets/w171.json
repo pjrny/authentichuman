@@ -1,0 +1,39 @@
+{
+ "blocks": [
+  {
+   "confidence": "Medium",
+   "importance": 3,
+   "key_fact": "9/10 vendors; 5/5 active liveness, 4/4 full KYC fooled",
+   "section": "A",
+   "stance": "FOR",
+   "tags": [
+    "KYC",
+    " injection-attack",
+    " liveness",
+    " vendor-test"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "verify-origin",
+ "capability_target": "https://www.biometricupdate.com/202205/sensity-alleges-biometric-onboarding-providers-downplaying-deepfake-threat",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "identify",
+ "id": "obs/w171",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2022-05-23",
+  "licence": "catalogued-source-link-only",
+  "source": "Sensity report via Biometric Update, 23 May 2022",
+  "url": "https://www.biometricupdate.com/202205/sensity-alleges-biometric-onboarding-providers-downplaying-deepfake-threat"
+ },
+ "segments": [
+  "identification"
+ ],
+ "status": "watch-pending",
+ "summary": "Sensity tested ten widely adopted unnamed biometric KYC vendors in May 2022 and found nine severely vulnerable to combined attack (target face on scanned ID + face-swap on live video): spoofing fooled 5/5 active-liveness, 5/5 ID-verification, 4/5 passive-liveness and 4/4 full-KYC systems. Drop dated this 29 Nov 2026 - that is a recap page; finding is 2022.",
+ "title": "Sensity (May 2022, not Nov 2026): 9 of 10 biometric KYC vendors vulnerable to document + synthetic-video injection"
+}

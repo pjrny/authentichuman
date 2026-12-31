@@ -1,0 +1,39 @@
+{
+ "blocks": [
+  {
+   "confidence": "High",
+   "importance": 4,
+   "key_fact": "Voice-clone account access; GenAI ID docs",
+   "section": "A",
+   "stance": "FOR",
+   "tags": [
+    "FINRA",
+    " voice-clone",
+    " synthetic-identity",
+    " account-takeover"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "verify-origin",
+ "capability_target": "https://www.finra.org/sites/default/files/2025-12/2026-annual-regulatory-oversight-report.pdf",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "identify",
+ "id": "obs/w173",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2025-12-01",
+  "licence": "catalogued-source-link-only",
+  "source": "FINRA 2026 Annual Regulatory Oversight Report, Dec 2025",
+  "url": "https://www.finra.org/sites/default/files/2025-12/2026-annual-regulatory-oversight-report.pdf"
+ },
+ "segments": [
+  "identification"
+ ],
+ "status": "watch-pending",
+ "summary": "FINRA 2026 Annual Regulatory Oversight Report (published Dec 2025) adds GenAI section: voice clones can persuade firms to grant/change account access; GenAI identity documents and deepfake selfies used in new-account fraud and account takeover. Federal Reserve Financial Services 2026 article similarly warns synthetic identities/forged documents/deepfakes bypass biometric checks (drop's July 2026 date unconfirmed; May 26 version exists).",
+ "title": "FINRA 2026 Oversight Report (Dec 2025): voice clones and GenAI ID docs in account fraud"
+}

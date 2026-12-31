@@ -1,0 +1,39 @@
+{
+ "blocks": [
+  {
+   "confidence": "High",
+   "importance": 5,
+   "key_fact": "62.9% vs >=94.4%; gap 31.5pp; 388k+ images",
+   "section": "A",
+   "stance": "MIXED",
+   "tags": [
+    "deepfake-detection",
+    " documents",
+    " benchmark",
+    " transfer-gap"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "verify-origin",
+ "capability_target": "https://arxiv.org/abs/2612.28031",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "identify",
+ "id": "obs/w381",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2026-12-17",
+  "licence": "catalogued-source-link-only",
+  "source": "Mu et al. arXiv:2612.28031",
+  "url": "https://arxiv.org/abs/2612.28031"
+ },
+ "segments": [
+  "identification"
+ ],
+ "status": "paper",
+ "summary": "HiTRI benchmark 388k+ images (280k+ generated, 108k+ real), 6 high-stakes categories (IDs/licenses, contracts, evidence, financial, news, posters); 9 detectors trained general-purpose max 62.9% average accuracy, HiTRI training lifts 8 methods to >=94.4% (+27.5 to 55.7pp). Preprint benchmark, not field accuracy; no false-positive cost for rejecting real documents.",
+ "title": "Mu et al. HiTRI (arXiv:2612.28031): general detectors max 62.9% on text-rich fakes, 94.4% after target training"
+}

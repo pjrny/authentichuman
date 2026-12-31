@@ -1,0 +1,40 @@
+{
+ "blocks": [
+  {
+   "confidence": "Medium",
+   "importance": 4,
+   "key_fact": "Consultation promised 17 Dec; no date; no current UK replica right",
+   "section": "D",
+   "stance": "FOR",
+   "tags": [
+    "likeness-rights",
+    " digital-replica",
+    " law",
+    " consultation",
+    " performers"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "license-likeness",
+ "capability_target": "https://aiforthestreet.milepost.uk/editions/2026-12-21/",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "likeness",
+ "id": "obs/w412",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2026-12-17",
+  "licence": "catalogued-source-link-only",
+  "source": "PPC Land via AI for the Street 21 Dec 2026",
+  "url": "https://aiforthestreet.milepost.uk/editions/2026-12-21/"
+ },
+ "segments": [
+  "monetization"
+ ],
+ "status": "paper",
+ "summary": "Culture minister Ian Murray written answer 17 Dec: government will shortly launch consultation into digital replicas after Equity open letter 30 Nov backed by 24+ performers; UK has no specific digital-likeness right today; no consultation date or law change yet.",
+ "title": "UK government to consult shortly on digital replicas - no likeness right today"
+}

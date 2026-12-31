@@ -1,0 +1,41 @@
+{
+ "blocks": [
+  {
+   "confidence": "Medium",
+   "importance": 4,
+   "key_fact": "4 assurance levels; 24h incident notice; no effective date stated",
+   "section": "A",
+   "stance": "FOR",
+   "tags": [
+    "human-in-the-loop",
+    "liveness",
+    "KYC",
+    "AI-governance",
+    "payments",
+    "law"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "verify-origin",
+ "capability_target": "https://cioafrica.co/cbk-tightens-ai-rules-for-payment-providers-over-identity-fraud/",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "identify",
+ "id": "obs/w561",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2026-12-21",
+  "licence": "catalogued-source-link-only",
+  "source": "Central Bank of Kenya directive via CIO Africa",
+  "url": "https://cioafrica.co/cbk-tightens-ai-rules-for-payment-providers-over-identity-fraud/"
+ },
+ "segments": [
+  "identification"
+ ],
+ "status": "paper",
+ "summary": "CBK directive Dec 2026 bars PSPs establishing/maintaining customer/merchant relationship solely on AI decision; human oversight for complex/high-risk/rejected/disputed; explainable, bias-assessed, independently validated (NIST AI RMF/ISO 42001 references); remote biometrics need real-time liveness vs photos/replay/masks/deepfakes, match cannot override failed liveness.",
+ "title": "Kenya CBK directive: no AI-only payment-account approvals, liveness cannot be overridden by match"
+}

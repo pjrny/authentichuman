@@ -1,0 +1,39 @@
+{
+ "blocks": [
+  {
+   "confidence": "High",
+   "importance": 3,
+   "key_fact": "Multi-modal $258.3M of $440.7M; facial $32.6M",
+   "section": "A",
+   "stance": "FOR",
+   "tags": [
+    "biometrics",
+    " procurement",
+    " identity-verification",
+    " multi-modal"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "verify-origin",
+ "capability_target": "https://www.washingtontechnology.com/contracts/2026/12/dhs-picks-14-441m-biometric-tech-supply-contract/417704/",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "identify",
+ "id": "obs/w194",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2026-12-10",
+  "licence": "catalogued-source-link-only",
+  "source": "Washington Technology, 10 Dec 2026",
+  "url": "https://www.washingtontechnology.com/contracts/2026/12/dhs-picks-14-441m-biometric-tech-supply-contract/417704/"
+ },
+ "segments": [
+  "identification"
+ ],
+ "status": "watch-pending",
+ "summary": "DHS finalized 24 awards (34 proposals) to 14 companies, potential five-year $440.7M Biometric Capture Device GWAC standardizing biometric capture purchases; DHS components must use it, State/Justice may. Tracks: fingerprint, facial, iris, palmprint, multi-modal.",
+ "title": "DHS Biometric Capture Device GWAC: 14 companies, $440.7M ceiling, multi-modal 59%"
+}

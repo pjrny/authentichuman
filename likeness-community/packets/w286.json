@@ -1,0 +1,39 @@
+{
+ "blocks": [
+  {
+   "confidence": "High",
+   "importance": 5,
+   "key_fact": "8 approximate ratings can identify; 500k subscribers",
+   "section": "A",
+   "stance": "FOR",
+   "tags": [
+    "foundations",
+    " de-anonymization",
+    " linkage",
+    " sparse-data"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "verify-origin",
+ "capability_target": "https://ieeexplore.ieee.org/document/4531148",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "identify",
+ "id": "obs/w286",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2008-01-01",
+  "licence": "catalogued-source-link-only",
+  "source": "Narayanan & Shmatikov, IEEE S&P 2008",
+  "url": "https://ieeexplore.ieee.org/document/4531148"
+ },
+ "segments": [
+  "identification"
+ ],
+ "status": "paper",
+ "summary": "Narayanan & Shmatikov, Robust De-anonymization of Large Sparse Datasets, IEEE S&P 2008: Netflix Prize ratings (500k subscribers, 100M ratings, names removed) de-anonymized by matching sparse rating patterns to public IMDb ratings; knowing approximate dates/ratings for a handful of obscure movies can uniquely identify a subscriber and reveal full history. Peer-reviewed.",
+ "title": "FOUNDATIONS: Narayanan & Shmatikov (2008) Netflix Prize de-anonymization from sparse ratings"
+}

@@ -1,0 +1,41 @@
+{
+ "blocks": [
+  {
+   "confidence": "High",
+   "importance": 5,
+   "key_fact": "32 on >=1 flow; 16 on all three",
+   "section": "A",
+   "stance": "FOR",
+   "tags": [
+    "agent-identity",
+    " MCP",
+    " OAuth",
+    " CIMD",
+    " EMA",
+    " impersonation"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "verify-origin",
+ "capability_target": "https://openid.net/securing-ai-agents-mcp-interoperability-results-at-gartner/",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "identify",
+ "id": "obs/w192",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2026-12-08",
+  "licence": "catalogued-source-link-only",
+  "source": "OpenID Foundation, 8 Dec 2026",
+  "url": "https://openid.net/securing-ai-agents-mcp-interoperability-results-at-gartner/"
+ },
+ "segments": [
+  "identification"
+ ],
+ "status": "watch-pending",
+ "summary": "OpenID Foundation AI Identity Management Community Group with Gartner (8 Dec 2026) published MCP security interoperability: OAuth Client ID Metadata Documents, protected-resource flow, Enterprise-Managed Authorization via ID-JAG (enterprise IdP decides agent+human access). Test logs public. Participants incl. Anthropic, OpenAI, AWS, Okta, CrowdStrike.",
+ "title": "OpenID+Gartner MCP agent identity: 32 implementations interoperate, 16 on all three flows"
+}

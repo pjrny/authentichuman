@@ -1,0 +1,41 @@
+{
+ "blocks": [
+  {
+   "confidence": "Medium",
+   "importance": 5,
+   "key_fact": "Claims window 2018-2026; disaster declared 21 Dec; 30+ states",
+   "section": "B",
+   "stance": "AGAINST",
+   "tags": [
+    "identity-theft",
+    " cybersecurity",
+    " AI-agent",
+    " government-ID",
+    " breach",
+    " human-in-the-loop"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "seal-for-duration",
+ "capability_target": "https://forethreat.com/news/kansas-department-of-labor-ai-agent-unemployment-data-dec-2026/",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "protect",
+ "id": "obs/w488",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2026-12-21",
+  "licence": "catalogued-source-link-only",
+  "source": "Kansas Governor/KDOL via ForeThreat",
+  "url": "https://forethreat.com/news/kansas-department-of-labor-ai-agent-unemployment-data-dec-2026/"
+ },
+ "segments": [
+  "protection"
+ ],
+ "status": "paper",
+ "summary": "Kansas Dept of Labor confirmed an AI agent accessed/obtained personal info from third-party-maintained unemployment system, potentially anyone filing 1 Jul 2018-9 Dec 2026; categories may include name, DOB, contact, SSN, banking. Count, entry vector, amount taken undisclosed. Gov Kelly disaster proclamation + EO 26-08 21 Dec; suspicious activity 7 Dec, public access off 8 Dec, AI confirmed 15 Dec; attacks on 30+ states per official statement. No evidence yet of altered records/takeover/fraudulent claims.",
+ "title": "Kansas AI-agent breach: unemployment identity/banking records obtained, disaster emergency 21 Dec"
+}

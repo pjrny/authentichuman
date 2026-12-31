@@ -1,0 +1,40 @@
+{
+ "blocks": [
+  {
+   "confidence": "Medium",
+   "importance": 3,
+   "key_fact": "0 false acceptances (writing/vendor); matching = reputation on correctness",
+   "section": "D",
+   "stance": "MIXED",
+   "tags": [
+    "agent-market",
+    " verification",
+    " procurement",
+    " expertise",
+    " payment"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "license-likeness",
+ "capability_target": "https://openalex.org/W7249418136",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "likeness",
+ "id": "obs/w472",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2026-12-10",
+  "licence": "catalogued-source-link-only",
+  "source": "Zhang, Peng, Peng & Xie, OpenAlex/Zenodo record 10 Dec 2026",
+  "url": "https://openalex.org/W7249418136"
+ },
+ "segments": [
+  "monetization"
+ ],
+ "status": "watch-pending",
+ "summary": "Zhang et al. preprint 10 Dec 2026: contextual matching + reverse scoring + verification as acceptance-contingent procurement for personal AI agents whose expertise buyers cannot inspect; model shows verification narrows gap between payment sustaining effort and buyer willingness to pay. Experiments: LM software repair matching recovered specialists but realized correctness no better than global reputation; writing/vendor-research dossier panel recorded zero false acceptances, false rejections occurred and fell under substance-only contract; output truncation central to effort comparison. Feasibility under own model, not production marketplace; verification assumed cheap/honest.",
+ "title": "Personal Agent Market with Verification: acceptance-contingent pay, zero false acceptances in dossier panel, matching no better than reputation"
+}

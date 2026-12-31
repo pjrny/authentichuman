@@ -1,0 +1,40 @@
+{
+ "blocks": [
+  {
+   "confidence": "High",
+   "importance": 5,
+   "key_fact": "10 tenets; proposed not standard",
+   "section": "A",
+   "stance": "FOR",
+   "tags": [
+    "agent-identity",
+    " authorization",
+    " delegation",
+    " human-in-loop",
+    " NIST"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "verify-origin",
+ "capability_target": "https://labs.cloudsecurityalliance.org/wp-content/uploads/2026/11/CSA_research_note_nist_agent_identity_design_tenets_20261109-csa-styled.pdf",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "identify",
+ "id": "obs/w229",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2026-10-27",
+  "licence": "catalogued-source-link-only",
+  "source": "CSA research note on NIST tenets, 9 Nov 2026",
+  "url": "https://labs.cloudsecurityalliance.org/wp-content/uploads/2026/11/CSA_research_note_nist_agent_identity_design_tenets_20261109-csa-styled.pdf"
+ },
+ "segments": [
+  "identification"
+ ],
+ "status": "watch-pending",
+ "summary": "NIST (Booth/Fisher/Galluzzo + MITRE Clancy) proposed 10 design tenets 27 Oct 2026: agents distinct credential lifecycle from humans/service accounts, cryptographically linked to initiator; delegated authority attenuates per hop, zero standing privilege, short-lived revocable credentials; policy separated from model, deterministic access decisions; human-in-loop necessary but consent fatigue warned. Proposed, not a standard; guides NCCoE demos.",
+ "title": "NIST agent identity tenets: agents first-class identities, authority narrows every hop"
+}

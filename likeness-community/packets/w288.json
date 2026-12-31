@@ -1,0 +1,40 @@
+{
+ "blocks": [
+  {
+   "confidence": "High",
+   "importance": 5,
+   "key_fact": "Express consent required; disclosure required; indemnity excluded",
+   "section": "D",
+   "stance": "FOR",
+   "tags": [
+    "likeness",
+    " voice",
+    " consent",
+    " disclosure",
+    " platform-terms"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "license-likeness",
+ "capability_target": "https://openai.com/policies/service-terms/",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "likeness",
+ "id": "obs/w288",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2026-12-14",
+  "licence": "catalogued-source-link-only",
+  "source": "OpenAI Service Terms primary; ConductAtlas version history",
+  "url": "https://openai.com/policies/service-terms/"
+ },
+ "segments": [
+  "monetization"
+ ],
+ "status": "paper",
+ "summary": "OpenAI Service Terms primary text verified 16 Dec 2026: Visual Capabilities may not identify a person, infer private/sensitive info, or reproduce likeness without express consent and all necessary rights; Prompt-to-Voice same consent rule for voice plus clear AI disclosure, no removing AI-origin indicators, flow-down to end users, indemnification excluded. Attribution of clauses to 14 Dec 2026 revision is disputed - trackers show Prompt-to-Voice clause added Oct 2026 and terms dated Nov 2026.",
+ "title": "OpenAI Service Terms bar unconsented likeness/voice reproduction, require AI speech disclosure, no Prompt-to-Voice indemnity"
+}

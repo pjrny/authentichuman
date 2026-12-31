@@ -1,0 +1,41 @@
+{
+ "blocks": [
+  {
+   "confidence": "Medium",
+   "importance": 3,
+   "key_fact": "1 federal claim dismissed; 7 state claims open",
+   "section": "D",
+   "stance": "AGAINST",
+   "tags": [
+    "right-of-publicity",
+    " false-endorsement",
+    " Rogers-test",
+    " expressive-work",
+    " digital-character",
+    " law"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "license-likeness",
+ "capability_target": "https://www.abajournal.com/news/article/james-cameron-prevails-in-false-endorsement-claim-regarding-avatar-sketch",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "likeness",
+ "id": "obs/w501",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2026-12-18",
+  "licence": "catalogued-source-link-only",
+  "source": "ABA Journal via Courthouse News",
+  "url": "https://www.abajournal.com/news/article/james-cameron-prevails-in-false-endorsement-claim-regarding-avatar-sketch"
+ },
+ "segments": [
+  "monetization"
+ ],
+ "status": "watch-pending",
+ "summary": "C.D. Cal. No. 2:26-cv-04832, Judge Hsu, 18 Dec hearing (docketed 22 Dec): Lanham 43(a) false-endorsement dismissed without leave to amend; supplemental jurisdiction declined over 7 California claims (without prejudice, state refiling); anti-SLAPP moot. Rogers test bars films claim; art book/exhibition/interview naming described artistic process not endorsement. Does not decide Neytiri modelled on her or state publicity merits.",
+ "title": "Kilcher v Cameron: federal false-endorsement over Neytiri dismissed, CA publicity claims refileable"
+}

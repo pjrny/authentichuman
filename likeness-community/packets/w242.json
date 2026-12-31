@@ -1,0 +1,38 @@
+{
+ "blocks": [
+  {
+   "confidence": "Medium",
+   "importance": 4,
+   "key_fact": "$3.91B since 2020; $972M Q1-Q3 2026; 2,430 incidents",
+   "section": "A",
+   "stance": "FOR",
+   "tags": [
+    "deepfake-fraud",
+    " loss-scale",
+    " vendor"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "verify-origin",
+ "capability_target": "https://surfshark.com/research/study/deepfake-statistics",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "identify",
+ "id": "obs/w242",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2026-11-10",
+  "licence": "catalogued-source-link-only",
+  "source": "Surfshark research 10 Nov 2026",
+  "url": "https://surfshark.com/research/study/deepfake-statistics"
+ },
+ "segments": [
+  "identification"
+ ],
+ "status": "watch-pending",
+ "summary": "2,430 incidents 2020-Q3 2026 (AI Incident Database/Resemble/OECD); 98% of losses from 2024 on; 809 incidents Q1-Q3 2026 +24% YoY. Vendor-compiled, media-reported floor only.",
+ "title": "Surfshark: $3.91B documented deepfake-fraud losses since 2020, $972M in Q1-Q3 2026 (drop overstated as through Q3)"
+}

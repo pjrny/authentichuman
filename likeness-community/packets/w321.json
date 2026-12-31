@@ -1,0 +1,40 @@
+{
+ "blocks": [
+  {
+   "confidence": "Medium",
+   "importance": 3,
+   "key_fact": "12-page judgment; 4-month trial direction; fast-track courts proposed not created",
+   "section": "B",
+   "stance": "FOR",
+   "tags": [
+    "deepfake-law",
+    " PECA",
+    " intimate-image-abuse",
+    " fast-track-courts",
+    " dignity"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "seal-for-duration",
+ "capability_target": "https://www.pakistanpoint.com/en/story/2315295/supreme-court-dismisses-bail-plea-in-cybercrime-case-ov.html",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "protect",
+ "id": "obs/w321",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2026-12-18",
+  "licence": "catalogued-source-link-only",
+  "source": "Pakistan SC order as reported 18 Dec 2026 (PakistanPoint, Dawn via secondary summaries)",
+  "url": "https://www.pakistanpoint.com/en/story/2315295/supreme-court-dismisses-bail-plea-in-cybercrime-case-ov.html"
+ },
+ "segments": [
+  "protection"
+ ],
+ "status": "watch-pending",
+ "summary": "Supreme Court of Pakistan, Zubair Aslam Cheema v State (Crl.P.L.A. 968-L/2026, order dated 19 Nov 2026, uploaded/reported 18 Dec): bail refused where defence adjournments caused delay; trial to conclude preferably within four months; 12-page judgment (Mazhar J) frames AI deepfakes and non-consensual intimate material as threats to privacy/dignity/reputation under Article 14 and PECA ss.20/21/24, proposes specialised fast-track Cybercrime Courts, NCCIA training, judicial-academy PECA teaching. Binding part is narrow (bail + expedition); courts proposal is a suggestion, not created/funded; no finding AI material was used in this case - allegations left to trial.",
+ "title": "Pakistan Supreme Court: deepfakes a dignity/privacy threat under PECA, proposes fast-track Cybercrime Courts"
+}

@@ -1,0 +1,39 @@
+{
+ "blocks": [
+  {
+   "confidence": "Medium",
+   "importance": 3,
+   "key_fact": "N400 deepfake/morph > real; explicit detection poor",
+   "section": "A",
+   "stance": "MIXED",
+   "tags": [
+    "EEG",
+    " N400",
+    " implicit-detection",
+    " deepfake"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "verify-origin",
+ "capability_target": "https://dl.acm.org/doi/10.1016/j.chb.2026.108923",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "identify",
+ "id": "obs/w392",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2026-06-24",
+  "licence": "catalogued-source-link-only",
+  "source": "ACM Digital Library abstract (Computers in Human Behavior)",
+  "url": "https://dl.acm.org/doi/10.1016/j.chb.2026.108923"
+ },
+ "segments": [
+  "identification"
+ ],
+ "status": "watch-pending",
+ "summary": "EEG responses to happy/fearful expression videos, deepfakes and dynamic morphs in participants unaware of manipulation: N400 amplitude higher for morphs and deepfakes than real videos; post-hoc interviews perceived deepfakes like videos and explicit detection remained poor after disclosure. Abstract-level; N400 is not a deployable detector.",
+ "title": "ACM/CHB EEG study: N400 higher for deepfakes/morphs than real videos - implicit detection without awareness"
+}

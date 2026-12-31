@@ -1,0 +1,40 @@
+{
+ "blocks": [
+  {
+   "confidence": "Medium",
+   "importance": 4,
+   "key_fact": "Permanent decree 14 Dec 2026; blanket right expressly not granted",
+   "section": "D",
+   "stance": "MIXED",
+   "tags": [
+    "likeness",
+    " personality-rights",
+    " deepfake",
+    " law",
+    " India"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "license-likeness",
+ "capability_target": "https://legalwiki.co/news/delhi-high-court-permanently-bars-unauthorised-sale-of-bhuvan-bam-merchandise-misuse-of-identity/",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "likeness",
+ "id": "obs/w227",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2026-12-14",
+  "licence": "catalogued-source-link-only",
+  "source": "LegalWiki reporting Delhi HC, 14 Dec 2026",
+  "url": "https://legalwiki.co/news/delhi-high-court-permanently-bars-unauthorised-sale-of-bhuvan-bam-merchandise-misuse-of-identity/"
+ },
+ "segments": [
+  "monetization"
+ ],
+ "status": "watch-pending",
+ "summary": "Delhi High Court (Justice Kaurav) made permanent interim injunction against unauthorised commercial use of creator Bhuvan Bam identity/characters/trademarks, incl AI deepfake videos/audio and false-association book; court clarified no blanket personality rights and broader questions unsettled; news/criticism/satire/parody/fan expression unaffected.",
+ "title": "Delhi HC makes permanent Bhuvan Bam injunction: AI deepfakes + merch, no blanket personality right"
+}

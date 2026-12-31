@@ -1,0 +1,39 @@
+{
+ "blocks": [
+  {
+   "confidence": "High",
+   "importance": 4,
+   "key_fact": "Fully-AI tracks lose subscription-pool share (ad revenue still possible); voice detector industry-first; no definition of 'fully AI' published, no completion date",
+   "section": "D",
+   "stance": "FOR",
+   "tags": [
+    "AI-music",
+    " payouts",
+    " voice-likeness",
+    " YouTube"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "license-likeness",
+ "capability_target": "https://blog.youtube/news-and-events/youtube-ai-music-artist-protections/",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "likeness",
+ "id": "obs/w59",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2026-12-04",
+  "licence": "catalogued-source-link-only",
+  "source": "YouTube Blog, Waleed Diab, 4 Dec 2026",
+  "url": "https://blog.youtube/news-and-events/youtube-ai-music-artist-protections/"
+ },
+ "segments": [
+  "monetization"
+ ],
+ "status": "paper",
+ "summary": "YouTube excludes tracks that are fully AI-generated from music subscription payouts (subscription money 'should benefit the people who make the music'), rolls out singing-voice likeness detection (artist chooses removal or leave-up), labels AI-heavy songs, and steers recommendations toward human-made music.",
+ "title": "YouTube cuts fully AI tracks from subscription payouts"
+}

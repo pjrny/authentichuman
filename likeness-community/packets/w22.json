@@ -1,0 +1,37 @@
+{
+ "blocks": [
+  {
+   "confidence": "High",
+   "importance": 4,
+   "key_fact": "Ni: protected photonic logical qubit ~2.0 ms, 1.18x the best physical qubit; Li: 12x under added magnetic noise",
+   "section": "B",
+   "stance": "FOR",
+   "tags": [
+    "quantum-error-correction",
+    " autonomous-QEC"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "seal-for-duration",
+ "capability_target": "https://doi.org/10.1038/s41567-026-03493-z",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "protect",
+ "id": "obs/w22",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2026-11-16",
+  "licence": "catalogued-source-link-only",
+  "source": "Ni et al.; Sun et al.; Li et al., Nature Physics (2026)",
+  "url": "https://doi.org/10.1038/s41567-026-03493-z"
+ },
+ "segments": [
+  "protection"
+ ],
+ "status": "paper",
+ "summary": "Three Nature Physics papers cross autonomous error-correction break-even with no measurement-and-feedback loop \u2014 Ni 1.18x, Sun 1.04x, Li 12x lifetime under added noise (1.45x ambient). Caveats: single logical qubits, millisecond lifetimes \u2014 the line was crossed, not by miles.",
+ "title": "Autonomous QEC crosses break-even (Nature Physics trio)"
+}

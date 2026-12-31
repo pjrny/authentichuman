@@ -1,0 +1,40 @@
+{
+ "blocks": [
+  {
+   "confidence": "High",
+   "importance": 3,
+   "key_fact": "N=4,439; 4 preregistered experiments",
+   "section": "D",
+   "stance": "MIXED",
+   "tags": [
+    "disclosure",
+    " social-evaluation",
+    " trust-tax",
+    " workplace",
+    " premium"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "license-likeness",
+ "capability_target": "https://www.koodooslearning.com/do-people-judge-you-for-using-ai-what-a-4439-person-study-found/",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "likeness",
+ "id": "obs/w467",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2025-05-08",
+  "licence": "catalogued-source-link-only",
+  "source": "Reif, Larrick & Soll, PNAS 2025 via Duke/secondary summaries",
+  "url": "https://www.koodooslearning.com/do-people-judge-you-for-using-ai-what-a-4439-person-study-found/"
+ },
+ "segments": [
+  "monetization"
+ ],
+ "status": "watch-pending",
+ "summary": "Drop misattributes as 'Purcell'; actual study Reif et al., PNAS 8 May 2025, 4 preregistered experiments N=4,439: workers helped by AI rated lazier, less competent, less diligent than same help from a person or no help, across age/gender/occupation; anticipated penalty makes people hide AI use; managers who use AI frequently favour AI-using candidate, rare users penalise; penalty disappears where AI plainly fits task (routine email) and grows for demanding tasks. Hypothetical workplace vignettes, impressions not output quality.",
+ "title": "Reif, Larrick & Soll PNAS 2025: AI users rated lazier/less competent, penalty vanishes for frequent-AI evaluators"
+}

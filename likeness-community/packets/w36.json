@@ -1,0 +1,38 @@
+{
+ "blocks": [
+  {
+   "confidence": "High",
+   "importance": 4,
+   "key_fact": "99.99% T-state fidelity; 40x error reduction; DOI 10.1126/science.aee7961",
+   "section": "B",
+   "stance": "FOR",
+   "tags": [
+    "magic-states",
+    " fault-tolerance",
+    " Willow"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "seal-for-duration",
+ "capability_target": "https://doi.org/10.1126/science.aee7961",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "protect",
+ "id": "obs/w36",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2026-10-15",
+  "licence": "catalogued-source-link-only",
+  "source": "Rosenfeld et al., Science (15 Oct 2026)",
+  "url": "https://doi.org/10.1126/science.aee7961"
+ },
+ "segments": [
+  "protection"
+ ],
+ "status": "paper",
+ "summary": "Rosenfeld et al. (Science) demonstrate magic-state cultivation at 99.99% T-state fidelity with 40x error reduction on Willow. Caveats: distance-3, ~8% of attempts retained, and the paper itself notes RSA-2048 needs ~1e-10.",
+ "title": "Google magic-state cultivation on Willow"
+}

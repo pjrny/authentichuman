@@ -1,0 +1,40 @@
+{
+ "blocks": [
+  {
+   "confidence": "High",
+   "importance": 5,
+   "key_fact": "3rd block; 16 Dec 2026; expiry 3 Jan 2027",
+   "section": "D",
+   "stance": "MIXED",
+   "tags": [
+    "likeness",
+    " voice",
+    " law",
+    " legislation",
+    " digital-replica"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "license-likeness",
+ "capability_target": "https://www.dailypress.senate.gov/wednesday-december-16-2026/",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "likeness",
+ "id": "obs/w289",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2026-12-16",
+  "licence": "catalogued-source-link-only",
+  "source": "US Senate Daily Press Gallery log 16 Dec 2026 (primary) + VoteWiser/AP-style reporting",
+  "url": "https://www.dailypress.senate.gov/wednesday-december-16-2026/"
+ },
+ "segments": [
+  "monetization"
+ ],
+ "status": "paper",
+ "summary": "Senate Daily Press Gallery log 16 Dec 2026 1:43pm ET: Blackburn asked unanimous consent to pass S.4591 NO FAKES Act (federal right vs unauthorized AI voice/likeness replicas); Cruz objected and counter-offered substitute withdrawing committee amendment; Blackburn objected to substitute; Cruz objected to original. Third Cruz block after 30 Sep and 17 Nov 2026 (W24). Not a recorded vote; bill not law; dies 3 Jan 2027 if unpassed this Congress. Cruz substitute text not in records checked; reported changes: commercial-speech limit, fair-use exception, courts decide unlawful speech.",
+ "title": "NO FAKES blocked a third time: Blackburn UC request, Cruz substitute, both objected (16 Dec 2026)"
+}

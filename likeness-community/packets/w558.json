@@ -1,0 +1,40 @@
+{
+ "blocks": [
+  {
+   "confidence": "High",
+   "importance": 5,
+   "key_fact": "Rights emerge when internalization gains exceed enforcement costs",
+   "section": "D",
+   "stance": "FOR",
+   "tags": [
+    "foundations",
+    "property-rights",
+    "externalities",
+    "likeness-rights",
+    "law"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "license-likeness",
+ "capability_target": "https://www.jstor.org/stable/1821637",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "likeness",
+ "id": "obs/w558",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "1967-05-01",
+  "licence": "catalogued-source-link-only",
+  "source": "Demsetz, American Economic Review 57(2) 1967",
+  "url": "https://www.jstor.org/stable/1821637"
+ },
+ "segments": [
+  "monetization"
+ ],
+ "status": "paper",
+ "summary": "Property rights emerge to internalize externalities when gains exceed costs; new rights arise with technology/relative-price changes. Rights are bundles, defining/enforcing costly. AER 57(2):347-359.",
+ "title": "FOUNDATIONS Demsetz 1967 Toward a Theory of Property Rights"
+}

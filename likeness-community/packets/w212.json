@@ -1,0 +1,39 @@
+{
+ "blocks": [
+  {
+   "confidence": "High",
+   "importance": 4,
+   "key_fact": "Adapt 2027-03-17; enforcement 2027-03-18; 74 submissions",
+   "section": "A",
+   "stance": "MIXED",
+   "tags": [
+    "age-assurance",
+    " attribute-credential",
+    " data-minimisation",
+    " law"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "verify-origin",
+ "capability_target": "https://idtechwire.com/brazils-anpd-publishes-age-assurance-guide-gives-providers-until-march-2027-to-adapt/",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "identify",
+ "id": "obs/w212",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2026-12-09",
+  "licence": "catalogued-source-link-only",
+  "source": "ID Tech Wire reporting ANPD",
+  "url": "https://idtechwire.com/brazils-anpd-publishes-age-assurance-guide-gives-providers-until-march-2027-to-adapt/"
+ },
+ "segments": [
+  "identification"
+ ],
+ "status": "watch-pending",
+ "summary": "ANPD final guide 9 Dec 2026 under ECA Digital Law 15,211/2025, 107pp, 74 submissions; adapt by 17 Mar 2027, enforcement 18 Mar 2027. Three risk tiers; high-risk requires highly reliable pre-access verification; self-declaration and standalone CPF prohibited; facial estimation only if tested with safety margin; app stores/OS pass non-identifying age signals, no exact DOB/civil identity.",
+ "title": "Brazil ANPD age-assurance guide: verify attribute, not identity; enforcement 18 Mar 2027"
+}

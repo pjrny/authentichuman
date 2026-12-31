@@ -1,0 +1,39 @@
+{
+ "blocks": [
+  {
+   "confidence": "Medium",
+   "importance": 4,
+   "key_fact": "Perpetual/irrevocable/royalty-free user licence vs negotiated performer terms",
+   "section": "D",
+   "stance": "MIXED",
+   "tags": [
+    "likeness-licensing",
+    "biometric-consent",
+    "terms",
+    "monetization-asymmetry"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "license-likeness",
+ "capability_target": "https://talooka.blolabel.ai/signal/nuance-labs-emma-avatar-terms-user-face-voice-perpetual-licence-vs-actress-limits-2026",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "likeness",
+ "id": "obs/w555",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2026-12-28",
+  "licence": "catalogued-source-link-only",
+  "source": "Talika Signal terms-read 28 Dec 2026",
+  "url": "https://talooka.blolabel.ai/signal/nuance-labs-emma-avatar-terms-user-face-voice-perpetual-licence-vs-actress-limits-2026"
+ },
+ "segments": [
+  "monetization"
+ ],
+ "status": "paper",
+ "summary": "Terms read 28 Dec 2026 (updated 9 Nov): users grant perpetual irrevocable royalty-free licence to recorded face/voice/reactions incl AI training, no approval right. Performer by contrast set limits. Service unavailable CO/CT/IL/TX/Quebec, reason unstated. Companion to W542.",
+ "title": "Nuance Labs Emma terms: users grant perpetual likeness licence, performer negotiated limits"
+}

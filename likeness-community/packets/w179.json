@@ -1,0 +1,39 @@
+{
+ "blocks": [
+  {
+   "confidence": "High",
+   "importance": 4,
+   "key_fact": "N=447; AI disclosure null; seniority +0.178 SD",
+   "section": "D",
+   "stance": "MIXED",
+   "tags": [
+    "disclosure-penalty",
+    " code-review",
+    " seniority",
+    " normalization"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "license-likeness",
+ "capability_target": "https://www.microsoft.com/en-us/research/publication/after-organizational-ai-acceptance-ai-bias-fades-but-a-junior-penalty-persists-in-code-review",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "likeness",
+ "id": "obs/w179",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2026-10-01",
+  "licence": "catalogued-source-link-only",
+  "source": "Butler et al., IEEE VL/HCC 2026, Microsoft Research",
+  "url": "https://www.microsoft.com/en-us/research/publication/after-organizational-ai-acceptance-ai-bias-fades-but-a-junior-penalty-persists-in-code-review"
+ },
+ "segments": [
+  "monetization"
+ ],
+ "status": "paper",
+ "summary": "Within-subjects 2x2 experiment, 447 full-time Microsoft engineers, 1,788 reviews (Oct-Nov 2025): same code, randomized AI-use disclosure in commit message and author seniority. AI disclosure did not bias perceived effectiveness or competence; Principal label biased both (+0.178 SD competence, +0.148 SD effectiveness); no interaction. 97.8% use AI for code generation.",
+ "title": "Butler et al. (VL/HCC 2026): 447 Microsoft engineers, no AI-disclosure penalty where AI normalized"
+}

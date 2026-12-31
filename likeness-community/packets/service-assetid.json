@@ -1,0 +1,36 @@
+{
+ "blocks": [
+  {
+   "effect": [
+    "registry-or-ledger-write-gated"
+   ],
+   "pure": [
+    "display",
+    "local-compare"
+   ],
+   "skill": "verify-origin",
+   "type": "skill"
+  }
+ ],
+ "capability": "live-link",
+ "capability_target": "https://assetidprotocol.message-0ad.workers.dev",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "likeness",
+ "id": "service/assetid",
+ "kind": "service",
+ "provenance": {
+  "date": "2026-12-29",
+  "licence": "own-work",
+  "source": "Authentic Human site v4",
+  "url": "https://assetidprotocol.message-0ad.workers.dev"
+ },
+ "segments": [
+  "likeness"
+ ],
+ "status": "paper",
+ "summary": "AssetID Registry / Recognizer \u2014 likeness community service packet.",
+ "title": "AssetID Registry / Recognizer"
+}

@@ -1,0 +1,39 @@
+{
+ "blocks": [
+  {
+   "confidence": "Medium",
+   "importance": 3,
+   "key_fact": "0/900 attacks bypassed; 10 attack species; bona fide error rate 0.67%",
+   "section": "A",
+   "stance": "FOR",
+   "tags": [
+    "injection-attack-detection",
+    " BixeLab",
+    " CEN/TS-18099",
+    " liveness"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "verify-origin",
+ "capability_target": "https://na.idemia.com/2026/10/05/idemia-public-securitys-webcapture-sdk-earns-independent-validation-against-deepfake-and-biometric-fraud-attacks/",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "identify",
+ "id": "obs/w82",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2026-10-05",
+  "licence": "catalogued-source-link-only",
+  "source": "IDEMIA Public Security press release (5 Oct 2026); PR Newswire",
+  "url": "https://na.idemia.com/2026/10/05/idemia-public-securitys-webcapture-sdk-earns-independent-validation-against-deepfake-and-biometric-fraud-attacks/"
+ },
+ "segments": [
+  "identification"
+ ],
+ "status": "paper",
+ "summary": "IDEMIA Public Security (5 Oct 2026): independent BixeLab evaluation of WebCapture SDK v3.38 found 0 of 900 attack attempts bypassed the system across 10 injection attack instrument species including deepfakes, face swaps, replay, morphing and avatar reenactment; CEN/TS 18099:2024 Level 2 (Substantial); bona fide error rate 0.67% (2 errors / 300 legitimate transactions).",
+ "title": "IDEMIA WebCapture SDK v3.38: 0 of 900 attacks bypassed in independent BixeLab evaluation"
+}

@@ -1,0 +1,40 @@
+{
+ "blocks": [
+  {
+   "confidence": "High",
+   "importance": 4,
+   "key_fact": "72h pause / 14d Commerce / court beyond; $10M or 1% revenue per day",
+   "section": "B",
+   "stance": "MIXED",
+   "tags": [
+    "AI-governance",
+    " frontier-oversight",
+    " examiners",
+    " emergency-brake",
+    " human-in-loop"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "seal-for-duration",
+ "capability_target": "https://www.kelly.senate.gov/newsroom/press-releases/kelly-pushes-to-protect-americans-from-most-advanced-ai-models-with-new-legislation/",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "protect",
+ "id": "obs/w323",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2026-12-16",
+  "licence": "catalogued-source-link-only",
+  "source": "Kelly Senate press release 16 Dec 2026 + bill-text reporting",
+  "url": "https://www.kelly.senate.gov/newsroom/press-releases/kelly-pushes-to-protect-americans-from-most-advanced-ai-models-with-new-legislation/"
+ },
+ "segments": [
+  "protection"
+ ],
+ "status": "watch-pending",
+ "summary": "Sen. Mark Kelly introduced 16 Dec 2026: Independent AI Examiner Act (BIS examination program, annual on-site inspections of covered developers >10^26 ops, 24h incident reporting, examiner pause of training/internal use up to 72h, Commerce extension to 14 days, court beyond; obstruction/false-info penalties up to greater of $10M or 1% revenue per day), AI Risk Assessment and Safety Act (NIST+DOE Joint AI Safety Council, hazard tiers), Defense AI Accountability Act. No cosponsors named, bill numbers/committee blank in texts, dies 3 Jan 2027 unless reintroduced - proposal, not law.",
+ "title": "Kelly three-bill package: federal examiners inside frontier labs, 72-hour emergency brake, $10M/day obstruction fines"
+}

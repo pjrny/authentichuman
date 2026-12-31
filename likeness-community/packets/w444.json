@@ -1,0 +1,40 @@
+{
+ "blocks": [
+  {
+   "confidence": "High",
+   "importance": 4,
+   "key_fact": "Cutoff 15 Mar 2027; ~330 subordinate CAs, 3 roots",
+   "section": "B",
+   "stance": "FOR",
+   "tags": [
+    "pqc-migration",
+    " tls",
+    " certificate-authority",
+    " p-256",
+    " root-program"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "seal-for-duration",
+ "capability_target": "https://blog.google/security/keeping-https-connections-safe-in-chrome/",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "protect",
+ "id": "obs/w444",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2026-12-03",
+  "licence": "catalogued-source-link-only",
+  "source": "Google Chrome Security Team 3 Dec 2026",
+  "url": "https://blog.google/security/keeping-https-connections-safe-in-chrome/"
+ },
+ "segments": [
+  "protection"
+ ],
+ "status": "paper",
+ "summary": "Google Chrome Security Team 3 Dec 2026 (updated 11 Dec): from 15 Mar 2027 Chrome stops trusting ECDSA P-256 CA keys in chains to Chrome Root Store roots, full-page interstitial; leaf P-256 keys not blocked, private PKI excluded; date may move earlier. Chrome counted ~330 subordinate CA certificates and 3 roots with P-256 keys on 2 Dec (secondary summaries of root-program notice); Edge same date, Windows roots 23 Feb 2027, Firefox/Apple 15 Mar per secondary reporting. Replacement ideally CNSA 1.0 / P-384, hybrid ML-KEM encouraged; P-256 not stated broken.",
+ "title": "Chrome/Edge/Firefox/Apple: P-256 CA keys distrusted 15 Mar 2027, ~330 subordinate CAs + 3 roots affected"
+}

@@ -1,0 +1,39 @@
+{
+ "blocks": [
+  {
+   "confidence": "Medium",
+   "importance": 3,
+   "key_fact": "32k clips; 2.5k identities; +49.5 percent consistency",
+   "section": "A",
+   "stance": "MIXED",
+   "tags": [
+    "face-restoration",
+    " identity-preservation",
+    " benchmark",
+    " likeness"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "verify-origin",
+ "capability_target": "https://arxiv.org/abs/2612.20866v1",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "identify",
+ "id": "obs/w284",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2026-12-13",
+  "licence": "catalogued-source-link-only",
+  "source": "Chen et al., arXiv:2612.20866, 13 Dec 2026",
+  "url": "https://arxiv.org/abs/2612.20866v1"
+ },
+ "segments": [
+  "identification"
+ ],
+ "status": "watch-pending",
+ "summary": "arXiv 2612.20866 (13 Dec 2026): RestoreAnyone uses reference images for identity-preserving face video restoration with zero-shot identity adaptation as plug-in module; new MovieID benchmark 32k face clips, 2.5k identity groups; up to 49.5 percent relative gain in identity temporal consistency vs prior methods. Preprint, authors benchmark.",
+ "title": "RestoreAnyone/MovieID: reference-guided face restoration, 32k clips, up to 49.5 percent identity-consistency gain"
+}

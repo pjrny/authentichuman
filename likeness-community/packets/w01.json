@@ -1,0 +1,38 @@
+{
+ "blocks": [
+  {
+   "confidence": "Medium",
+   "importance": 4,
+   "key_fact": "arXiv:2604.24890 (Apr 2026); pre-dossier miss",
+   "section": "A",
+   "stance": "FOR",
+   "tags": [
+    "C2PA",
+    " formal-methods",
+    " provenance"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "verify-origin",
+ "capability_target": "https://arxiv.org/abs/2604.24890",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "identify",
+ "id": "obs/w01",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2026-04-23",
+  "licence": "catalogued-source-link-only",
+  "source": "Golaszewski et al., arXiv:2604.24890",
+  "url": "https://arxiv.org/abs/2604.24890"
+ },
+ "segments": [
+  "identification"
+ ],
+ "status": "paper",
+ "summary": "Golaszewski et al.'s formal-methods analysis finds C2PA specification versions 2.2-2.4 fail both security goals the standard claims for itself.",
+ "title": "C2PA specs fail their own security goals (formal methods)"
+}

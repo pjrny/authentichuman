@@ -1,0 +1,40 @@
+{
+ "blocks": [
+  {
+   "confidence": "High",
+   "importance": 5,
+   "key_fact": "8 design principles; cases spanning centuries",
+   "section": "D",
+   "stance": "FOR",
+   "tags": [
+    "foundations",
+    " governance",
+    " commons",
+    " licensing",
+    " monitoring"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "none",
+ "capability_target": "",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "likeness",
+ "id": "obs/w265",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "1990-01-01",
+  "licence": "catalogued-source-link-only",
+  "source": "Ostrom, Governing the Commons, Cambridge UP 1990",
+  "url": ""
+ },
+ "segments": [
+  "monetization"
+ ],
+ "status": "paper",
+ "summary": "Elinor Ostrom, Governing the Commons (Cambridge UP, 1990), comparative field cases (Swiss/Japanese commons, Spanish/Philippine irrigation): durable institutions show clear boundaries, congruent rules, collective choice, accountable monitoring, graduated sanctions, low-cost conflict resolution, recognised right to organise, nested enterprises. Nobel Economics 2009.",
+ "title": "FOUNDATIONS: Ostrom (1990) eight design principles of long-enduring commons institutions"
+}

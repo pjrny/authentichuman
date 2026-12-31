@@ -1,0 +1,39 @@
+{
+ "blocks": [
+  {
+   "confidence": "Medium",
+   "importance": 5,
+   "key_fact": "Owner-retained trust; bootstrapped; no roster/pricing yet",
+   "section": "D",
+   "stance": "FOR",
+   "tags": [
+    "personality-rights",
+    " likeness-monetization",
+    " trust-structure",
+    " estates"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "license-likeness",
+ "capability_target": "https://www.passionateinmarketing.com/ameet-naik-and-madhu-mantena-launch-iconova/",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "likeness",
+ "id": "obs/w189",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2026-12-11",
+  "licence": "catalogued-source-link-only",
+  "source": "Passionate in Marketing (launch release), 11 Dec 2026",
+  "url": "https://www.passionateinmarketing.com/ameet-naik-and-madhu-mantena-launch-iconova/"
+ },
+ "segments": [
+  "monetization"
+ ],
+ "status": "watch-pending",
+ "summary": "Ameet B. Naik and Madhu Mantena launched Iconova (Mumbai, 11 Dec 2026), among India's first firms servicing personality rights (voice, face, name, likeness, persona) as a new asset class. Ownership stays with celebrities/families via a trust they beneficially own; Iconova is service provider only: Define, Claim, House in family trust, Monetise via protection/enforcement, structure/tax, vault/registration, authorised licensing. Living and posthumous rights.",
+ "title": "Iconova (India): personality rights as asset class, rights housed in owner-beneficial trust"
+}

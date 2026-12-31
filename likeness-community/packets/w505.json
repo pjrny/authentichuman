@@ -1,0 +1,41 @@
+{
+ "blocks": [
+  {
+   "confidence": "Medium",
+   "importance": 5,
+   "key_fact": "> $400M; >1,400 victims/18mo; 900+ recordings; 50+ post-takedown victims",
+   "section": "A",
+   "stance": "AGAINST",
+   "tags": [
+    "impersonation",
+    " replay-attack",
+    " detector-limits",
+    " account-takeover",
+    " AI-misuse",
+    " cybersecurity-identity"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "verify-origin",
+ "capability_target": "https://www.llms.blog/posts/north-koreas-facestealer-ran-on-american-ai-chatbots",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "identify",
+ "id": "obs/w505",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2026-12-25",
+  "licence": "catalogued-source-link-only",
+  "source": "Wall Street Journal via LLMs Blog (FBI advisory cited)",
+  "url": "https://www.llms.blog/posts/north-koreas-facestealer-ran-on-american-ai-chatbots"
+ },
+ "segments": [
+  "identification"
+ ],
+ "status": "paper",
+ "summary": "FBI attributes >$400M crypto theft over 18 months, >1,400 victims, to North Korean campaign hijacking messaging accounts, luring contacts to cloned Zoom/Teams/Meet pages, playing back secretly recorded genuine webcam footage (900+ recordings seized); synthetic likenesses reserved for prominent figures. WSJ analysis of server data/30,000+ browsing records shows Gemini/Claude/ChatGPT/Grok used for malware, data sifting, wallet hunting, profiling. $400M is whole-campaign not AI-attributable; servers reportedly ran to 12 Dec despite 12 Nov takedown announcement, 50+ new victims final week.",
+ "title": "WSJ/FBI FaceStealer: North Korean ring replayed genuine webcam footage, US chatbots at nearly every stage, >$400M stolen"
+}

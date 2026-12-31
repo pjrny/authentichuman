@@ -1,0 +1,40 @@
+{
+ "blocks": [
+  {
+   "confidence": "Medium",
+   "importance": 4,
+   "key_fact": "2 Dec 2026 label+demotion; camera-verified opposite signal",
+   "section": "D",
+   "stance": "MIXED",
+   "tags": [
+    "disclosure",
+    " platform-duty",
+    " demotion",
+    " false-positive",
+    " C2PA"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "license-likeness",
+ "capability_target": "https://wonderfulmachine.com/article/industry-digest-instagram-ai-labels-nyt-photoshop-ban/",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "likeness",
+ "id": "obs/w275",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2026-12-02",
+  "licence": "catalogued-source-link-only",
+  "source": "Meta/Instagram 2 Dec 2026 via TechCrunch/Verge reporting; NYT freelancer guidance Nov 2026",
+  "url": "https://wonderfulmachine.com/article/industry-digest-instagram-ai-labels-nyt-photoshop-ban/"
+ },
+ "segments": [
+  "monetization"
+ ],
+ "status": "watch-pending",
+ "summary": "From 2 Dec 2026 Instagram requires AI label on realistic AI photos (already video/audio); unlabelled realistic AI excluded from recommendations to non-followers, repeat offenders risk profile-wide loss; new Captured with a camera label for verified capture with only minor edits (crop/brightness), absence proves nothing. Nov 2026 NYT told freelancers not to use Photoshop 2027 v28.0.0: Adobe auto-writes C2PA tagging AI when AI tools touch file, risking false AI tag on real photos. Secondary reporting; Captured criteria and Adobe threshold not fully public, no false-positive/appeal rate.",
+ "title": "Instagram splits labels: unlabelled realistic AI loses recommendations, Captured with a camera for verified; NYT bans Photoshop 2027"
+}

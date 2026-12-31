@@ -1,0 +1,39 @@
+{
+ "blocks": [
+  {
+   "confidence": "High",
+   "importance": 3,
+   "key_fact": "J Cogn Neurosci 3(1):71-86; DOI 10.1162/jocn.1991.3.1.71; 10,000+ citations",
+   "section": "A",
+   "stance": "FOR",
+   "tags": [
+    "foundations",
+    " face-recognition",
+    " eigenfaces",
+    " biometrics"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "verify-origin",
+ "capability_target": "https://pubmed.ncbi.nlm.nih.gov/23964806/",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "identify",
+ "id": "obs/w76",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "1991-01-01",
+  "licence": "catalogued-source-link-only",
+  "source": "Turk & Pentland, Eigenfaces for Recognition, J. Cognitive Neuroscience 3(1), 1991",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/23964806/"
+ },
+ "segments": [
+  "identification"
+ ],
+ "status": "paper",
+ "summary": "Turk & Pentland (MIT Media Lab, J. Cognitive Neuroscience 3(1):71-86) demonstrate a near-real-time system that locates and tracks a head and recognizes the person by projecting the face onto 'eigenfaces' \u2014 the principal components of the training face set \u2014 and comparing weights. The first practical PCA face-recognition method; the lineage of every modern face-matching system, including the NIST FRTE leaders.",
+ "title": "FOUNDATIONS: Turk & Pentland \u2014 Eigenfaces for Recognition (1991)"
+}

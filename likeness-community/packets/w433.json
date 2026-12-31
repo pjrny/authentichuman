@@ -1,0 +1,40 @@
+{
+ "blocks": [
+  {
+   "confidence": "Medium",
+   "importance": 3,
+   "key_fact": "11 loans; Rs22.05 lakh; AI selfie vs Aadhaar match",
+   "section": "A",
+   "stance": "FOR",
+   "tags": [
+    "kyc",
+    " selfie-match",
+    " identity-fraud",
+    " law-enforcement",
+    " case"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "verify-origin",
+ "capability_target": "https://www.complix.co.uk/news/delhi-police-gang-ai-selfies-digital-loan-fraud",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "identify",
+ "id": "obs/w433",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2026-12-18",
+  "licence": "catalogued-source-link-only",
+  "source": "CompliX 20 Dec 2026 citing ANI/PTI/Hindustan Times",
+  "url": "https://www.complix.co.uk/news/delhi-police-gang-ai-selfies-digital-loan-fraud"
+ },
+ "segments": [
+  "identification"
+ ],
+ "status": "paper",
+ "summary": "Delhi Police/ANI reported 18 Dec 2026: 3 arrested 9 Dec, accused of forged Aadhaar + bought identity/bank details via Telegram + AI-manipulated photos/selfie videos to pass lender selfie-match, 11 loans Nov 2025-Jan 2026 via MoneyView/MobiKwik/Paisabazaar totalling Rs22.05 lakh (~$23,900); arrested not convicted.",
+ "title": "Delhi gang allegedly beat remote KYC with AI selfie videos: 11 loans, Rs22.05 lakh"
+}

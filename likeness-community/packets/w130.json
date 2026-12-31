@@ -1,0 +1,40 @@
+{
+ "blocks": [
+  {
+   "confidence": "High",
+   "importance": 5,
+   "key_fact": "LWE average-case hardness from worst-case lattices; underpins FIPS 203/204",
+   "section": "B",
+   "stance": "FOR",
+   "tags": [
+    "foundations",
+    " LWE",
+    " lattice-cryptography",
+    " ML-KEM",
+    " ML-DSA"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "seal-for-duration",
+ "capability_target": "https://sigact.org/prizes/stoc_tot/citation2025.html",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "protect",
+ "id": "obs/w130",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2005-05-01",
+  "licence": "catalogued-source-link-only",
+  "source": "Regev, STOC 2005 (JACM 56(6), 2009)",
+  "url": "https://sigact.org/prizes/stoc_tot/citation2025.html"
+ },
+ "segments": [
+  "protection"
+ ],
+ "status": "paper",
+ "summary": "Regev introduced Learning With Errors (STOC 2005, pp.84-93; journal JACM 56(6), 2009) and proved average-case hardness from worst-case lattice problems (GapSVP/SIVP) believed hard even for quantum computers - the foundation under Module-LWE, hence NIST ML-KEM (FIPS 203) and ML-DSA (FIPS 204). 2018 Godel Prize; STOC 20-year Test of Time 2025.",
+ "title": "FOUNDATIONS: Regev - Learning With Errors, hardness foundation under ML-KEM/ML-DSA"
+}

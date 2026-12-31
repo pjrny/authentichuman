@@ -1,0 +1,39 @@
+{
+ "blocks": [
+  {
+   "confidence": "High",
+   "importance": 5,
+   "key_fact": "Disclosure penalty ~6.2%; 16 preregistered experiments; N=27,491",
+   "section": "D",
+   "stance": "FOR",
+   "tags": [
+    "disclosure-penalty",
+    " authenticity",
+    " AI-writing",
+    " preregistered"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "license-likeness",
+ "capability_target": "https://psycnet.apa.org/record/2027-12675-001",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "likeness",
+ "id": "obs/w91",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2026-04-01",
+  "licence": "catalogued-source-link-only",
+  "source": "Raj, Berg & Seamans, J. Exp. Psych: General 155(4) (2026)",
+  "url": "https://psycnet.apa.org/record/2027-12675-001"
+ },
+ "segments": [
+  "monetization"
+ ],
+ "status": "paper",
+ "summary": "Raj, Berg & Seamans, 'The Artificial Intelligence Disclosure Penalty', Journal of Experimental Psychology: General, 2026, Vol. 155, No. 4, 896-915 (Online First 8 Jan 2026): 16 preregistered experiments, N=27,491; evaluations of creative writing drop when participants believe it was AI or AI-assisted, mediated by perceived authenticity; penalty sticky across metrics, contexts, content kinds and interventions; average penalty ~6.2% on the same writing.",
+ "title": "Raj, Berg & Seamans (JEP: General 2026): AI disclosure penalty ~6.2% across 16 preregistered experiments (N=27,491)"
+}

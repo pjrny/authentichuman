@@ -1,0 +1,41 @@
+{
+ "blocks": [
+  {
+   "confidence": "High",
+   "importance": 5,
+   "key_fact": "48 AGs; ~21M US accounts incl 2.1M minors",
+   "section": "B",
+   "stance": "FOR",
+   "tags": [
+    "data-sale",
+    " bankruptcy",
+    " consent-opt-in",
+    " minors",
+    " chatbot-safety",
+    " disclosure"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "seal-for-duration",
+ "capability_target": "https://www.ag.state.mn.us/Office/Communications/2026/12/17_CharacterAI.asp",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "protect",
+ "id": "obs/w302",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2026-12-17",
+  "licence": "catalogued-source-link-only",
+  "source": "Minnesota Attorney General press release, 17 Dec 2026",
+  "url": "https://www.ag.state.mn.us/Office/Communications/2026/12/17_CharacterAI.asp"
+ },
+ "segments": [
+  "protection"
+ ],
+ "status": "paper",
+ "summary": "17 Dec 2026 bipartisan coalition of 48 AGs secured terms in Character.AI bankruptcy sale to Smirks and Pangs: no transfer of known under-18 personal data/chat histories, extra age verification, adult chats held separately pending explicit opt-in (deleted if decline/no response within 3 years), no transfer of licensed-professional chatbot conversations, no sale/profiling/targeted-ad use of sensitive data, AI-not-human disclosure, crisis-intervention and safety-testing duties. Sale order still subject to final bankruptcy-court approval.",
+ "title": "48 state AGs: Character.AI bankruptcy sale bars transfer of minors' data, adult chats opt-in only"
+}

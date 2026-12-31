@@ -1,0 +1,39 @@
+{
+ "blocks": [
+  {
+   "confidence": "High",
+   "importance": 5,
+   "key_fact": "3.6% vs 4.7% EER; unseen-generator acceptance 67.4-99.4%",
+   "section": "A",
+   "stance": "FOR",
+   "tags": [
+    "voice-clone",
+    "padding-leak",
+    "silence-matching",
+    "per-generator-acceptance"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "verify-origin",
+ "capability_target": "https://arxiv.org/abs/2612.14852",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "identify",
+ "id": "obs/w548",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2026-12-09",
+  "licence": "catalogued-source-link-only",
+  "source": "Tovarek et al. arXiv:2612.14852",
+  "url": "https://arxiv.org/abs/2612.14852"
+ },
+ "segments": [
+  "identification"
+ ],
+ "status": "paper",
+ "summary": "English corpus 20 speakers, 3 cloners: non-speech share alone 3.6% EER vs best of 14 countermeasures 4.7%. Silence-matched: 906/1,000 genuine but 0/1,500 clones needed padding; mean EER 4 ASVspoof2019 LA models 51.7% repeat-padding to 27.8% zero-padding. Duration-matched pooled EER 40.7-48.5% single-corpus, 15.9-21.2% multi-corpus; 6 multi-corpus detectors accepted 67.4-99.4% of one unseen generator at default thresholds. Preprint, small speaker set.",
+ "title": "Tovarek et al. Beyond Silence (arXiv:2612.14852): non-speech share alone beats best voice-spoof detector, 3.6% vs 4.7% EER"
+}

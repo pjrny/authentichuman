@@ -1,0 +1,41 @@
+{
+ "blocks": [
+  {
+   "confidence": "Medium",
+   "importance": 4,
+   "key_fact": "26 questions; comments close 2027-01-31; no duties in force",
+   "section": "B",
+   "stance": "FOR",
+   "tags": [
+    "agent-identity",
+    " liability",
+    " human-in-the-loop",
+    " delegated-authority",
+    " provenance",
+    " law"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "seal-for-duration",
+ "capability_target": "https://www.medianama.com/2026/12/223-liable-harms-ai-agents-meity-ai-consultation-paper/",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "protect",
+ "id": "obs/w529",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2026-12-24",
+  "licence": "catalogued-source-link-only",
+  "source": "MeitY via MediaNama",
+  "url": "https://www.medianama.com/2026/12/223-liable-harms-ai-agents-meity-ai-consultation-paper/"
+ },
+ "segments": [
+  "protection"
+ ],
+ "status": "paper",
+ "summary": "MeitY Regulatory Framework for AI in India consultation (24 Dec, 26 questions, comments to 31 Jan 2027, not final): rejects blanket liability and opacity-absolves; legal responsibility must remain traceable to person/entity granting or exercising authority. Tools floated: AI Bills of Materials, tamper-evident logs, verifiable provenance, audits, rebuttable presumptions. Q9 agents initiating payments/sharing data/consent via DPI: verifiable agent identity, verifiable delegated authority, scoped revocable permissions, action logs, human approval, suspension. Distinct from W504 online-safety paper same day.",
+ "title": "India MeitY AI-framework consultation: agent liability traceable to authorising human; verifiable agent identity, scoped revocable permissions"
+}

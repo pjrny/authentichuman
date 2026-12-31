@@ -1,0 +1,40 @@
+{
+ "blocks": [
+  {
+   "confidence": "Medium",
+   "importance": 4,
+   "key_fact": "22/40 missed after crop; 40/40 originals verified",
+   "section": "A",
+   "stance": "FOR",
+   "tags": [
+    "watermark",
+    " crop-robustness",
+    " Content-Seal",
+    " Muse-Image",
+    " provenance-survival"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "verify-origin",
+ "capability_target": "https://incidentdatabase.ai/reports/7507/",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "identify",
+ "id": "obs/w316",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2026-07-10",
+  "licence": "catalogued-source-link-only",
+  "source": "Reuters analysis, 10 Jul 2026 (text via AI Incident Database report 7507)",
+  "url": "https://incidentdatabase.ai/reports/7507/"
+ },
+ "segments": [
+  "identification"
+ ],
+ "status": "watch-pending",
+ "summary": "Reuters analysis 10 Jul 2026: Meta preview detection tool (Content Seal invisible watermark, previewed with Muse Image launch) verified all 40 original Muse Image generations but failed to verify 55% (22/40) after cropping to approximately one-third to one-half of original size, no other edit. Meta response: tool in preview, watermark designed to survive common edits but signal may be lost if heavily cropped. Small n=40, preview version, no per-crop-size breakdown, no re-test on current version located; proprietary watermark, not C2PA.",
+ "title": "Reuters test: Meta Content Seal detector missed 55% of own Muse Image outputs after crop to 1/3-1/2"
+}

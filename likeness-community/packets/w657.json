@@ -1,0 +1,40 @@
+{
+ "blocks": [
+  {
+   "confidence": "Low",
+   "importance": 3,
+   "key_fact": "Filed 2026-12-22; reported 2026-12-28; no ruling",
+   "section": "D",
+   "stance": "MIXED",
+   "tags": [
+    "likeness",
+    "performer-contract",
+    "games",
+    "publicity",
+    "law"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "license-likeness",
+ "capability_target": "http://www.indiekings.com/2026/12/gta-vi-richardson-lawsuit-rockstar-boobie-ike-december-2026.html",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "likeness",
+ "id": "obs/w657",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2026-12-22",
+  "licence": "catalogued-source-link-only",
+  "source": "IndieKings synthesis of TMZ/GAMINGbible/NY Post/Parade/BroadwayWorld complaint reports",
+  "url": "http://www.indiekings.com/2026/12/gta-vi-richardson-lawsuit-rockstar-boobie-ike-december-2026.html"
+ },
+ "segments": [
+  "monetization"
+ ],
+ "status": "watch-pending",
+ "summary": "George Anthony Richardson filed NY County Supreme Court Index 657245/2026 alleging identifiable facial/physical/performance characteristics used for Boobie Ike beyond 2022-2023 PRINCIPAL contracts; claims breach, NY Civil Rights Law, unjust enrichment, Lanham Act; credits list Mike Forbs as Boobie Ike, Richardson separately; allegations unproven, no ruling, no answer reported by 30 Dec",
+ "title": "Richardson sues Rockstar/Take-Two over GTA VI Boobie Ike likeness beyond performer contracts"
+}

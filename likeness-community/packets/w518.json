@@ -1,0 +1,40 @@
+{
+ "blocks": [
+  {
+   "confidence": "High",
+   "importance": 4,
+   "key_fact": "Both challenges gone by 23 Dec; ADMT start 2027-01-01",
+   "section": "B",
+   "stance": "MIXED",
+   "tags": [
+    "Colorado",
+    " ADMT",
+    " algorithmic-discrimination",
+    " federalism",
+    " human-review"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "seal-for-duration",
+ "capability_target": "https://www.justice.gov/opa/pr/justice-department-secures-relief-colorados-algorithmic-discrimination-law",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "protect",
+ "id": "obs/w518",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2026-12-23",
+  "licence": "catalogued-source-link-only",
+  "source": "US Dept of Justice release",
+  "url": "https://www.justice.gov/opa/pr/justice-department-secures-relief-colorados-algorithmic-discrimination-law"
+ },
+ "segments": [
+  "protection"
+ ],
+ "status": "paper",
+ "summary": "DOJ voluntarily dismissed intervention announced 23 Dec without prejudice against SB24-205 after Colorado repealed/replaced before 30 Jun 2026 effective date; xAI dismissed 18 Dec; no constitutionality ruling. Replacement SB26-189 ADMT duties from 1 Jan 2027 (rules eff 14 Jan, enforcement pause, W492) no pending federal challenge; DOJ reserves future litigation.",
+ "title": "DOJ + xAI drop Colorado AI-law challenges after repeal; ADMT Act starts 1 Jan 2027 unopposed"
+}

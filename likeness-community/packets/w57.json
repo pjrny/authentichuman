@@ -1,0 +1,40 @@
+{
+ "blocks": [
+  {
+   "confidence": "High",
+   "importance": 3,
+   "key_fact": "GA target early Feb 2027; ML-DSA MTCs; MTC IETF draft-09 updated 2 Dec 2026",
+   "section": "B",
+   "stance": "FOR",
+   "tags": [
+    "PQC",
+    " ML-DSA",
+    " TLS",
+    " PKI",
+    " Merkle-Tree-Certificates"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "seal-for-duration",
+ "capability_target": "https://letsencrypt.org/2026/12/03/crypto-algorithms.html",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "protect",
+ "id": "obs/w57",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2026-12-03",
+  "licence": "catalogued-source-link-only",
+  "source": "Let's Encrypt, Cryptographic Algorithm Plans and Recommendations (Josh Aas, 3 Dec 2026)",
+  "url": "https://letsencrypt.org/2026/12/03/crypto-algorithms.html"
+ },
+ "segments": [
+  "protection"
+ ],
+ "status": "paper",
+ "summary": "Let's Encrypt will issue Merkle Tree Certificates signed with ML-DSA (FIPS 204), aiming for general availability in early February 2027, accelerated after the 2 Dec NSA advisory; the date is a target, depending on its own progress and on root programs and browsers.",
+ "title": "Let's Encrypt accelerates post-quantum certificates to early Feb 2027"
+}

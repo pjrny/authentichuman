@@ -1,0 +1,39 @@
+{
+ "blocks": [
+  {
+   "confidence": "High",
+   "importance": 4,
+   "key_fact": "99.63% LFW; 95.12% YTF; 128 bytes/face",
+   "section": "A",
+   "stance": "MIXED",
+   "tags": [
+    "foundations",
+    " face-recognition",
+    " embedding",
+    " triplet-loss"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "verify-origin",
+ "capability_target": "https://arxiv.org/abs/1503.03832",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "identify",
+ "id": "obs/w438",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2015-06-01",
+  "licence": "catalogued-source-link-only",
+  "source": "Schroff et al. CVPR 2015 / arXiv:1503.03832",
+  "url": "https://arxiv.org/abs/1503.03832"
+ },
+ "segments": [
+  "identification"
+ ],
+ "status": "paper",
+ "summary": "Triplet-loss embedding directly optimised so squared L2 distance = face similarity; 128 bytes/face; LFW 99.63%, YouTube Faces 95.12%, 30% error cut vs prior best; trained on private large-scale data. Verification/recognition/clustering unified.",
+ "title": "FOUNDATIONS: Schroff et al. FaceNet CVPR 2015 - 128-byte embedding, 99.63% LFW"
+}

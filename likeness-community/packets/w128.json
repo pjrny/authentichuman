@@ -1,0 +1,41 @@
+{
+ "blocks": [
+  {
+   "confidence": "High",
+   "importance": 4,
+   "key_fact": "Composite ML-DSA (ML-DSA + RSA/ECDSA/EdDSA) in CMS, Standards Track, Nov 2026",
+   "section": "B",
+   "stance": "FOR",
+   "tags": [
+    "ML-DSA",
+    " composite-signatures",
+    " CMS",
+    " hybrid-PQC",
+    " identity-signing",
+    " S/MIME"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "seal-for-duration",
+ "capability_target": "https://ftp.funet.fi/rfc/rfc10082.html",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "protect",
+ "id": "obs/w128",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2026-11-01",
+  "licence": "catalogued-source-link-only",
+  "source": "IETF RFC 10082, November 2026",
+  "url": "https://ftp.funet.fi/rfc/rfc10082.html"
+ },
+ "segments": [
+  "protection"
+ ],
+ "status": "paper",
+ "summary": "IETF Standards Track RFC 10082 (November 2026) specifies Composite ML-DSA in Cryptographic Message Syntax: ML-DSA combined with RSA, ECDSA or EdDSA (companion RFC 10073 defines the composite algorithms/OIDs). This is the standards layer for hybrid/layered signing during migration - identity, email/document signing and provenance signatures that must survive both classical and quantum failure modes.",
+ "title": "RFC 10082: Composite ML-DSA for CMS standardizes layered classical+PQC signatures"
+}

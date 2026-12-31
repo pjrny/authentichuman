@@ -1,0 +1,40 @@
+{
+ "blocks": [
+  {
+   "confidence": "Medium",
+   "importance": 3,
+   "key_fact": "87 entries; 16/87 with resolution API; +30 since 11 Nov",
+   "section": "A",
+   "stance": "MIXED",
+   "tags": [
+    "c2pa",
+    " soft-binding",
+    " watermark",
+    " fingerprint",
+    " resolution-api"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "verify-origin",
+ "capability_target": "https://museblossom.com/blog/c2pa-content-credentials-social-media-upload",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "identify",
+ "id": "obs/w449",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2026-12-23",
+  "licence": "catalogued-source-link-only",
+  "source": "MuseBlossom count of C2PA soft-binding list 23 Dec 2026",
+  "url": "https://museblossom.com/blog/c2pa-content-credentials-social-media-upload"
+ },
+ "segments": [
+  "identification"
+ ],
+ "status": "watch-pending",
+ "summary": "Secondary count reading C2PA public soft-binding algorithm list 23 Dec 2026: 87 entries up from 57 on 11 Nov (+52.6%), 67 watermarks and 20 fingerprints, only 16 list a resolution API a checker could call to recover a stripped manifest. List size is registrations, not deployment or recovery rate; no paired recovery test on rewritten files in source.",
+ "title": "C2PA soft-binding algorithm list 87 entries 23 Dec (67 watermarks, 20 fingerprints), only 16 with resolution API"
+}

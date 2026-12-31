@@ -1,0 +1,39 @@
+{
+ "blocks": [
+  {
+   "confidence": "Medium",
+   "importance": 4,
+   "key_fact": "488/488 displaced claims accepted; IoU 0.177 to 0.438",
+   "section": "A",
+   "stance": "FOR",
+   "tags": [
+    "explainable-detector",
+    "grounding",
+    "partial-spoof",
+    "counterfactual-training"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "verify-origin",
+ "capability_target": "https://arxiv.org/abs/2612.28147",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "identify",
+ "id": "obs/w549",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2026-12-17",
+  "licence": "catalogued-source-link-only",
+  "source": "Wang et al. arXiv:2612.28147",
+  "url": "https://arxiv.org/abs/2612.28147"
+ },
+ "segments": [
+  "identification"
+ ],
+ "status": "watch-pending",
+ "summary": "VeriSpoof (2.85B) + ThinkOmni (7B) on PartialSpoof: >91% timestamped reports placed first edit within 50ms of start even when edit began after 150ms. GRPO doubled VeriSpoof mean IoU 0.177 to 0.438. Both accepted all 488 displaced claims; counterfactual training cut to 60 and 190; paired ranking 12.5% to 98.0% / 84.5%. Preprint, two models, one dataset.",
+ "title": "Wang et al. Ungrounded Spans (arXiv:2612.28147): explainable audio detectors accepted 488/488 displaced edit claims"
+}

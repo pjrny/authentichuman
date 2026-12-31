@@ -1,0 +1,39 @@
+{
+ "blocks": [
+  {
+   "confidence": "Medium",
+   "importance": 3,
+   "key_fact": "Assembly passage 17 Dec 2026; vote/funding figures disputed",
+   "section": "A",
+   "stance": "FOR",
+   "tags": [
+    "deepfake-forensics",
+    " state-capacity",
+    " expert-testimony",
+    " law"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "verify-origin",
+ "capability_target": "https://reskillreport.com/news/new-jersey-attorney-general-would-set-up-deepfake-evidence-unit/",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "identify",
+ "id": "obs/w334",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2026-12-17",
+  "licence": "catalogued-source-link-only",
+  "source": "Reskill Report citing NJ legislature record",
+  "url": "https://reskillreport.com/news/new-jersey-attorney-general-would-set-up-deepfake-evidence-unit/"
+ },
+ "segments": [
+  "identification"
+ ],
+ "status": "watch-pending",
+ "summary": "NJ A3058 passed Assembly 17 Dec 2026: would require AG to establish Deepfake Technology Unit in Division of Criminal Justice to detect/prevent deceptive audio/visual media, authenticate evidence, give expert testimony, train police/prosecutors/courts, report annually. One chamber only; effective six months after enactment if passed. Vote count reported 75-0-0 vs 76-0-0 and $2M appropriation survival disputed across trackers - verify First Reprint before citing either.",
+ "title": "New Jersey A3058: Deepfake Technology Unit in Attorney General office passes Assembly"
+}

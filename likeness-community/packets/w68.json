@@ -1,0 +1,40 @@
+{
+ "blocks": [
+  {
+   "confidence": "High",
+   "importance": 3,
+   "key_fact": "Hub live 6 Oct 2026; conformance criteria v0.1; Rev 4 final Jul 2025",
+   "section": "A",
+   "stance": "FOR",
+   "tags": [
+    "NIST",
+    " SP 800-63-4",
+    " digital identity",
+    " implementation",
+    " conformance"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "verify-origin",
+ "capability_target": "https://www.biometricupdate.com/202610/nist-launches-resource-hub-to-support-sp-800-63-4-implementation",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "identify",
+ "id": "obs/w68",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2026-10-06",
+  "licence": "catalogued-source-link-only",
+  "source": "NIST CSRC \u2014 SP 800-63-4 Implementation Resource Hub planning note (6 Oct 2026), via Biometric Update 8 Oct 2026",
+  "url": "https://www.biometricupdate.com/202610/nist-launches-resource-hub-to-support-sp-800-63-4-implementation"
+ },
+ "segments": [
+  "identification"
+ ],
+ "status": "paper",
+ "summary": "NIST's Implementation Resource Hub for SP 800-63-4 went live 6 Oct 2026 (CSRC planning note): FAQs, conformance criteria v0.1, digital-wallet guidance \u2014 implementation support for the July 2025 Rev 4 standard.",
+ "title": "NIST SP 800-63-4 Implementation Resource Hub goes live"
+}

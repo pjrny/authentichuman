@@ -1,0 +1,40 @@
+{
+ "blocks": [
+  {
+   "confidence": "Medium",
+   "importance": 4,
+   "key_fact": "FSS -0.93 vs 0.71 clean; blur -> 0.376",
+   "section": "B",
+   "stance": "MIXED",
+   "tags": [
+    "facial-privacy",
+    " unlearnable-examples",
+    " dit",
+    " cloak",
+    " purification"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "seal-for-duration",
+ "capability_target": "https://arxiv.org/abs/2612.32968v1",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "protect",
+ "id": "obs/w434",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2026-12-20",
+  "licence": "catalogued-source-link-only",
+  "source": "Wang et al. arXiv:2612.32968",
+  "url": "https://arxiv.org/abs/2612.32968v1"
+ },
+ "segments": [
+  "protection"
+ ],
+ "status": "paper",
+ "summary": "Perturbations aligning VAE latents, diffusion predictions, token relations and multi-head attention to a target anchor; CelebA-HQ/VGGFace2 across DiT architectures/personalization schemes, outperforms 9 defenses per abstract; reviewer summary: FSS -0.93 vs 0.71 clean on CelebA-HQ PixArt DreamBooth-LoRA but Gaussian blur raises FSS to 0.376. Preprint, no user study.",
+ "title": "Wang et al. DiTCloak (arXiv:2612.32968, ICLR 2027): unlearnable portraits vs DiT personalization"
+}

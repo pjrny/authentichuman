@@ -1,0 +1,39 @@
+{
+ "blocks": [
+  {
+   "confidence": "High",
+   "importance": 5,
+   "key_fact": "KYC bypass since Oct 2021; DaaS $10-50/mo",
+   "section": "A",
+   "stance": "FOR",
+   "tags": [
+    "KYC",
+    " injection-attack",
+    " FinCEN",
+    " financial-fraud"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "verify-origin",
+ "capability_target": "https://www.iafci.org/common/Uploaded%20files/News%20Articles/CTIIN-FIN-2026-0001_Deepfakes.pdf",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "identify",
+ "id": "obs/w172",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2026-08-05",
+  "licence": "catalogued-source-link-only",
+  "source": "FinCEN/OCCIP CTIIN-FIN-2026-0001, 5 Aug 2026",
+  "url": "https://www.iafci.org/common/Uploaded%20files/News%20Articles/CTIIN-FIN-2026-0001_Deepfakes.pdf"
+ },
+ "segments": [
+  "identification"
+ ],
+ "status": "paper",
+ "summary": "US Treasury FinCEN and Office of Cybersecurity and Critical Infrastructure Protection notice (5 Aug 2026): as early as Oct 2021 criminals exploited deepfakes, camera injection (virtual cameras, intercepted camera APIs, overlays) and face-swap to bypass KYC at financial institutions, per open-source reporting; deepfake-as-a-service tools $10-50/month on dark web.",
+ "title": "FinCEN/OCCIP notice CTIIN-FIN-2026-0001: deepfake + camera-injection KYC bypass since Oct 2021"
+}

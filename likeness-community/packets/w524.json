@@ -1,0 +1,36 @@
+{
+ "blocks": [
+  {
+   "confidence": "High",
+   "importance": 4,
+   "key_fact": "Six studies registered report; trust 68% own work vs 24% known AI use; ban 19% vs 71%, encouraged 47% vs 58%",
+   "section": "D",
+   "stance": "FOR",
+   "tags": [
+    "disclosure,trust-penalty,workplace,shadow-ai"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "none",
+ "capability_target": "",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "likeness",
+ "id": "obs/w524",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2026-09-30",
+  "licence": "catalogued-source-link-only",
+  "source": "The Leadership Quarterly 37, 102004 (DOI 10.1016/j.leaqua.2026.102004)",
+  "url": ""
+ },
+ "segments": [
+  "monetization"
+ ],
+ "status": "paper",
+ "summary": "Known LLM use imposes large trust penalty in hierarchy, policy framing moderates",
+ "title": "Meyers, Briker & Bigman (Leadership Quarterly): known AI use cuts supervisor trust 68% to 24%"
+}

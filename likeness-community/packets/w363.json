@@ -1,0 +1,40 @@
+{
+ "blocks": [
+  {
+   "confidence": "Medium",
+   "importance": 3,
+   "key_fact": "20 episodes; estate licence + family approval; CA min $10k unconsented replica",
+   "section": "D",
+   "stance": "MIXED",
+   "tags": [
+    "likeness-licensing",
+    " estate",
+    " digital-replica",
+    " monetization",
+    " law"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "license-likeness",
+ "capability_target": "https://thegenerated.com/stories/shortical-ai-clark-gable-estate-microdrama-20261217",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "likeness",
+ "id": "obs/w363",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2026-12-17",
+  "licence": "catalogued-source-link-only",
+  "source": "The Generated synthesis of EW/Variety/Deadline",
+  "url": "https://thegenerated.com/stories/shortical-ai-clark-gable-estate-microdrama-20261217"
+ },
+ "segments": [
+  "monetization"
+ ],
+ "status": "watch-pending",
+ "summary": "Shortical (Tel Aviv) premiered/planned 17 Dec 2026 The King of Hollywood, free 20-episode 90-120s AI microdrama starring AI Clark Gable (died 1960) opposite AI Bettie Page, licensed via CMG Worldwide estates; son John Clark Gable and wife reviewed voice, look and character and stay in edit. Terms undisclosed; Bettie Page estate deal single-report in one account; California AB 1836 / Civil Code 3344.1 requires estate consent for dead-performer digital replicas (min $10,000) with news/satire carve-outs. Shortical living face-licensing had no signed contracts as of Nov TechCrunch.",
+ "title": "Shortical estate-licensed AI Clark Gable microdrama: 20 episodes, family approval over voice/look/character"
+}

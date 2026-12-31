@@ -1,0 +1,40 @@
+{
+ "blocks": [
+  {
+   "confidence": "Medium",
+   "importance": 4,
+   "key_fact": "30,000+ titles; 30-50x list guideline; zero confirmed transactions",
+   "section": "D",
+   "stance": "FOR",
+   "tags": [
+    "licensing",
+    " copyright",
+    " consent",
+    " marketplace",
+    " pricing"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "license-likeness",
+ "capability_target": "https://panonda.com/news/2026-12-14-en-korea-publishers-ai-licensing-price-30-50x-retail",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "likeness",
+ "id": "obs/w262",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2026-12-14",
+  "licence": "catalogued-source-link-only",
+  "source": "Panonda reporting Korean Publishers Association, 14 Dec 2026",
+  "url": "https://panonda.com/news/2026-12-14-en-korea-publishers-ai-licensing-price-30-50x-retail"
+ },
+ "segments": [
+  "monetization"
+ ],
+ "status": "watch-pending",
+ "summary": "Korean Publishers Association (4,141 member orgs) launching shared AI licensing marketplace AI PubData, pilot 14 Dec 2026: catalog 30,000+ titles, guideline price roughly 30-50x book list price, publisher must get author consent before licensing; no completed transaction at that multiple reported, licence scope (training/retrieval/generation) and revenue split unresolved.",
+ "title": "Korean Publishers AI PubData pilot: 30,000+ titles, suggested 30-50x list price, author consent required"
+}

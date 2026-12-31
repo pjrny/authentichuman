@@ -1,0 +1,40 @@
+{
+ "blocks": [
+  {
+   "confidence": "Low",
+   "importance": 3,
+   "key_fact": "2x2 pilot; traceability pathway unmoderated; N not reported in abstract",
+   "section": "D",
+   "stance": "MIXED",
+   "tags": [
+    "disclosure",
+    " traceability",
+    " credibility",
+    " reviews",
+    " label-penalty"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "license-likeness",
+ "capability_target": "https://openalex.org/W7222991064",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "likeness",
+ "id": "obs/w300",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2026-12-14",
+  "licence": "catalogued-source-link-only",
+  "source": "Liu, Galletta & Ware, AIS Electronic Library (ICIS 2026), 14 Dec 2026, abstract via OpenAlex",
+  "url": "https://openalex.org/W7222991064"
+ },
+ "segments": [
+  "monetization"
+ ],
+ "status": "watch-pending",
+ "summary": "Liu, Galletta & Ware, ICIS/AISeL 14 Dec 2026 (abstract via OpenAlex): 2x2 between-subjects pilot on generative AI review summaries; source disclosure influences credibility via perceived impartiality, traceability via perceived verifiability; machine-heuristic belief moderates source pathway only - AI labels enhance perceived impartiality only among machine-oriented consumers - and does not moderate traceability pathway. Authors claim first empirical test of Theory of Information Compression rectifying-intervention prediction. Pilot, conference paper, N and effect sizes not in abstract retrieved - do not quote.",
+ "title": "Liu et al. Trust but Verify: traceability credibility pathway unmoderated, AI-label impartiality only for machine-oriented consumers"
+}

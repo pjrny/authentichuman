@@ -1,0 +1,40 @@
+{
+ "blocks": [
+  {
+   "confidence": "High",
+   "importance": 5,
+   "key_fact": "CACM 21(2):120-126, 1978; factoring assumption",
+   "section": "B",
+   "stance": "MIXED",
+   "tags": [
+    "foundations",
+    " rsa",
+    " public-key",
+    " signatures",
+    " factoring"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "seal-for-duration",
+ "capability_target": "http://www.ccsc.org/southcentral/E-Journal/2008/Papers/P-0006-final.pdf",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "protect",
+ "id": "obs/w457",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "1978-02-01",
+  "licence": "catalogued-source-link-only",
+  "source": "Rivest, Shamir & Adleman, CACM 1978 via survey citation",
+  "url": "http://www.ccsc.org/southcentral/E-Journal/2008/Papers/P-0006-final.pdf"
+ },
+ "segments": [
+  "protection"
+ ],
+ "status": "paper",
+ "summary": "Communications of the ACM 21(2):120-126, Feb 1978: public-key cryptosystem and digital signatures whose security rests on difficulty of factoring large integers. Became the credential/archive signing substrate now scheduled for deprecation after 2030 and disallowance after 2035 under NIST IR 8547 (W231) because Shor (W129) factors in polynomial time on a cryptographically relevant quantum computer.",
+ "title": "FOUNDATIONS: Rivest, Shamir & Adleman 1978 RSA - factoring-based public-key signatures/encryption"
+}

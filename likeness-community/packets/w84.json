@@ -1,0 +1,39 @@
+{
+ "blocks": [
+  {
+   "confidence": "High",
+   "importance": 3,
+   "key_fact": "C2PA preservation in Cloud CDN image optimization, GA 2 Dec 2026",
+   "section": "A",
+   "stance": "FOR",
+   "tags": [
+    "C2PA",
+    " CDN",
+    " provenance-preservation",
+    " Google-Cloud"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "verify-origin",
+ "capability_target": "https://cloud.google.com/cdn/docs/release-notes",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "identify",
+ "id": "obs/w84",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2026-12-02",
+  "licence": "catalogued-source-link-only",
+  "source": "Google Cloud CDN release notes (2 Dec 2026)",
+  "url": "https://cloud.google.com/cdn/docs/release-notes"
+ },
+ "segments": [
+  "identification"
+ ],
+ "status": "paper",
+ "summary": "Google Cloud CDN image optimization (resize/crop/format conversion) now supports C2PA Content Credentials - it preserves or updates the manifest and re-signs the derivative with a Google-managed certificate; Generally Available per Google's release notes, 2 Dec 2026. It does not create a manifest where none exists, and Metadata,preserve=none removes it.",
+ "title": "Google Cloud CDN image optimization now preserves C2PA Content Credentials (GA)"
+}

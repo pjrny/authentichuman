@@ -1,0 +1,41 @@
+{
+ "blocks": [
+  {
+   "confidence": "High",
+   "importance": 3,
+   "key_fact": "0 licensing provisions; clear-and-convincing burden; expires 2027-01-03",
+   "section": "D",
+   "stance": "FOR",
+   "tags": [
+    "copyright",
+    " fair-use",
+    " training-consent",
+    " distillation",
+    " liability",
+    " US-law"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "license-likeness",
+ "capability_target": "https://www.govinfo.gov/content/pkg/BILLS-119s5927is/html/BILLS-119s5927is.htm",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "likeness",
+ "id": "obs/w510",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2026-12-10",
+  "licence": "catalogued-source-link-only",
+  "source": "GovInfo bill text",
+  "url": "https://www.govinfo.gov/content/pkg/BILLS-119s5927is/html/BILLS-119s5927is.htm"
+ },
+ "segments": [
+  "monetization"
+ ],
+ "status": "watch-pending",
+ "summary": "Blackburn/Hirono bill, primary text verified GovInfo, Authors Guild endorsement reported 21 Dec: amends 17 USC 107 barring fair use for unauthorized training/fine-tuning; inference/distillation-derived systems deemed incorporate training material unless developer proves otherwise by clear-and-convincing evidence; reproducing/deriving outputs infringement. No royalty/registry/disclosure/likeness-voice coverage; one cosponsor, Judiciary, lapses 3 Jan 2027 with 119th Congress.",
+ "title": "S.5927 AI Fair Use Clarification Act: unauthorized AI training shall not constitute fair use; dies 3 Jan"
+}

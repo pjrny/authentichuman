@@ -1,0 +1,38 @@
+{
+ "blocks": [
+  {
+   "confidence": "Medium",
+   "importance": 3,
+   "key_fact": "75M+ tracks removed; AI personas excluded from recommendations; royalties unchanged",
+   "section": "D",
+   "stance": "MIXED",
+   "tags": [
+    "platform-policy",
+    " AI-music",
+    " distribution"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "license-likeness",
+ "capability_target": "https://scenemixer.com/guides/does-spotify-allow-ai-music/",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "likeness",
+ "id": "obs/w28",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2026-10-20",
+  "licence": "catalogued-source-link-only",
+  "source": "Spotify policy update (20 Oct 2026)",
+  "url": "https://scenemixer.com/guides/does-spotify-allow-ai-music/"
+ },
+ "segments": [
+  "monetization"
+ ],
+ "status": "paper",
+ "summary": "Spotify's AI rules remove 75M+ spammy tracks and exclude AI-persona artist identities from recommendations by default \u2014 but fully AI-generated tracks still earn the same royalties.",
+ "title": "Spotify: distribution premium yes, price premium no"
+}

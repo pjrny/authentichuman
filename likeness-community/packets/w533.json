@@ -1,0 +1,39 @@
+{
+ "blocks": [
+  {
+   "confidence": "High",
+   "importance": 3,
+   "key_fact": "3 attempts then 5-min escalating lockout; phased rollout",
+   "section": "A",
+   "stance": "MIXED",
+   "tags": [
+    "biometric-authentication",
+    " liveness",
+    " profile-hijacking",
+    " e-government"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "verify-origin",
+ "capability_target": "https://www.sanews.gov.za/node/86240",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "identify",
+ "id": "obs/w533",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2026-12-27",
+  "licence": "catalogued-source-link-only",
+  "source": "SARS via SAnews.gov.za",
+  "url": "https://www.sanews.gov.za/node/86240"
+ },
+ "segments": [
+  "identification"
+ ],
+ "status": "paper",
+ "summary": "SARS via SAnews 27 Dec: next phase Biometric Identity Verification for profiles needing additional verification after specified digital fraud/possible compromise; biometric authentication of all eFiling users in batches (prompted on eFiling/MobiApp, confirm security contact + banking details before reinstatement). Live facial capture + liveness; branch kiosk fallback; 3 attempts then 5-min block, +5 min per further failure.",
+ "title": "South Africa SARS extends facial biometric verification (liveness) to compromised/fraud-flagged taxpayer profiles"
+}

@@ -1,0 +1,39 @@
+{
+ "blocks": [
+  {
+   "confidence": "Medium",
+   "importance": 4,
+   "key_fact": "78K images; 8/25 detectors >=70% mAUC + >=60% acc",
+   "section": "A",
+   "stance": "FOR",
+   "tags": [
+    "deepfake-detection",
+    " benchmark",
+    " content-sensitivity",
+    " harm-weighting"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "verify-origin",
+ "capability_target": "https://arxiv.org/abs/2612.30652v1",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "identify",
+ "id": "obs/w415",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2026-12-18",
+  "licence": "catalogued-source-link-only",
+  "source": "Teglia et al. arXiv:2612.30652",
+  "url": "https://arxiv.org/abs/2612.30652v1"
+ },
+ "segments": [
+  "identification"
+ ],
+ "status": "paper",
+ "summary": "arXiv:2612.30652 Content Sensitivity Scale + GREVE 78K real/AI images, 8 sources, 70+ generator variants, JPEG-matched, balanced per level; 25 detectors + 7 VLMs: only 8 detectors reach >=70% mAUC and >=60% accuracy, most degrade as sensitivity (war/disaster/violence) rises. Preprint.",
+ "title": "Teglia et al. GREVE: detectors degrade on sensitive content, only 8/25 clear thresholds"
+}

@@ -1,0 +1,40 @@
+{
+ "blocks": [
+  {
+   "confidence": "Medium",
+   "importance": 3,
+   "key_fact": "Failure +8.4 to +53.1pp post-withdrawal; match 35-86%",
+   "section": "B",
+   "stance": "MIXED",
+   "tags": [
+    "retraction",
+    " correction",
+    " human-in-loop",
+    " VLM",
+    " evidence"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "seal-for-duration",
+ "capability_target": "https://arxiv.org/abs/2612.11284",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "protect",
+ "id": "obs/w373",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2026-12-07",
+  "licence": "catalogued-source-link-only",
+  "source": "Aluguvelly arXiv:2612.11284",
+  "url": "https://arxiv.org/abs/2612.11284"
+ },
+ "segments": [
+  "protection"
+ ],
+ "status": "watch-pending",
+ "summary": "Aluguvelly arXiv:2612.11284 submitted 7 Dec 2026, NeurIPS 2026 Med-Reasoner Workshop oral: 4 VLMs, 388 VinDr-CXR images, 7 conversation conditions; contradictory referral note then explicit withdrawal left failure vs image-only higher in every model by +8.4 to +53.1pp, post-withdrawal answer matched own image-only on only 35-86%; neutral second turn no gap. Controlled stress test, agreement with labels, not clinical validation. Preprint.",
+ "title": "Aluguvelly (arXiv:2612.11284): withdrawing invalid evidence does not restore medical VLM - failure +8.4 to +53.1pp after retraction"
+}

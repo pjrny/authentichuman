@@ -1,0 +1,39 @@
+{
+ "blocks": [
+  {
+   "confidence": "High",
+   "importance": 5,
+   "key_fact": "NIL market $918M to $2.26B, but the median athlete earns ~$713; AI label penalty g ~ -0.37; PwC AI-skills wage premium 56%",
+   "section": "D",
+   "stance": "MIXED",
+   "tags": [
+    "likeness-rights",
+    " licensing",
+    " label-penalty",
+    " wage-premium"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "license-likeness",
+ "capability_target": "https://www.pwc.com/gx/en/news-room/press-releases/2025/ai-linked-to-a-fourfold-increase-in-productivity-growth.html",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "likeness",
+ "id": "obs/sec-d",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2026-10-30",
+  "licence": "catalogued-source-link-only",
+  "source": "Authentic Human research scan \u2014 section dossier (30 Oct 2026)",
+  "url": "https://www.pwc.com/gx/en/news-room/press-releases/2025/ai-linked-to-a-fourfold-increase-in-productivity-growth.html"
+ },
+ "segments": [
+  "monetization"
+ ],
+ "status": "dossier",
+ "summary": "Bifurcated verdict (H1 prime): a verified-origin premium exists only where identity is scarce/recognisable or expertise is tacit and judgment-heavy AND origin is knowable via disclosure law, union floors or labelling; elsewhere synthetic supply prices work toward marginal cost.",
+ "title": "Section D baseline \u2014 Monetization"
+}

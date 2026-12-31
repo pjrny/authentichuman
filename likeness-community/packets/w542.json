@@ -1,0 +1,40 @@
+{
+ "blocks": [
+  {
+   "confidence": "Medium",
+   "importance": 4,
+   "key_fact": "Launched 2026-11-09; $50M Series A; terms undisclosed",
+   "section": "D",
+   "stance": "FOR",
+   "tags": [
+    "likeness-licence",
+    " digital-replica",
+    " consent-guardrails",
+    " avatar",
+    " revocation-unknown"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "license-likeness",
+ "capability_target": "https://thecitingcompany.com/news/nuance-labs-emma-actress-courtney-goffney-licensed-likeness",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "likeness",
+ "id": "obs/w542",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2026-12-26",
+  "licence": "catalogued-source-link-only",
+  "source": "Washington Post via The Citing Company",
+  "url": "https://thecitingcompany.com/news/nuance-labs-emma-actress-courtney-goffney-licensed-likeness"
+ },
+ "segments": [
+  "monetization"
+ ],
+ "status": "paper",
+ "summary": "Courtney Goffney told Washington Post 26 Dec she granted limited paid licence for specific uses with guardrails (no politics/religion/sensitive topics, different name, no racial identity), rejecting sold-her-likeness framing. Fee, term, revocation, approval rights not public; Nuance user terms retain avatar rights vs users, bar commercial clip use - does not show what Goffney granted. Emma launched 9 Nov 2026; tens of millions clip views; $50M Series A Sep 2026; vendor 89% vs 35% timing claim company test.",
+ "title": "Nuance Labs Emma: actress licensed face/voice, did not sell likeness - fee/term/revocation undisclosed"
+}

@@ -1,0 +1,38 @@
+{
+ "blocks": [
+  {
+   "confidence": "Medium",
+   "importance": 3,
+   "key_fact": "IACR ePrint 2026/2939 (22 Nov 2026)",
+   "section": "A",
+   "stance": "FOR",
+   "tags": [
+    "C2PA",
+    " formal-methods",
+    " anonymity"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "verify-origin",
+ "capability_target": "https://eprint.iacr.org/2026/2939",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "identify",
+ "id": "obs/w34",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2026-11-22",
+  "licence": "catalogued-source-link-only",
+  "source": "Merrill & Scheffler, IACR ePrint 2026/2939",
+  "url": "https://eprint.iacr.org/2026/2939"
+ },
+ "segments": [
+  "identification"
+ ],
+ "status": "paper",
+ "summary": "Merrill & Scheffler formalize C2PA v2.5 and show its anonymity and authenticity goals are provably incompatible at scale \u2014 verification work grows linearly with the evidence. Companion note: C2PA 2.5 (Oct 2026) extends bindings to model and dataset artifacts.",
+ "title": "Anonymous C2PA: anonymity and authenticity provably incompatible at scale"
+}

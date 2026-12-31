@@ -1,0 +1,40 @@
+{
+ "blocks": [
+  {
+   "confidence": "Medium",
+   "importance": 4,
+   "key_fact": "98% of ~8,000; 48h notice; pay creation + use; from 1 Jan 2027",
+   "section": "D",
+   "stance": "FOR",
+   "tags": [
+    "union",
+    " digital-replica",
+    " likeness",
+    " labour",
+    " law"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "license-likeness",
+ "capability_target": "https://www.linkedin.com/posts/sean-dinwoodie_equity-actors-voiceactors-activity-7534210193824600064-V4v6",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "likeness",
+ "id": "obs/w364",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2026-12-02",
+  "licence": "catalogued-source-link-only",
+  "source": "Deadline/Equity via LinkedIn summary",
+  "url": "https://www.linkedin.com/posts/sean-dinwoodie_equity-actors-voiceactors-activity-7534210193824600064-V4v6"
+ },
+ "segments": [
+  "monetization"
+ ],
+ "status": "paper",
+ "summary": "UK actors union Equity members voted 98% of ~8,000 voters for three-year Pact producers deal reported 2 Dec 2026, contracts from 1 Jan 2027: 48 hours notice before performer scanned, payment for both creation and use of digital replica, guardrails against selling AI training data to third parties; pay rises 9% TV to 24% big-budget film. Secondary LinkedIn summary of Deadline/Equity - verify primary Equity text.",
+ "title": "UK Equity-Pact deal: 98% yes, first UK-wide AI performer protections, 48h scan notice, pay for creation and use"
+}

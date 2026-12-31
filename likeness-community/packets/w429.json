@@ -1,0 +1,40 @@
+{
+ "blocks": [
+  {
+   "confidence": "High",
+   "importance": 5,
+   "key_fact": "Signed 19 Dec; $25k/violation; effective ~17 June 2027",
+   "section": "A",
+   "stance": "FOR",
+   "tags": [
+    "provenance",
+    " law",
+    " metadata",
+    " deepfake",
+    " c2pa-adjacent"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "verify-origin",
+ "capability_target": "https://www.governor.ny.gov/news/ai-safety-governor-hochul-signs-legislation-help-identify-deepfakes-and-increase-transparency",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "identify",
+ "id": "obs/w429",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2026-12-19",
+  "licence": "catalogued-source-link-only",
+  "source": "NY Governor release 20 Dec 2026 + Cozen summary",
+  "url": "https://www.governor.ny.gov/news/ai-safety-governor-hochul-signs-legislation-help-identify-deepfakes-and-increase-transparency"
+ },
+ "segments": [
+  "identification"
+ ],
+ "status": "paper",
+ "summary": "S6954B/A6540E signed 19 Dec 2026, announced 20 Dec: providers of synthetic-content systems offered to NY residents must apply provenance data identifying content as synthetic, AI creation/edit, provider, time/date, system type and where feasible which parts generated; AG enforcement, up to $25,000/violation; effective 180th day (~17 June 2027), systems created/modified after effect.",
+ "title": "New York Digital Content Provenance / Stop Deepfakes Act signed Ch.573: provenance metadata duty"
+}

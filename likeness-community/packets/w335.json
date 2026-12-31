@@ -1,0 +1,39 @@
+{
+ "blocks": [
+  {
+   "confidence": "Medium",
+   "importance": 4,
+   "key_fact": "Close expected fiscal Q3 2027; terms undisclosed",
+   "section": "A",
+   "stance": "FOR",
+   "tags": [
+    "agent-identity",
+    " non-human-identity",
+    " delegation",
+    " shadow-AI"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "verify-origin",
+ "capability_target": "https://www.wcia.com/business/press-releases/cision/20261217SF22944/palo-alto-networks-to-acquire-clutch-security-to-discover-and-secure-all-ai-agent-identities-across-the-enterprise/",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "identify",
+ "id": "obs/w335",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2026-12-17",
+  "licence": "catalogued-source-link-only",
+  "source": "Palo Alto Networks PR Newswire release",
+  "url": "https://www.wcia.com/business/press-releases/cision/20261217SF22944/palo-alto-networks-to-acquire-clutch-security-to-discover-and-secure-all-ai-agent-identities-across-the-enterprise/"
+ },
+ "segments": [
+  "identification"
+ ],
+ "status": "watch-pending",
+ "summary": "Announced 17 Dec 2026: definitive agreement to acquire Clutch Security, integrating Identity Lineage Graph into Prisma AIRS/Idira to discover AI agents and map non-human/agentic/human identity relationships, API keys/tokens, origin, associated people, reachable resources; govern lifecycle, eliminate shadow AI. Expected close fiscal Q3 2027; terms undisclosed (reported ~$500M unconfirmed, not catalogued). Vendor announcement, no efficacy numbers.",
+ "title": "Palo Alto Networks to acquire Clutch Security: AI-agent and non-human identity lineage graph"
+}

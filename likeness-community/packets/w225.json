@@ -1,0 +1,39 @@
+{
+ "blocks": [
+  {
+   "confidence": "Medium",
+   "importance": 4,
+   "key_fact": "399 vs 298 W11; +34%; 71 in Nov",
+   "section": "B",
+   "stance": "MIXED",
+   "tags": [
+    "C2PA",
+    " provenance",
+    " conformance",
+    " adoption"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "seal-for-duration",
+ "capability_target": "https://ailabelfix.com/content-credentials-tracker/",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "protect",
+ "id": "obs/w225",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2026-12-12",
+  "licence": "catalogued-source-link-only",
+  "source": "ailabelfix tracker counting C2PA JSON",
+  "url": "https://ailabelfix.com/content-credentials-tracker/"
+ },
+ "segments": [
+  "protection"
+ ],
+ "status": "paper",
+ "summary": "Count of C2PA live JSON synced 11 Dec: 399 entries, 397 conformant, 354 signers (304 images); 71 signers approved Nov 2026 alone. Midjourney/Canva/CapCut/TikTok/Meta/Microsoft/xAI/ElevenLabs absent - signing capacity grows faster than coverage.",
+ "title": "C2PA conforming products 399 entries / 354 signers (+34% in 5 weeks), majors still absent"
+}

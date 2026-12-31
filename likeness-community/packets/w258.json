@@ -1,0 +1,40 @@
+{
+ "blocks": [
+  {
+   "confidence": "Medium",
+   "importance": 4,
+   "key_fact": "Dismissed without leave; 7/9 claims gone; contract claim survives",
+   "section": "D",
+   "stance": "MIXED",
+   "tags": [
+    "likeness",
+    " deepfake",
+    " law",
+    " statute-scope",
+    " performer"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "license-likeness",
+ "capability_target": "https://sloptvnews.com/terrifier-catherine-corcoran-deepfake-claim-dismissed/",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "likeness",
+ "id": "obs/w258",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2026-12-03",
+  "licence": "catalogued-source-link-only",
+  "source": "Hollywood Reporter via Sloptvnews summary of order, 14 Dec 2026",
+  "url": "https://sloptvnews.com/terrifier-catherine-corcoran-deepfake-claim-dismissed/"
+ },
+ "segments": [
+  "monetization"
+ ],
+ "status": "watch-pending",
+ "summary": "C.D. Cal. (Birotte J.) dismissed Catherine Corcoran claim under Cal. Civ. Code 1708.86 without leave to amend 3 Dec 2026: statute targets fabricated anatomy/conduct, not artistic renderings/stills of nudity already depicted in publicly released 2016 film; 7 of 9 claims dismissed, 1 percent franchise-profit contract claim survives. AB 621 amendment eff. 1 Jan 2026 noted.",
+ "title": "Corcoran v Terrifier: CA deepfake-porn statute does not reach renderings of nudity already in released film"
+}

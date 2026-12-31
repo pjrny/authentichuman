@@ -1,0 +1,39 @@
+{
+ "blocks": [
+  {
+   "confidence": "Medium",
+   "importance": 5,
+   "key_fact": "13.9x FNMR inflation at FMR 1e-6; ~9.9 percent residual overlap",
+   "section": "A",
+   "stance": "MIXED",
+   "tags": [
+    "face-recognition",
+    " benchmark",
+    " contamination",
+    " identification"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "verify-origin",
+ "capability_target": "https://arxiv.org/abs/2611.29629v1",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "identify",
+ "id": "obs/w283",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2026-11-22",
+  "licence": "catalogued-source-link-only",
+  "source": "Dai, Taha, Werghi, Assefa, arXiv:2611.29629, 22 Nov 2026",
+  "url": "https://arxiv.org/abs/2611.29629v1"
+ },
+ "segments": [
+  "identification"
+ ],
+ "status": "paper",
+ "summary": "arXiv 2611.29629 (22 Nov 2026): audit flags 88.6 percent of MS1MV3 identities and 14.3 percent of IJB-C subjects present in WebFace42M despite published de-overlap naming IJB-C, manual review implies ~9.9 percent residual overlap; removing contaminated identities raises FNMR 3.6x at FMR 1e-4, 6.3x at 1e-5, 13.9x at 1e-6, random removal does not; IJB-C only 2.7M effectively independent impostor comparisons at 1e-6; authors build zero-overlap protocol resolving 1e-8. Preprint, single group.",
+ "title": "Dai et al.: train-test identity overlap inflates low-FMR face recognition accuracy up to 13.9x"
+}

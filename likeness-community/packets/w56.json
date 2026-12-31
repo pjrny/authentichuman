@@ -1,0 +1,40 @@
+{
+ "blocks": [
+  {
+   "confidence": "High",
+   "importance": 4,
+   "key_fact": "EUR 100,000/day per defendant, capped at EUR 10M each; case brought by Offlimits",
+   "section": "A",
+   "stance": "FOR",
+   "tags": [
+    "deepfakes",
+    " Grok",
+    " court-order",
+    " provider-liability",
+    " NCII"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "verify-origin",
+ "capability_target": "https://www.reuters.com/business/autos-transportation/dutch-court-orders-xai-grok-not-create-distribute-nonconsensual-sex-images-2026-03-26/",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "identify",
+ "id": "obs/w56",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2026-03-26",
+  "licence": "catalogued-source-link-only",
+  "source": "Amsterdam District Court ruling, reported by Reuters 26 Mar 2026",
+  "url": "https://www.reuters.com/business/autos-transportation/dutch-court-orders-xai-grok-not-create-distribute-nonconsensual-sex-images-2026-03-26/"
+ },
+ "segments": [
+  "identification"
+ ],
+ "status": "paper",
+ "summary": "Amsterdam District Court (summary proceedings, ECLI:NL:RBAMS:2026:3106) orders xAI and two X companies to stop Grok generating and distributing non-consensual sexualised images and CSAM in the Netherlands; the provider, not the user, is the party best placed to prevent it; Grok barred from X in the Netherlands while in breach.",
+ "title": "Amsterdam court orders xAI/Grok to stop non-consensual nude deepfakes"
+}

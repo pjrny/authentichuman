@@ -1,0 +1,40 @@
+{
+ "blocks": [
+  {
+   "confidence": "High",
+   "importance": 4,
+   "key_fact": "Filed 22 Dec 2026; hearing 23 Dec; no interim order yet",
+   "section": "D",
+   "stance": "FOR",
+   "tags": [
+    "likeness-rights",
+    " personality-rights",
+    " deepfake",
+    " law",
+    " dance"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "license-likeness",
+ "capability_target": "https://www.barandbench.com/news/litigation/madhuri-dixit-moves-delhi-high-court-to-protect-personality-rights-signature-dance-steps",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "likeness",
+ "id": "obs/w411",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2026-12-22",
+  "licence": "catalogued-source-link-only",
+  "source": "Bar and Bench 22 Dec 2026",
+  "url": "https://www.barandbench.com/news/litigation/madhuri-dixit-moves-delhi-high-court-to-protect-personality-rights-signature-dance-steps"
+ },
+ "segments": [
+  "monetization"
+ ],
+ "status": "paper",
+ "summary": "Commercial suit filed 22 Dec 2026 seeking permanent injunction vs Meta and others over unauthorised name/voice/likeness/signature dance steps, AI deepfake audio/video, merchandise, memes/GIFs/stickers; invokes Articles 19/21 and Copyright Act s38B performers moral rights; hearing expected 23 Dec, no interim relief reported yet.",
+ "title": "Madhuri Dixit v Meta Delhi HC: personality rights incl signature dance steps, deepfakes"
+}

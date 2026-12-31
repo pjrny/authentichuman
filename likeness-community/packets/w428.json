@@ -1,0 +1,40 @@
+{
+ "blocks": [
+  {
+   "confidence": "Medium",
+   "importance": 3,
+   "key_fact": "AUC-ROC 0.978 vs 0.925; 40,000 videos",
+   "section": "A",
+   "stance": "MIXED",
+   "tags": [
+    "deepfake-detection",
+    " vendor",
+    " benchmark",
+    " video",
+    " challenge"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "verify-origin",
+ "capability_target": "https://sightengine.com/sightengine-wins-video-deepfake-detection-challenge",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "identify",
+ "id": "obs/w428",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2026-11-17",
+  "licence": "catalogued-source-link-only",
+  "source": "Sightengine (vendor) reporting French MoD challenge 17 Nov 2026",
+  "url": "https://sightengine.com/sightengine-wins-video-deepfake-detection-challenge"
+ },
+ "segments": [
+  "identification"
+ ],
+ "status": "watch-pending",
+ "summary": "Vendor page reports French Ministry of Defence (COMCYBER/AID/AMIAD) challenge, results presented 17 Nov 2026: 40,000 unseen videos half real/half manipulated, Sightengine AUC-ROC 0.978 vs 0.925 second place, ahead of Resemble AI/Hive/Reality Defender as tested. No ministry-published results located tonight - vendor-reported only; challenge AUC is not field accuracy, no sensitivity-weighted or recompression arm.",
+ "title": "Sightengine vendor-reported: 1st in French MoD video deepfake challenge, AUC 0.978 on 40K unseen videos"
+}

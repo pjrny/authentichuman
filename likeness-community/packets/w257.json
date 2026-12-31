@@ -1,0 +1,40 @@
+{
+ "blocks": [
+  {
+   "confidence": "Medium",
+   "importance": 5,
+   "key_fact": "MDL 3205; 13-20 cases (sources differ); no liability ruling",
+   "section": "D",
+   "stance": "FOR",
+   "tags": [
+    "likeness",
+    " deepfake",
+    " law",
+    " liability",
+    " platform-duty"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "license-likeness",
+ "capability_target": "https://chipdispatch.com/articles/grok-deepfake-lawsuits-consolidated-as-mdl-3205-in-arkansas",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "likeness",
+ "id": "obs/w257",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2026-12-14",
+  "licence": "catalogued-source-link-only",
+  "source": "Chip Dispatch / Reuters reporting JPML order, 14 Dec 2026",
+  "url": "https://chipdispatch.com/articles/grok-deepfake-lawsuits-consolidated-as-mdl-3205-in-arkansas"
+ },
+ "segments": [
+  "monetization"
+ ],
+ "status": "watch-pending",
+ "summary": "JPML centralized federal Grok nonconsensual sexual deepfake/CSAM-allegation suits 14 Dec 2026 as MDL 3205 in W.D. Arkansas, wider than plaintiffs sought (adult victims included, not only minors); procedural only, no liability finding, defendants not yet answered consolidated claims; counts differ by source (Reuters 20 pending, HarrisMartin 13 centralized).",
+ "title": "Grok sexual-deepfake suits centralized as MDL 3205 (W.D. Ark., Judge Brooks), adult claims included"
+}

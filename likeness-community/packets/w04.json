@@ -1,0 +1,38 @@
+{
+ "blocks": [
+  {
+   "confidence": "Medium",
+   "importance": 4,
+   "key_fact": "Logical error ~5x10^-6 per cycle; suppression factor Lambda = 12 per distance step; 73 physical qubits",
+   "section": "B",
+   "stance": "FOR",
+   "tags": [
+    "quantum-error-correction",
+    " color-code",
+    " fault-tolerance"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "seal-for-duration",
+ "capability_target": "https://arxiv.org/abs/2610.24077",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "protect",
+ "id": "obs/w04",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2026-10-19",
+  "licence": "catalogued-source-link-only",
+  "source": "Lavasani et al. (Quantinuum), arXiv:2610.24077",
+  "url": "https://arxiv.org/abs/2610.24077"
+ },
+ "segments": [
+  "protection"
+ ],
+ "status": "paper",
+ "summary": "Quantinuum's Helios-1 ran a distance-7 color code at a logical memory error rate of about 5 per million cycles \u2014 with caveats: an idling memory, not a computation, and decoding ran offline. Preprint, not peer-reviewed.",
+ "title": "Quantinuum distance-7 color-code record"
+}

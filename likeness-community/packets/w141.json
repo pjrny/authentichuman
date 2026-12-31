@@ -1,0 +1,39 @@
+{
+ "blocks": [
+  {
+   "confidence": "High",
+   "importance": 3,
+   "key_fact": "6,711 and 30,182 GitHub stars; C2PA/metadata stripping as open-source tooling",
+   "section": "A",
+   "stance": "FOR",
+   "tags": [
+    "provenance-stripping",
+    " watermark-removal",
+    " adversarial-tooling",
+    " C2PA"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "verify-origin",
+ "capability_target": "https://github.com/guillaumemeyer/watermarks-remover",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "identify",
+ "id": "obs/w141",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2026-08-11",
+  "licence": "catalogued-source-link-only",
+  "source": "GitHub repositories wiltodelta/remove-ai-watermarks; guillaumemeyer/watermarks-remover",
+  "url": "https://github.com/guillaumemeyer/watermarks-remover"
+ },
+ "segments": [
+  "identification"
+ ],
+ "status": "watch-pending",
+ "summary": "GitHub: wiltodelta/remove-ai-watermarks (created 25 Mar 2026, 6,711 stars at check) removes visible/invisible AI watermarks and C2PA/EXIF/XMP/IPTC, diffusion regeneration for invisible marks, no local SynthID pixel detector per README; guillaumemeyer/watermarks-remover (created 11 Aug 2026, 30,182 stars) handles invisible Unicode, statistical text watermarks, C2PA/EXIF/XMP, SynthID text, pixel SynthID optional/external best-effort.",
+ "title": "Provenance-stripping tools commoditized: remove-ai-watermarks 6,711 stars, watermarks-remover 30,182"
+}

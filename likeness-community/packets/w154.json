@@ -1,0 +1,40 @@
+{
+ "blocks": [
+  {
+   "confidence": "Medium",
+   "importance": 5,
+   "key_fact": "At least 17 states; ~2,400 SC records; 112 NJ",
+   "section": "A",
+   "stance": "FOR",
+   "tags": [
+    "identity-fraud",
+    " account-takeover",
+    " benefits-fraud",
+    " identity-proofing",
+    " public-sector"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "verify-origin",
+ "capability_target": "https://www.cnn.com/2026/12/09/us/ai-attacks-us-unemployment-intl-hnk?cid=external-feeds_iluminar_meta",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "identify",
+ "id": "obs/w154",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2026-12-09",
+  "licence": "catalogued-source-link-only",
+  "source": "CNN incorporating AP and on-record Labor Dept/state statements, 9-10 Dec 2026",
+  "url": "https://www.cnn.com/2026/12/09/us/ai-attacks-us-unemployment-intl-hnk?cid=external-feeds_iluminar_meta"
+ },
+ "segments": [
+  "identification"
+ ],
+ "status": "paper",
+ "summary": "Apparent AI-involved attacks beginning 4 Dec 2026 targeted unemployment-insurance systems in at least 17 states; signals were spikes in claims in dead people's names and unusual volumes of claimant email/banking-record changes. Federal criminal investigation confirmed by US Labor Department; sites offline in KS, MD, MO, NJ, PA, SD, TX, UT, WI; ~2,400 SC workers' name/wages/last-4-SSN downloaded; 112 compromised in NJ. Missouri suspended access that cannot pass identity proofing.",
+ "title": "AI-involved attacks hit at least 17 state unemployment systems; dead-person claims, bank-detail changes"
+}

@@ -1,0 +1,40 @@
+{
+ "blocks": [
+  {
+   "confidence": "High",
+   "importance": 3,
+   "key_fact": "Registered 2026-12-10; enforceable 2027-12-10",
+   "section": "A",
+   "stance": "MIXED",
+   "tags": [
+    "age-assurance",
+    " children",
+    " privacy-code",
+    " ID-deletion",
+    " law"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "verify-origin",
+ "capability_target": "https://www.oaic.gov.au/news/media-centre/landmark-code-sets-new-standard-for-childrens-online-privacy",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "identify",
+ "id": "obs/w213",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2026-12-10",
+  "licence": "catalogued-source-link-only",
+  "source": "OAIC",
+  "url": "https://www.oaic.gov.au/news/media-centre/landmark-code-sets-new-standard-for-childrens-online-privacy"
+ },
+ "segments": [
+  "identification"
+ ],
+ "status": "watch-pending",
+ "summary": "OAIC registered Privacy (Children's Online Privacy) Code 2026 10 Dec 2026 (F2026L01709), obligations commence 10 Dec 2027. Social/messaging/games/AI chatbots likely accessed by under-18s: reasonable steps to determine if user is a child or apply protections to all, high privacy defaults, best-interests test; digest reports immediate destruction of IDs from age checks (verify clause).",
+ "title": "Australia Children's Online Privacy Code registered: determine child status, enforceable Dec 2027"
+}

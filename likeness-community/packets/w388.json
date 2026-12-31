@@ -1,0 +1,39 @@
+{
+ "blocks": [
+  {
+   "confidence": "High",
+   "importance": 3,
+   "key_fact": "Authenticity 4.92 to 4.21; trust unchanged; N=617",
+   "section": "D",
+   "stance": "MIXED",
+   "tags": [
+    "disclosure",
+    " authenticity",
+    " trust",
+    " label"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "license-likeness",
+ "capability_target": "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2026.1975796/pdf",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "likeness",
+ "id": "obs/w388",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2026-10-20",
+  "licence": "catalogued-source-link-only",
+  "source": "Fu, Zhang & Zhang, Front. Psychol. 17:1975796",
+  "url": "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2026.1975796/pdf"
+ },
+ "segments": [
+  "monetization"
+ ],
+ "status": "watch-pending",
+ "summary": "2x2 experiment N=617 aged 18-25, one Sora Pomodoro instructional video: label reduced perceived authenticity B=-0.214, eta-p2=0.008, no direct effect on trust/risk/adoption/sharing; trust via systematic processing and authenticity pathways. Single stimulus, young panel, post-randomisation exclusions. Drop dated Dec 2026; primary 20 Oct 2026.",
+ "title": "Fu et al. (Frontiers in Psychology): AI label cuts authenticity (4.92 to 4.21), no direct trust effect"
+}

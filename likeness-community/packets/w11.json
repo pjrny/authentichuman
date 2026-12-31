@@ -1,0 +1,38 @@
+{
+ "blocks": [
+  {
+   "confidence": "High",
+   "importance": 3,
+   "key_fact": "298 entries / 187 applicants as of 4 Nov 2026 (vs 54 in Apr 2026)",
+   "section": "A",
+   "stance": "MIXED",
+   "tags": [
+    "C2PA",
+    " adoption",
+    " standards"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "verify-origin",
+ "capability_target": "https://raw.githubusercontent.com/c2pa-org/conformance-public/main/conforming-products/conforming-products-list.json",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "identify",
+ "id": "obs/w11",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2026-11-04",
+  "licence": "catalogued-source-link-only",
+  "source": "C2PA Conforming Products List",
+  "url": "https://raw.githubusercontent.com/c2pa-org/conformance-public/main/conforming-products/conforming-products-list.json"
+ },
+ "segments": [
+  "identification"
+ ],
+ "status": "paper",
+ "summary": "The C2PA Conforming Products List reaches 298 entries from 187 applicants, up from 54 in the April 2026 analysis in the dossier \u2014 adoption growing at vendor level while open-media deployment stays thin.",
+ "title": "C2PA conforming products jump to 298 entries"
+}

@@ -1,0 +1,38 @@
+{
+ "blocks": [
+  {
+   "confidence": "Medium",
+   "importance": 3,
+   "key_fact": "60,202 recordings; case 1:26-cv-14275; filed 18 Sep 2026",
+   "section": "D",
+   "stance": "FOR",
+   "tags": [
+    "litigation",
+    " training-data",
+    " AI-music"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "none",
+ "capability_target": "",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "likeness",
+ "id": "obs/w37",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2026-09-18",
+  "licence": "catalogued-source-link-only",
+  "source": "UMG/Sony v. Suno, 1:26-cv-14275",
+  "url": ""
+ },
+ "segments": [
+  "monetization"
+ ],
+ "status": "paper",
+ "summary": "UMG and Sony escalate their flagship training-data suit against Suno: a second action covering 60,202 recordings, including Suno's newer v6 models.",
+ "title": "UMG/Sony second action v. Suno"
+}

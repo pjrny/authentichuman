@@ -1,0 +1,41 @@
+{
+ "blocks": [
+  {
+   "confidence": "Medium",
+   "importance": 4,
+   "key_fact": "Dismissed with prejudice 2026-12-29; no liability ruling",
+   "section": "B",
+   "stance": "MIXED",
+   "tags": [
+    "deepfake",
+    "likeness",
+    "liability",
+    "settlement",
+    "law",
+    "re-examine"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "seal-for-duration",
+ "capability_target": "https://ailerondaily.com/ashley-st-clair-and-xai-drop-her-grok-deepfake-lawsuit-in-new-york-for-good-with-each-side-paying-its-own-legal-costs/",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "protect",
+ "id": "obs/w655",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2026-12-29",
+  "licence": "catalogued-source-link-only",
+  "source": "Aileron Daily reporting joint filing St. Clair v. X.AI Holdings Corp. No. 1:26-cv-00386 SDNY",
+  "url": "https://ailerondaily.com/ashley-st-clair-and-xai-drop-her-grok-deepfake-lawsuit-in-new-york-for-good-with-each-side-paying-its-own-legal-costs/"
+ },
+ "segments": [
+  "protection"
+ ],
+ "status": "watch-pending",
+ "summary": "Joint stipulation 29 Dec 2026 dismisses all NY claims with prejudice, each side own costs, appeals waived; no judge decided chatbot liability for sexualized images of a real person; Texas action separate",
+ "title": "RE-EXAMINE W333: St. Clair v xAI NY Grok deepfake suit dismissed with prejudice by agreement"
+}

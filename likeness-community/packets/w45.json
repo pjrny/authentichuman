@@ -1,0 +1,38 @@
+{
+ "blocks": [
+  {
+   "confidence": "High",
+   "importance": 5,
+   "key_fact": "Passed 3 Dec 2026, 97-13; in force 1 Jan 2027",
+   "section": "A",
+   "stance": "FOR",
+   "tags": [
+    "likeness-rights",
+    " legislation",
+    " Denmark"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "verify-origin",
+ "capability_target": "https://lovsnak.dk/en/case/lov-20261-l-49/",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "identify",
+ "id": "obs/w45",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2026-12-03",
+  "licence": "catalogued-source-link-only",
+  "source": "Folketinget, L 49 (passed 3 Dec 2026)",
+  "url": "https://lovsnak.dk/en/case/lov-20261-l-49/"
+ },
+ "segments": [
+  "identification"
+ ],
+ "status": "paper",
+ "summary": "Denmark's L 49 passes 97-13: a new section 73a in the Copyright Act requires consent for realistic AI imitations of a person's face or voice, protection for life + 50 years, satire exempt unless misleading or harmful. Matures W25.",
+ "title": "Denmark L 49 passed \u2014 first national likeness right is law"
+}

@@ -1,0 +1,39 @@
+{
+ "blocks": [
+  {
+   "confidence": "High",
+   "importance": 4,
+   "key_fact": "+103% human vs AI; +53.8% procedure-only; N=1006+589",
+   "section": "D",
+   "stance": "FOR",
+   "tags": [
+    "willingness-to-pay",
+    " human-premium",
+    " disclosure",
+    " presence"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "license-likeness",
+ "capability_target": "https://pubmed.ncbi.nlm.nih.gov/43115223/",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "likeness",
+ "id": "obs/w475",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2026-11-16",
+  "licence": "catalogued-source-link-only",
+  "source": "Langer & Maymin, Front. Artif. Intell. 2026 (PubMed abstract)",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/43115223/"
+ },
+ "segments": [
+  "monetization"
+ ],
+ "status": "paper",
+ "summary": "Frontiers in Artificial Intelligence 9:1914761, 16 Nov 2026, two preregistered experiments N=1006 and N=589 US Prolific, six products (bread to painting/diagnosis): human-maker description roughly doubled stated willingness to pay vs AI (+103%); active-judgment human +20.9% over procedure-following human, yet procedure-only human with no creative judgment still +53.8% over AI; named artisan -9.9% vs generic human in secondary summary. Descriptions only, stated not paid, expected quality also higher for human so premium not isolated from quality belief.",
+ "title": "Langer & Maymin Front AI 2026: human maker +103% stated WTP, procedure-only human still +53.8% over AI"
+}

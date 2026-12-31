@@ -1,0 +1,40 @@
+{
+ "blocks": [
+  {
+   "confidence": "High",
+   "importance": 5,
+   "key_fact": "189 algorithms; 18.27M images; 10-100x differentials",
+   "section": "A",
+   "stance": "MIXED",
+   "tags": [
+    "foundations",
+    "NIST",
+    "FRVT",
+    "demographic-differential",
+    "face-recognition"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "verify-origin",
+ "capability_target": "https://www.securitymagazine.com/articles/91451-nist-study-says-facial-recognition-can-be-biased",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "identify",
+ "id": "obs/w665",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2019-12-01",
+  "licence": "catalogued-source-link-only",
+  "source": "NISTIR 8280 Face Recognition Vendor Test Part 3: Demographic Effects (Dec 2019)",
+  "url": "https://www.securitymagazine.com/articles/91451-nist-study-says-facial-recognition-can-be-biased"
+ },
+ "segments": [
+  "identification"
+ ],
+ "status": "watch-pending",
+ "summary": "NIST evaluated 189 algorithms from 99 developers on 18.27M images of 8.49M people: majority exhibit demographic differentials; 1:1 false positives for Asian and African American faces 10-100x Caucasian depending on algorithm; 1:N African American women highest false positives; best algorithms already showed undetectable differentials",
+ "title": "FOUNDATIONS: NIST IR 8280 FRVT Part 3 (2019) - demographic differentials 10-100x in 1:1 verification"
+}

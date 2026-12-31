@@ -1,0 +1,40 @@
+{
+ "blocks": [
+  {
+   "confidence": "Medium",
+   "importance": 3,
+   "key_fact": "5,102/5,102 detected in lab evaluation",
+   "section": "A",
+   "stance": "MIXED",
+   "tags": [
+    "liveness",
+    "PAD",
+    "injection",
+    "biometrics",
+    "certification"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "verify-origin",
+ "capability_target": "https://idtechwire.com/veridas-reports-blocking-5102-spoof-attempts-in-face-liveness-tests/",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "identify",
+ "id": "obs/w659",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2026-12-16",
+  "licence": "catalogued-source-link-only",
+  "source": "ID Tech Wire reporting Veridas/CLR Labs",
+  "url": "https://idtechwire.com/veridas-reports-blocking-5102-spoof-attempts-in-face-liveness-tests/"
+ },
+ "segments": [
+  "identification"
+ ],
+ "status": "watch-pending",
+ "summary": "Veridas dasFace v3 earned CLR Cert High presentation-attack-detection rating (cert 1 Dec, valid to Nov 2028) under ISO/IEC 19989-3 and 30107-3; 5,102 attempts incl photos, dummy heads, latex/silicone masks, screen replay and real-time deepfakes all detected; separate CEN/TS 18099 High for web CORE 9 Nov",
+ "title": "Veridas liveness: CLR Labs High PAD rating, all 5,102 spoof attempts detected"
+}

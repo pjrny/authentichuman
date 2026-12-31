@@ -1,0 +1,40 @@
+{
+ "blocks": [
+  {
+   "confidence": "High",
+   "importance": 5,
+   "key_fact": "Dual-signal C2PA+watermark check live 10 Dec 2026; API GA images only, allowlisted",
+   "section": "A",
+   "stance": "FOR",
+   "tags": [
+    "C2PA",
+    " SynthID",
+    " dual-signal",
+    " provenance-verification",
+    " moderation"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "verify-origin",
+ "capability_target": "https://blog.google/innovation-and-ai/technology/ai/new-updates-to-synthid-detector/",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "identify",
+ "id": "obs/w138",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2026-12-10",
+  "licence": "catalogued-source-link-only",
+  "source": "Google blog, 10 Dec 2026",
+  "url": "https://blog.google/innovation-and-ai/technology/ai/new-updates-to-synthid-detector/"
+ },
+ "segments": [
+  "identification"
+ ],
+ "status": "paper",
+ "summary": "Google (10 Dec 2026): SynthID Detector checks uploaded images, video and audio for C2PA Content Credentials alongside SynthID watermarks (Google and partners incl. OpenAI, NVIDIA, Kakao, Apple, HeyGen); Google Cloud Verify AI API generally available for images combining C2PA with broader AI-image detection, but access requires request/allowlist approval. No independent accuracy benchmark published.",
+ "title": "Google SynthID Detector now reads C2PA; Verify AI API GA for images (allowlist)"
+}

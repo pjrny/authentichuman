@@ -1,0 +1,40 @@
+{
+ "blocks": [
+  {
+   "confidence": "High",
+   "importance": 4,
+   "key_fact": "First voice-as-publicity-right holding; claim dismissed on procedure",
+   "section": "D",
+   "stance": "FOR",
+   "tags": [
+    "voice-cloning",
+    "publicity-right",
+    "likeness",
+    "consent",
+    "law"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "license-likeness",
+ "capability_target": "https://www.orrick.com/en/Insights/2026/10/Tokyo-Court-Recognizes-Publicity-Rights-for-Voice",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "likeness",
+ "id": "obs/w553",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2026-09-30",
+  "licence": "catalogued-source-link-only",
+  "source": "Orrick analysis 6 Oct 2026",
+  "url": "https://www.orrick.com/en/Insights/2026/10/Tokyo-Court-Recognizes-Publicity-Rights-for-Voice"
+ },
+ "segments": [
+  "monetization"
+ ],
+ "status": "paper",
+ "summary": "30 Sep 2026 first Japanese decision extending publicity right beyond name/likeness to voice as symbol of personality where use exploits customer-attracting power (Pink Lady test). Claim dismissed procedurally, merits of 188 videos not reached. Converges with Aug 2026 Justice Ministry guidance and Oct Actors Union written-consent guideline.",
+ "title": "Tokyo District Court: voice protectable under right of publicity, first in Japan"
+}

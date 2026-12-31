@@ -1,0 +1,40 @@
+{
+ "blocks": [
+  {
+   "confidence": "High",
+   "importance": 5,
+   "key_fact": "849 F.2d 460; no name/image/actual voice used",
+   "section": "D",
+   "stance": "FOR",
+   "tags": [
+    "foundations",
+    " voice",
+    " sound-alike",
+    " right-of-publicity",
+    " law"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "license-likeness",
+ "capability_target": "https://law.resource.org/pub/us/case/reporter/F2/849/849.F2d.460.87-6168.html",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "likeness",
+ "id": "obs/w474",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "1988-06-22",
+  "licence": "catalogued-source-link-only",
+  "source": "Midler v Ford Motor Co., 849 F.2d 460 opinion text",
+  "url": "https://law.resource.org/pub/us/case/reporter/F2/849/849.F2d.460.87-6168.html"
+ },
+ "segments": [
+  "monetization"
+ ],
+ "status": "watch-pending",
+ "summary": "Ninth Circuit 849 F.2d 460, 22 June 1988: Ford/Young & Rubicam, refused by Bette Midler, hired former backup singer instructed to sound as much as possible like her record for Lincoln-Mercury ads; neither name nor picture nor her actual voice used, song licensed. Court held deliberate imitation of widely known distinctive voice to sell product appropriates identity under California common-law right of publicity (voice as distinctive/personal as face); Cal. Civ. Code 3344 did not cover sound-alike, copyright did not preempt. Summary judgment reversed.",
+ "title": "FOUNDATIONS: Midler v Ford 1988 - deliberate voice sound-alike to sell product is appropriation of identity"
+}

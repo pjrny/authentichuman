@@ -1,0 +1,39 @@
+{
+ "blocks": [
+  {
+   "confidence": "Medium",
+   "importance": 3,
+   "key_fact": "6 modern generators + 2 held out; 7 detectors tested; sharp drop at TPR@FPR=0.1%; >60% of samples filtered for artifacts",
+   "section": "A",
+   "stance": "AGAINST",
+   "tags": [
+    "deepfake-detection",
+    " benchmark",
+    " talking-head",
+    " generalization"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "verify-origin",
+ "capability_target": "https://openaccess.thecvf.com/content/WACV2026/html/Xiong_TalkingHeadBench_A_Multi-Modal_Benchmark__Analysis_of_Talking-Head_DeepFake_Detection_WACV_2026_paper.html",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "identify",
+ "id": "obs/w72",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2026-03-01",
+  "licence": "catalogued-source-link-only",
+  "source": "Xiong et al., TalkingHeadBench, Proc. IEEE/CVF WACV 2026, pp. 4139-4149",
+  "url": "https://openaccess.thecvf.com/content/WACV2026/html/Xiong_TalkingHeadBench_A_Multi-Modal_Benchmark__Analysis_of_Talking-Head_DeepFake_Detection_WACV_2026_paper.html"
+ },
+ "segments": [
+  "identification"
+ ],
+ "status": "paper",
+ "summary": "Xiong et al., WACV 2026: a talking-head deepfake benchmark from 6 modern generators (+2 emerging held out for generalization testing), expert-curated to remove >60% of samples with visible artifacts. Seven state-of-the-art detectors that score high on older sets (e.g. FaceForensics++) drop sharply on the curated data, especially at strict false-positive rates (TPR@FPR=0.1%); Grad-CAM shows detectors leaning on background cues instead of faces.",
+ "title": "TalkingHeadBench: SOTA detectors collapse on curated modern talking-head deepfakes"
+}

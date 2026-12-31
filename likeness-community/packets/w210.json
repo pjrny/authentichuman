@@ -1,0 +1,40 @@
+{
+ "blocks": [
+  {
+   "confidence": "High",
+   "importance": 4,
+   "key_fact": "26 questions; due 2027-02-16",
+   "section": "A",
+   "stance": "FOR",
+   "tags": [
+    "agent-identity",
+    " authorization",
+    " human-in-loop",
+    " audit",
+    " law"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "verify-origin",
+ "capability_target": "https://www.dfs.ny.gov/industry-guidance/industry-letters/il20261203-Request-for-Information-Regarding-Consumer-Facing-Agentic-AI",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "identify",
+ "id": "obs/w210",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2026-12-03",
+  "licence": "catalogued-source-link-only",
+  "source": "NYDFS industry letter",
+  "url": "https://www.dfs.ny.gov/industry-guidance/industry-letters/il20261203-Request-for-Information-Regarding-Consumer-Facing-Agentic-AI"
+ },
+ "segments": [
+  "identification"
+ ],
+ "status": "watch-pending",
+ "summary": "NY DFS letter 3 Dec 2026: 26 questions, responses due 16 Feb 2027, on consumer-facing agentic AI in financial services - distinguish agent vs human actions, document/validate consumer authorization, monitor own+vendor agents, auditability of irreversible actions. Covers agents consumers choose themselves.",
+ "title": "NYDFS RFI on consumer agentic AI: who authorized the agent, agent vs human?"
+}

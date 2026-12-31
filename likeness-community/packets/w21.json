@@ -1,0 +1,37 @@
+{
+ "blocks": [
+  {
+   "confidence": "High",
+   "importance": 5,
+   "key_fact": "12 logical qubits / 97 physical; 2,132 two-qubit gates; near-breakeven; PRX 16, 041048",
+   "section": "B",
+   "stance": "FOR",
+   "tags": [
+    "fault-tolerance",
+    " quantum-algorithms"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "seal-for-duration",
+ "capability_target": "https://journals.aps.org/prx/pdf/10.1103/gnq3-c2df",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "protect",
+ "id": "obs/w21",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2026-11-19",
+  "licence": "catalogued-source-link-only",
+  "source": "Perlin et al., Physical Review X 16, 041048 (2026)",
+  "url": "https://journals.aps.org/prx/pdf/10.1103/gnq3-c2df"
+ },
+ "segments": [
+  "protection"
+ ],
+ "status": "paper",
+ "summary": "Perlin et al. (Physical Review X, peer-reviewed) run QAOA and the HHL algorithm end-to-end using only fault-tolerant components \u2014 Section B moves from error-corrected primitives to error-corrected algorithms.",
+ "title": "First fault-tolerant execution of error-corrected algorithms"
+}

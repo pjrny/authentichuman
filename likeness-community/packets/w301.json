@@ -1,0 +1,40 @@
+{
+ "blocks": [
+  {
+   "confidence": "High",
+   "importance": 4,
+   "key_fact": "5 voice platforms restrained; prima-facie personality-rights violation",
+   "section": "D",
+   "stance": "FOR",
+   "tags": [
+    "voice-cloning",
+    " personality-rights",
+    " injunction",
+    " consent",
+    " disclaimer-insufficient"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "license-likeness",
+ "capability_target": "https://www.barandbench.com/news/voice-personal-to-singers-bombay-high-court-restrains-ai-use-of-shreya-ghoshals-voice-image",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "likeness",
+ "id": "obs/w301",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2026-12-17",
+  "licence": "catalogued-source-link-only",
+  "source": "Bar and Bench, 18 Dec 2026 reporting 17 Dec order",
+  "url": "https://www.barandbench.com/news/voice-personal-to-singers-bombay-high-court-restrains-ai-use-of-shreya-ghoshals-voice-image"
+ },
+ "segments": [
+  "monetization"
+ ],
+ "status": "paper",
+ "summary": "Ex-parte ad-interim dynamic injunction (Justice Kamal Khata, 17 Dec 2026) in Shreya Ghoshal v Starbar Corporation restraining five AI voice platforms (VoiceStars, Lalals, ModelsLab, Jammable, Any Voice Lab), merch sellers, GIF hosts and John Does from using her name/voice/likeness without consent; intermediaries to disclose uploaders within two weeks; three domains suspended; next hearing 30 Mar 2027. Court: voice as personal as face and body; AI-generated disclaimer does not cure non-consent. Interim, defendants not yet heard.",
+ "title": "Bombay HC Shreya Ghoshal: voice-cloning injunction, disclaimer does not cure non-consent"
+}

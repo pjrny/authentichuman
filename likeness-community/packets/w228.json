@@ -1,0 +1,40 @@
+{
+ "blocks": [
+  {
+   "confidence": "Medium",
+   "importance": 4,
+   "key_fact": "Ad-interim only; URL-specific; omnibus refused",
+   "section": "D",
+   "stance": "MIXED",
+   "tags": [
+    "likeness",
+    " personality-rights",
+    " deepfake",
+    " law",
+    " India"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "license-likeness",
+ "capability_target": "https://bnglawassociates.com/kriti-sanon-deepfake-delhi-high-court-personality-rights",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "likeness",
+ "id": "obs/w228",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2026-10-29",
+  "licence": "catalogued-source-link-only",
+  "source": "BNG Law Associates case note on Delhi HC order",
+  "url": "https://bnglawassociates.com/kriti-sanon-deepfake-delhi-high-court-personality-rights"
+ },
+ "segments": [
+  "monetization"
+ ],
+ "status": "watch-pending",
+ "summary": "Delhi HC granted ad-interim protection vs sexually explicit deepfakes, impersonating accounts, AI chatbots/voice models presented as Sanon, merchandise; refused omnibus injunction, relief tied to identified URLs/categories, satire/parody/news untouched; no statute creates personality right, mere use of identity not unlawful per se (para 22). CS(COMM) 1132/2026, prima facie, return 10 Dec 2026.",
+ "title": "Kriti Sanon (Delhi HC 2026): ad-interim deepfake protection, mere identity use not unlawful"
+}

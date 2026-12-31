@@ -1,0 +1,39 @@
+{
+ "blocks": [
+  {
+   "confidence": "High",
+   "importance": 4,
+   "key_fact": "N=156; hyperrealism both groups, older stronger; aINS muted",
+   "section": "A",
+   "stance": "FOR",
+   "tags": [
+    "hyperrealism",
+    " fMRI",
+    " aging",
+    " human-detection"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "verify-origin",
+ "capability_target": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13773029/",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "identify",
+ "id": "obs/w391",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2026-10-28",
+  "licence": "catalogued-source-link-only",
+  "source": "Washburn et al., Soc Cogn Affect Neurosci 21(1):nsag086",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13773029/"
+ },
+ "segments": [
+  "identification"
+ ],
+ "status": "watch-pending",
+ "summary": "156 participants (62 younger 18-37, 94 older 60-89; behavioural n=147, imaging n=126) rated real vs deepfake faces in fMRI: AI faces rated more real than real photos in both groups, stronger in older adults; lower anterior-insula activation associated with higher realness and lower for deepfakes than real. Lab stills, not calls/familiar faces.",
+ "title": "Washburn et al. incl. Ebner (SCAN): deepfake hyperrealism both age groups, anterior insula muted"
+}

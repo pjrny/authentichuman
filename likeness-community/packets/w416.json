@@ -1,0 +1,40 @@
+{
+ "blocks": [
+  {
+   "confidence": "High",
+   "importance": 5,
+   "key_fact": "Entropy/capacity; arbitrarily low error below capacity",
+   "section": "A",
+   "stance": "FOR",
+   "tags": [
+    "foundations",
+    " information-theory",
+    " entropy",
+    " channel",
+    " provenance"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "verify-origin",
+ "capability_target": "https://dn710803.ca.archive.org/0/items/174Shannon/174-Shannon_hocr.html",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "identify",
+ "id": "obs/w416",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "1948-07-01",
+  "licence": "catalogued-source-link-only",
+  "source": "Shannon, Bell System Technical Journal 1948",
+  "url": "https://dn710803.ca.archive.org/0/items/174Shannon/174-Shannon_hocr.html"
+ },
+ "segments": [
+  "identification"
+ ],
+ "status": "paper",
+ "summary": "A Mathematical Theory of Communication, Bell Syst Tech J 27(3) 379-423 and 27(4) 623-656: fundamental problem is reproducing a selected message at another point; entropy, redundancy, channel capacity, noisy-channel coding theorem; semantics explicitly outside engineering problem.",
+ "title": "FOUNDATIONS: Shannon 1948 information theory - reproduction over noisy channel, entropy/capacity"
+}

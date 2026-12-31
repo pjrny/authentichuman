@@ -1,0 +1,41 @@
+{
+ "blocks": [
+  {
+   "confidence": "High",
+   "importance": 5,
+   "key_fact": "100k euro/day from 2027-01-18, cap 10M each; confirm 2027-01-17",
+   "section": "A",
+   "stance": "AGAINST",
+   "tags": [
+    "smart-glasses",
+    " bystander-consent",
+    " GDPR",
+    " facial-features",
+    " AI-training",
+    " capture-device"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "verify-origin",
+ "capability_target": "https://www.recordinglaw.com/news/netherlands-court-bans-meta-glasses-sales/",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "identify",
+ "id": "obs/w516",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2026-12-24",
+  "licence": "catalogued-source-link-only",
+  "source": "Amsterdam District Court via Recording Law",
+  "url": "https://www.recordinglaw.com/news/netherlands-court-bans-meta-glasses-sales/"
+ },
+ "segments": [
+  "identification"
+ ],
+ "status": "paper",
+ "summary": "Two interim judgments 24 Dec ECLI:NL:RBAMS:2026:12601/12602: Meta Irish entity may not offer listed Meta/Ray-Ban/Oakley camera glasses to Dutch public (tort duty-of-care, no effective bystander safeguards, LED visibility not established); Meta Ireland may not process image/sound traceable to Dutch residents incl AI training/facial features absent GDPR Art 6/9 basis. Interim, provisionally enforceable, sold glasses unaffected, wearers not ordered; appeal unconfirmed primary. Penalties 100k euro/day per order from 18 Jan 2027 capped 10M each, compliance confirmation 17 Jan.",
+ "title": "Amsterdam court bans Meta camera-glasses sales in Netherlands; bars processing Dutch footage incl AI training"
+}

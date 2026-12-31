@@ -1,0 +1,40 @@
+{
+ "blocks": [
+  {
+   "confidence": "Medium",
+   "importance": 4,
+   "key_fact": "1/8 flat no; 6/8 route to training; read 2026-12-26",
+   "section": "A",
+   "stance": "AGAINST",
+   "tags": [
+    "IDV",
+    " biometric-training",
+    " consent",
+    " selfie",
+    " vendor-terms"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "verify-origin",
+ "capability_target": "https://talooka.blolabel.ai/signal/id-verification-selfie-ai-training-persona-veriff-sumsub-jumio-incode-socure-compared-2026",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "identify",
+ "id": "obs/w532",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2026-12-27",
+  "licence": "catalogued-source-link-only",
+  "source": "Talika Signal (vendor notices quoted)",
+  "url": "https://talooka.blolabel.ai/signal/id-verification-selfie-ai-training-persona-veriff-sumsub-jumio-incode-socure-compared-2026"
+ },
+ "segments": [
+  "identification"
+ ],
+ "status": "paper",
+ "summary": "Talika Signal read 8 IDV privacy notices 26 Dec: only Persona (9 Apr 2026) flatly states no personal/biometric data used for AI/model training. Six describe training/improvement routes: Veriff (customer mandate+legal basis), Sumsub (legitimate interest, object to stop; pseudonymised, no fixed period), Jumio (ML improvement, object/withdraw), Incode (biometric identifiers to train/improve, consent where required), Socure (identity documents/images may train/test ML), Stripe Identity (separate consent, biometrics deleted <=1yr). ID.me unclear. Policy statements only, no evidence of actual use; Entrust/AU10TIX not scored. No notice addresses un-training after deletion.",
+ "title": "Measured audit: 1 of 8 ID-verification vendors rules out AI training on selfie/ID; 6 describe a route to it"
+}

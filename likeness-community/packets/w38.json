@@ -1,0 +1,38 @@
+{
+ "blocks": [
+  {
+   "confidence": "Medium",
+   "importance": 4,
+   "key_fact": "Signed 25 Nov 2025; opt-in NIL/voice/composition control",
+   "section": "D",
+   "stance": "FOR",
+   "tags": [
+    "licensing",
+    " likeness-rights",
+    " AI-music"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "license-likeness",
+ "capability_target": "https://finviz.com/news/238939/warner-music-group-and-suno-forge-groundbreaking-partnership",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "likeness",
+ "id": "obs/w38",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2025-11-25",
+  "licence": "catalogued-source-link-only",
+  "source": "WMG-Suno partnership announcement (25 Nov 2025)",
+  "url": "https://finviz.com/news/238939/warner-music-group-and-suno-forge-groundbreaking-partnership"
+ },
+ "segments": [
+  "monetization"
+ ],
+ "status": "paper",
+ "summary": "Warner Music licenses Suno: opt-in control over name, image, likeness, voice and compositions for artists, with current models deprecated when the licensed model launches \u2014 the first major-label licensed path for a pure-play AI generator.",
+ "title": "WMG-Suno partnership and licence"
+}

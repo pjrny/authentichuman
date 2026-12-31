@@ -1,0 +1,40 @@
+{
+ "blocks": [
+  {
+   "confidence": "Medium",
+   "importance": 3,
+   "key_fact": "100% of talent fee = 65% of gross (Sep terms); W160 Dec terms 80%",
+   "section": "D",
+   "stance": "MIXED",
+   "tags": [
+    "likeness-licensing",
+    " revenue-share",
+    " denominator",
+    " re-examine",
+    " vendor-claim"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "license-likeness",
+ "capability_target": "https://www.talika.ai/signal/hyperknown-face-licensing-100-percent-fee-was-65-percent-split-2026",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "likeness",
+ "id": "obs/w448",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2026-10-05",
+  "licence": "catalogued-source-link-only",
+  "source": "Talika contract comparison 5 Oct 2026 + HyperKnown launch release",
+  "url": "https://www.talika.ai/signal/hyperknown-face-licensing-100-percent-fee-was-65-percent-split-2026"
+ },
+ "segments": [
+  "monetization"
+ ],
+ "status": "watch-skip",
+ "summary": "Drop repeats HyperKnown talent 100% of licence fee (Community up to 10 variations/1mo, Professional unlimited/3mo, Oct 1 2026 launch release). Secondary contract comparison 5 Oct: Sep agreement split gross fee 65% creator / 35% Pylon; Oct version calls creator share 100% of agreed talent fee with commission charged to brand on top, amounts unchanged per that analysis. Observatory W160 records Dec contract v2026-12 at 80% creator / 20% platform costs. Headline percentages are denominator-dependent and not comparable across platforms without gross-fee basis.",
+ "title": "RE-EXAMINE HyperKnown 100% talent fee: relabel of earlier 65% gross split, W160 contract now 80%"
+}

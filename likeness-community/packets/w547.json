@@ -1,0 +1,40 @@
+{
+ "blocks": [
+  {
+   "confidence": "High",
+   "importance": 5,
+   "key_fact": "67.2% to 21.9% recall at 1% FPR; training 35.8% to 67.0%",
+   "section": "A",
+   "stance": "FOR",
+   "tags": [
+    "whole-frame",
+    "paste-back",
+    "detector-transfer",
+    "seam",
+    "benchmark"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "verify-origin",
+ "capability_target": "https://arxiv.org/abs/2612.22751",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "identify",
+ "id": "obs/w547",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2026-12-14",
+  "licence": "catalogued-source-link-only",
+  "source": "Wang et al. arXiv:2612.22751",
+  "url": "https://arxiv.org/abs/2612.22751"
+ },
+ "segments": [
+  "identification"
+ ],
+ "status": "paper",
+ "summary": "Matched paste-back vs whole-frame pipelines, same sources/identities/encoding, 29 detectors, 10,051 real videos: top-4 paste-back recall 67.2% [64.6,69.7] falls to 21.9% [20.4,23.9] whole-frame head swaps (-45.3pp). Training on NoSeam raises Effort recall on 7 unseen whole-frame editors 35.8% to 67.0%; GAN paste-back training alone lowers it. Preprint, open-weight editors only, research-use data agreement.",
+ "title": "Wang et al. NoSeam (arXiv:2612.22751): whole-frame head swaps cut top-4 detector recall 67.2% to 21.9% at 1% FPR"
+}

@@ -1,0 +1,41 @@
+{
+ "blocks": [
+  {
+   "confidence": "Medium",
+   "importance": 4,
+   "key_fact": "36,500 yuan; 100+ videos; ~259,000 sales est.",
+   "section": "D",
+   "stance": "FOR",
+   "tags": [
+    "likeness",
+    " voice-clone",
+    " liability",
+    " platform-tool",
+    " damages",
+    " law"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "license-likeness",
+ "capability_target": "https://uncanny.news/stories/shanghai-court-ai-face-swap-voice-clone-sales-videos/",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "likeness",
+ "id": "obs/w500",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2026-12-16",
+  "licence": "catalogued-source-link-only",
+  "source": "Songjiang court via Legal Daily/Uncanny News",
+  "url": "https://uncanny.news/stories/shanghai-court-ai-face-swap-voice-clone-sales-videos/"
+ },
+ "segments": [
+  "monetization"
+ ],
+ "status": "watch-pending",
+ "summary": "Songjiang District People's Court first-instance 16 Dec (reported 23 Dec): seller fed English-teaching blogger (2M+ followers) portrait into AIGC dynamic creative tool, 100+ videos digital figure+synthetic voice resembling hers, no prior relationship. Intentional infringement: chose input knowing no permission, released without checking; tool auto-variation/distribution defence rejected; face+voice close enough for public association. Award 36,500 yuan vs 100,000+6,500 claimed; estimated sales ~259,000. Judgment text not obtained, appeal unknown.",
+ "title": "Shanghai court: 36,500 yuan over 100+ AI sales videos imitating blogger face/voice, tool defence rejected"
+}

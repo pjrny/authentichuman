@@ -1,0 +1,38 @@
+{
+ "blocks": [
+  {
+   "confidence": "High",
+   "importance": 2,
+   "key_fact": "Blocked 17 Nov 2026; second block after 30 Sep 2026",
+   "section": "D",
+   "stance": "FOR",
+   "tags": [
+    "NO-FAKES",
+    " legislation",
+    " likeness-rights"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "license-likeness",
+ "capability_target": "https://www.dailypress.senate.gov/tuesday-november-17-2026/",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "likeness",
+ "id": "obs/w24",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2026-11-17",
+  "licence": "catalogued-source-link-only",
+  "source": "U.S. Senate Daily Press (17 Nov 2026)",
+  "url": "https://www.dailypress.senate.gov/tuesday-november-17-2026/"
+ },
+ "segments": [
+  "monetization"
+ ],
+ "status": "paper",
+ "summary": "Blackburn's second unanimous-consent attempt to pass NO FAKES (S. 4591) is blocked by Cruz's objection, citing First Amendment / satire concerns; Blackburn said Cruz's staff sent redlines only as she walked to the floor. The bill dies 3 Jan 2027 if unpassed.",
+ "title": "NO FAKES blocked a second time"
+}

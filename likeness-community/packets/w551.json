@@ -1,0 +1,39 @@
+{
+ "blocks": [
+  {
+   "confidence": "High",
+   "importance": 4,
+   "key_fact": "S23 max RM500,000 and/or 7 years; intent element required",
+   "section": "B",
+   "stance": "FOR",
+   "tags": [
+    "law",
+    "deepfake-crime",
+    "identity-theft",
+    "commencement"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "seal-for-duration",
+ "capability_target": "https://soyacincau.com/2026/12/29/malaysias-cybercrimes-act-2026-takes-effect-on-1-january-2027-heres-what-you-need-to-know/",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "protect",
+ "id": "obs/w551",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2026-12-28",
+  "licence": "catalogued-source-link-only",
+  "source": "Bernama/PMO via Malay Mail and SoyaCincau",
+  "url": "https://soyacincau.com/2026/12/29/malaysias-cybercrimes-act-2026-takes-effect-on-1-january-2027-heres-what-you-need-to-know/"
+ },
+ "segments": [
+  "protection"
+ ],
+ "status": "paper",
+ "summary": "Commencement gazetted 28 Dec 2026 P.U.(B) 584/2026, in force 1 Jan 2027 replacing Computer Crimes Act 1997. S23 criminalises transmitting/publishing/selling computer-generated/manipulated content resembling existing person falsely appearing authentic with intent to commit/facilitate offence; distributor liable even if not creator. S22 identity theft, S24 intimate images.",
+ "title": "Malaysia Cybercrimes Act 2026 [Act 889]: deepfake distribution criminalised from 1 Jan 2027"
+}

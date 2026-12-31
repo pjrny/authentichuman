@@ -1,0 +1,36 @@
+{
+ "blocks": [
+  {
+   "confidence": "Medium",
+   "importance": 4,
+   "key_fact": "41 transformations, 124/124 rewrites stripped C2PA, XMP edit invalid 6/6, re-sign 4/4; draft updated 22 Dec 2026",
+   "section": "A",
+   "stance": "FOR",
+   "tags": [
+    "c2pa,provenance-survival,re-encode,soft-binding"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "verify-origin",
+ "capability_target": "https://easybyte.es/lab/studies/s3/paper.pdf",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "identify",
+ "id": "obs/w527",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2026-12-22",
+  "licence": "catalogued-source-link-only",
+  "source": "EasyxLab Study S3 (independent lab)",
+  "url": "https://easybyte.es/lab/studies/s3/paper.pdf"
+ },
+ "segments": [
+  "identification"
+ ],
+ "status": "paper",
+ "summary": "Embedded provenance does not survive realistic handling; re-signing only valid route",
+ "title": "EasyxLab S3: every rewrite removed embedded C2PA manifest, 124/124"
+}

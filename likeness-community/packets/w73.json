@@ -1,0 +1,39 @@
+{
+ "blocks": [
+  {
+   "confidence": "Medium",
+   "importance": 3,
+   "key_fact": "Public SynthGuard platform live; dataset + independent benchmark under construction with hidden evaluation split",
+   "section": "A",
+   "stance": "FOR",
+   "tags": [
+    "deepfake-detection",
+    " benchmark",
+    " dataset",
+    " liveness"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "verify-origin",
+ "capability_target": "https://polytechnic.purdue.edu/newsroom/polytechnic-lab-indianapolis-launches-detection-platform-continues-deepfake-detector",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "identify",
+ "id": "obs/w73",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2026-12-04",
+  "licence": "catalogued-source-link-only",
+  "source": "Purdue Polytechnic newsroom (4 Dec 2026); Biometric Update (7 Dec 2026)",
+  "url": "https://polytechnic.purdue.edu/newsroom/polytechnic-lab-indianapolis-launches-detection-platform-continues-deepfake-detector"
+ },
+ "segments": [
+  "identification"
+ ],
+ "status": "paper",
+ "summary": "Purdue Polytechnic (4 Dec 2026): Shu Hu's Machine Learning and Media Forensics (M2) Lab launches SynthGuard, a public platform where anyone can check images, video or audio for deepfakes with MLLM explanations, and partners with Incode to build a large-scale diverse deepfake dataset plus an independent benchmarking platform with a hidden test split and confidential submissions.",
+ "title": "Purdue M2 Lab + Incode build an independent deepfake-detection benchmark; SynthGuard launches"
+}

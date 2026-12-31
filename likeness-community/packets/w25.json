@@ -1,0 +1,38 @@
+{
+ "blocks": [
+  {
+   "confidence": "Medium",
+   "importance": 4,
+   "key_fact": "Introduced 8 Oct 2026; first reading 22 Oct; in force 1 Jan 2027 if passed",
+   "section": "D",
+   "stance": "FOR",
+   "tags": [
+    "likeness-rights",
+    " legislation",
+    " Denmark"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "license-likeness",
+ "capability_target": "https://timebinder.io/blog/no-fakes-act-and-denmark-likeness-law-explained/",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "likeness",
+ "id": "obs/w25",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2026-10-08",
+  "licence": "catalogued-source-link-only",
+  "source": "Folketinget bill L 49",
+  "url": "https://timebinder.io/blog/no-fakes-act-and-denmark-likeness-law-explained/"
+ },
+ "segments": [
+  "monetization"
+ ],
+ "status": "paper",
+ "summary": "Denmark's L 49 would create the first national consent-based likeness right: realistic AI imitations of appearance, voice or movements may not be published without consent; civil damages; burden of proof on the publisher; protection life + 50 years; satire exception. See W45: passed.",
+ "title": "Denmark likeness bill L 49 introduced"
+}

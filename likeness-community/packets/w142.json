@@ -1,0 +1,38 @@
+{
+ "blocks": [
+  {
+   "confidence": "Medium",
+   "importance": 3,
+   "key_fact": "68% human-made; 54% stated premium willingness; 36% punished brand; n=1,017",
+   "section": "D",
+   "stance": "FOR",
+   "tags": [
+    "disclosure-premium",
+    " consumer-survey",
+    " brand-punishment"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "license-likeness",
+ "capability_target": "https://segmentos.io/blog/ai-tax-consumer-backlash-report",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "likeness",
+ "id": "obs/w142",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2026-06-24",
+  "licence": "catalogued-source-link-only",
+  "source": "SegmentOS AI Tax Report, Jun 2026",
+  "url": "https://segmentos.io/blog/ai-tax-consumer-backlash-report"
+ },
+ "segments": [
+  "monetization"
+ ],
+ "status": "watch-pending",
+ "summary": "SegmentOS survey of 1,017 US adults (fielded 19-22 Jun 2026 per secondary, released 24 Jun 2026): 68% choose human-made over identical AI-made at same price, 10% AI-made, 23% no preference (rounding); 54% say would pay premium for human-made; 36% took concrete action in prior 6 months against a brand feeling too AI-driven.",
+ "title": "SegmentOS AI Tax Report: 68% choose human-made at same price, 54% would pay premium"
+}

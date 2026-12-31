@@ -1,0 +1,40 @@
+{
+ "blocks": [
+  {
+   "confidence": "High",
+   "importance": 4,
+   "key_fact": "31/41% untrained; 51/64% trained (synthetic hit rate); N=664",
+   "section": "A",
+   "stance": "MIXED",
+   "tags": [
+    "human-detection",
+    " training",
+    " super-recognizers",
+    " choke-point",
+    " hyperrealism"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "verify-origin",
+ "capability_target": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12606254/",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "identify",
+ "id": "obs/w480",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2025-11-12",
+  "licence": "catalogued-source-link-only",
+  "source": "Gray et al., Royal Society Open Science 2025",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12606254/"
+ },
+ "segments": [
+  "identification"
+ ],
+ "status": "paper",
+ "summary": "Royal Society Open Science 12:250921, 12 Nov 2025, N=664 (283 super-recognizers, 381 controls), StyleGAN3 faces. Single-face synthetic detection: untrained typical 31%, super 41%; after ~5-min rendering-artefact training (teeth/hairline/ears) typical 51%, super 64%. These are synthetic-face hit rates, not overall accuracy: 2AFC discrimination was 42 to ~48% typical and 54 to 64% super. StyleGAN3-era stills, durability/video transfer untested, false-alarm cost not in drop benchmark.",
+ "title": "Gray et al. RSOS 2025: 5-min training lifts synthetic-face detection 31 to 51% typical, 41 to 64% super-recognizers"
+}

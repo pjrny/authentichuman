@@ -1,0 +1,39 @@
+{
+ "blocks": [
+  {
+   "confidence": "High",
+   "importance": 5,
+   "key_fact": "Independent/interdependent distinction founding cultural psychology of identity",
+   "section": "A",
+   "stance": "MIXED",
+   "tags": [
+    "foundations",
+    "self-construal",
+    "cultural-psychology",
+    "identity"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "verify-origin",
+ "capability_target": "https://doi.org/10.1037/0033-295X.98.2.224",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "identify",
+ "id": "obs/w557",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "1991-04-01",
+  "licence": "catalogued-source-link-only",
+  "source": "Markus & Kitayama, Psychological Review 98(2) 1991",
+  "url": "https://doi.org/10.1037/0033-295X.98.2.224"
+ },
+ "segments": [
+  "identification"
+ ],
+ "status": "paper",
+ "summary": "Self is not universal bounded individual: cultures foster independent self (internal attributes) or interdependent self (relationships/roles), with consequences for cognition/emotion/motivation. Psychological Review 98(2):224-253.",
+ "title": "FOUNDATIONS Markus & Kitayama 1991 Culture and the Self: independent vs interdependent self-construal"
+}

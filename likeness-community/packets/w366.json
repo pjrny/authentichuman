@@ -1,0 +1,39 @@
+{
+ "blocks": [
+  {
+   "confidence": "Medium",
+   "importance": 3,
+   "key_fact": "Default-on C2PA all teams/API; WebM/ZIP/Ogg excluded; no retroactive",
+   "section": "A",
+   "stance": "FOR",
+   "tags": [
+    "C2PA",
+    " provenance",
+    " default-on",
+    " content-credentials"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "verify-origin",
+ "capability_target": "https://www.scenario.com/blog/c2pa-content-credentials-ai-provenance-scenario",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "identify",
+ "id": "obs/w366",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2026-12-11",
+  "licence": "catalogued-source-link-only",
+  "source": "Scenario (vendor blog)",
+  "url": "https://www.scenario.com/blog/c2pa-content-credentials-ai-provenance-scenario"
+ },
+ "segments": [
+  "identification"
+ ],
+ "status": "watch-pending",
+ "summary": "Scenario announced from 11 Dec 2026 every image/video/audio generated on platform (web + API, every team, nothing to configure) signed with C2PA Content Credentials, timestamped, recording generated/edited/enhanced and model ID, never prompts/names. Pre-11 Dec assets not signed retroactively; WebM, image-sequence ZIPs and Ogg excluded as cannot carry manifest. Vendor announcement; adoption claim, not preservation-through-distribution test.",
+ "title": "Scenario signs every output with C2PA by default from 11 Dec 2026; no retroactive signing, some formats excluded"
+}

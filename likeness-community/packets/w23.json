@@ -1,0 +1,38 @@
+{
+ "blocks": [
+  {
+   "confidence": "Medium",
+   "importance": 3,
+   "key_fact": "Standard codes incl. surface codes distance 3-9; arXiv:2611.18504",
+   "section": "B",
+   "stance": "FOR",
+   "tags": [
+    "fault-tolerance",
+    " AI-agents",
+    " circuit-design"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "seal-for-duration",
+ "capability_target": "https://arxiv.org/abs/2611.18504",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "protect",
+ "id": "obs/w23",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2026-11-13",
+  "licence": "catalogued-source-link-only",
+  "source": "Lahiri & Marquardt, arXiv:2611.18504",
+  "url": "https://arxiv.org/abs/2611.18504"
+ },
+ "segments": [
+  "protection"
+ ],
+ "status": "paper",
+ "summary": "Lahiri & Marquardt couple LLM agents to an automated circuit verifier and discover novel fault-tolerant error-correcting circuits with reduced depth and zero silent faults, beating human-crafted and RL benchmarks \u2014 AI accelerating the fault-tolerance timeline itself.",
+ "title": "Agentic AI designs verified fault-tolerant circuits"
+}

@@ -1,0 +1,38 @@
+{
+ "blocks": [
+  {
+   "confidence": "Medium",
+   "importance": 3,
+   "key_fact": "Author authenticity d=-0.99; information quality d=-0.24; N=1,732",
+   "section": "D",
+   "stance": "FOR",
+   "tags": [
+    "disclosure-penalty",
+    " authenticity",
+    " AI-authorship"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "license-likeness",
+ "capability_target": "https://arxiv.org/html/2611.37021v1",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "likeness",
+ "id": "obs/w93",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2026-11-27",
+  "licence": "catalogued-source-link-only",
+  "source": "Park et al., arXiv:2611.37021 (2026)",
+  "url": "https://arxiv.org/html/2611.37021v1"
+ },
+ "segments": [
+  "monetization"
+ ],
+ "status": "paper",
+ "summary": "Park, Kim, Choi, Hou & Kim, 'AI Disclosure Penalizes Source Authenticity More Than Intended Use' (arXiv:2611.37021, 27 Nov 2026; N=1,732): labelling as AI vs human cut perceived author authenticity with d=-0.99 [-1.10, -0.88], while perceived information quality (d=-0.24) and willingness to use advice changed much less.",
+ "title": "Park et al. (arXiv 2026): AI disclosure cuts perceived author authenticity d=-0.99, information quality far less"
+}

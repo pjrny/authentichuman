@@ -1,0 +1,40 @@
+{
+ "blocks": [
+  {
+   "confidence": "High",
+   "importance": 4,
+   "key_fact": "N=1,637; disclosure trust effect ~null; time saved",
+   "section": "D",
+   "stance": "AGAINST",
+   "tags": [
+    "disclosure",
+    " trust",
+    " writing",
+    " transactional",
+    " label-tax"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "license-likeness",
+ "capability_target": "https://doi.org/10.1016/j.isci.2025.114092",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "likeness",
+ "id": "obs/w483",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2025-12-19",
+  "licence": "catalogued-source-link-only",
+  "source": "Purcell et al., iScience 2025",
+  "url": "https://doi.org/10.1016/j.isci.2025.114092"
+ },
+ "segments": [
+  "monetization"
+ ],
+ "status": "paper",
+ "summary": "iScience 28:114092, 19 Dec 2025: two preregistered incentivized trust-game experiments N=1,637, frequentist + Bayesian: AI assistance minimal impact on trust regardless of disclosure; AI-assisted messages equally trust-inducing in less time, warmer/more complex/more clout, slightly less authentic. Transactional stranger exchanges; mandatory-disclosure forms in parts; long-term/stakes gradient untested. Distinct from Reif W467 (drop yesterday misattributed Reif numbers to Purcell).",
+ "title": "Purcell et al. iScience 2025: AI-assisted writing same trust, less time, disclosure does not lower trust (N=1,637)"
+}

@@ -1,0 +1,39 @@
+{
+ "blocks": [
+  {
+   "confidence": "Medium",
+   "importance": 2,
+   "key_fact": "Reopens 30 Nov 2026; FNMR <=2.5% at FMR 1e-6 gate; template <2s; 3 new developers",
+   "section": "A",
+   "stance": "FOR",
+   "tags": [
+    "face-recognition",
+    " FRTE",
+    " NIST",
+    " benchmark"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "verify-origin",
+ "capability_target": "https://www.biometricupdate.com/202611/nist-facial-recognition-identification-tests-reopen-with-new-entry-rules",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "identify",
+ "id": "obs/w74",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2026-11-30",
+  "licence": "catalogued-source-link-only",
+  "source": "NIST FRTE 1:N reopening, reported Biometric Update 26 Nov 2026",
+  "url": "https://www.biometricupdate.com/202611/nist-facial-recognition-identification-tests-reopen-with-new-entry-rules"
+ },
+ "segments": [
+  "identification"
+ ],
+ "status": "paper",
+ "summary": "NIST's Face Recognition Technology Evaluation 1:N reopened 30 Nov 2026 after a month-long pause (closed 30 Oct) with new entry rules: new entrants must first clear FRTE 1:1 at FNMR <=2.5% at FMR 1-in-a-million on Visa-Border, templates must generate in under 2 seconds, and new datasets are in play; existing participants may resubmit immediately. Three new developers (Cogniti, IDBio, Security Pitch) joined since September; Facephi, Paravision and Innovatrics posted gains.",
+ "title": "NIST FRTE 1:N reopens with a raised bar for face-identification entrants"
+}

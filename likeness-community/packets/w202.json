@@ -1,0 +1,40 @@
+{
+ "blocks": [
+  {
+   "confidence": "Medium",
+   "importance": 4,
+   "key_fact": "Up to EUR150B/yr savings claimed, conditional; not yet law",
+   "section": "A",
+   "stance": "FOR",
+   "tags": [
+    "eIDAS",
+    " EUDI",
+    " business-identity",
+    " verifiable-credentials",
+    " EU-law"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "verify-origin",
+ "capability_target": "https://idtechwire.com/eu-council-and-parliament-reach-provisional-deal-on-european-business-wallets/",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "identify",
+ "id": "obs/w202",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2026-12-11",
+  "licence": "catalogued-source-link-only",
+  "source": "Council of EU via ID Tech Wire, 11 Dec 2026",
+  "url": "https://idtechwire.com/eu-council-and-parliament-reach-provisional-deal-on-european-business-wallets/"
+ },
+ "segments": [
+  "identification"
+ ],
+ "status": "watch-pending",
+ "summary": "Council/Parliament provisional agreement 11 Dec 2026: companies/self-employed get interoperable digital identity, verified attributes, e-signatures/seals, secure delivery, delegation, accepted by public administrations EU-wide, building on eIDAS/EUDI. Formal adoption, legal-linguistic revision, ~12 months core specs, 2 more years acceptance. ITRE vote Jan 2027.",
+ "title": "EU provisional deal on European Business Wallets: organisational identity across 27 states"
+}

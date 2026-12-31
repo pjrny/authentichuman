@@ -1,0 +1,38 @@
+{
+ "blocks": [
+  {
+   "confidence": "Medium",
+   "importance": 3,
+   "key_fact": "Launched 2 Dec 2026; API/Studio marking is opt-in",
+   "section": "A",
+   "stance": "MIXED",
+   "tags": [
+    "C2PA",
+    " watermarking",
+    " vendor-adoption"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "verify-origin",
+ "capability_target": "https://docs.mistral.ai/resources/ai-act-output-marking",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "identify",
+ "id": "obs/w47",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2026-12-02",
+  "licence": "catalogued-source-link-only",
+  "source": "Mistral documentation (2 Dec 2026)",
+  "url": "https://docs.mistral.ai/resources/ai-act-output-marking"
+ },
+ "segments": [
+  "identification"
+ ],
+ "status": "paper",
+ "summary": "Mistral ships C2PA Content Credentials + watermark marking: always-on in its Vibe consumer product, but opt-in per request in the API and per organisation in Studio \u2014 so the bulk of machine output stays unmarked unless a developer opts in. Plain text cannot carry C2PA; no visible label.",
+ "title": "Mistral marks output by default in Vibe \u2014 opt-in in the API"
+}

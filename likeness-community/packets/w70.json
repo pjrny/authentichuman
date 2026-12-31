@@ -1,0 +1,41 @@
+{
+ "blocks": [
+  {
+   "confidence": "Medium",
+   "importance": 3,
+   "key_fact": "Z6III service suspended Sep 2025; all certificates invalidated; forgery via multiple-exposure mode",
+   "section": "B",
+   "stance": "MIXED",
+   "tags": [
+    "C2PA",
+    " Nikon",
+    " hardware signing",
+    " forgery",
+    " suspension",
+    " capture-time"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "seal-for-duration",
+ "capability_target": "https://www.lumethic.com/en/articles/cameras-with-c2pa-content-credentials",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "protect",
+ "id": "obs/w70",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2025-09-01",
+  "licence": "catalogued-source-link-only",
+  "source": "Lumethic C2PA Cameras guide (Sep 2026); PetaPixel reporting on Nikon suspension",
+  "url": "https://www.lumethic.com/en/articles/cameras-with-c2pa-content-credentials"
+ },
+ "segments": [
+  "protection"
+ ],
+ "status": "paper",
+ "summary": "Nikon's Z6III C2PA Authenticity Service (firmware 2.00, 27 Aug 2025) was suspended in September 2025 after a researcher used multiple-exposure mode to get the camera to sign a manipulated image; Nikon invalidated all issued certificates and the service had not returned by mid-2026.",
+ "title": "Nikon suspends Z6III C2PA Authenticity Service after forgery demo (RE-EXAMINE)"
+}

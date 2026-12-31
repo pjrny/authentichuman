@@ -1,0 +1,39 @@
+{
+ "blocks": [
+  {
+   "confidence": "High",
+   "importance": 4,
+   "key_fact": "Platform-side accounting ordered, not just takedown; return 2027-01-07",
+   "section": "D",
+   "stance": "FOR",
+   "tags": [
+    "personality-rights",
+    " John-Doe-injunction",
+    " platform-accounting",
+    " compensation"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "license-likeness",
+ "capability_target": "https://www.livelawbiz.com/personality-rights/madras-high-court-protects-actor-prabhu-personality-rights-against-ai-misuse-561273",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "likeness",
+ "id": "obs/w190",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2026-12-04",
+  "licence": "catalogued-source-link-only",
+  "source": "Live Law Biz, 4 Dec 2026",
+  "url": "https://www.livelawbiz.com/personality-rights/madras-high-court-protects-actor-prabhu-personality-rights-against-ai-misuse-561273"
+ },
+ "segments": [
+  "monetization"
+ ],
+ "status": "watch-pending",
+ "summary": "Justice P.B. Balaji (4 Dec 2026) restrained four unidentified defendants from AI-generated/synthetic content using Ganesan Prabhu's name, photographs, likeness or voice without consent: publicity never comes free. Meta directed to maintain accounts of media/ads using his name/image to assist compensation adjudication. Notice returnable 7 Jan 2027.",
+ "title": "Madras HC: interim John Doe injunction on AI misuse of actor Prabhu likeness; Meta must keep accounts"
+}

@@ -1,0 +1,39 @@
+{
+ "blocks": [
+  {
+   "confidence": "High",
+   "importance": 5,
+   "key_fact": "0.8% vs 34.7% error; n=1,270",
+   "section": "A",
+   "stance": "MIXED",
+   "tags": [
+    "foundations",
+    "bias",
+    "audit",
+    "face-classification"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "verify-origin",
+ "capability_target": "https://www.academia.edu/183426913/Facial_Recognition_Is_Not_Neutral_Accuracy_Depends_on_the_Face",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "identify",
+ "id": "obs/w664",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2018-01-01",
+  "licence": "catalogued-source-link-only",
+  "source": "Buolamwini & Gebru, Gender Shades, FAT* 2018 (numbers via Vicente 2026 summary)",
+  "url": "https://www.academia.edu/183426913/Facial_Recognition_Is_Not_Neutral_Accuracy_Depends_on_the_Face"
+ },
+ "segments": [
+  "identification"
+ ],
+ "status": "watch-pending",
+ "summary": "Audit of 3 commercial gender classifiers on balanced 1,270 parliamentarians: max error 0.8% lighter-skinned men vs 34.7% darker-skinned women (over 40x); training sets 79.6% (IJB-A) and 86.2% (Adience) lighter-skinned",
+ "title": "FOUNDATIONS: Buolamwini & Gebru Gender Shades (2018) - 0.8% vs 34.7% classifier error"
+}

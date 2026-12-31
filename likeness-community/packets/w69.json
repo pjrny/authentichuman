@@ -1,0 +1,42 @@
+{
+ "blocks": [
+  {
+   "confidence": "Medium",
+   "importance": 3,
+   "key_fact": "Canon R1/R5 II May 2026; Sony 10 bodies; Leica M11-P/SL3-S native",
+   "section": "B",
+   "stance": "FOR",
+   "tags": [
+    "C2PA",
+    " hardware signing",
+    " cameras",
+    " Canon",
+    " Sony",
+    " Leica",
+    " capture-time"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "seal-for-duration",
+ "capability_target": "https://aiinforemover.com/blog/c2pa-cameras",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "protect",
+ "id": "obs/w69",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2026-05-01",
+  "licence": "catalogued-source-link-only",
+  "source": "Canon/Sony/Leica maker pages, via C2PA Cameras roundup (28 Nov 2026)",
+  "url": "https://aiinforemover.com/blog/c2pa-cameras"
+ },
+ "segments": [
+  "protection"
+ ],
+ "status": "paper",
+ "summary": "Capture-time C2PA signing is now shipping beyond Leica: Canon's Authenticity Imaging System covers EOS R1 and R5 Mark II (May 2026, paid activation, EMEA first); Sony's Camera Authenticity Solution covers Alpha 1 II, Alpha 9 III and eight more bodies (paid licence + certificate); Leica M11-P and SL3-S sign natively.",
+ "title": "Capture-time C2PA signing reaches Canon R1/R5 II and Sony Alpha line"
+}

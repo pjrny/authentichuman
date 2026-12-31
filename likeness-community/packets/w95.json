@@ -1,0 +1,39 @@
+{
+ "blocks": [
+  {
+   "confidence": "Medium",
+   "importance": 3,
+   "key_fact": "Human-initiated + AI-refined: no penalty; AI-initiated + human-refined: penalty; N=388 + N=320",
+   "section": "D",
+   "stance": "FOR",
+   "tags": [
+    "disclosure-penalty",
+    " creative-credit",
+    " GenAI",
+    " ICIS-2026"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "license-likeness",
+ "capability_target": "https://aisel.aisnet.org/icis2026/contheme/contheme/1/",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "likeness",
+ "id": "obs/w95",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2026-12-14",
+  "licence": "catalogued-source-link-only",
+  "source": "Zhao, Lim & Teo, ICIS 2026 Proceedings (ICIS2026-1007)",
+  "url": "https://aisel.aisnet.org/icis2026/contheme/contheme/1/"
+ },
+ "segments": [
+  "monetization"
+ ],
+ "status": "paper",
+ "summary": "Zhao, Lim & Teo, 'When GenAI Gets the Credit: Task Non-Routinization Mitigates the Disclosure Penalty for GenAI-Initiated Creations' (ICIS 2026 Proceedings, ICIS2026-1007; conference 14-16 Dec 2026): Study 1 (N=388) - disclosing a GenAI-initiated, employee-refined process reduces perceived employee creative credit vs non-disclosure, while disclosing an employee-initiated, GenAI-refined process produces no comparable penalty. Study 2 (N=320 employed professionals) - reduced creative credit transmits the penalty to sponsorship, implementation and investment intentions; non-routinization weakens the effect.",
+ "title": "Zhao, Lim & Teo (ICIS 2026): human-initiated + AI-refined escapes the disclosure penalty"
+}

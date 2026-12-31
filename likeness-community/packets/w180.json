@@ -1,0 +1,39 @@
+{
+ "blocks": [
+  {
+   "confidence": "High",
+   "importance": 3,
+   "key_fact": "34,195 cleared; $355.24M; avg ~$10,387 derived",
+   "section": "D",
+   "stance": "FOR",
+   "tags": [
+    "NIL",
+    " clearinghouse",
+    " power-law",
+    " college-sports"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "license-likeness",
+ "capability_target": "https://blog.rallyfuel.com/nil-transparency-tech/",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "likeness",
+ "id": "obs/w180",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2026-07-08",
+  "licence": "catalogued-source-link-only",
+  "source": "College Sports Commission NIL Data Report, 8 July 2026 (secondary reproduction)",
+  "url": "https://blog.rallyfuel.com/nil-transparency-tech/"
+ },
+ "segments": [
+  "monetization"
+ ],
+ "status": "watch-pending",
+ "summary": "College Sports Commission NIL Go data report (released 8 July 2026): 11 June 2025-30 June 2026, 34,195 third-party NIL deals cleared worth $355.24M (derived average ~$10,387); 1,812 not cleared worth $89.85M. Division I reportable deals >=$600 under House settlement, cleared only, full contracted value. Drop said through 1 July - window ends 30 June.",
+ "title": "NIL Go clearinghouse: 34,195 third-party deals cleared, $355.24M, to 30 June 2026"
+}

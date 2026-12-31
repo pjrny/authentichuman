@@ -1,0 +1,39 @@
+{
+ "blocks": [
+  {
+   "confidence": "High",
+   "importance": 4,
+   "key_fact": "A4 QB rev-share median $230k paid cohort / $75k all rostered; non-A4 NIL median ~$1.5k",
+   "section": "D",
+   "stance": "FOR",
+   "tags": [
+    "NIL",
+    " revenue-share",
+    " power-law",
+    " scarce-identity"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "license-likeness",
+ "capability_target": "https://www.collegesportscommission.org/compensation-reports/",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "likeness",
+ "id": "obs/w145",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2026-10-30",
+  "licence": "catalogued-source-link-only",
+  "source": "College Sports Commission compensation reports, 30 Oct 2026",
+  "url": "https://www.collegesportscommission.org/compensation-reports/"
+ },
+ "segments": [
+  "monetization"
+ ],
+ "status": "paper",
+ "summary": "College Sports Commission compensation data (30 Oct 2026): A4/Power-Four quarterbacks with revenue-share paid or planned median $230,000, 90th pct $1,611,000, excluding 110 QBs at $0 (median over all 367 rostered A4 QBs $75,000); A4 QBs with at least one cleared third-party NIL deal median total contract value $65,550; non-A4 football players with cleared NIL deal position medians $1,500-$1,570. Revenue share includes planned CY2026 amounts and bonuses treated as earned; NIL is deals cleared 1 Jan-30 Sep 2026 at full contract value, not annualized/paid; cohorts differ, do not add.",
+ "title": "College Sports Commission: A4 QB revenue-share median $230k (paid cohort), non-A4 NIL medians ~$1.5k"
+}

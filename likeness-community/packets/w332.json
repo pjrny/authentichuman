@@ -1,0 +1,41 @@
+{
+ "blocks": [
+  {
+   "confidence": "Medium",
+   "importance": 4,
+   "key_fact": "$150,000 liquidated damages alternative plus gain/punitive/fees",
+   "section": "B",
+   "stance": "FOR",
+   "tags": [
+    "deepfake",
+    " NCII",
+    " consent",
+    " likeness",
+    " federal-bill",
+    " law"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "seal-for-duration",
+ "capability_target": "https://uncanny.news/stories/us-senate-preventing-deepfakes-intimate-images-act/",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "protect",
+ "id": "obs/w332",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2026-12-11",
+  "licence": "catalogued-source-link-only",
+  "source": "GovInfo bill text via uncanny.news summary",
+  "url": "https://uncanny.news/stories/us-senate-preventing-deepfakes-intimate-images-act/"
+ },
+ "segments": [
+  "protection"
+ ],
+ "status": "watch-pending",
+ "summary": "S.5928 (introduced 11 Dec 2026, GovInfo text public 19 Dec) would amend 15 USC 6851 to add a federal civil claim for disclosure without consent of an intimate digital depiction - realistic digitally created/altered image of an identifiable person. Consent only via plain-language signed agreement describing the image; disclaimer or public-figure status alone is not a defence. Proposal only, referred to Senate Judiciary; disclosure-only, narrower than DEFIANCE Act; no criminal section (TAKE IT DOWN covers criminal/takedown).",
+ "title": "S.5928 Preventing Deepfakes of Intimate Images Act: federal civil claim for non-consensual intimate digital depictions, $150k liquidated damages"
+}

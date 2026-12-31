@@ -1,0 +1,39 @@
+{
+ "blocks": [
+  {
+   "confidence": "Medium",
+   "importance": 5,
+   "key_fact": "26/26 checkpoints; identity AUC 0.55->0.97 retrained",
+   "section": "A",
+   "stance": "FOR",
+   "tags": [
+    "deepfake-detection",
+    " same-source-controls",
+    " identity-swap",
+    " score-semantics"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "verify-origin",
+ "capability_target": "https://arxiv.org/html/2612.30036",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "identify",
+ "id": "obs/w435",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2026-12-18",
+  "licence": "catalogued-source-link-only",
+  "source": "Hsu arXiv:2612.30036",
+  "url": "https://arxiv.org/html/2612.30036"
+ },
+ "segments": [
+  "identification"
+ ],
+ "status": "paper",
+ "summary": "29 released checkpoints, 4 versions of 136 FaceForensics++ clips (original, pipeline-only paste-back, self-swap, cross-identity swap): several detectors raise forgery scores with zero synthesised pixels; all 26 primary checkpoints separate swaps from originals more easily than self- from cross-identity swaps (SimSwap/InSwapper; 19/19 frame-level on diffusion editors); retraining Xception with self-swaps as negatives lifts identity AUC 0.55->0.97 SimSwap, reverses on FireRed. Preprint.",
+ "title": "Hsu: What a Deepfake Score Does Not Tell You (arXiv:2612.30036) - detectors score pipeline, not identity swap"
+}

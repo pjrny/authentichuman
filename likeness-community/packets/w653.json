@@ -1,0 +1,40 @@
+{
+ "blocks": [
+  {
+   "confidence": "Medium",
+   "importance": 4,
+   "key_fact": "Free local C2PA strip; paid packs from $4.90 (120 credits, ~30 images)",
+   "section": "A",
+   "stance": "FOR",
+   "tags": [
+    "stripping",
+    "SynthID",
+    "C2PA",
+    "commercial-removal",
+    "provenance-survival"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "verify-origin",
+ "capability_target": "https://www.producthunt.com/products/removesynthid",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "identify",
+ "id": "obs/w653",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2026-12-19",
+  "licence": "catalogued-source-link-only",
+  "source": "RemoveSynthID vendor site / Product Hunt launch",
+  "url": "https://www.producthunt.com/products/removesynthid"
+ },
+ "segments": [
+  "identification"
+ ],
+ "status": "paper",
+ "summary": "RemoveSynthID (Product Hunt 16 Dec 2026; bundle says launched 19 Dec) offers free browser-local C2PA/EXIF stripping and scanning, first full SynthID image removal free, then 4 credits/image with never-expiring packs from $4.90/120 credits; vendor removal-efficacy claims not independently audited",
+ "title": "RemoveSynthID commercial stripping: free C2PA strip, paid SynthID removal from $4.90"
+}

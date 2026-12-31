@@ -1,0 +1,39 @@
+{
+ "blocks": [
+  {
+   "confidence": "High",
+   "importance": 5,
+   "key_fact": "0 of 11 platforms preserved C2PA Content Credentials in served copies (Oct 2026 test); C2PA covers <1% of news images globally",
+   "section": "A",
+   "stance": "MIXED",
+   "tags": [
+    "C2PA",
+    " identity-verification",
+    " platform-stripping",
+    " liveness"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "verify-origin",
+ "capability_target": "https://narqo.com/research/social-media-metadata-test-2026",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "identify",
+ "id": "obs/sec-a",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2026-10-30",
+  "licence": "catalogued-source-link-only",
+  "source": "Authentic Human research scan \u2014 section dossier (30 Oct 2026)",
+  "url": "https://narqo.com/research/social-media-metadata-test-2026"
+ },
+ "segments": [
+  "identification"
+ ],
+ "status": "dossier",
+ "summary": "Verdict split: verification is becoming the default gate where a regulator or bank can mandate it (NIST SP 800-63-4 requires PAD + injection-attack controls), but provenance is not a default gate in open media, where C2PA covers under 1% of news images and platforms strip it.",
+ "title": "Section A baseline \u2014 Identification"
+}

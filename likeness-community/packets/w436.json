@@ -1,0 +1,40 @@
+{
+ "blocks": [
+  {
+   "confidence": "Medium",
+   "importance": 4,
+   "key_fact": "26,676 videos; 48 subgroups; 8 generators",
+   "section": "A",
+   "stance": "MIXED",
+   "tags": [
+    "deepfake-detection",
+    " benchmark",
+    " fairness",
+    " talking-head",
+    " identity-shortcut"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "verify-origin",
+ "capability_target": "https://arxiv.org/abs/2611.38010",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "identify",
+ "id": "obs/w436",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2026-11-23",
+  "licence": "catalogued-source-link-only",
+  "source": "Wu et al. arXiv:2611.38010",
+  "url": "https://arxiv.org/abs/2611.38010"
+ },
+ "segments": [
+  "identification"
+ ],
+ "status": "paper",
+ "summary": "Demographically balanced benchmark, 8 generators (diffusion/flow/AE-GAN/3DMM), gender x age x race 48 subgroups, 4 protocols (zero-shot, fairness, cross-generator, identity-consistent): demographic balance improves detection/reduces most disparities, flow generators challenge detectors, identity-paired evaluation reveals identity shortcuts. Preprint, abstract-level, data on acceptance.",
+ "title": "Wu et al. FairTalking-Bench (arXiv:2611.38010): 26,676 talking-head videos, 48 demographic subgroups"
+}

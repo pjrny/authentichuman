@@ -1,0 +1,40 @@
+{
+ "blocks": [
+  {
+   "confidence": "Medium",
+   "importance": 5,
+   "key_fact": "Up to 20M books planned; $80M per 1M contemplated; actuals unverified",
+   "section": "D",
+   "stance": "MIXED",
+   "tags": [
+    "copyright",
+    " training-data",
+    " licensing",
+    " law",
+    " owner-rights"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "license-likeness",
+ "capability_target": "https://aiincontext.com/articles/meta-weighed-buying-and-scanning-20-million-books-under-project-vellum",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "likeness",
+ "id": "obs/w261",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2026-12-14",
+  "licence": "catalogued-source-link-only",
+  "source": "Politico/404 Media via AI In Context, 14 Dec 2026",
+  "url": "https://aiincontext.com/articles/meta-weighed-buying-and-scanning-20-million-books-under-project-vellum"
+ },
+ "segments": [
+  "monetization"
+ ],
+ "status": "watch-pending",
+ "summary": "Internal documents unsealed in author/publisher copyright suits, reported Politico/404 Media 14 Dec 2026: Project Vellum bought physical books in bulk, spine-cut and scanned for Muse Spark training, designed around Bartz v Anthropic line (lawfully bought+scanned fair use, pirated not); 20M target and $80M/1M-books/2-weeks are plan figures, 2.39M bought/1.2M scanned from one 28 Oct 2025 chart second-hand; Meta declined budget/status questions; suits pending.",
+ "title": "Meta Project Vellum unsealed: plan to buy/scan up to 20M books, $80M per 1M books in 2 weeks contemplated"
+}

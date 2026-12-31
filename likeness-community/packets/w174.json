@@ -1,0 +1,39 @@
+{
+ "blocks": [
+  {
+   "confidence": "High",
+   "importance": 5,
+   "key_fact": "Offer by 2026-12-24; accept by 2027-12-24; 0 certified at 30 Nov 2026",
+   "section": "A",
+   "stance": "FOR",
+   "tags": [
+    "eIDAS",
+    " EUDI-wallet",
+    " identity",
+    " EU-law"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "verify-origin",
+ "capability_target": "https://www.scrive.com/eu-digital-identity-wallet",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "identify",
+ "id": "obs/w174",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2026-11-30",
+  "licence": "catalogued-source-link-only",
+  "source": "Regulation (EU) 2024/1183; EUDI status trackers 30 Nov 2026",
+  "url": "https://www.scrive.com/eu-digital-identity-wallet"
+ },
+ "segments": [
+  "identification"
+ ],
+ "status": "watch-pending",
+ "summary": "Regulation (EU) 2024/1183: member states must provide at least one EUDI Wallet by 24 Dec 2026 (24 months from implementing acts in force 24 Dec 2024); scoped private relying parties must accept on request by 24 Dec 2027. Status 30 Nov 2026: Denmark AltID live, Italy IT-Wallet opening gradually, Poland mObywatel live but wallet separate/sandbox, Germany d-you planned 2 Jan 2027; no certified wallet in any member state, no Commission certified list.",
+ "title": "eIDAS wallet deadline 24 Dec 2026: no certified wallet yet, staggered launches into 2027"
+}

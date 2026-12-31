@@ -1,0 +1,39 @@
+{
+ "blocks": [
+  {
+   "confidence": "High",
+   "importance": 4,
+   "key_fact": "9 vs 8 signatories (Meta discrepancy); FAR proposal due ~2026-12-19",
+   "section": "B",
+   "stance": "FOR",
+   "tags": [
+    "PQC",
+    " industry-statement",
+    " FAR",
+    " procurement"
+   ],
+   "type": "evidence"
+  }
+ ],
+ "capability": "seal-for-duration",
+ "capability_target": "https://www.anthropic.com/news/joint-statement-post-quantum-cryptography",
+ "ceiling": "public",
+ "domains": [
+  "likeness"
+ ],
+ "icon": "protect",
+ "id": "obs/w178",
+ "kind": "observatory-row",
+ "provenance": {
+  "date": "2026-12-02",
+  "licence": "catalogued-source-link-only",
+  "source": "Anthropic joint statement copy, 2 Dec 2026; EO 14412 via secondary",
+  "url": "https://www.anthropic.com/news/joint-statement-post-quantum-cryptography"
+ },
+ "segments": [
+  "protection"
+ ],
+ "status": "paper",
+ "summary": "Joint statement 2 Dec 2026 supporting US guidance to accelerate NIST PQC migration: Anthropic copy lists nine signatories (Amazon, Anthropic, Apple, Cloudflare, Google, Meta, Microsoft, OpenAI, Oracle); OpenAI copy/coverage list eight without Meta. Two sentences, no deadlines. EO 14412 directs FAR Council to propose contractor NIST/PQC rule by about 19 Dec 2026 (180-day clock), compliance by 31 Dec 2030; not yet published at 3 Dec.",
+ "title": "Joint industry PQC statement 2 Dec 2026; FAR proposed-rule deadline ~19 Dec 2026"
+}
