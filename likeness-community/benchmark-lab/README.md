@@ -1,3 +1,13 @@
+# Generation 1 — nine website builds and Meta’s decision benchmark
+
+**[Open the current results and reproduction instructions](META.md)** · [Website CSV](results/sites-03.csv) · [Kernel receipts](results/meta-v1.json) · [Original Meta package](meta/original/)
+
+Run 03 adds **Rust + lazy** and **Meta Blood + AH/1** to the seven original variants. All nine passed Chromium checks. The two new generators reproduced their corresponding browser outputs byte for byte. The separate kernel comparison ran Meta’s Blood implementation and an independent Rust control against the supplied Python checksum. Rattle is registered and unproved.
+
+The current full run needs Blood 0.0.28. Use [the new instructions](META.md#reproduce-from-this-directory). The following seven-site analysis and commands describe [Run 01 at its original revision](https://github.com/pjrny/authentichuman/tree/b649f0807b385bf9cf71a3f572f9d35182210d16/likeness-community/benchmark-lab).
+
+---
+
 # Likeness — Seven ways to ship Generation 1
 
 **Keep AH/1 as the source of the rules. Compile a split site for visits and a single file for offline use.** Changing delivery saved much more initial traffic than changing the implementation language. A handwritten evaluator was fastest in the measured loop. The case for a skill language is being able to change a rule in one place and verify every resulting decision.

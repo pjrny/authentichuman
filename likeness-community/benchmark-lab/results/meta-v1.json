@@ -1,0 +1,562 @@
+{
+  "sourceArchiveSha256": "71a37d5c3388e884cfd02d9c2a3b13cd4fdd2c6eaee4bb1945a475958c7bc498",
+  "supplied": {
+    "build": "reference-oracle",
+    "status": "ran",
+    "checksum": 261877425,
+    "correctness_gate": "pass",
+    "best_wall_seconds": 0.1132,
+    "repeats": 5,
+    "workload": "168000 exhaustive rows + classify + sort keys"
+  },
+  "run": 52896702562,
+  "job": 163761489187,
+  "bloodTests": {
+    "executed": 4,
+    "passed": 4,
+    "failed": 0,
+    "skipped": 0
+  },
+  "ablation": {
+    "id": "authentichuman/community-likeness/rattle-blood/v1",
+    "commit": "dd0e8ecb837acc92dc0364e15cc0d80274e26b99",
+    "run": "52896702562",
+    "python": "3.12.3",
+    "rust": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+    "workload": {
+      "rows": 168000,
+      "vectors": 10,
+      "vectorsSHA256": "6f69403baa5b5905f12197fbfebb62633b2cfd27b957929c3667920999b25181",
+      "registry": {
+        "services": 5,
+        "blog_niches": 6,
+        "themes": 18,
+        "observatory_columns": 21
+      }
+    },
+    "data": {
+      "repository": {
+        "rows": 658,
+        "sha256": "d8a438ca3ff40875a1586fbced79dbd28bf2068622cf225cbf1295efeb9edcb7",
+        "flaggedRows": 447,
+        "issues": {
+          "datasets": 447,
+          "confidence": 14
+        },
+        "strictPass": false,
+        "fieldsPerRow": 21
+      },
+      "generation1": {
+        "rows": 350,
+        "sha256": "eb83ad55a5263c5b56490b1699e8ec2274365a530def5dba45714278a1c960ca",
+        "flaggedRows": 242,
+        "issues": {
+          "datasets": 242
+        },
+        "strictPass": false,
+        "fieldsPerRow": 21
+      },
+      "thoughts": {
+        "status": "validated",
+        "posts": 81,
+        "thoughts_only": 11,
+        "tools_only": 35,
+        "both": 35,
+        "problems": []
+      }
+    },
+    "oracle": {
+      "checksum": 261877425,
+      "repeats": 5,
+      "bestInternalMs": 37.33931
+    },
+    "rustCompileMs": 5593.07473,
+    "process": {
+      "rust": {
+        "checksum": 261877425,
+        "medianMs": 3.24306,
+        "samplesMs": [
+          3.22654,
+          3.27036,
+          3.26995,
+          3.18776,
+          3.24306,
+          3.2297,
+          3.22485,
+          3.24312,
+          3.21961,
+          3.18993,
+          3.22017,
+          3.17277,
+          3.21279,
+          3.21496,
+          4.6592,
+          3.26051,
+          3.27534,
+          3.96091,
+          4.10011,
+          4.60074,
+          3.55456
+        ]
+      },
+      "python": {
+        "checksum": 261877425,
+        "medianMs": 50.76445,
+        "samplesMs": [
+          54.87963,
+          50.01902,
+          50.01641,
+          51.77838,
+          51.49333,
+          50.7043,
+          56.60132,
+          50.05608,
+          53.14031,
+          51.81461,
+          50.01635,
+          50.53578,
+          50.13118,
+          50.03352,
+          52.47067,
+          50.95056,
+          50.79439,
+          51.50417,
+          50.24142,
+          50.76445,
+          49.76687
+        ]
+      }
+    },
+    "rattle": {
+      "status": "unproved",
+      "reason": "v1 sort fixture calls importance 6 outside precondition <=5. No verified Rattle toolchain in this job."
+    },
+    "originalRustSite": {
+      "coldBuildMs": 2585.64097,
+      "warmCargoRunMs": 69.93561,
+      "executableMs": 52.98553,
+      "summary": "Built 76 pages, 22 theme files, 29 logo assets into dist/",
+      "files": 289,
+      "treeSHA256": "b090e6b7b2fb4f362ad929cd07902fa9839e3fb938555c12ea988f415543cd81",
+      "repeated": true
+    }
+  },
+  "comparison": {
+    "id": "authentichuman/community-likeness/rattle-blood/v1",
+    "commit": "dd0e8ecb837acc92dc0364e15cc0d80274e26b99",
+    "run": "52896702562",
+    "python": "3.12.3",
+    "rust": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+    "workload": {
+      "rows": 168000,
+      "vectors": 10,
+      "vectorsSHA256": "6f69403baa5b5905f12197fbfebb62633b2cfd27b957929c3667920999b25181",
+      "registry": {
+        "services": 5,
+        "blog_niches": 6,
+        "themes": 18,
+        "observatory_columns": 21
+      }
+    },
+    "data": {
+      "repository": {
+        "rows": 658,
+        "sha256": "d8a438ca3ff40875a1586fbced79dbd28bf2068622cf225cbf1295efeb9edcb7",
+        "flaggedRows": 447,
+        "issues": {
+          "datasets": 447,
+          "confidence": 14
+        },
+        "strictPass": false,
+        "fieldsPerRow": 21
+      },
+      "generation1": {
+        "rows": 350,
+        "sha256": "eb83ad55a5263c5b56490b1699e8ec2274365a530def5dba45714278a1c960ca",
+        "flaggedRows": 242,
+        "issues": {
+          "datasets": 242
+        },
+        "strictPass": false,
+        "fieldsPerRow": 21
+      },
+      "thoughts": {
+        "status": "validated",
+        "posts": 81,
+        "thoughts_only": 11,
+        "tools_only": 35,
+        "both": 35,
+        "problems": []
+      }
+    },
+    "oracle": {
+      "checksum": 261877425,
+      "repeats": 5,
+      "bestInternalMs": 38.50271
+    },
+    "rustCompileMs": 92.89751,
+    "bloodVersion": "blood 0.0.28 (#de7e0ab5, store vintage #b6a0044a)",
+    "bloodTestMs": 1975.44062,
+    "bloodCompileMs": 357.79084,
+    "process": {
+      "rust": {
+        "checksum": 261877425,
+        "medianMs": 3.22964,
+        "samplesMs": [
+          3.35218,
+          6.10307,
+          3.26232,
+          3.22118,
+          4.34062,
+          3.22964,
+          5.24858,
+          3.2331,
+          3.18892,
+          4.26426,
+          4.33373,
+          3.19737,
+          3.19629,
+          3.1931,
+          3.19438,
+          3.21732,
+          3.19752,
+          3.1721,
+          3.27252,
+          3.25429,
+          3.20301
+        ]
+      },
+      "python": {
+        "checksum": 261877425,
+        "medianMs": 49.7264,
+        "samplesMs": [
+          49.25031,
+          49.51231,
+          49.5968,
+          49.57269,
+          49.53243,
+          51.43336,
+          49.91161,
+          49.42285,
+          49.83469,
+          49.82124,
+          51.07067,
+          50.25773,
+          49.74723,
+          49.53818,
+          49.68832,
+          50.63849,
+          49.5883,
+          50.70339,
+          49.6087,
+          49.7264,
+          50.38365
+        ]
+      },
+      "blood": {
+        "checksum": 261877425,
+        "medianMs": 0.94586,
+        "samplesMs": [
+          1.04121,
+          0.98017,
+          0.96467,
+          2.07099,
+          0.95928,
+          0.94586,
+          0.92848,
+          0.94973,
+          0.93492,
+          0.93923,
+          0.9366,
+          0.97166,
+          0.92314,
+          0.96011,
+          0.94062,
+          0.96469,
+          0.93455,
+          0.93071,
+          0.92434,
+          0.96857,
+          0.93021
+        ]
+      }
+    },
+    "rattle": {
+      "status": "unproved",
+      "reason": "v1 sort fixture calls importance 6 outside precondition <=5. No verified Rattle toolchain in this job."
+    }
+  },
+  "repeatJob": {
+    "id": 163762346402,
+    "run": 52896971839,
+    "preflight": {
+      "id": "authentichuman/community-likeness/rattle-blood/v1",
+      "commit": "b16ba153650f61f4214c5cb1bf44389dd5dffd1e",
+      "run": "52896971839",
+      "python": "3.12.3",
+      "rust": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+      "workload": {
+        "rows": 168000,
+        "vectors": 10,
+        "vectorsSHA256": "6f69403baa5b5905f12197fbfebb62633b2cfd27b957929c3667920999b25181",
+        "registry": {
+          "services": 5,
+          "blog_niches": 6,
+          "themes": 18,
+          "observatory_columns": 21
+        }
+      },
+      "data": {
+        "repository": {
+          "rows": 658,
+          "sha256": "d8a438ca3ff40875a1586fbced79dbd28bf2068622cf225cbf1295efeb9edcb7",
+          "flaggedRows": 447,
+          "issues": {
+            "datasets": 447,
+            "confidence": 14
+          },
+          "strictPass": false,
+          "fieldsPerRow": 21
+        },
+        "generation1": {
+          "rows": 350,
+          "sha256": "eb83ad55a5263c5b56490b1699e8ec2274365a530def5dba45714278a1c960ca",
+          "flaggedRows": 242,
+          "issues": {
+            "datasets": 242
+          },
+          "strictPass": false,
+          "fieldsPerRow": 21
+        },
+        "thoughts": {
+          "status": "validated",
+          "posts": 81,
+          "thoughts_only": 11,
+          "tools_only": 35,
+          "both": 35,
+          "problems": []
+        }
+      },
+      "oracle": {
+        "checksum": 261877425,
+        "repeats": 5,
+        "bestInternalMs": 72.20809
+      },
+      "rustCompileMs": 5798.79881,
+      "process": {
+        "rust": {
+          "checksum": 261877425,
+          "medianMs": 4.48826,
+          "samplesMs": [
+            4.3641,
+            4.4938,
+            4.33693,
+            4.35546,
+            4.51616,
+            4.85827,
+            4.33887,
+            5.06508,
+            5.09739,
+            4.36835,
+            4.31139,
+            4.373,
+            4.48826,
+            5.17585,
+            4.3656,
+            5.14487,
+            4.6363,
+            4.62389,
+            4.42481,
+            4.49193,
+            4.33741
+          ]
+        },
+        "python": {
+          "checksum": 261877425,
+          "medianMs": 87.92828,
+          "samplesMs": [
+            87.35831,
+            89.44152,
+            87.15363,
+            87.67476,
+            87.85603,
+            88.50773,
+            87.52077,
+            89.57141,
+            88.17508,
+            88.28673,
+            87.80657,
+            90.70923,
+            88.95991,
+            87.74731,
+            87.32824,
+            89.35523,
+            87.1596,
+            87.88415,
+            88.70964,
+            87.92828,
+            88.05015
+          ]
+        }
+      },
+      "rattle": {
+        "status": "unproved",
+        "reason": "v1 sort fixture calls importance 6 outside precondition <=5. No verified Rattle toolchain in this job."
+      },
+      "originalRustSite": {
+        "coldBuildMs": 3927.83426,
+        "warmCargoRunMs": 99.52145,
+        "executableMs": 78.82604,
+        "summary": "Built 76 pages, 22 theme files, 29 logo assets into dist/",
+        "files": 289,
+        "treeSHA256": "b090e6b7b2fb4f362ad929cd07902fa9839e3fb938555c12ea988f415543cd81",
+        "repeated": true
+      }
+    },
+    "comparison": {
+      "id": "authentichuman/community-likeness/rattle-blood/v1",
+      "commit": "b16ba153650f61f4214c5cb1bf44389dd5dffd1e",
+      "run": "52896971839",
+      "python": "3.12.3",
+      "rust": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+      "workload": {
+        "rows": 168000,
+        "vectors": 10,
+        "vectorsSHA256": "6f69403baa5b5905f12197fbfebb62633b2cfd27b957929c3667920999b25181",
+        "registry": {
+          "services": 5,
+          "blog_niches": 6,
+          "themes": 18,
+          "observatory_columns": 21
+        }
+      },
+      "data": {
+        "repository": {
+          "rows": 658,
+          "sha256": "d8a438ca3ff40875a1586fbced79dbd28bf2068622cf225cbf1295efeb9edcb7",
+          "flaggedRows": 447,
+          "issues": {
+            "datasets": 447,
+            "confidence": 14
+          },
+          "strictPass": false,
+          "fieldsPerRow": 21
+        },
+        "generation1": {
+          "rows": 350,
+          "sha256": "eb83ad55a5263c5b56490b1699e8ec2274365a530def5dba45714278a1c960ca",
+          "flaggedRows": 242,
+          "issues": {
+            "datasets": 242
+          },
+          "strictPass": false,
+          "fieldsPerRow": 21
+        },
+        "thoughts": {
+          "status": "validated",
+          "posts": 81,
+          "thoughts_only": 11,
+          "tools_only": 35,
+          "both": 35,
+          "problems": []
+        }
+      },
+      "oracle": {
+        "checksum": 261877425,
+        "repeats": 5,
+        "bestInternalMs": 72.76263
+      },
+      "rustCompileMs": 121.95119,
+      "bloodVersion": "blood 0.0.28 (#de7e0ab5, store vintage #b6a0044a)",
+      "bloodTestMs": 5147.47432,
+      "bloodCompileMs": 460.49415,
+      "process": {
+        "rust": {
+          "checksum": 261877425,
+          "medianMs": 4.52069,
+          "samplesMs": [
+            4.36534,
+            4.54516,
+            4.33037,
+            4.32576,
+            4.34351,
+            4.37634,
+            4.59669,
+            4.54824,
+            4.56265,
+            4.49477,
+            5.04496,
+            8.24147,
+            4.48994,
+            4.52069,
+            4.49279,
+            4.51578,
+            4.50504,
+            4.53401,
+            4.61003,
+            5.46276,
+            4.63889
+          ]
+        },
+        "python": {
+          "checksum": 261877425,
+          "medianMs": 89.05799,
+          "samplesMs": [
+            87.83192,
+            89.9139,
+            88.73626,
+            88.15972,
+            89.84754,
+            88.84904,
+            88.39179,
+            88.57791,
+            89.79665,
+            91.06819,
+            89.48334,
+            89.14342,
+            90.66648,
+            89.08196,
+            90.00635,
+            89.05799,
+            87.85094,
+            87.92006,
+            87.98411,
+            89.79453,
+            88.33998
+          ]
+        },
+        "blood": {
+          "checksum": 261877425,
+          "medianMs": 1.373,
+          "samplesMs": [
+            1.40667,
+            1.37367,
+            1.41755,
+            1.36462,
+            1.37635,
+            1.37085,
+            1.3514,
+            1.38344,
+            1.3979,
+            1.37627,
+            1.349,
+            1.37575,
+            1.36473,
+            1.35477,
+            1.373,
+            1.36705,
+            1.35608,
+            1.37923,
+            1.3479,
+            1.35128,
+            1.40116
+          ]
+        }
+      },
+      "rattle": {
+        "status": "unproved",
+        "reason": "v1 sort fixture calls importance 6 outside precondition <=5. No verified Rattle toolchain in this job."
+      }
+    }
+  }
+}
