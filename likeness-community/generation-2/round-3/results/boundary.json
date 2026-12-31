@@ -1,0 +1,9 @@
+{
+  "unassigned withdrawal": "review",
+  "image-only or blank PDF": "need_tool",
+  "ambiguous grouping": "review",
+  "non-US grouping": "review",
+  "fractional term": "review",
+  "negative term": "review",
+  "withdrawal in German": "revoked"
+}

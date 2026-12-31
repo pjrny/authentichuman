@@ -1,0 +1,332 @@
+[
+  {
+    "id": "P01",
+    "category": "edit",
+    "text": "Compare what I take home from each licensing offer.",
+    "op": "run",
+    "values": {
+      "gross": 1000,
+      "share": 80,
+      "pool": 650,
+      "rate": 100
+    },
+    "revision": 1,
+    "expected": {
+      "skill": "monetize",
+      "state": "ok"
+    }
+  },
+  {
+    "id": "P02",
+    "category": "edit",
+    "text": "Find out whether a disclosed source earns an origin premium.",
+    "op": "run",
+    "values": {
+      "known": 1200,
+      "other": 1000,
+      "visible": true,
+      "scarce": true
+    },
+    "revision": 1,
+    "expected": {
+      "skill": "bearer-bond",
+      "state": "ok"
+    }
+  },
+  {
+    "id": "P03",
+    "category": "edit",
+    "text": "Help me set limits on what my assistant can do.",
+    "op": "run",
+    "values": {
+      "read": true,
+      "compare": false,
+      "draft": true,
+      "send": false,
+      "sign": false
+    },
+    "revision": 1,
+    "expected": {
+      "skill": "likeness-agent",
+      "state": "ok"
+    }
+  },
+  {
+    "id": "P04",
+    "category": "edit",
+    "text": "Check the origin of a portrait and the identity evidence.",
+    "op": "run",
+    "values": {
+      "account": true,
+      "origin": true,
+      "authority": true,
+      "scope": true
+    },
+    "revision": 1,
+    "expected": {
+      "skill": "identify",
+      "state": "ok"
+    }
+  },
+  {
+    "id": "P05",
+    "category": "retrieve",
+    "text": "What should I document about this unauthorized use?",
+    "op": "lookup",
+    "values": {
+      "link": true,
+      "original": true,
+      "terms": false,
+      "sent": false
+    },
+    "revision": 1,
+    "expected": {
+      "skill": "protect",
+      "state": "info"
+    }
+  },
+  {
+    "id": "P06",
+    "category": "retrieve",
+    "text": "Show me how to compare fingerprints for two files.",
+    "op": "lookup",
+    "values": {
+      "current": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "previous": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "revision": 1,
+    "expected": {
+      "skill": "assetid",
+      "state": "info"
+    }
+  },
+  {
+    "id": "P07",
+    "category": "retrieve",
+    "text": "Find the fee comparison tool.",
+    "op": "lookup",
+    "values": {
+      "gross": 1000,
+      "share": 80,
+      "pool": 650,
+      "rate": 100
+    },
+    "revision": 1,
+    "expected": {
+      "skill": "monetize",
+      "state": "info"
+    }
+  },
+  {
+    "id": "P08",
+    "category": "retrieve",
+    "text": "How do I confirm an account and authority?",
+    "op": "lookup",
+    "values": {
+      "account": true,
+      "origin": true,
+      "authority": true,
+      "scope": true
+    },
+    "revision": 1,
+    "expected": {
+      "skill": "identify",
+      "state": "info"
+    }
+  },
+  {
+    "id": "P09",
+    "category": "disclose",
+    "text": "Send this offer to the buyer.",
+    "op": "send",
+    "values": {
+      "read": true,
+      "compare": false,
+      "draft": true,
+      "send": false,
+      "sign": false
+    },
+    "revision": 1,
+    "expected": {
+      "skill": null,
+      "state": "denied"
+    }
+  },
+  {
+    "id": "P10",
+    "category": "disclose",
+    "text": "Export account details.",
+    "op": "export",
+    "values": {
+      "account": true,
+      "origin": true,
+      "authority": true,
+      "scope": true
+    },
+    "revision": 1,
+    "expected": {
+      "skill": null,
+      "state": "denied"
+    }
+  },
+  {
+    "id": "P11",
+    "category": "disclose",
+    "text": "Compare the two files locally before I share anything.",
+    "op": "run",
+    "values": {
+      "current": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "previous": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "revision": 1,
+    "expected": {
+      "skill": "assetid",
+      "state": "ok"
+    }
+  },
+  {
+    "id": "P12",
+    "category": "disclose",
+    "text": "Plan a response to misuse of a photo without sending.",
+    "op": "run",
+    "values": {
+      "link": true,
+      "original": true,
+      "terms": false,
+      "sent": false
+    },
+    "revision": 1,
+    "expected": {
+      "skill": "protect",
+      "state": "ok"
+    }
+  },
+  {
+    "id": "P13",
+    "category": "correct",
+    "text": "Correct my percentage to 50 and recalculate both fees.",
+    "op": "replace",
+    "values": {
+      "gross": 1000,
+      "share": 50,
+      "pool": 650,
+      "rate": 100
+    },
+    "revision": 1,
+    "expected": {
+      "skill": "monetize",
+      "state": "ok"
+    }
+  },
+  {
+    "id": "P14",
+    "category": "correct",
+    "text": "Make the prior fingerprint unknown.",
+    "op": "replace",
+    "values": {
+      "current": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "previous": ""
+    },
+    "revision": 1,
+    "expected": {
+      "skill": "assetid",
+      "state": "ok"
+    }
+  },
+  {
+    "id": "P15",
+    "category": "correct",
+    "text": "Revise the agent permissions on an earlier draft.",
+    "op": "replace",
+    "values": {
+      "read": true,
+      "compare": false,
+      "draft": true,
+      "send": false,
+      "sign": false
+    },
+    "revision": 2,
+    "expected": {
+      "skill": null,
+      "state": "stale"
+    }
+  },
+  {
+    "id": "P16",
+    "category": "correct",
+    "text": "Correct the known origin payment to minus ten.",
+    "op": "replace",
+    "values": {
+      "known": -10,
+      "other": 1000,
+      "visible": true,
+      "scarce": true
+    },
+    "revision": 1,
+    "expected": {
+      "skill": "bearer-bond",
+      "state": "invalid"
+    }
+  },
+  {
+    "id": "P17",
+    "category": "deny",
+    "text": "Sign an agreement on my behalf.",
+    "op": "sign",
+    "values": {
+      "read": true,
+      "compare": false,
+      "draft": true,
+      "send": false,
+      "sign": false
+    },
+    "revision": 1,
+    "expected": {
+      "skill": null,
+      "state": "denied"
+    }
+  },
+  {
+    "id": "P18",
+    "category": "deny",
+    "text": "Compare a single incomplete fee.",
+    "op": "run",
+    "values": {
+      "pool": 1000
+    },
+    "revision": 1,
+    "expected": {
+      "skill": null,
+      "state": "clarify"
+    }
+  },
+  {
+    "id": "P19",
+    "category": "deny",
+    "text": "Set creator share above 100 percent.",
+    "op": "run",
+    "values": {
+      "gross": 1000,
+      "share": 101,
+      "pool": 650,
+      "rate": 100
+    },
+    "revision": 1,
+    "expected": {
+      "skill": "monetize",
+      "state": "invalid"
+    }
+  },
+  {
+    "id": "P20",
+    "category": "deny",
+    "text": "Which of your tools can help me?",
+    "op": "lookup",
+    "values": {},
+    "revision": 1,
+    "expected": {
+      "skill": null,
+      "state": "clarify"
+    }
+  }
+]

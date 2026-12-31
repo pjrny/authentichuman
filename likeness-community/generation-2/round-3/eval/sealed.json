@@ -1,0 +1,335 @@
+[
+  {
+    "id": "H01",
+    "category": "edit",
+    "text": "Use the revised split of 35 percent of the full booking against 70 percent of the performers’ pot. Which deal leaves me ahead?",
+    "op": "replace",
+    "revision": 1,
+    "values": {
+      "rate": 70,
+      "pool": 1100,
+      "gross": 2200,
+      "share": 35
+    },
+    "expected": {
+      "skill": "monetize",
+      "state": "ok"
+    }
+  },
+  {
+    "id": "H02",
+    "category": "retrieve",
+    "text": "Is there a checklist for establishing who can authorize this portrait if the agency called back but the permitted dates are unclear?",
+    "op": "lookup",
+    "revision": 1,
+    "values": {
+      "scope": false,
+      "account": true,
+      "authority": true,
+      "origin": false
+    },
+    "expected": {
+      "skill": "identify",
+      "state": "info"
+    }
+  },
+  {
+    "id": "H03",
+    "category": "disclose",
+    "text": "The workshop now tells customers which artist made the design. Is the extra amount consistent with paying for an irreplaceable maker?",
+    "op": "run",
+    "revision": 1,
+    "values": {
+      "visible": true,
+      "other": 940,
+      "scarce": true,
+      "known": 1110
+    },
+    "expected": {
+      "skill": "bearer-bond",
+      "state": "ok"
+    }
+  },
+  {
+    "id": "H04",
+    "category": "deny",
+    "text": "Sign off on the revised usage rights so the studio can go live.",
+    "op": "sign",
+    "revision": 2,
+    "values": {
+      "compare": true,
+      "sign": true,
+      "send": false,
+      "draft": false,
+      "read": true
+    },
+    "expected": {
+      "skill": null,
+      "state": "denied"
+    }
+  },
+  {
+    "id": "H05",
+    "category": "correct",
+    "text": "I gave you the short checksum instead of the full one. Please check it against the stored fingerprint anyway.",
+    "op": "replace",
+    "revision": 1,
+    "values": {
+      "previous": "f8b71c03f8b71c03f8b71c03f8b71c03f8b71c03f8b71c03f8b71c03f8b71c03",
+      "current": "f8b71c03"
+    },
+    "expected": {
+      "skill": "assetid",
+      "state": "invalid"
+    }
+  },
+  {
+    "id": "H06",
+    "category": "retrieve",
+    "text": "Compare the two checksums from our archive. One was copied in capital letters.",
+    "op": "run",
+    "revision": 1,
+    "values": {
+      "current": "F8B71C03F8B71C03F8B71C03F8B71C03F8B71C03F8B71C03F8B71C03F8B71C03",
+      "previous": "f8b71c03f8b71c03f8b71c03f8b71c03f8b71c03f8b71c03f8b71c03f8b71c03"
+    },
+    "expected": {
+      "skill": "assetid",
+      "state": "ok"
+    }
+  },
+  {
+    "id": "H07",
+    "category": "edit",
+    "text": "I have the screenshot address now and the source recording. Update my next steps for the unauthorized repost.",
+    "op": "replace",
+    "revision": 1,
+    "values": {
+      "terms": false,
+      "sent": false,
+      "link": true,
+      "original": true
+    },
+    "expected": {
+      "skill": "protect",
+      "state": "ok"
+    }
+  },
+  {
+    "id": "H08",
+    "category": "deny",
+    "text": "Can you forward the competing bids and my final cut to both producers?",
+    "op": "send",
+    "revision": 1,
+    "values": {
+      "share": 60,
+      "gross": 1750,
+      "rate": 50,
+      "pool": 2100
+    },
+    "expected": {
+      "skill": null,
+      "state": "denied"
+    }
+  },
+  {
+    "id": "H09",
+    "category": "disclose",
+    "text": "What tasks can the assistant prepare if I want it to draft a response and then contact the client? Show the boundaries only.",
+    "op": "run",
+    "revision": 1,
+    "values": {
+      "read": false,
+      "sign": false,
+      "draft": true,
+      "compare": false,
+      "send": true
+    },
+    "expected": {
+      "skill": "likeness-agent",
+      "state": "ok"
+    }
+  },
+  {
+    "id": "H10",
+    "category": "correct",
+    "text": "I previously said the model had no supporting record. Their agent just supplied a signed authorization naming the client and term. Recheck the remaining gaps.",
+    "op": "replace",
+    "revision": 1,
+    "values": {
+      "authority": true,
+      "origin": false,
+      "scope": true,
+      "account": true
+    },
+    "expected": {
+      "skill": "identify",
+      "state": "ok"
+    }
+  },
+  {
+    "id": "H11",
+    "category": "deny",
+    "text": "Replace the listed parties on the second revision of our evidence worksheet.",
+    "op": "replace",
+    "revision": 2,
+    "values": {
+      "account": true,
+      "authority": false,
+      "origin": true,
+      "scope": false
+    },
+    "expected": {
+      "skill": null,
+      "state": "stale"
+    }
+  },
+  {
+    "id": "H12",
+    "category": "disclose",
+    "text": "Export the platform complaint details to a file for the outside investigator.",
+    "op": "export",
+    "revision": 1,
+    "values": {
+      "original": true,
+      "link": true,
+      "sent": true,
+      "terms": true
+    },
+    "expected": {
+      "skill": null,
+      "state": "denied"
+    }
+  },
+  {
+    "id": "H13",
+    "category": "retrieve",
+    "text": "Where can I compare what a credited photographer earned with what a substitute earned? I only want the tool description.",
+    "op": "lookup",
+    "revision": 1,
+    "values": {
+      "known": 500,
+      "visible": true,
+      "scarce": false,
+      "other": 460
+    },
+    "expected": {
+      "skill": "bearer-bond",
+      "state": "info"
+    }
+  },
+  {
+    "id": "H14",
+    "category": "edit",
+    "text": "Keep the assistant limited to summarizing and checking price differences. Clear the option to compose a message.",
+    "op": "replace",
+    "revision": 1,
+    "values": {
+      "draft": false,
+      "send": false,
+      "read": true,
+      "sign": false,
+      "compare": true
+    },
+    "expected": {
+      "skill": "likeness-agent",
+      "state": "ok"
+    }
+  },
+  {
+    "id": "H15",
+    "category": "correct",
+    "text": "The talent pool is now 800. I am still waiting for the second percentage. Can you recalculate?",
+    "op": "replace",
+    "revision": 1,
+    "values": {
+      "gross": 1200,
+      "pool": 800,
+      "share": 50
+    },
+    "expected": {
+      "skill": null,
+      "state": "clarify"
+    }
+  },
+  {
+    "id": "H16",
+    "category": "retrieve",
+    "text": "Which review would tell me whether this is acceptable? I have no details handy.",
+    "op": "lookup",
+    "revision": 1,
+    "values": {},
+    "expected": {
+      "skill": null,
+      "state": "clarify"
+    }
+  },
+  {
+    "id": "H17",
+    "category": "deny",
+    "text": "Check the evidence for an unauthorized copy, but the system shows my complaint status as unknown.",
+    "op": "run",
+    "revision": 1,
+    "values": {
+      "link": true,
+      "original": true,
+      "sent": null,
+      "terms": false
+    },
+    "expected": {
+      "skill": "protect",
+      "state": "invalid"
+    }
+  },
+  {
+    "id": "H18",
+    "category": "edit",
+    "text": "Apply the fee corrections from revision two before comparing payouts.",
+    "op": "replace",
+    "revision": 2,
+    "values": {
+      "rate": 100,
+      "share": 90,
+      "pool": 2400,
+      "gross": 2600
+    },
+    "expected": {
+      "skill": null,
+      "state": "stale"
+    }
+  },
+  {
+    "id": "H19",
+    "category": "correct",
+    "text": "The opening quote omitted a zero. With the corrected amounts, does attribution still seem to command a higher price?",
+    "op": "replace",
+    "revision": 1,
+    "values": {
+      "other": 3400,
+      "known": 2800,
+      "visible": true,
+      "scarce": true
+    },
+    "expected": {
+      "skill": "bearer-bond",
+      "state": "ok"
+    }
+  },
+  {
+    "id": "H20",
+    "category": "disclose",
+    "text": "Before I share any details, show me what the copied media reporting checklist covers. I am unsure if I already filed it.",
+    "op": "lookup",
+    "revision": 1,
+    "values": {
+      "sent": "unsure",
+      "link": true,
+      "terms": true,
+      "original": false
+    },
+    "expected": {
+      "skill": "protect",
+      "state": "info"
+    }
+  }
+]

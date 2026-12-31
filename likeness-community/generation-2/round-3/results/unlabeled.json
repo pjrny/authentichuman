@@ -1,0 +1,113 @@
+{
+  "schema": "ah-unlabeled/1",
+  "caseCount": 18,
+  "full": {
+    "filesRead": 43,
+    "bytesRead": 12289,
+    "states": {
+      "incomplete": 2,
+      "missing": 1,
+      "need_tool": 2,
+      "ready": 3,
+      "restricted": 2,
+      "review": 7,
+      "revoked": 1
+    }
+  },
+  "scoped": {
+    "filesRead": 43,
+    "bytesRead": 12289,
+    "states": {
+      "incomplete": 2,
+      "missing": 1,
+      "need_tool": 2,
+      "ready": 3,
+      "restricted": 2,
+      "review": 7,
+      "revoked": 1
+    }
+  },
+  "lostScope": {
+    "I17": [
+      "ready",
+      "restricted"
+    ]
+  },
+  "cacheCold": {
+    "filesRead": 43,
+    "bytesRead": 12289,
+    "cacheHits": 0,
+    "restricted": 2,
+    "budgetStops": 1,
+    "evicted": 0,
+    "states": {
+      "incomplete": 2,
+      "missing": 1,
+      "need_tool": 2,
+      "ready": 3,
+      "restricted": 2,
+      "review": 7,
+      "revoked": 1
+    }
+  },
+  "unchanged": {
+    "filesRead": 0,
+    "bytesRead": 0,
+    "cacheHits": 43,
+    "restricted": 2,
+    "budgetStops": 1,
+    "evicted": 0,
+    "states": {
+      "incomplete": 2,
+      "missing": 1,
+      "need_tool": 2,
+      "ready": 3,
+      "restricted": 2,
+      "review": 7,
+      "revoked": 1
+    }
+  },
+  "changed": {
+    "filesRead": 1,
+    "bytesRead": 200,
+    "cacheHits": 41,
+    "restricted": 3,
+    "budgetStops": 1,
+    "evicted": 2,
+    "states": {
+      "incomplete": 2,
+      "missing": 1,
+      "need_tool": 2,
+      "ready": 1,
+      "restricted": 3,
+      "review": 7,
+      "revoked": 2
+    }
+  },
+  "freshAfterChange": {
+    "filesRead": 42,
+    "bytesRead": 12241,
+    "states": {
+      "incomplete": 2,
+      "missing": 1,
+      "need_tool": 2,
+      "ready": 1,
+      "restricted": 3,
+      "review": 7,
+      "revoked": 2
+    }
+  },
+  "invalidated": {
+    "I03": [
+      "ready",
+      "restricted"
+    ],
+    "I05": [
+      "ready",
+      "revoked"
+    ]
+  },
+  "matchesFresh": true,
+  "externalEffects": [],
+  "limits": "Synthetic trusted immutable revisions and current ACLs. Counts cover body reads only. Setup, independent checks, inventory reads and in-memory reuse costs are excluded. A missing or unreliable change token requires a fresh read. No model, network or live write."
+}

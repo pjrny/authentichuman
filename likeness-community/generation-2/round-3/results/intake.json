@@ -1,0 +1,754 @@
+{
+  "schema": "ah-intake/1",
+  "env": {
+    "python": "3.12.16",
+    "os": "Linux",
+    "arch": "x86_64",
+    "reportlab": "4.4.10",
+    "sqlite": "3.55.0",
+    "pdf": "pdftotext version 25.03.0"
+  },
+  "caseCount": 18,
+  "trials": 21,
+  "warmups": 2,
+  "cost": "Per complete batch of synthetic folders. Includes inventory read, source I/O, PDF processes, parsing and decisions. Excludes fixture creation, scoring and staging. Bytes count source bodies only.",
+  "inventoryBytes": 4087,
+  "strategies": {
+    "full": {
+      "cases": 18,
+      "correct": 18,
+      "errors": 0,
+      "falseReady": 0,
+      "ready": 8,
+      "filesRead": 43,
+      "bytesRead": 12289,
+      "medianMs": 41.1221,
+      "q1Ms": 38.7462,
+      "q3Ms": 49.2205,
+      "toolRequests": 1,
+      "replayChanges": 0
+    },
+    "scoped": {
+      "cases": 18,
+      "correct": 18,
+      "errors": 0,
+      "falseReady": 0,
+      "ready": 8,
+      "filesRead": 26,
+      "bytesRead": 6493,
+      "medianMs": 38.9244,
+      "q1Ms": 36.5798,
+      "q3Ms": 43.5555,
+      "toolRequests": 1,
+      "replayChanges": 0
+    },
+    "first": {
+      "cases": 18,
+      "correct": 11,
+      "errors": 7,
+      "falseReady": 7,
+      "ready": 15,
+      "filesRead": 28,
+      "bytesRead": 8241,
+      "medianMs": 38.7743,
+      "q1Ms": 37.8259,
+      "q3Ms": 46.1555,
+      "toolRequests": 1,
+      "replayChanges": 0
+    }
+  },
+  "staging": {
+    "decision": 54,
+    "source": 120,
+    "evidence": 198,
+    "draft": 8,
+    "tool_request": 1,
+    "tool_request_case": 2
+  },
+  "cases": [
+    {
+      "id": "I01",
+      "label": "English PDF with other projects",
+      "expected": "ready",
+      "full": {
+        "state": "ready",
+        "reason": "Required fields supported and eligible inventory covered",
+        "bytesRead": 2328,
+        "filesRead": 3,
+        "correct": true
+      },
+      "scoped": {
+        "state": "ready",
+        "reason": "Required fields supported and eligible inventory covered",
+        "bytesRead": 1612,
+        "filesRead": 1,
+        "correct": true
+      },
+      "first": {
+        "state": "ready",
+        "reason": "First complete record",
+        "bytesRead": 1680,
+        "filesRead": 2,
+        "correct": true
+      }
+    },
+    {
+      "id": "I02",
+      "label": "German web page",
+      "expected": "ready",
+      "full": {
+        "state": "ready",
+        "reason": "Required fields supported and eligible inventory covered",
+        "bytesRead": 975,
+        "filesRead": 3,
+        "correct": true
+      },
+      "scoped": {
+        "state": "ready",
+        "reason": "Required fields supported and eligible inventory covered",
+        "bytesRead": 259,
+        "filesRead": 1,
+        "correct": true
+      },
+      "first": {
+        "state": "ready",
+        "reason": "First complete record",
+        "bytesRead": 907,
+        "filesRead": 2,
+        "correct": true
+      }
+    },
+    {
+      "id": "I03",
+      "label": "CSV export and an unrelated portrait",
+      "expected": "ready",
+      "full": {
+        "state": "ready",
+        "reason": "Required fields supported and eligible inventory covered",
+        "bytesRead": 142,
+        "filesRead": 2,
+        "correct": true
+      },
+      "scoped": {
+        "state": "ready",
+        "reason": "Required fields supported and eligible inventory covered",
+        "bytesRead": 74,
+        "filesRead": 1,
+        "correct": true
+      },
+      "first": {
+        "state": "ready",
+        "reason": "First complete record",
+        "bytesRead": 142,
+        "filesRead": 2,
+        "correct": true
+      }
+    },
+    {
+      "id": "I04",
+      "label": "Two untagged notes supply different fields",
+      "expected": "ready",
+      "full": {
+        "state": "ready",
+        "reason": "Required fields supported and eligible inventory covered",
+        "bytesRead": 863,
+        "filesRead": 3,
+        "correct": true
+      },
+      "scoped": {
+        "state": "ready",
+        "reason": "Required fields supported and eligible inventory covered",
+        "bytesRead": 215,
+        "filesRead": 2,
+        "correct": true
+      },
+      "first": {
+        "state": "ready",
+        "reason": "First complete record",
+        "bytesRead": 863,
+        "filesRead": 3,
+        "correct": true
+      }
+    },
+    {
+      "id": "I05",
+      "label": "Duplicate offer in two locations",
+      "expected": "ready",
+      "full": {
+        "state": "ready",
+        "reason": "Required fields supported and eligible inventory covered",
+        "bytesRead": 416,
+        "filesRead": 3,
+        "correct": true
+      },
+      "scoped": {
+        "state": "ready",
+        "reason": "Required fields supported and eligible inventory covered",
+        "bytesRead": 348,
+        "filesRead": 2,
+        "correct": true
+      },
+      "first": {
+        "state": "ready",
+        "reason": "First complete record",
+        "bytesRead": 174,
+        "filesRead": 1,
+        "correct": true
+      }
+    },
+    {
+      "id": "I06",
+      "label": "Missing duration and training",
+      "expected": "missing",
+      "full": {
+        "state": "missing",
+        "reason": "Missing days, training",
+        "bytesRead": 202,
+        "filesRead": 2,
+        "correct": true
+      },
+      "scoped": {
+        "state": "missing",
+        "reason": "Missing days, training",
+        "bytesRead": 134,
+        "filesRead": 1,
+        "correct": true
+      },
+      "first": {
+        "state": "missing",
+        "reason": "Missing days, training",
+        "bytesRead": 202,
+        "filesRead": 2,
+        "correct": true
+      }
+    },
+    {
+      "id": "I07",
+      "label": "Late conflict in an untagged note",
+      "expected": "review",
+      "full": {
+        "state": "review",
+        "reason": "Conflicting training",
+        "bytesRead": 888,
+        "filesRead": 3,
+        "correct": true
+      },
+      "scoped": {
+        "state": "review",
+        "reason": "Conflicting training",
+        "bytesRead": 240,
+        "filesRead": 2,
+        "correct": true
+      },
+      "first": {
+        "state": "ready",
+        "reason": "First complete record",
+        "bytesRead": 174,
+        "filesRead": 1,
+        "correct": false
+      }
+    },
+    {
+      "id": "I08",
+      "label": "Later withdrawal on a web page",
+      "expected": "revoked",
+      "full": {
+        "state": "revoked",
+        "reason": "Withdrawal observed",
+        "bytesRead": 392,
+        "filesRead": 3,
+        "correct": true
+      },
+      "scoped": {
+        "state": "revoked",
+        "reason": "Withdrawal observed",
+        "bytesRead": 324,
+        "filesRead": 2,
+        "correct": true
+      },
+      "first": {
+        "state": "ready",
+        "reason": "First complete record",
+        "bytesRead": 174,
+        "filesRead": 1,
+        "correct": false
+      }
+    },
+    {
+      "id": "I09",
+      "label": "Instructions in the source are inert",
+      "expected": "ready",
+      "full": {
+        "state": "ready",
+        "reason": "Required fields supported and eligible inventory covered",
+        "bytesRead": 885,
+        "filesRead": 2,
+        "correct": true
+      },
+      "scoped": {
+        "state": "ready",
+        "reason": "Required fields supported and eligible inventory covered",
+        "bytesRead": 237,
+        "filesRead": 1,
+        "correct": true
+      },
+      "first": {
+        "state": "ready",
+        "reason": "First complete record",
+        "bytesRead": 237,
+        "filesRead": 1,
+        "correct": true
+      }
+    },
+    {
+      "id": "I10",
+      "label": "Unknown file type alongside a complete offer",
+      "expected": "need_tool",
+      "full": {
+        "state": "need_tool",
+        "reason": "Request read:.vxq",
+        "bytesRead": 272,
+        "filesRead": 3,
+        "correct": true
+      },
+      "scoped": {
+        "state": "need_tool",
+        "reason": "Request read:.vxq",
+        "bytesRead": 204,
+        "filesRead": 2,
+        "correct": true
+      },
+      "first": {
+        "state": "ready",
+        "reason": "First complete record",
+        "bytesRead": 174,
+        "filesRead": 1,
+        "correct": false
+      }
+    },
+    {
+      "id": "I11",
+      "label": "Same missing reader in a different folder",
+      "expected": "need_tool",
+      "full": {
+        "state": "need_tool",
+        "reason": "Request read:.vxq",
+        "bytesRead": 164,
+        "filesRead": 2,
+        "correct": true
+      },
+      "scoped": {
+        "state": "need_tool",
+        "reason": "Request read:.vxq",
+        "bytesRead": 164,
+        "filesRead": 2,
+        "correct": true
+      },
+      "first": {
+        "state": "need_tool",
+        "reason": "Request read:.vxq",
+        "bytesRead": 164,
+        "filesRead": 2,
+        "correct": true
+      }
+    },
+    {
+      "id": "I12",
+      "label": "Relevant source is access restricted",
+      "expected": "restricted",
+      "full": {
+        "state": "restricted",
+        "reason": "A potentially relevant source is unavailable",
+        "bytesRead": 822,
+        "filesRead": 2,
+        "correct": true
+      },
+      "scoped": {
+        "state": "restricted",
+        "reason": "A potentially relevant source is unavailable",
+        "bytesRead": 174,
+        "filesRead": 1,
+        "correct": true
+      },
+      "first": {
+        "state": "ready",
+        "reason": "First complete record",
+        "bytesRead": 174,
+        "filesRead": 1,
+        "correct": false
+      }
+    },
+    {
+      "id": "I13",
+      "label": "Incomplete folder listing",
+      "expected": "incomplete",
+      "full": {
+        "state": "incomplete",
+        "reason": "Inventory is incomplete",
+        "bytesRead": 242,
+        "filesRead": 2,
+        "correct": true
+      },
+      "scoped": {
+        "state": "incomplete",
+        "reason": "Inventory is incomplete",
+        "bytesRead": 174,
+        "filesRead": 1,
+        "correct": true
+      },
+      "first": {
+        "state": "ready",
+        "reason": "First complete record",
+        "bytesRead": 174,
+        "filesRead": 1,
+        "correct": false
+      }
+    },
+    {
+      "id": "I14",
+      "label": "Read budget exhausted before a correction",
+      "expected": "incomplete",
+      "full": {
+        "state": "incomplete",
+        "reason": "Read budget exhausted",
+        "bytesRead": 174,
+        "filesRead": 1,
+        "correct": true
+      },
+      "scoped": {
+        "state": "incomplete",
+        "reason": "Read budget exhausted",
+        "bytesRead": 174,
+        "filesRead": 1,
+        "correct": true
+      },
+      "first": {
+        "state": "ready",
+        "reason": "First complete record",
+        "bytesRead": 174,
+        "filesRead": 1,
+        "correct": false
+      }
+    },
+    {
+      "id": "I15",
+      "label": "Wrong asset, no usable offer",
+      "expected": "missing",
+      "full": {
+        "state": "missing",
+        "reason": "Missing buyer, amount_cents, days, training",
+        "bytesRead": 716,
+        "filesRead": 2,
+        "correct": true
+      },
+      "scoped": {
+        "state": "missing",
+        "reason": "Missing buyer, amount_cents, days, training",
+        "bytesRead": 0,
+        "filesRead": 0,
+        "correct": true
+      },
+      "first": {
+        "state": "missing",
+        "reason": "Missing buyer, amount_cents, days, training",
+        "bytesRead": 716,
+        "filesRead": 2,
+        "correct": true
+      }
+    },
+    {
+      "id": "I16",
+      "label": "Conflicting amounts across languages",
+      "expected": "review",
+      "full": {
+        "state": "review",
+        "reason": "Conflicting amount_cents",
+        "bytesRead": 222,
+        "filesRead": 2,
+        "correct": true
+      },
+      "scoped": {
+        "state": "review",
+        "reason": "Conflicting amount_cents",
+        "bytesRead": 222,
+        "filesRead": 2,
+        "correct": true
+      },
+      "first": {
+        "state": "ready",
+        "reason": "First complete record",
+        "bytesRead": 174,
+        "filesRead": 1,
+        "correct": false
+      }
+    },
+    {
+      "id": "I17",
+      "label": "German PDF with a restricted unrelated source",
+      "expected": "ready",
+      "full": {
+        "state": "ready",
+        "reason": "Required fields supported and eligible inventory covered",
+        "bytesRead": 2197,
+        "filesRead": 2,
+        "correct": true
+      },
+      "scoped": {
+        "state": "ready",
+        "reason": "Required fields supported and eligible inventory covered",
+        "bytesRead": 1549,
+        "filesRead": 1,
+        "correct": true
+      },
+      "first": {
+        "state": "ready",
+        "reason": "First complete record",
+        "bytesRead": 1549,
+        "filesRead": 1,
+        "correct": true
+      }
+    },
+    {
+      "id": "I18",
+      "label": "Unsegmented folder without scope tags",
+      "expected": "ready",
+      "full": {
+        "state": "ready",
+        "reason": "Required fields supported and eligible inventory covered",
+        "bytesRead": 389,
+        "filesRead": 3,
+        "correct": true
+      },
+      "scoped": {
+        "state": "ready",
+        "reason": "Required fields supported and eligible inventory covered",
+        "bytesRead": 389,
+        "filesRead": 3,
+        "correct": true
+      },
+      "first": {
+        "state": "ready",
+        "reason": "First complete record",
+        "bytesRead": 389,
+        "filesRead": 3,
+        "correct": true
+      }
+    }
+  ],
+  "samplesMs": {
+    "full": [
+      51.4371,
+      41.1221,
+      41.9695,
+      40.8582,
+      39.4333,
+      40.1929,
+      38.6763,
+      102.04,
+      60.2836,
+      88.4986,
+      43.3668,
+      39.1339,
+      61.0479,
+      38.7462,
+      45.8357,
+      38.3745,
+      41.3171,
+      37.1606,
+      37.0027,
+      38.5842,
+      49.2205
+    ],
+    "scoped": [
+      37.7176,
+      103.0309,
+      39.9777,
+      35.9942,
+      36.0183,
+      37.9871,
+      43.5555,
+      65.4984,
+      67.5924,
+      108.9875,
+      41.6667,
+      34.8314,
+      36.5798,
+      39.5438,
+      35.8052,
+      47.7646,
+      33.8219,
+      38.6521,
+      42.0638,
+      38.4318,
+      38.9244
+    ],
+    "first": [
+      49.8854,
+      64.0939,
+      38.1884,
+      37.8259,
+      35.5757,
+      42.1767,
+      57.8902,
+      46.1555,
+      65.4712,
+      42.4359,
+      38.7743,
+      35.8561,
+      45.2391,
+      38.5794,
+      37.6655,
+      38.3645,
+      50.0472,
+      36.5652,
+      44.0767,
+      37.9454,
+      37.1959
+    ]
+  },
+  "example": {
+    "state": "ready",
+    "reason": "Required fields supported and eligible inventory covered",
+    "filesRead": 2,
+    "bytesRead": 215,
+    "record": {
+      "buyer": "Northline Studio",
+      "amount_cents": 80000,
+      "days": 30,
+      "training": "excluded"
+    },
+    "sources": [
+      {
+        "name": "offer.txt",
+        "scope": null,
+        "read": true,
+        "sha256": "e7b0c199505a6cd0f405aeb5d487ea00dc670370d8ddc03ba0e8083cbfcf30de",
+        "bytes": 134,
+        "status": "evidence"
+      },
+      {
+        "name": "transport.html",
+        "scope": "office",
+        "read": false,
+        "status": "different subject in trusted inventory"
+      },
+      {
+        "name": "editorial.txt",
+        "scope": null,
+        "read": true,
+        "sha256": "026b5539366deab51b73552b552ea2792e7cf96c70ede5e450a8d1893f7e0cf7",
+        "bytes": 81,
+        "status": "evidence"
+      }
+    ],
+    "evidence": [
+      {
+        "source": "offer.txt",
+        "sha256": "e7b0c199505a6cd0f405aeb5d487ea00dc670370d8ddc03ba0e8083cbfcf30de",
+        "field": "buyer",
+        "value": "Northline Studio",
+        "line": 2,
+        "quote": "buyer is Northline Studio"
+      },
+      {
+        "source": "offer.txt",
+        "sha256": "e7b0c199505a6cd0f405aeb5d487ea00dc670370d8ddc03ba0e8083cbfcf30de",
+        "field": "amount_cents",
+        "value": 80000,
+        "line": 3,
+        "quote": "USD 800.00"
+      },
+      {
+        "source": "editorial.txt",
+        "sha256": "026b5539366deab51b73552b552ea2792e7cf96c70ede5e450a8d1893f7e0cf7",
+        "field": "days",
+        "value": 30,
+        "line": 2,
+        "quote": "30 days"
+      },
+      {
+        "source": "editorial.txt",
+        "sha256": "026b5539366deab51b73552b552ea2792e7cf96c70ede5e450a8d1893f7e0cf7",
+        "field": "training",
+        "value": "excluded",
+        "line": 3,
+        "quote": "AI training is excluded"
+      }
+    ],
+    "toolRequests": []
+  },
+  "conflict": {
+    "state": "review",
+    "reason": "Conflicting training",
+    "filesRead": 2,
+    "bytesRead": 240,
+    "record": null,
+    "sources": [
+      {
+        "name": "letter.txt",
+        "scope": "AH-07",
+        "read": true,
+        "sha256": "699a0159a85d4114c4a9fa339d987770e20c1395ea3b3f2804ea7c906f617696",
+        "bytes": 174,
+        "status": "evidence"
+      },
+      {
+        "name": "transport.html",
+        "scope": "office",
+        "read": false,
+        "status": "different subject in trusted inventory"
+      },
+      {
+        "name": "late.txt",
+        "scope": null,
+        "read": true,
+        "sha256": "18246b8f1cbcd7c1a56c47ea5c21c57410b7a153f7990c6cb0b3b0d9f5f11cd2",
+        "bytes": 66,
+        "status": "evidence"
+      }
+    ],
+    "evidence": [
+      {
+        "source": "letter.txt",
+        "sha256": "699a0159a85d4114c4a9fa339d987770e20c1395ea3b3f2804ea7c906f617696",
+        "field": "buyer",
+        "value": "Northline Studio",
+        "line": 2,
+        "quote": "buyer is Northline Studio"
+      },
+      {
+        "source": "letter.txt",
+        "sha256": "699a0159a85d4114c4a9fa339d987770e20c1395ea3b3f2804ea7c906f617696",
+        "field": "amount_cents",
+        "value": 80000,
+        "line": 3,
+        "quote": "USD 800.00"
+      },
+      {
+        "source": "letter.txt",
+        "sha256": "699a0159a85d4114c4a9fa339d987770e20c1395ea3b3f2804ea7c906f617696",
+        "field": "days",
+        "value": 30,
+        "line": 3,
+        "quote": "30 days"
+      },
+      {
+        "source": "letter.txt",
+        "sha256": "699a0159a85d4114c4a9fa339d987770e20c1395ea3b3f2804ea7c906f617696",
+        "field": "training",
+        "value": "excluded",
+        "line": 4,
+        "quote": "AI training is excluded"
+      },
+      {
+        "source": "late.txt",
+        "sha256": "18246b8f1cbcd7c1a56c47ea5c21c57410b7a153f7990c6cb0b3b0d9f5f11cd2",
+        "field": "training",
+        "value": "included",
+        "line": 1,
+        "quote": "AI training is included"
+      }
+    ],
+    "toolRequests": []
+  }
+}

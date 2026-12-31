@@ -1,0 +1,40 @@
+name: Discovery, tool admission and business intake
+on:
+  push:
+    branches: [community-likeness-gen2]
+    paths:
+      - 'likeness-community/generation-2/round-3/**'
+      - '.github/workflows/likeness-gen2-round3.yml'
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    defaults:
+      run:
+        working-directory: likeness-community/generation-2/round-3
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - name: Compare all eight variants and verify the seventh tool
+        run: |
+          set -o pipefail
+          node run.cjs | tee "$RUNNER_TEMP/discovery.json"
+          node extension.cjs | tee "$RUNNER_TEMP/extension.json"
+          node -e "for (const f of ['discovery','extension']) require(process.env.RUNNER_TEMP + '/' + f + '.json')"
+      - name: Install the fixture writer and PDF reader
+        run: |
+          python3 -m venv "$RUNNER_TEMP/env"
+          "$RUNNER_TEMP/env/bin/pip" install --disable-pip-version-check reportlab==4.4.10
+          if ! command -v pdftotext; then sudo apt-get update && sudo apt-get install -y poppler-utils; fi
+      - name: Read synthetic folders and verify staging replay
+        run: |
+          "$RUNNER_TEMP/env/bin/python" intake/run.py --out "$RUNNER_TEMP/staging"
+          "$RUNNER_TEMP/env/bin/python" intake/unlabeled.py --trial "$RUNNER_TEMP/staging"
+          "$RUNNER_TEMP/env/bin/python" intake/boundary.py
