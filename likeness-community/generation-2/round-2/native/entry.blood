@@ -1,0 +1,14 @@
+// Runtime batch driver for the imported checksum. Keep a dependency between passes.
+pub fn main() -> u8 needs { std.sys.Stdio } fails { std.sys.IoError } {
+    let raw = std.sys.Stdio.read_all_bytes(2)?
+    let d = raw.view_of()
+    if d.len() != 2 { return 1 }
+    let count = d[0].to_u64()
+    if count > 200 { return 2 }
+    let acc = d[1].to_u64()
+    for i in 0u64..count {
+        acc = checksum(acc)
+    }
+    std.sys.Stdio.write_out("$acc\n")?
+    0
+}

@@ -1,0 +1,28 @@
+name: Skill execution and representation
+on:
+  push:
+    branches: [community-likeness-gen2]
+    paths:
+      - 'likeness-community/generation-2/round-2/native/**'
+      - '.github/workflows/likeness-gen2-round2.yml'
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Prepare pinned Blood compiler
+        run: |
+          curl -fsSL --retry 2 https://raw.githubusercontent.com/anomalyco/blood/c3b7430d145ebedb7248e0b92a86780d14c8c211/tools/install/install.sh -o "$RUNNER_TEMP/install.sh"
+          sh "$RUNNER_TEMP/install.sh" --version 0.0.28 --root "$RUNNER_TEMP/blood"
+          echo "$RUNNER_TEMP/blood/bin" >> "$GITHUB_PATH"
+      - name: Compare original and matched kernels
+        env:
+          BLOOD_TOOLCHAIN: local
+          BLOOD_TOOLCHAIN_AUTO: "0"
+          BLOOD_OFFLINE: "1"
+        run: python3 likeness-community/generation-2/round-2/native/trial.py

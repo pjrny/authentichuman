@@ -1,0 +1,14 @@
+namespace likeness_desk
+// mode zero exits with no data. Mode one emits 324 copies of the first byte.
+pub fn main() -> u8 needs { std.sys.Stdio } fails { std.sys.IoError } {
+    let raw = std.sys.Stdio.read_all_bytes(17)?
+    let d = raw.view_of()
+    if d.len() == 0 { return 0 }
+    if d.len() != 17 { return 1 }
+    let out = std.bytes.Bytes.with_capacity(324)
+    for i in 0u64..324 {
+        out.push_byte(d[0])
+    }
+    std.sys.Stdio.write_out(out)?
+    0
+}
