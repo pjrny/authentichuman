@@ -167,4 +167,5 @@ async function run(){
   };
 }
 module.exports=run;
+module.exports.fixture=structuredClone(fixture);
 if(require.main===module)run().then(data=>console.log(JSON.stringify(data))).catch(e=>{console.error(e);process.exitCode=1});

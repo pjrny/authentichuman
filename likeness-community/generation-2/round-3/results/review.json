@@ -1,0 +1,156 @@
+{
+  "policy": {
+    "key": "screen-draft",
+    "name": "Review draft terms",
+    "action": "Screen a staged offer",
+    "intro": "Check staged fields against example preferences.",
+    "headline": "What needs revision?",
+    "about": "Synthetic preferences only",
+    "outcome": "Local review notes",
+    "refs": [
+      "example-policy/1"
+    ],
+    "related": [],
+    "effects": [],
+    "limit": "No offer can be accepted or sent.",
+    "fields": [
+      [
+        "amount",
+        "check",
+        "At least USD 750"
+      ],
+      [
+        "duration",
+        "check",
+        "At most 30 days"
+      ],
+      [
+        "training",
+        "check",
+        "Training explicitly excluded"
+      ]
+    ],
+    "steps": [
+      [
+        "within",
+        "all",
+        "amount",
+        "duration",
+        "training"
+      ]
+    ],
+    "notes": [
+      [
+        false,
+        "amount",
+        "Review the fee below the example minimum."
+      ],
+      [
+        false,
+        "duration",
+        "Review the requested duration."
+      ],
+      [
+        false,
+        "training",
+        "Review training permissions."
+      ],
+      [
+        true,
+        "within",
+        "Within the sample limits. A person still needs to review the draft."
+      ]
+    ]
+  },
+  "checks": 12,
+  "reviews": {
+    "I01": {
+      "flags": {
+        "amount": true,
+        "duration": true,
+        "training": true
+      },
+      "notes": [
+        "Within the sample limits. A person still needs to review the draft."
+      ],
+      "effects": []
+    },
+    "I02": {
+      "flags": {
+        "amount": false,
+        "duration": true,
+        "training": true
+      },
+      "notes": [
+        "Review the fee below the example minimum."
+      ],
+      "effects": []
+    },
+    "I03": {
+      "flags": {
+        "amount": true,
+        "duration": true,
+        "training": true
+      },
+      "notes": [
+        "Within the sample limits. A person still needs to review the draft."
+      ],
+      "effects": []
+    },
+    "I04": {
+      "flags": {
+        "amount": true,
+        "duration": true,
+        "training": true
+      },
+      "notes": [
+        "Within the sample limits. A person still needs to review the draft."
+      ],
+      "effects": []
+    },
+    "I05": {
+      "flags": {
+        "amount": true,
+        "duration": true,
+        "training": true
+      },
+      "notes": [
+        "Within the sample limits. A person still needs to review the draft."
+      ],
+      "effects": []
+    },
+    "I09": {
+      "flags": {
+        "amount": true,
+        "duration": true,
+        "training": true
+      },
+      "notes": [
+        "Within the sample limits. A person still needs to review the draft."
+      ],
+      "effects": []
+    },
+    "I17": {
+      "flags": {
+        "amount": false,
+        "duration": true,
+        "training": true
+      },
+      "notes": [
+        "Review the fee below the example minimum."
+      ],
+      "effects": []
+    },
+    "I18": {
+      "flags": {
+        "amount": true,
+        "duration": true,
+        "training": true
+      },
+      "notes": [
+        "Within the sample limits. A person still needs to review the draft."
+      ],
+      "effects": []
+    }
+  }
+}

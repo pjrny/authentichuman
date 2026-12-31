@@ -38,3 +38,10 @@ jobs:
           "$RUNNER_TEMP/env/bin/python" intake/run.py --out "$RUNNER_TEMP/staging"
           "$RUNNER_TEMP/env/bin/python" intake/unlabeled.py --trial "$RUNNER_TEMP/staging"
           "$RUNNER_TEMP/env/bin/python" intake/boundary.py
+      - name: Verify the draft handoff and offline report
+        run: |
+          python3 intake/export.py "$RUNNER_TEMP/staging" > "$RUNNER_TEMP/evidence.json"
+          node review.cjs "$RUNNER_TEMP/evidence.json"
+          node lab.cjs "$RUNNER_TEMP/evidence.json" "$RUNNER_TEMP/lab.html"
+          npm install --prefix "$RUNNER_TEMP/qa" --ignore-scripts --no-fund --no-audit playwright-core@1.55.1
+          NODE_PATH="$RUNNER_TEMP/qa/node_modules" AH_CHROME="$(which google-chrome)" node ui-test.cjs "$RUNNER_TEMP/lab.html"
