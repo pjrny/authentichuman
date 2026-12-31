@@ -1,0 +1,26 @@
+# Install as .github/workflows/benchmark-community-likeness.yml
+# duplicate-branch.sh does this copy for you.
+name: benchmark-community-likeness
+on:
+  push:
+    branches: ["benchmark/community-likeness-rattle-blood"]
+  workflow_dispatch:
+jobs:
+  reference-and-blood:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python3 benchmark/run_benchmark.py --root .
+      - name: Install Blood
+        run: |
+          curl -fsSL https://blood-lang.org/install.sh | sh
+          echo "$HOME/.blood/bin" >> "$GITHUB_PATH"
+      - name: Blood kernel
+        working-directory: blood
+        run: |
+          blood test
+          blood run
+      - run: python3 benchmark/run_benchmark.py --root .

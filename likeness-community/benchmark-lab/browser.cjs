@@ -95,7 +95,13 @@ async function trial(browser,url,mode){
      const first=await visit('observatory');
      if(document.querySelectorAll('.obs-row').length!==10)throw Error('incomplete catalog');
      await visit('home');const repeat=await visit('observatory');
-     return [home,paint,first,repeat].map(x=>+x.toFixed(2));
+     const input=document.querySelector('.obs-q input');
+     input.value='W160';
+     const start=performance.now();
+     input.dispatchEvent(new Event('input',{bubbles:true}));
+     const filter=performance.now()-start;
+     if(document.querySelectorAll('.obs-row').length!==1)throw Error('Filter did not find W160');
+     return [home,paint,first,repeat,filter].map(x=>+x.toFixed(2));
    });
    assert.deepEqual(requests,twoFiles(mode)?[url,new URL('catalog.json',url).href]:[url]);
    return result;

@@ -1,0 +1,5 @@
+Package {
+    name: "authentichuman_benchmark"
+    entry: "authentichuman_benchmark.main"
+    caps: [.Stdio]
+}

@@ -1,0 +1,6 @@
+-- Default tactic for goals the compiler leaves open, per the Rattle guide.
+-- Replace with explicit proofs per function as goals are printed by the
+-- first build; a goal that the default tactic cannot close is information,
+-- not an error to silence.
+
+pub from Rattle.core.specs.Lemmas.Auto use auto as default_tactic

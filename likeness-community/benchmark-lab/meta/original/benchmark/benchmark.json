@@ -1,0 +1,49 @@
+{
+  "benchmark_id": "authentichuman/community-likeness/rattle-blood/v1",
+  "source": {
+    "repo": "pjrny/authentichuman",
+    "branch": "community-likeness",
+    "url": "https://github.com/pjrny/authentichuman/tree/community-likeness"
+  },
+  "duplicate_branch": "benchmark/community-likeness-rattle-blood",
+  "builds": [
+    {
+      "id": "rust-baseline",
+      "kind": "existing",
+      "command": "cargo run --release",
+      "workload": "full site generation",
+      "status": "baseline_unmeasured_here"
+    },
+    {
+      "id": "reference-oracle",
+      "kind": "python-stdlib",
+      "command": "python3 benchmark/run_benchmark.py --root .",
+      "workload": "exhaustive decision-logic vectors + real data validation",
+      "status": "measured_by_harness"
+    },
+    {
+      "id": "blood-kernel",
+      "kind": "blood",
+      "upstream": "https://github.com/anomalyco/blood",
+      "command": "cd blood && blood test && blood run",
+      "workload": "exhaustive decision-logic vectors",
+      "status": "added_needs_toolchain"
+    },
+    {
+      "id": "rattle-kernel",
+      "kind": "rattle",
+      "upstream": "https://github.com/anthropics/rattle",
+      "command": "bazel run //rattle:authentichuman_benchmark_kernel",
+      "workload": "exhaustive decision-logic vectors with contracts",
+      "status": "added_needs_x86_64_linux_and_rattle_build"
+    }
+  ],
+  "correctness_gate": "shared checksum in benchmark/vectors.json; mismatch = fail, not a timing",
+  "not_ported": [
+    "html templating",
+    "file io",
+    "markdown rendering",
+    "theme css",
+    "bearer bond canvas"
+  ]
+}

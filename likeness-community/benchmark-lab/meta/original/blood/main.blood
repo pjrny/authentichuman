@@ -1,0 +1,108 @@
+// Blood kernel for authentichuman/community-likeness.
+// Same integer-coded decision logic as benchmark/reference.py and
+// rattle/src/main.rt. Prints the shared checksum; the harness compares it.
+// Blood is early pre-alpha: if a stdlib name has moved, fix it here and
+// record the compiler version in benchmark/results.json, do not change
+// the vectors to match.
+
+namespace authentichuman_benchmark
+
+const MOD: u64 = 1000000007
+const EXPECTED: u64 = 261877425
+
+fn row_valid(section: u64, status: u64, stance: u64, confidence: u64,
+             importance: u64, mission: u64, columns: u64) -> bool {
+    columns == 21 && section >= 1 && section <= 6 && status >= 1 && status <= 4
+        && stance >= 1 && stance <= 3 && confidence >= 1 && confidence <= 3
+        && importance >= 1 && importance <= 5 && mission >= 1 && mission <= 3
+}
+
+fn keep_digging(importance: u64, live_process: u64, strongest_counter: u64) -> bool {
+    importance >= 4 || live_process == 1 || strongest_counter == 1
+}
+
+fn classify_thought(has_tool: u64, has_interactive_tool: u64) -> u64 {
+    if has_interactive_tool == 1 { 3 } else if has_tool == 1 { 2 } else { 1 }
+}
+
+fn sort_key(importance: u64, yyyymmdd: u64) -> u64 {
+    importance * 100000000 + yyyymmdd
+}
+
+fn mix(acc: u64, value: u64) -> u64 {
+    (acc * 31 + value) % MOD
+}
+
+fn checksum() -> u64 {
+    let mut acc: u64 = 7
+    for section in 0u64..8 {
+        for status in 0u64..6 {
+            for stance in 0u64..5 {
+                for confidence in 0u64..5 {
+                    for importance in 0u64..7 {
+                        for mission in 0u64..5 {
+                            for live in 0u64..2 {
+                                for counter in 0u64..2 {
+                                    let mut v: u64 = section + status * 2 + stance * 3
+                                        + confidence * 5 + importance * 7 + mission * 11
+                                    if row_valid(section, status, stance, confidence,
+                                                 importance, mission, 21) {
+                                        v = v + 100
+                                    }
+                                    if keep_digging(importance, live, counter) {
+                                        v = v + 10
+                                    }
+                                    acc = mix(acc, v)
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+    for has_tool in 0u64..2 {
+        for has_interactive in 0u64..2 {
+            acc = mix(acc, classify_thought(has_tool, has_interactive))
+        }
+    }
+    for importance in 0u64..7 {
+        acc = mix(acc, sort_key(importance, 20261030) % MOD)
+        acc = mix(acc, sort_key(importance, 20261207) % MOD)
+        acc = mix(acc, sort_key(importance, 20261230) % MOD)
+        acc = mix(acc, sort_key(importance, 20270101) % MOD)
+    }
+    acc = mix(acc, 5)
+    acc = mix(acc, 6)
+    acc = mix(acc, 18)
+    acc
+}
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    std.sys.Stdio.write_out("${checksum()}\n")?
+}
+
+test "checksum matches the reference oracle" {
+    assert checksum() == EXPECTED
+}
+
+test "observatory row rules" {
+    assert row_valid(1, 2, 1, 3, 5, 3, 21)
+    assert row_valid(1, 2, 1, 3, 5, 3, 20) == false
+    assert row_valid(1, 2, 1, 3, 6, 3, 21) == false
+    assert keep_digging(2, 1, 0)
+    assert keep_digging(2, 0, 0) == false
+}
+
+test "thoughts and tools classification" {
+    assert classify_thought(1, 0) == 2
+    assert classify_thought(0, 1) == 3
+    assert classify_thought(0, 0) == 1
+}
+
+test "importance outranks date in the default sort" (seed: u64, mut random: std.Tape) {
+    let older_high = sort_key(5, 20261030)
+    let newer_low = sort_key(4, 20261230)
+    assert older_high > newer_low
+    assert random.pick(1000) < 1000
+}

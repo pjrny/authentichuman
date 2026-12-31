@@ -1,0 +1,129 @@
+// Rattle kernel for authentichuman/community-likeness.
+// Same integer-coded decision logic as benchmark/reference.py and
+// blood/main.blood. Pure and total: no IO in the kernel, contracts state
+// the rules the site README states in prose.
+// UNVERIFIED in the overlay environment (no x86-64 Linux Rattle build):
+// the first bazel build will print any open proof goals. Fill proofs/
+// from those goals; do not weaken a contract to make a goal disappear.
+
+const MOD: u64 = 1_000_000_007;
+const EXPECTED: u64 = 261877425;
+
+#[total]
+pub fn row_valid(section: u64, status: u64, stance: u64, confidence: u64,
+                 importance: u64, mission: u64, columns: u64) -> bool
+    ensures { result ≡ specs.row_valid section status stance confidence importance mission columns }
+{
+    columns == 21 && section >= 1 && section <= 6 && status >= 1 && status <= 4
+        && stance >= 1 && stance <= 3 && confidence >= 1 && confidence <= 3
+        && importance >= 1 && importance <= 5 && mission >= 1 && mission <= 3
+}
+
+#[total]
+pub fn keep_digging(importance: u64, live_process: u64, strongest_counter: u64) -> bool
+    ensures { result ≡ specs.keep_digging importance live_process strongest_counter }
+{
+    importance >= 4 || live_process == 1 || strongest_counter == 1
+}
+
+#[total]
+pub fn classify_thought(has_tool: u64, has_interactive_tool: u64) -> u64
+    ensures { result ≤ 3 }
+    ensures { result ≥ 1 }
+{
+    if has_interactive_tool == 1 { 3 } else if has_tool == 1 { 2 } else { 1 }
+}
+
+#[total]
+pub fn sort_key(importance: u64, yyyymmdd: u64) -> u64
+    requires { importance ≤ 5 }
+    requires { yyyymmdd < 100_000_000 }
+    ensures { result ≡ importance * 100_000_000 + yyyymmdd }
+{
+    importance * 100_000_000 + yyyymmdd
+}
+
+#[total]
+fn mix(acc: u64, value: u64) -> u64
+    requires { acc < 1_000_000_007 }
+    requires { value < 1_000_000_007 }
+    ensures { result < 1_000_000_007 }
+{
+    (acc * 31 + value) % MOD
+}
+
+// The exhaustive checksum loop mirrors reference.py exactly: 168000 rows
+// over section/status/stance/confidence/importance/mission/live/counter,
+// then classify, sort keys, and the 5/6/18 registry invariants.
+// Loop invariants and termination measures belong in proofs/Invariants.antt
+// once the compiler prints its goals.
+#[total]
+pub fn checksum() -> u64
+    ensures { result < 1_000_000_007 }
+{
+    let mut acc: u64 = 7;
+    let mut section: u64 = 0;
+    while section < 8 {
+        let mut status: u64 = 0;
+        while status < 6 {
+            let mut stance: u64 = 0;
+            while stance < 5 {
+                let mut confidence: u64 = 0;
+                while confidence < 5 {
+                    let mut importance: u64 = 0;
+                    while importance < 7 {
+                        let mut mission: u64 = 0;
+                        while mission < 5 {
+                            let mut live: u64 = 0;
+                            while live < 2 {
+                                let mut counter: u64 = 0;
+                                while counter < 2 {
+                                    let mut v: u64 = section + status * 2 + stance * 3
+                                        + confidence * 5 + importance * 7 + mission * 11;
+                                    if row_valid(section, status, stance, confidence,
+                                                 importance, mission, 21) {
+                                        v += 100;
+                                    }
+                                    if keep_digging(importance, live, counter) {
+                                        v += 10;
+                                    }
+                                    acc = mix(acc, v);
+                                    counter += 1;
+                                }
+                                live += 1;
+                            }
+                            mission += 1;
+                        }
+                        importance += 1;
+                    }
+                    confidence += 1;
+                }
+                stance += 1;
+            }
+            status += 1;
+        }
+        section += 1;
+    }
+    acc = mix(acc, classify_thought(0, 0));
+    acc = mix(acc, classify_thought(0, 1));
+    acc = mix(acc, classify_thought(1, 0));
+    acc = mix(acc, classify_thought(1, 1));
+    let mut importance: u64 = 0;
+    while importance < 7 {
+        acc = mix(acc, sort_key(importance, 20261030) % MOD);
+        acc = mix(acc, sort_key(importance, 20261207) % MOD);
+        acc = mix(acc, sort_key(importance, 20261230) % MOD);
+        acc = mix(acc, sort_key(importance, 20270101) % MOD);
+        importance += 1;
+    }
+    acc = mix(acc, 5);
+    acc = mix(acc, 6);
+    acc = mix(acc, 18);
+    acc
+}
+
+#[unconfined]
+fn main() {
+    println!("{}", checksum());
+    println!("expected {}", EXPECTED);
+}

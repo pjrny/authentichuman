@@ -1,0 +1,65 @@
+{
+  "benchmark_id": "authentichuman/community-likeness/rattle-blood/v1",
+  "root": "/mnt/data/authentichuman-benchmark-community-likeness",
+  "inventory": {
+    "files_by_ext": {
+      ".md": 4,
+      ".pyc": 1,
+      ".json": 2,
+      ".sh": 1,
+      ".py": 2,
+      ".blood": 2,
+      ".bazel": 1,
+      ".antt": 2,
+      ".rt": 1
+    },
+    "lines_by_ext": {
+      ".md": 145,
+      ".py": 302,
+      ".blood": 113,
+      ".antt": 45,
+      ".rt": 129
+    },
+    "bytes_excl_git_dist": 39345
+  },
+  "observatory": {
+    "status": "absent",
+    "path": "data/observatory.tsv"
+  },
+  "thoughts": {
+    "status": "absent",
+    "path": "thoughts/"
+  },
+  "builds": [
+    {
+      "build": "reference-oracle",
+      "status": "ran",
+      "checksum": 261877425,
+      "correctness_gate": "pass",
+      "best_wall_seconds": 0.1132,
+      "repeats": 5,
+      "workload": "168000 exhaustive rows + classify + sort keys"
+    },
+    {
+      "build": "blood-test",
+      "status": "skipped_toolchain_absent",
+      "command": "blood test"
+    },
+    {
+      "build": "blood-run",
+      "status": "skipped_toolchain_absent",
+      "command": "blood run"
+    },
+    {
+      "build": "rust-baseline",
+      "status": "skipped_not_requested",
+      "note": "pass --run-cargo; it writes dist/"
+    },
+    {
+      "build": "rattle-kernel",
+      "status": "skipped_not_requested",
+      "note": "pass --run-rattle on x86-64 Linux with a Rattle checkout vendored"
+    }
+  ],
+  "vectors_sha256": "6f69403baa5b5905f12197fbfebb62633b2cfd27b957929c3667920999b25181"
+}

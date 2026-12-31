@@ -1,0 +1,10 @@
+architecture,build_time_ms_median,initial_download_kb_gzip,first_paint_ms_median,offline,trials,records_preserved,data_fields_preserved,services_preserved,paper_digests_preserved
+Generation 1 / AH/1,65.81,292.7,112,yes,21,350,7350,6,5
+Traditional JavaScript,38.05,291.8,112,yes,21,350,7350,6,5
+Rust,7.56,291.8,112,yes,21,350,7350,6,5
+Lazy JavaScript,36.69,146.0,104,yes,21,350,7350,6,5
+Your SVG hybrid,80.61,298.1,112,yes,21,350,7350,6,5
+My mathematical hybrid,80.22,295.4,108,yes,21,350,7350,6,5
+AH/1 with lazy loading,67.53,146.7,104,yes,21,350,7350,6,5
+Blood kernel,not_measured,not_a_site_build,not_a_site_build,not_applicable,0,0,0,0,0
+Rattle kernel,not_measured,not_a_site_build,not_a_site_build,not_applicable,0,0,0,0,0

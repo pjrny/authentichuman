@@ -4,8 +4,8 @@ const {createHash}=require('node:crypto'),assert=require('node:assert/strict');
 const read=file=>fs.readFileSync(file,'utf8').replaceAll('\r\n','\n');
 const safe=x=>JSON.stringify(x).replaceAll('<','\\u003c').replaceAll('>','\\u003e').replaceAll('&','\\u0026');
 const hash=x=>createHash('sha256').update(x).digest('hex');
-const twoFiles=mode=>['lazy','split'].includes(mode);
-const modes=['gen1','plain','rust','lazy','svg','index','split'];
+const twoFiles=mode=>['lazy','split','rustlazy'].includes(mode);
+const modes=['gen1','plain','rust','lazy','svg','index','split','rustlazy'];
 function swap(s,x,y){
  assert.equal(s.split(x).length,2,'Expected one insertion point '+x);
  return s.replace(x,()=>y);
@@ -43,7 +43,7 @@ function defer(site,split,digest){
  "link(p,'#home','Return home','text');root.dataset.route='error';return}if(location.hash!==wanted)return;}");
 }
 async function generate(mode,root,out){
- assert(modes.includes(mode)&&mode!=='rust');
+ assert(modes.includes(mode)&&!mode.startsWith('rust'));
  const store=(name,x)=>fs.writeFileSync(join(out,name),x);
  fs.mkdirSync(out,{recursive:true});
  const direct=mode==='plain'||mode==='lazy';

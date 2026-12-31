@@ -27,7 +27,7 @@ function contents(mode){
 }
 function measure(k){
  const out=join(dir,k);
- return k==='rust'?ms(()=>command(bin,[root,out])):ms(()=>command(js,['generate.cjs',k,root,out]));
+ return k.startsWith('rust')?ms(()=>command(bin,[root,out,...(k==='rustlazy'?['--lazy']:[])])):ms(()=>command(js,['generate.cjs',k,root,out]));
 }
 function record(k,files){
  const output={};
@@ -41,8 +41,8 @@ function record(k,files){
 }
 async function run(){
  const local=process.argv.includes('--local-check');
- const keys=modes.filter(k=>!local||k!=='rust');
- const order=Array.from({length:local?1:21},(_,i)=>keys.map((_,j)=>keys[(i+j*[1,3,5][Math.floor(i/7)])%keys.length]));
+ const keys=modes.filter(k=>!local||!k.startsWith('rust'));
+ const order=Array.from({length:local?1:21},(_,i)=>keys.map((_,j)=>keys[(i+j*[1,3,5][Math.floor(i/keys.length)])%keys.length]));
  const env={node:process.version,zlib:process.versions.zlib,os:os.platform(),arch:os.arch(),cpu:os.cpus()[0].model,commit:process.env.GITHUB_SHA||'local',run:process.env.GITHUB_RUN_ID||null};
  if(!local){
    env.rust=command('rustc',['--version']).trim();
@@ -53,6 +53,7 @@ async function run(){
    console.log('Build',k);measure(k);
    variants[k]={files:record(k,files),build:[]};
    if(k==='gen1')assert.equal(variants[k].files['index.html'].sha256,'b5aa563460f9cea8c6d7482beed55d9bd3055c780053ba8dabfb8abb7d05cc5c');
+   if(k==='rustlazy')assert.deepEqual(variants.rustlazy.files,variants.lazy.files);
    if(k==='rust')assert.deepEqual(variants[k].files,variants.plain.files);
    assert.deepEqual(contents(k),contents('gen1'),k+' payload changed');
  }
@@ -65,7 +66,7 @@ async function run(){
  }
  const parity=JSON.parse(command(js,['plain-test.cjs',root]));
  const routing=require('./routing-test.cjs')(),compute=require('./compute.cjs')(root);
- const metrics=['homeMs','firstContentfulPaintMs','catalogMs','reopenMs'];
+ const metrics=['homeMs','firstContentfulPaintMs','catalogMs','reopenMs','filterMs'];
  if(!local){
    const {version,samples}=await require('./browser.cjs')(root,dir,files,order);
    env.browser=version;

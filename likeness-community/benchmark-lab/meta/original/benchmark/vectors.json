@@ -1,0 +1,154 @@
+{
+  "expected_checksum": 261877425,
+  "exhaustive_ranges": {
+    "section": [
+      0,
+      7
+    ],
+    "status": [
+      0,
+      5
+    ],
+    "stance": [
+      0,
+      4
+    ],
+    "confidence": [
+      0,
+      4
+    ],
+    "importance": [
+      0,
+      6
+    ],
+    "mission": [
+      0,
+      4
+    ],
+    "live_process": [
+      0,
+      1
+    ],
+    "strongest_counter": [
+      0,
+      1
+    ]
+  },
+  "cases": [
+    {
+      "name": "valid core row",
+      "row": [
+        1,
+        2,
+        1,
+        3,
+        5,
+        3,
+        21
+      ],
+      "valid": true,
+      "keep_digging": [
+        5,
+        0,
+        0
+      ],
+      "keep": true
+    },
+    {
+      "name": "20 columns rejected",
+      "row": [
+        1,
+        2,
+        1,
+        3,
+        5,
+        3,
+        20
+      ],
+      "valid": false
+    },
+    {
+      "name": "importance 6 rejected",
+      "row": [
+        1,
+        2,
+        1,
+        3,
+        6,
+        3,
+        21
+      ],
+      "valid": false
+    },
+    {
+      "name": "low importance, live process keeps digging",
+      "keep_digging": [
+        2,
+        1,
+        0
+      ],
+      "keep": true
+    },
+    {
+      "name": "low importance, nothing live",
+      "keep_digging": [
+        2,
+        0,
+        0
+      ],
+      "keep": false
+    },
+    {
+      "name": "tool tag only",
+      "classify": [
+        1,
+        0
+      ],
+      "mask": 2
+    },
+    {
+      "name": "interactive tool tag",
+      "classify": [
+        0,
+        1
+      ],
+      "mask": 3
+    },
+    {
+      "name": "both tags (README silent, defined as both)",
+      "classify": [
+        1,
+        1
+      ],
+      "mask": 3
+    },
+    {
+      "name": "plain thought",
+      "classify": [
+        0,
+        0
+      ],
+      "mask": 1
+    },
+    {
+      "name": "sort key orders importance first",
+      "sort_keys": [
+        [
+          5,
+          20261030
+        ],
+        [
+          4,
+          20261230
+        ]
+      ],
+      "first_wins": true
+    }
+  ],
+  "registry_invariants": {
+    "services": 5,
+    "blog_niches": 6,
+    "themes": 18,
+    "observatory_columns": 21
+  }
+}

@@ -1,0 +1,39 @@
+-- Specifications for the community-likeness kernel contracts.
+-- Vocabulary only: contracts in src/main.rt refer to these definitions.
+-- Imports follow the pattern in the Rattle guide's specs example; adjust
+-- to the vendored Rattle version if module names have moved.
+
+from Prim.Native.Nat use ℕ
+
+from native.Bool use ltb
+
+from std.Bool use cond
+
+abbrev pub between : ℕ → ℕ → ℕ → Bool
+between lo hi x = cond (ltb x lo) false (cond (ltb hi x) false true)
+
+abbrev pub row_valid : ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → Bool
+row_valid section status stance confidence importance mission columns =
+  cond (ltb columns 21) false
+  (cond (ltb 21 columns) false
+  (cond (between 1 6 section)
+    (cond (between 1 4 status)
+      (cond (between 1 3 stance)
+        (cond (between 1 3 confidence)
+          (cond (between 1 5 importance)
+            (between 1 3 mission)
+            false)
+          false)
+        false)
+      false)
+    false))
+
+abbrev pub keep_digging : ℕ → ℕ → ℕ → Bool
+keep_digging importance live_process strongest_counter =
+  cond (ltb importance 4)
+    (cond (ltb live_process 1)
+      (cond (ltb 1 live_process)
+        (cond (ltb strongest_counter 1) (cond (ltb 1 strongest_counter) false true) true)
+        true)
+      true)
+    true
