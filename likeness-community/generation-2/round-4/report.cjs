@@ -10,7 +10,7 @@ const intake={documents:inventory.length,strategies,proposal,missingCapabilities
     site,sku,status,first,sources:new Set(evidence.map(e=>e.file)).size,
     influential:Object.keys(changedWithoutFile).length
   }))};
-const results={intake,syntax:read('syntax'),runtime:read('runtime'),update:read('update'),providers};
+const results={intake,blind:read('blind'),syntax:read('syntax'),runtime:read('runtime'),update:read('update'),providers};
 assert(results.syntax.ok);
 console.log('RESULT_BEGIN');
 for(const [k,v] of Object.entries(results)){

@@ -43,6 +43,7 @@ jobs:
           mkdir -p "$RUNNER_TEMP/run" "$RUNNER_TEMP/before"
           python inspect_blood.py | tee "$RUNNER_TEMP/run/syntax.json"
           python ingest.py "$RUNNER_TEMP/run"
+          python blind.py | tee "$RUNNER_TEMP/run/blind.json"
       - name: Rebuild AH/1, compare original records and check offline routes
         run: |
           cd ../../generation-1
