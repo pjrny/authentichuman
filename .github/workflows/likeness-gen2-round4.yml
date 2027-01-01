@@ -1,0 +1,72 @@
+name: AH1 intake, execution and update rehearsal
+on:
+  push:
+    branches: [community-likeness-gen2]
+    paths:
+      - 'likeness-community/generation-2/round-4/**'
+      - '!likeness-community/generation-2/round-4/*.md'
+      - '!likeness-community/generation-2/round-4/results/**'
+      - 'likeness-community/generation-2/decision/**'
+      - 'likeness-community/generation-1/**'
+      - 'likeness-community/benchmark-lab/table.cjs'
+      - '.github/workflows/likeness-gen2-round4.yml'
+permissions:
+  contents: read
+jobs:
+  pilot:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: likeness-community/generation-2/round-4
+    env:
+      BEFORE: 9528ffbb750cc40d13ec9deb2566b490a74b9343
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Install readers and browser harness
+        run: |
+          pip install --disable-pip-version-check -r requirements.txt
+          npm install --prefix "$RUNNER_TEMP/qa" --ignore-scripts --no-fund --no-audit playwright-core@1.55.1
+      - name: Read the Blood declarations and validate both revisions of the business folders
+        run: |
+          set -o pipefail
+          mkdir -p "$RUNNER_TEMP/run" "$RUNNER_TEMP/before"
+          python inspect_blood.py | tee "$RUNNER_TEMP/run/syntax.json"
+          python ingest.py "$RUNNER_TEMP/run"
+      - name: Rebuild AH/1, compare original records and check offline routes
+        run: |
+          cd ../../generation-1
+          node build.mjs
+          node tests/compiler.mjs
+          node tests/desk.cjs
+          NODE_PATH="$RUNNER_TEMP/qa/node_modules" AH_CHROME="$(which google-chrome)" node tests/browser.cjs
+      - name: Compare AH/1 and rehearse updates in a real browser
+        run: |
+          set -o pipefail
+          git show "$BEFORE:likeness-community/generation-1/src/language.js" > "$RUNNER_TEMP/before/language.js"
+          node runtime.cjs "$RUNNER_TEMP/before" | tee "$RUNNER_TEMP/run/runtime.json"
+          NODE_PATH="$RUNNER_TEMP/qa/node_modules" AH_CHROME="$(which google-chrome)" node check.cjs "$RUNNER_TEMP/before" "$RUNNER_TEMP/run" | tee "$RUNNER_TEMP/run/update.json"
+      - name: Set up the pinned Blood toolchain
+        run: |
+          curl -fsSL --retry 2 https://raw.githubusercontent.com/anomalyco/blood/c3b7430d145ebedb7248e0b92a86780d14c8c211/tools/install/install.sh -o "$RUNNER_TEMP/install.sh"
+          sh "$RUNNER_TEMP/install.sh" --version 0.0.28 --root "$RUNNER_TEMP/blood"
+          echo "$RUNNER_TEMP/blood/bin" >> "$GITHUB_PATH"
+      - name: Check four providers and summarize the synthetic trial
+        env:
+          BLOOD_TOOLCHAIN: local
+          BLOOD_TOOLCHAIN_AUTO: "0"
+          BLOOD_OFFLINE: "1"
+        run: |
+          set -o pipefail
+          node providers.cjs > "$RUNNER_TEMP/run/providers.json"
+          node report.cjs "$RUNNER_TEMP/run"

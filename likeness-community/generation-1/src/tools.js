@@ -12,6 +12,16 @@ function mountTool(root,data,mod,kit){
   el(row,'h2','ah-panel-title',mod.name);
   const reset=el(row,'button','text','Reset');
   const controls={}, values={};
+  // One plan per mounted tool. Drop it on navigation. Older browser builds
+  // and comparison providers can keep using the original run interface.
+  let evaluate, visits=0;
+  function execute(){
+    if(!evaluate&&++visits>=16&&typeof Language.prepare==='function'){
+      const {id,status,title,types,...source}=mod;
+      evaluate=Language.prepare(source);
+    }
+    return evaluate?evaluate(values):Language.run(mod,values);
+  }
   let digest='',busy=false,serial=0,receipt;
   const fileMode=mod.fields.some(f=>f[1]==='filehash');
   for(const [key,kind,label,initial] of mod.fields){
@@ -60,7 +70,7 @@ function mountTool(root,data,mod,kit){
         const input=controls[key];
         values[key]=kind==='check'?input.checked:kind==='filehash'?digest:kind==='digest'?input.value.trim():input.valueAsNumber;
       }
-      const output=Language.run(mod,values);
+      const output=execute();
       result.replaceChildren();
       if(fileMode)el(result,'code','ah-hash',digest);
       for(const [label,cents] of output.amounts){

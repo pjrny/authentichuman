@@ -1,8 +1,12 @@
 # Authentic Human · Generation 1
 
-[Open the single-file download](https://github.com/pjrny/authentichuman/raw/refs/heads/community-likeness-gen1/likeness-community/generation-1/index.html) and save it as `index.html`. Open that file in a recent Chromium browser. It works offline. GitHub's source viewer displays the HTML code.
+[Open the single-file download](https://github.com/pjrny/authentichuman/raw/refs/heads/community-likeness-gen2/likeness-community/generation-1/index.html) and save it as `index.html`. Open that file in a recent Chromium browser. It works offline. GitHub's source viewer displays the HTML code.
 
 This branch starts from [Muse's community snapshot](https://github.com/pjrny/authentichuman/tree/440da1f1c01dab4ef1f58f49efe56f51cd634ea4/likeness-community). The new files are isolated from the original Rust site, Python compiler, 356 packets and research data. Nothing in Generation 1 writes to the original ledger, publishes a website, sends a message, issues a license or accepts money.
+
+## Generation 2 integration
+
+On this branch the shared AH/1 runtime can prepare a validated program for repeated use. Tool counts follow the compiled modules. [Benchmark 4](../generation-2/round-4/) compares the original interpreter with the prepared evaluator and tests updates on two synthetic catalogs. The [pre-update snapshot](https://github.com/pjrny/authentichuman/tree/9528ffbb750cc40d13ec9deb2566b490a74b9343/likeness-community/generation-1) remains reproducible. Trial imports and the seventh test tool stay outside the six public modules.
 
 ## Try the site
 

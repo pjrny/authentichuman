@@ -76,6 +76,33 @@ const Language = (function () {
     return {notes:mod.notes.filter(([target,id])=>out[id]===target).map(r=>r[2]),
       amounts:(mod.metrics||[]).map(([id,label])=>[label,out[id]]),effects:[]};
   }
-  return {lower,run,exact,ensure};
+  // Bind a validated AH/1 source once for repeated evaluations. The executable
+  // plan owns its slots. It shares the interpreter's input and operation semantics.
+  function prepare(source){
+    const m=lower(source), slots=new Map();
+    const input=m.fields.map(([id,kind],i)=>{
+      slots.set(id,i);
+      return values=>read(kind,values[id]);
+    });
+    const steps=m.steps.map(([id,op,...deps])=>{
+      const run=ops[op][2], args=deps.map(key=>slots.get(key));
+      slots.set(id,slots.size);
+      if(args.length===1)return v=>run(v[args[0]]);
+      if(args.length===2)return v=>run(v[args[0]],v[args[1]]);
+      return v=>run(...args.map(i=>v[i]));
+    });
+    const rules=m.notes.map(([target,id,note])=>[target,slots.get(id),note]);
+    const metrics=(m.metrics||[]).map(([id,label])=>[slots.get(id),label]);
+    return values=>{
+      ensure(Object.keys(values).length===input.length,'Unexpected inputs or effects');
+      const v=new Array(slots.size), notes=[];
+      let i=0;
+      for(const fn of input)v[i++]=fn(values);
+      for(const fn of steps)v[i++]=fn(v);
+      for(const [target,index,note] of rules)if(v[index]===target)notes.push(note);
+      return {notes,amounts:metrics.map(([index,label])=>[label,v[index]]),effects:[]};
+    };
+  }
+  return {lower,run,prepare,exact,ensure};
 })();
 if(typeof module!=='undefined')module.exports=Language;

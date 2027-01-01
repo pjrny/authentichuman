@@ -1,0 +1,14 @@
+{
+  "ikt": {
+    "name": "IKT USA",
+    "accent": "#096555",
+    "heading": "Sample components",
+    "caption": "Industrial catalog pilot"
+  },
+  "connectors": {
+    "name": "Connectors · IKT USA",
+    "accent": "#314d9d",
+    "heading": "Sample connectors",
+    "caption": "Connector catalog pilot"
+  }
+}

@@ -2,7 +2,7 @@
   'use strict';
   const data=JSON.parse(document.getElementById('payload').textContent);
   const root=document.getElementById('root'),nav=document.getElementById('nav'),toggle=document.getElementById('nav-toggle');
-  const code='https://github.com/pjrny/authentichuman/tree/community-likeness-gen1/likeness-community/generation-1';
+  const code='https://github.com/pjrny/authentichuman/tree/community-likeness-gen2/likeness-community/generation-1';
   document.getElementById('brandmark').src=data.logo;
   document.getElementById('code-link').href=code;
   const el=(node,tag,cls='',text)=>{
@@ -76,7 +76,7 @@
     el(art,'span','ah-star star-a','✳');el(art,'span','ah-star star-b','✦');
     el(art,'span','ah-plate-id','AH   /   01');
     const content=el(root,'section','wrap ah-section ah-home');
-    bar(content,'Start with a question','All six tools','#tools');cards(content,data.services.slice(0,3));
+    bar(content,'Start with a question','All '+data.services.length+' tools','#tools');cards(content,data.services.slice(0,3));
     const strip=el(content,'div','ah-strip');
     const block=el(strip,'div','');el(block,'div','eyebrow','The Observatory');
     el(block,'h2','',data.records.length+' research records');
@@ -87,7 +87,7 @@
     el(explainer,'span','','Curious how the decisions work?');link(explainer,'#skills','Read the skill library →','text');
   }
   function tools(){
-    const wrap=heading('Tools for your likeness','Start with a question. Each tool runs in this tab and shows its assumptions alongside the research.','Six services');
+    const wrap=heading('Tools for your likeness','Start with a question. Each tool runs in this tab and shows its assumptions alongside the research.',data.services.length+' services');
     cards(wrap,data.services);
     const band=el(wrap,'div','ah-strip');
     const block=el(band,'div');el(block,'div','eyebrow','Request desk');el(block,'h2','','A complete offer, term by term');
@@ -120,7 +120,7 @@
   function about(){
     const wrap=heading('About Authentic Human','This edition brings identity, protection and compensation together around one decision. Who may use a person’s likeness, under which terms?','Likeness community');
     const blocks=[
-     ['What this site can do','The request desk simulates a fictional offer. The six tools help compare terms, identify questions and prepare a local record. Only the person whose likeness is involved can decide what the example should mean for them.'],
+     ['What this site can do','The request desk simulates a fictional offer. The tools help compare terms, identify questions and prepare a local record. Only the person whose likeness is involved can decide what the example should mean for them.'],
      ['What stays here','The tools work without an account or an external server. Nothing is filed, signed, registered or paid. Selecting a file reads it in this tab. Downloads stay on your device. Refreshing clears in-memory choices. Source links leave this site when you open them.'],
      ['How to read the catalog','The Observatory retains every record in the source community’s identification, protection and monetization sections, including adjacent research. A paper, a lead awaiting review and a skipped item have different editorial status. Labels and claims come from the source catalog and may be incomplete.'],
      ['Why a decision expires','A decision on one draft applies only to that revision. Even a shorter term requires a fresh review. The example keeps evidence, the rules for a comparison and decisions separate. None of these examples establishes legal authority.']
