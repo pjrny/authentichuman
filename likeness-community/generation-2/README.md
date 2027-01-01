@@ -4,6 +4,8 @@
 
 [Starting hypotheses](DESIGN.md) · [Four definitions](definitions.json) · [Exact run](https://github.com/pjrny/authentichuman/actions/runs/52901929936) · [Raw samples and contracts](results/round-01.json) · [CSV](results/round-01.csv) · [What to test next](HOSTS.md)
 
+[Benchmark 4](round-4/) adds business intake, a Python reader, two synthetic site adapters, Blood syntax inspection, reversible updates and a measured AH/1 runtime change. [Pilot handoff](round-4/PILOT.md)
+
 ## The result that changes the design
 
 Swapping the decision provider from native Blood to the JavaScript reference changed two exposed contracts in the tool-based definition. With the outcome-based definition it changed zero. Both emitted the same website. In the tool version the name changes from blood to reference and a downstream skill lists that provider by name. If we give the two providers one stable public alias we have effectively adopted the outcome design at that boundary.
@@ -67,6 +69,8 @@ Use a full checkout on Linux with Node 22, Python 3, Rust, Chrome and Blood 0.0.
 
 ```sh
 TMP="$(mktemp -d)"
+git worktree add --detach "$TMP/holdovers" 9528ffbb750cc40d13ec9deb2566b490a74b9343
+export AH_CONTROL_ROOT="$TMP/holdovers/likeness-community/generation-1"
 export BLOOD_TOOLCHAIN=local BLOOD_TOOLCHAIN_AUTO=0 BLOOD_OFFLINE=1
 python3 toolchains.py "$TMP"
 export AH_DECIDE="$TMP/decide" AH_RUST_G1="$TMP/site-g1"
