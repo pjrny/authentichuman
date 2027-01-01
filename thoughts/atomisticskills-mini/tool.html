@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="paper"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AtomisticSkills Skill Composer Lab</title>
+<style>
+:root,[data-theme="paper"]{--bg:#f7f1e3;--card:#fffaf0;--ink:#1c2b33;--mut:#5a6478;--acc:#0e7c7b;--acc2:#c77d0a;--warn:#c77d0a;--bad:#b3261e;--ok:#1d7a4f;--line:#ddd2b8;--code:#17323a;--codeink:#e8f3ee}
+[data-theme="ink"]{--bg:#fff;--card:#fff;--ink:#111;--mut:#555;--acc:#111;--acc2:#666;--warn:#8a5a00;--bad:#b3261e;--ok:#146c2e;--line:#ccc;--code:#111;--codeink:#f5f5f5}
+[data-theme="journey"]{--bg:#10233f;--card:#18304f;--ink:#f3f6fb;--mut:#b8c7dd;--acc:#f07d1a;--acc2:#ffb25e;--warn:#ffb25e;--bad:#ff8a7a;--ok:#7ee2a8;--line:#33517a;--code:#0a1830;--codeink:#ffe3c2}
+[data-theme="dark"]{--bg:#0b1114;--card:#122026;--ink:#e6f2f2;--mut:#9db8bc;--acc:#22d3ee;--acc2:#f5b83d;--warn:#f5b83d;--bad:#ff8a7a;--ok:#5eeaa0;--line:#27424a;--code:#060b0d;--codeink:#c9f5ff}
+*{box-sizing:border-box}body{font-family:system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink);margin:0;padding:24px;line-height:1.45;max-width:980px;margin:auto}
+h1,h2{font-family:Georgia,serif;margin:.2em 0}.sub{color:var(--mut)}.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin:14px 0}
+button{background:var(--acc);color:#fff;border:0;padding:10px 14px;border-radius:8px;font-weight:700;cursor:pointer;margin:6px 6px 6px 0}
+[data-theme="dark"] button{color:#04222b}.tabs button{background:transparent;color:var(--ink);border:1px solid var(--line)}.tabs button.active{background:var(--acc);color:#fff}
+label{display:block;margin:10px 0}select,input[type=range]{width:100%;padding:8px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}.stat b{font-size:22px;display:block}
+pre.code{background:var(--code);color:var(--codeink);border-radius:10px;padding:14px;overflow-x:auto;font-size:13px;line-height:1.5;white-space:pre-wrap}
+.bar{height:16px;background:var(--acc);border-radius:4px;margin:4px 0 10px;min-width:2px}.bar.alt{background:var(--acc2)}.bar.bad{background:var(--bad)}
+.verdict{font-weight:700;margin-top:10px}.ok{color:var(--ok)}.warning{color:var(--warn)}.fail{color:var(--bad)}
+</style></head><body>
+<h1>AtomisticSkills Skill Composer Lab</h1>
+<p class="sub">26 of 26 — How AI Invents New Math, series finale. Don't train a new science model: give your coding agent 100+ reusable, testable recipes and let it run atomistic simulations itself. Simulated teaching data — not a live connection to AtomisticSkills, VASP, LAMMPS, or Materials Project.</p>
+<label>Theme <select id="theme"><option value="paper">Authentic Paper</option><option value="ink">Patron Ink</option><option value="journey">Patron Journey</option><option value="dark">Dark Lab</option></select></label>
+<div class="tabs"><button data-tab="1" class="active">1 Skill Composer</button><button data-tab="2">2 Electrolyte Screening</button><button data-tab="3">3 Gate Decoder</button></div>
+
+<section id="tab1" class="card"><h2>Lab 1 — Skill Composer</h2>
+<label>Research goal <select id="goal">
+<option value="electrolyte">Li-ion solid-state electrolyte discovery</option>
+<option value="mof">High-throughput MOF screening for CO2 capture</option>
+<option value="mlip">Autonomous MLIP benchmarking / fine-tuning</option>
+<option value="drug">Structure-based virtual screening (CDK2 docking)</option>
+<option value="oer">Fe-oxide OER catalysts</option>
+<option value="xrd">Multimodal X-ray diffraction</option></select></label>
+<button id="compose">Compose chain</button>
+<pre class="code" id="chain">Pick a goal and compose.</pre>
+<p class="sub">Three layers: Workflows (end-to-end pipelines) → Skills (SKILL.md recipes with scripts + tests) → Tools (MCP, fixed inputs/outputs). Skills are human-curated, not evolved from successful runs.</p></section>
+
+<section id="tab2" class="card" hidden><h2>Lab 2 — Electrolyte Screening Simulator</h2>
+<p>500 generated halide candidates, filtered by your thresholds.</p>
+<label>Max energy above hull (meV/atom): <b id="hullv">50</b><input type="range" id="hull" min="0" max="150" value="50"></label>
+<label>Temperature (K): <b id="tempv">300</b><input type="range" id="temp" min="250" max="600" value="300"></label>
+<label>MD length (ps, short = noisy): <b id="mdv">20</b><input type="range" id="md" min="5" max="200" value="20"></label>
+<button id="screen">Run screen</button>
+<div class="stats" id="screenstats"></div>
+<p class="verdict warning">Paper-reported screening metrics: LiErCl4 63.4 mS/cm, LiErBr4 4.5 mS/cm — screening metric, not a converged experimental value. Nothing experimentally validated.</p></section>
+
+<section id="tab3" class="card" hidden><h2>Lab 3 — Gate &amp; Counter-evidence Decoder</h2>
+<label>Headline <select id="headline">
+<option value="bench">Benchmark: 74.0% → 92.0% with skills</option>
+<option value="coverage">Literature coverage 56.2% / 44.9% / 62.4%</option>
+<option value="cond">Conductivities 63.4 and 4.5 mS/cm</option>
+<option value="counts">100+ / 133 / 95+ skills</option>
+<option value="gate">DFT-stable = a working electrolyte?</option></select></label>
+<button id="decode">Decode</button>
+<div id="decoded"></div>
+<h3>Benchmark pass rate</h3><div>Without skills 74.0%</div><div class="bar alt" style="width:74%"></div>
+<div>With skills 92.0%</div><div class="bar" style="width:92%"></div>
+<p class="sub">31 tasks, 7 models, separate leaderboard — not in the paper. Qwen3.8-27B gained most, +25.8 points.</p></section>
+
+<script>
+const $=id=>document.getElementById(id);
+const theme=$('theme');theme.value=localStorage.getItem('atomistic-theme')||'paper';
+function setTheme(){document.documentElement.dataset.theme=theme.value;localStorage.setItem('atomistic-theme',theme.value)}
+theme.onchange=setTheme;setTheme();
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('active'));b.classList.add('active');[1,2,3].forEach(i=>$('tab'+i).hidden=i!=b.dataset.tab)});
+const CHAINS={
+electrolyte:["generative-electrolyte-design","generate-halide-candidates, relax-with-mlip, hull-stability-filter, short-md-conductivity","ASE, pymatgen, MACE/CHGNet (MLIP), VASP/QE via Atomate2 (DFT), Materials Project"],
+mof:["mof-co2-screening","build-mof-library, pore-geometry, adsorption-isotherm, selectivity-rank","pymatgen, LAMMPS, Materials Project, databases"],
+mlip:["mlip-benchmark-finetune","curate-reference-set, evaluate-mlip, finetune-mlip, error-analysis","ASE, MACE, CHGNet, DFT reference data"],
+drug:["virtual-screening-cdk2","prepare-target, dock-library, pose-filter, rescore","docking tools via MCP, pymatgen, databases"],
+oer:["fe-oxide-oer-catalysts","enumerate-surfaces, adsorption-energies, overpotential-rank","ASE, VASP/QE via Atomate2, MLIPs"],
+xrd:["multimodal-xrd","simulate-pattern, match-experimental, refine-structure","pymatgen, databases"]};
+$('compose').onclick=()=>{const c=CHAINS[$('goal').value];
+$('chain').textContent="Workflow: "+c[0]+"\n  Skills (SKILL.md + scripts + tests):\n    - "+c[1].split(", ").join("\n    - ")+"\n  Tools (MCP, fixed in/out): "+c[2]+"\n\nAgent composes plan → human approves → simulations run. Partial flywheel.";};
+// deterministic simulated candidates
+let seed=42;const rnd=()=>{seed=(seed*1103515245+12345)%2147483648;return seed/2147483648};
+const CANDS=Array.from({length:500},(_,i)=>({hull:rnd()*160,cond:Math.exp(rnd()*4-2)}));
+$('hull').oninput=e=>$('hullv').textContent=e.target.value;
+$('temp').oninput=e=>$('tempv').textContent=e.target.value;
+$('md').oninput=e=>$('mdv').textContent=e.target.value;
+$('screen').onclick=()=>{const h=+$('hull').value,t=+$('temp').value,md=+$('md').value;
+const stable=CANDS.filter(c=>c.hull<=h);
+const noise=md<30?"high — short MD can rank wrong":md<100?"medium":"lower, still not converged";
+const top=stable.slice().sort((a,b)=>b.cond-a.cond).slice(0,2);
+$('screenstats').innerHTML=
+`<div class="stat"><b>500</b>generated halides</div><div class="stat"><b>${stable.length}</b>pass hull ≤ ${h} meV/atom</div>`+
+`<div class="stat"><b>${t} K</b>temperature</div><div class="stat"><b>${md} ps</b>MD — ranking noise: ${noise}</div>`+
+`<div class="stat"><b>LiErCl4</b>63.4 mS/cm (paper screening metric)</div><div class="stat"><b>LiErBr4</b>4.5 mS/cm (paper screening metric)</div>`;
+};
+const DECODE={
+bench:"<b>Shrinks to:</b> tasks written by the same team, most models single trial (k=1), labeled preliminary, benchmark not in the paper. Direction is plausible; the exact 18-point gain is not settled.",
+coverage:"<b>Shrinks to:</b> LLM text-mining of papers — a coverage estimate (56.2% materials, 44.9% chemistry, 62.4% drug discovery), not a measured reproduction rate.",
+cond:"<b>Shrinks to:</b> screening metrics from short simulations with human-reviewed thresholds, per the authors — not rigorously converged, nothing experimentally validated.",
+counts:"<b>Count drift:</b> 100+ in paper, 133 skills / 9 workflows / 49 tools in v2.0.0, 95+ / 46 on site, 30 in one index. Always check version and date.",
+gate:"<b>No.</b> DFT is functional-dependent, MLIPs extrapolate, short MD can rank wrong. DFT-stable ≠ synthesizable ≠ functional. Synthesizability + function is the second gate nobody has — that is where the next branch could spawn."};
+$('decode').onclick=()=>{$('decoded').innerHTML='<p class="verdict warning">'+DECODE[$('headline').value]+'</p>'};
+</script></body></html>

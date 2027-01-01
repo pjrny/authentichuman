@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="paper"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gemini DemoLab Skill Lab</title>
+<style>
+:root,[data-theme="paper"]{--bg:#f7f1e3;--card:#fffaf0;--ink:#1c2b33;--mut:#5a6478;--acc:#0e7c7b;--acc2:#c77d0a;--warn:#c77d0a;--bad:#b3261e;--ok:#1d7a4f;--line:#ddd2b8;--code:#17323a;--codeink:#e8f3ee}
+[data-theme="ink"]{--bg:#ffffff;--card:#ffffff;--ink:#111111;--mut:#555555;--acc:#111111;--acc2:#666666;--warn:#8a5a00;--bad:#b3261e;--ok:#146c2e;--line:#cccccc;--code:#111111;--codeink:#f5f5f5}
+[data-theme="journey"]{--bg:#10233f;--card:#18304f;--ink:#f3f6fb;--mut:#b8c7dd;--acc:#f07d1a;--acc2:#ffb25e;--warn:#ffb25e;--bad:#ff8a7a;--ok:#7ee2a8;--line:#33517a;--code:#0a1830;--codeink:#ffe3c2}
+[data-theme="dark"]{--bg:#0b1114;--card:#122026;--ink:#e6f2f2;--mut:#9db8bc;--acc:#22d3ee;--acc2:#f5b83d;--warn:#f5b83d;--bad:#ff8a7a;--ok:#5eeaa0;--line:#27424a;--code:#060b0d;--codeink:#c9f5ff}
+*{box-sizing:border-box}
+body{font-family:system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink);margin:0;padding:24px;line-height:1.45}
+h1,h2{font-family:Georgia,'Times New Roman',serif;margin:.2em 0}
+.sub{color:var(--mut)}.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin:14px 0}
+button{background:var(--acc);color:#fff;border:0;padding:10px 14px;border-radius:8px;font-weight:700;cursor:pointer;margin:6px 6px 6px 0}
+button:disabled{opacity:.5;cursor:wait}
+[data-theme="ink"] button{color:#fff}[data-theme="dark"] button{color:#04222b}
+.tabs button{background:transparent;color:var(--ink);border:1px solid var(--line)}.tabs button.active{background:var(--acc);color:#fff}
+[data-theme="dark"] .tabs button.active{color:#04222b}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}.stat b{font-size:22px;display:block}
+label{display:block;margin:8px 0}select,input[type=range]{width:100%;padding:8px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+input[type=checkbox]{width:auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.verdict{font-weight:700;margin-top:10px}.ok{color:var(--ok)}.warning{color:var(--warn)}.fail{color:var(--bad)}
+.mono{font-family:ui-monospace,SFMono-Regular,monospace;white-space:pre-wrap;word-break:break-word}
+pre.code{background:var(--code);color:var(--codeink);border-radius:10px;padding:14px;overflow-x:auto;font-size:13px;line-height:1.5;min-height:120px}
+.row{padding:8px;border-bottom:1px solid var(--line)}
+.bar{height:16px;background:var(--acc);border-radius:4px;margin:4px 0 10px;min-width:2px;transition:width .3s}
+.bar.alt{background:var(--acc2)}.bar.bad{background:var(--bad)}
+.segs{display:flex;gap:3px;margin:10px 0;flex-wrap:wrap}.seg{flex:1;min-width:14px;height:26px;border-radius:4px;background:var(--line)}.seg.win{background:var(--acc)}.seg.audit{background:var(--acc2)}
+table{width:100%;border-collapse:collapse}td,th{padding:8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.pill{display:inline-block;padding:2px 10px;border-radius:999px;border:1px solid var(--line);font-weight:700;font-size:13px}
+.pill.pass{color:var(--ok)}.pill.failp{color:var(--bad)}
+.stage{opacity:.45}.stage.on{opacity:1;border-color:var(--acc)}
+</style>
+</head><body>
+<h1>Gemini DemoLab Skill Lab</h1>
+<p class="sub">Don't write one giant prompt. Load skills. Compose only what the task needs — then keep preference separate from truth. DemoLab numbers below are project-reported (Gemini team, Gemini 4 models/judges, checked Dec 30, 2026); this lab is not connected to DemoLab or any Gemini model.</p>
+<label>Theme
+<select id="theme"><option value="paper">Authentic Paper</option><option value="ink">Patron Ink</option><option value="journey">Patron Journey</option><option value="dark">Dark Lab</option></select></label>
+
+<div class="card"><h2>1. Skill Composer</h2>
+<p class="sub">Pick a task. The composer loads only the skills that task needs — compare the loaded plan against cramming everything into one giant prompt.</p>
+<label>Task
+<select id="task">
+<option value="research">Deep research report with citations</option>
+<option value="site">Polished marketing website</option>
+<option value="story">Scroll-driven parallax story site</option>
+<option value="visuals">Research report with charts and diagrams</option>
+<option value="full">Full launch: research, visuals, site, parallax hero</option>
+</select></label>
+<button id="compose">Compose loading plan</button>
+<div id="composeOut"></div></div>
+
+<div class="card"><h2>2. Preference vs Truth Checker</h2>
+<p class="sub">A judge-preference score measures preference. Tick only what you have actually verified — the verdict refuses to call preference "verified".</p>
+<label>Preset
+<select id="preset">
+<option value="deep">deep-research — judges preferred it &gt;90% (hundreds of blind evals)</option>
+<option value="front">gemini-frontend-design — preferred 67% vs none, 75% vs third-party skills</option>
+<option value="vis">research-visuals — 78/80 directed comparisons, 97.5% win rate</option>
+<option value="custom">Custom claim</option>
+</select></label>
+<label>Preference score: <span id="prefVal">90</span>%<input type="range" id="pref" min="0" max="100" value="90"></label>
+<label><input type="checkbox" id="c1"> Primary source opened and read</label>
+<label><input type="checkbox" id="c2"> Citation actually supports the claim</label>
+<label><input type="checkbox" id="c3"> Number matches the source exactly</label>
+<label><input type="checkbox" id="c4"> Method can be rerun / replicated</label>
+<label><input type="checkbox" id="c5"> Independent (not same-family) judge or replication</label>
+<button id="check">Check</button>
+<div id="checkOut"></div></div>
+
+<div class="card"><h2>3. Counter-evidence Decoder</h2>
+<p class="sub">How each headline shrinks, and how to install the real skills.</p>
+<div id="decoder"></div>
+<h3>Install</h3>
+<pre class="code">npx skills add google-gemini/demolab --skill deep-research
+npx skills add google-gemini/demolab --skill gemini-frontend-design
+npx skills add google-gemini/demolab --skill nano-banana-parallax
+npx skills add google-gemini/demolab --skill research-visuals
+# or via Context7, Antigravity, Claude Code, Cursor, OpenAI Codex</pre>
+<p class="sub">Repo: github.com/google-gemini/demolab (Apache-2.0, created Oct 20, 2026; 12,116 stars / 752 forks / 12 commits at check time). Not an officially supported Google product.</p>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const theme=$('theme');theme.value=localStorage.getItem('demolab-theme')||'paper';document.documentElement.dataset.theme=theme.value;
+theme.onchange=()=>{document.documentElement.dataset.theme=theme.value;localStorage.setItem('demolab-theme',theme.value);};
+const SKILLS={
+ 'deep-research':'Multi-agent research: parallel subagents search, verify primary sources, synthesize cited reports.',
+ 'gemini-frontend-design':'Polished websites/apps: opening screen, layout, color, typography, imagery, copy, motion.',
+ 'nano-banana-parallax':'Scroll-driven 4K multi-plane 2.5D parallax sites, RGBA pipeline, Playwright contrast QA.',
+ 'research-visuals':'Verified evidence into charts, diagrams, cutaways, illustrations, maps; tables stay native.'};
+const PLANS={
+ research:['deep-research'],
+ site:['gemini-frontend-design'],
+ story:['gemini-frontend-design','nano-banana-parallax'],
+ visuals:['deep-research','research-visuals'],
+ full:['deep-research','research-visuals','gemini-frontend-design','nano-banana-parallax']};
+$('compose').onclick=()=>{
+ const loaded=PLANS[$('task').value], all=Object.keys(SKILLS);
+ const skipped=all.filter(s=>!loaded.includes(s));
+ $('composeOut').innerHTML='<div class="stats"><div class="stat"><b>'+loaded.length+' / 4</b>skills loaded</div><div class="stat"><b>'+skipped.length+'</b>left unloaded (no bloat)</div><div class="stat"><b>1 card at a time</b>versioned, swappable, reviewable</div></div>'
+ +loaded.map(s=>'<div class="row"><b>'+s+'</b> — '+SKILLS[s]+'<br><span class="mono">npx skills add google-gemini/demolab --skill '+s+'</span></div>').join('')
+ +(skipped.length?'<p class="sub">Not loaded: '+skipped.join(', ')+' — the giant-prompt version would carry all four crafts in every prompt, fragile and hard to reuse.</p>':'<p class="sub">All four loaded — justified only because the task genuinely spans all four crafts.</p>');
+};
+const PRESETS={deep:90,front:67,vis:98,custom:50};
+$('preset').onchange=()=>{$('pref').value=PRESETS[$('preset').value];$('prefVal').textContent=$('pref').value;};
+$('pref').oninput=()=>$('prefVal').textContent=$('pref').value;
+$('check').onclick=()=>{
+ const pref=+$('pref').value, checks=[$('c1'),$('c2'),$('c3'),$('c4'),$('c5')].filter(c=>c.checked).length;
+ let verdict,cls,why;
+ if(checks===5){verdict='VERIFIED';cls='ok';why='Primary source, citation, number, rerunnable method, and independent check all present. Preference is now decoration, not evidence.';}
+ else if(checks>=3){verdict='NEEDS CHECK';cls='warning';why=checks+'/5 verification steps done. Finish the checklist before treating the claim as right — the '+pref+'% preference score does not fill the gaps.';}
+ else{verdict='PREFERENCE ONLY';cls='fail';why='Only '+checks+'/5 verification steps done. A '+pref+'% judge-preference win measures what a judge liked, not what is true. Same-family judges inflate it further.';}
+ $('checkOut').innerHTML='<div class="bar" style="width:'+pref+'%"></div><p>Preference: <b>'+pref+'%</b> &nbsp; Verification: <b>'+checks+'/5</b></p><p class="verdict '+cls+'">'+verdict+'</p><p>'+why+'</p>';
+};
+const ROWS=[
+ ['">90% preferred" (deep-research)','Hundreds of blind evals, Gemini 4 models, Gemini/AI judges. Self-reported, in-distribution, no independent replication.'],
+ ['"67% / 75% preferred" (frontend-design)','User preference for polish. Taste, house style lock-in risk — good typography can hide a weak claim.'],
+ ['"97.5% win rate" (research-visuals)','78/80 directed comparisons vs Mermaid diagrams; 54-17-7 vs an earlier 57-line version. AI-judge preference, not factual accuracy.'],
+ ['"100% accuracy" (DeepSearchQA 5/5)','A tiny 5-item subset. Do not read as general factual accuracy. 0 visuals on text-only prompts is the cleaner signal.'],
+ ['"12,116 stars"','Volatile, 12 commits, young repo. Popularity is not correctness. Not an officially supported Google product.'],
+ ['Gate verdict','Soft / no gate: preference judgements, votes, tool-runs-as-described. Infrastructure without a discovery verdict — no new math claimed.']];
+$('decoder').innerHTML=ROWS.map(r=>'<div class="row"><b>'+r[0]+'</b><br>'+r[1]+'</div>').join('');
+</script></body></html>
