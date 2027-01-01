@@ -86,8 +86,12 @@ fn render(root: &Path, mut request: Value) -> (String, Vec<u8>) {
     assert!(!js.to_ascii_lowercase().contains("</script"), "unsafe script terminator");
 
     let js = if request["edition"] == "gen2" {
-        swap(&js,"community-likeness-gen1/likeness-community/generation-1",
-                 "community-likeness-gen2/likeness-community/generation-2")
+        // The same AH/1 source can be checked out on either community branch.
+        let previous = "community-likeness-gen1/likeness-community/generation-1";
+        let current = "community-likeness-gen2/likeness-community/generation-1";
+        assert_eq!(js.matches(previous).count() + js.matches(current).count(), 1);
+        let from = if js.contains(previous) { previous } else { current };
+        swap(&js, from, "community-likeness-gen2/likeness-community/generation-2")
     } else { js };
     let template = swap(&src("template.html"), "connect-src 'none'", "connect-src 'self'");
     let template = swap(&template, "No sign-in or connection is required.",
