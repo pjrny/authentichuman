@@ -5,6 +5,8 @@ on:
     paths:
       - 'likeness-community/generation-2/**'
       - '!likeness-community/generation-2/*.md'
+      - '!likeness-community/generation-2/round-4/**'
+      - 'likeness-community/generation-1/src/**'
       - '!likeness-community/generation-2/results/**'
       - '.github/workflows/likeness-gen2.yml'
 permissions:
@@ -20,6 +22,11 @@ jobs:
       - uses: actions/checkout@v6
         with:
           persist-credentials: false
+          fetch-depth: 0
+      - name: Materialize the unchanged Generation 1 controls
+        run: |
+          git worktree add --detach "$RUNNER_TEMP/holdovers" 9528ffbb750cc40d13ec9deb2566b490a74b9343
+          echo "AH_CONTROL_ROOT=$RUNNER_TEMP/holdovers/likeness-community/generation-1" >> "$GITHUB_ENV"
       - uses: actions/setup-node@v6
         with:
           node-version: 22

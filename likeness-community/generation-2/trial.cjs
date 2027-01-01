@@ -7,6 +7,9 @@ const {gzipSync}=require('node:zlib');
 const {root,hash,build,confirm}=require('./build.cjs');
 const {profiles,plan,inspect}=require('./planner.cjs');
 const {modes:oldModes,twoFiles:oldSplit}=require('../benchmark-lab/generate.cjs');
+// A control must continue to use its historical site sources. Verify both
+// rendered digests against run-03 even when supplied an explicit checkout.
+const controlRoot=process.env.AH_CONTROL_ROOT?resolve(process.env.AH_CONTROL_ROOT):root;
 const controls=['split','rustlazy'],defs=Object.keys(profiles),keys=[...controls,...defs];
 const g1=require('../benchmark-lab/results/run-03.json');
 const engine=require('../generation-1/src/desk-engine.js');
@@ -81,8 +84,8 @@ async function run(temp){
   const emit=(id,out)=>{
     const t=process.hrtime.bigint();
     let trace;
-    if(id==='split')cmd(process.execPath,[resolve(__dirname,'../benchmark-lab/generate.cjs'),'split',root,out]);
-    else if(id==='rustlazy')cmd(process.env.AH_RUST_G1,[root,out,'--lazy']);
+    if(id==='split')cmd(process.execPath,[resolve(__dirname,'../benchmark-lab/generate.cjs'),'split',controlRoot,out]);
+    else if(id==='rustlazy')cmd(process.env.AH_RUST_G1,[controlRoot,out,'--lazy']);
     else trace=JSON.parse(cmd(process.execPath,[join(__dirname,'build.cjs'),id,out]));
     return {ms:nn(Number(process.hrtime.bigint()-t)/1e6),trace};
   };
