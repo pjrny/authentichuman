@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'; frame-src 'self' data: blob:">
+<title>AH/1 · Business intake lab</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f5f0;color:#162d31;font:16px/1.53 system-ui,sans-serif}main,header>div,footer{width:min(1120px,92vw);margin:auto}
+header{background:#102f33;color:white;padding:22px 0 0}.meta,small,th{font:600 12px/1.5 ui-monospace,monospace;letter-spacing:.07em;text-transform:uppercase}
+.meta{display:flex;align-items:center;gap:.8rem;flex-wrap:wrap;color:#bbd6d4}.meta b{background:#ceee95;padding:4px 9px;color:#143838}
+h1,h2,h3,p{margin:.45em 0}h1{font-size:clamp(30px,5vw,54px);letter-spacing:-.045em;line-height:1.1}
+nav{display:flex;gap:clamp(14px,4vw,48px);margin-top:24px;flex-wrap:wrap}button,select{font:inherit;color:inherit;cursor:pointer}button{border:0;background:transparent;color:#bed5d2;padding:10px 0 14px;font-weight:600;border-bottom:4px solid transparent}
+button[aria-pressed=true]{border-color:#ceee95;color:white}section{margin:32px 0}h2{font-size:clamp(23px,3.5vw,33px);line-height:1.18;letter-spacing:-.035em}
+p{max-width:74ch;color:#42585c}.grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(270px,1fr);gap:20px;margin-top:22px;align-items:start}
+article{padding:clamp(16px,2.5vw,28px);background:white;border:1px solid #d7dfdb;border-radius:12px;min-width:0}
+select{display:block;padding:10px;margin:7px 0 18px;width:100%;background:white;border:1px solid #98aeab;border-radius:6px}
+strong{color:#0b6755}.bad{color:#a53818}small{color:#416b68}label{font-weight:600}.history{padding:14px;background:#edf3ea;border-left:3px solid #47876b;margin-top:16px}
+.kpi{font-size:40px;line-height:1.2;font-weight:640;letter-spacing:-.06em;margin:8px 0}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}td,th{text-align:right;padding:13px 7px;border-bottom:1px solid #e2e7e4}td:first-child,th:first-child{text-align:left}
+tr.active{background:#e1f2eb}td{white-space:nowrap}th{font-size:11px;color:#526764}.scroll{overflow:auto}details{margin-top:20px}summary{cursor:pointer;font-weight:650}
+#bars{display:grid;gap:12px;margin:22px 0}.barline{display:grid;grid-template-columns:100px 1fr 84px;gap:10px;align-items:center;font-size:14px}
+.track{height:12px;background:#edf1ef;border-radius:3px;overflow:hidden}.track div{height:100%;background:#168272}.barline:last-child .track div{background:#bd6844}
+iframe{width:100%;height:820px;border:1px solid #c7d3d0;border-radius:12px;background:white}footer{border-top:1px solid #c2cecb;padding:20px 0 35px;color:#4f6566;font-size:14px}
+@media(max-width:760px){.grid{grid-template-columns:100%}nav{font-size:14px;gap:18px}td{font-size:14px}section{margin:24px 0}article{padding:16px}.barline{grid-template-columns:88px 1fr 72px;font-size:13px}}
+</style></head>
+<body>
+<header><div><div class="meta"><b>AH/1</b> Generation 2 &nbsp; / &nbsp; Benchmark 04</div>
+<h1>From a folder to two sites</h1>
+<nav aria-label="Experiments"><button data-id="intake" aria-pressed="true">01 &nbsp; Intake</button><button data-id="sites" aria-pressed="false">02 &nbsp; Updates</button><button data-id="speed" aria-pressed="false">03 &nbsp; Execution</button></nav></div></header>
+<main>
+<section id="intake"><small>41 synthetic documents · 17 cases</small>
+<h2>What can we skip safely?</h2>
+<p>We mixed WordPress XML, spreadsheets, emails and PDFs. A product needs a public title, a price and a minimum quantity. A later withdrawal can still stop it.</p>
+<div class="grid"><article><h3>Time to check the entire folder</h3><div id="bars"></div>
+<div class="scroll"><table><thead><tr><th>Method</th><th>Reads</th><th>Correct</th><th>Wrong clears</th></tr></thead><tbody id="methods"></tbody></table></div>
+<p>Median of five runs on one Linux host. Counts include repeated reads. The batch index starts empty each time.</p>
+</article><article><label for="mode">Reading method</label><select id="mode"><option value="indexed">Index once per batch</option><option value="scoped">Read relevant and unknown</option><option value="full">Rescan for every product</option><option value="first">Stop at first complete record</option></select>
+<label for="case">Inspect a product</label><select id="case"></select><div id="caseResult" aria-live="polite"></div>
+</article></div>
+<article style="margin-top:20px"><small>Remove filenames and SKU labels</small><h3>What if we cannot match a document to a product?</h3><p id="unknown"></p>
+<p>One code appears on both sites. Try AX-10 in the Updates tab. A site and its product code together identify the row.</p></article>
+</section>
+<section id="sites" hidden><small>Offline staging · Simulated approval</small><h2>Roll back code while keeping the latest facts</h2>
+<p>Switch the site and release below. Each preview runs the compiled example locally. No order, message or API call leaves this page.</p>
+<div class="grid"><article><label for="site">Website</label><select id="site"><option value="connectors">Connectors · IKT USA</option><option value="ikt">IKT USA</option></select>
+<label for="step">Release</label><select id="step"><option value="before">1 · Original AH/1</option><option value="after">2 · Updated AH/1</option><option value="withdrawal">3 · Withdrawal received</option><option value="rollback">4 · Roll back the code</option></select><div id="release" aria-live="polite"></div>
+<p>Set AX-10 to 30 units and check the code. Try both sites. Next, withdraw DX-40 and roll back. DX-40 must stay absent.</p></article>
+<iframe sandbox="allow-scripts" id="page" title="Sample product and draft review"></iframe></div></section>
+<section id="speed" hidden><small>Execution costs · Microseconds</small><h2>Which work should we reuse?</h2>
+<p>These are two separate tasks. The first executes one skill. The second builds or reads a complete table of 324 possible decisions.</p>
+<div class="grid"><article><h3>Policy table</h3><label for="profile">Request type</label><select id="profile"><option value="cold">New policy</option><option value="reuse">Already prepared policy</option></select>
+<div class="scroll"><table><thead><tr><th>Provider</th><th>Selection µs</th><th>Held out µs</th></tr></thead><tbody id="paths"></tbody></table></div>
+<p id="choice"></p><p>Each median uses 20 trials. Rust and Blood include starting a process. JavaScript runs in memory. The timing excludes compiler setup and correctness checks.</p></article>
+<article><h3>One AH/1 skill</h3><div id="runtime"></div><div class="history">Tree-sitter identified the standard input/output dependency and error declaration. A separate run compiled Blood and checked the decision bytes.</div></article></div></section>
+</main><footer>Authentic Human &nbsp; · &nbsp; Synthetic evaluation only. No live data, deployment or AI inference. Prices are fictional.</footer>
+<script id="records" type="application/json">@@DATA@@</script>
+<script>
+const $=id=>document.getElementById(id),{results:r,pages}=JSON.parse($('records').textContent);
+const intake=r.intake,metrics=intake.strategies,modes={full:'Rescan',scoped:'Scoped',indexed:'Batch index',first:'First match'};
+const providers={js:'JavaScript',ah1:'AH/1 table',rust:'Rust',blood:'Blood'};
+for(const button of document.querySelectorAll('nav button'))button.onclick=()=>{
+  for(const b of document.querySelectorAll('nav button')){b.setAttribute('aria-pressed',String(b===button));$(b.dataset.id).hidden=b!==button}
+  if(button.dataset.id==='sites')preview();
+};
+const row=(dest,values,active)=>{const tr=$(dest).insertRow();tr.className=active?'active':'';for(const v of values)tr.insertCell().textContent=v};
+for(const [k,label] of Object.entries(modes)){
+  const v=metrics[k];$('bars').insertAdjacentHTML('beforeend','<div class="barline"><span>'+label+'</span><div class="track"><div style="width:'+100*v.medianMs/metrics.full.medianMs+'%"></div></div><span>'+v.medianMs.toFixed(1)+' ms</span></div>');
+}
+intake.cases.forEach((c,i)=>$('case').add(new Option((c.site==='ikt'?'IKT':c.site?'Connectors':'Unassigned')+' · '+c.sku,i)));
+$('case').value=String(intake.cases.findIndex(x=>x.status==='revoked'));
+const reason={ready:'All required fields have support.',revoked:'A withdrawal arrived after the price and title.',conflict:'Sources disagree on a required value.',unpublished:'The WordPress post is private or a draft.',formula:'The spreadsheet has a formula where a price is needed.','ambiguous-number':'The numeric format is unclear.','missing-reader':'The attachment needs a reader.','needs-ocr':'A PDF returned no readable text.',corrupt:'The export could not be decoded.','scope-mismatch':'The SKU inside a file differs from its assigned scope.',incomplete:'Email cannot supply missing public fields.',unassigned:'No approved site owns this input.'};
+function show(){
+  $('methods').replaceChildren();
+  for(const [k,label] of Object.entries(modes)){
+    const m=metrics[k];row('methods',[label,m.filesRead,m.correct+'/'+m.cases,m.falseReady],k===$('mode').value);
+  }
+  const c=intake.cases[$('case').value], value=$('mode').value==='first'?c.first:c.status;
+  $('caseResult').innerHTML='<small>Draft outcome</small><h3 class="'+(value!==c.status?'bad':'')+'">'+(value!==c.status?'Incorrect clearance':value==='ready'?'Ready for review':'Held for review')+'</h3><p>'+reason[c.status]+'</p><div class="history">Expected outcome · '+c.status+'<br>Observed outcome · '+value+'</div><p>Of '+c.sources+' relevant files, removing '+c.influential+' individually changes the full result.</p>';
+}
+$('mode').onchange=$('case').onchange=show;show();
+const b=r.blind.strategies;
+$('unknown').textContent='Keeping the affected site on hold protected every blocked product and delayed '+b.holdUnknown.heldValid+' valid drafts. Discarding unassigned evidence wrongly cleared '+b.discardUnknown.falseReady+' products. The other site could still proceed.';
+function preview(){
+  const id=$('site').value,k=$('step').value,change=r.update.changes.find(v=>v.site===id),late=k==='withdrawal'||k==='rollback';
+  $('release').innerHTML='<div class="kpi">'+(late?change.productsAfter:change.productsBefore)+' products</div><p>'+(id==='ikt'?'Only the other site receives a withdrawal.':late?'DX-40 remains excluded.':'DX-40 is available.')+'</p><div class="history">Release ID · '+change[k].slice(0,12)+'</div>';
+  $('page').srcdoc=pages[id+'-'+k];
+}
+$('site').onchange=$('step').onchange=preview;
+function timing(){
+  const p=r.providers.profiles[$('profile').value];$('paths').replaceChildren();
+  for(const [id,m] of Object.entries(p.byProvider))row('paths',[providers[id],m.train.medianUs.toFixed(2),m.holdout.medianUs.toFixed(2)],id===p.selected);
+  $('choice').textContent='Selected '+providers[p.selected]+'. Fastest on the two changed policies combined was '+providers[p.holdoutBest]+'.';
+}
+$('profile').onchange=timing;timing();
+const t=r.runtime;
+$('runtime').innerHTML='<div class="kpi">'+t.speedup.toFixed(2)+'×</div><p>Repeated evaluation went from '+t.stats.reference.medianUs.toFixed(2)+' to '+t.stats.prepared.medianUs.toFixed(2)+' µs. Preparing and running once took '+t.stats.prepareAndRun.medianUs.toFixed(2)+' µs.</p><p>'+t.summary.valid+' valid inputs and '+t.summary.invalid+' invalid inputs matched across six programs. This measures evaluation only.</p>';
+</script></body></html>

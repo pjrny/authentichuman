@@ -71,3 +71,7 @@ jobs:
           set -o pipefail
           node providers.cjs > "$RUNNER_TEMP/run/providers.json"
           node report.cjs "$RUNNER_TEMP/run"
+      - name: Replay the four intake modes and eight site snapshots offline
+        run: |
+          node lab.cjs "$RUNNER_TEMP/run" "$RUNNER_TEMP/ah1-lab.html"
+          NODE_PATH="$RUNNER_TEMP/qa/node_modules" AH_CHROME="$(which google-chrome)" node ui-test.cjs "$RUNNER_TEMP/ah1-lab.html"

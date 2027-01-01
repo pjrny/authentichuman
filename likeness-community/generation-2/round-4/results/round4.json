@@ -1,0 +1,991 @@
+{
+  "intake": {
+    "documents": 41,
+    "strategies": {
+      "first": {
+        "bytesRead": 141694,
+        "cases": 17,
+        "correct": 10,
+        "falseReady": 7,
+        "filesRead": 44,
+        "medianMs": 88.235,
+        "ready": 11,
+        "samplesMs": [
+          88.119,
+          88.136,
+          88.235,
+          89.172,
+          88.754
+        ]
+      },
+      "full": {
+        "bytesRead": 1072828,
+        "cases": 17,
+        "correct": 17,
+        "falseReady": 0,
+        "filesRead": 498,
+        "medianMs": 700.141,
+        "ready": 4,
+        "samplesMs": [
+          705.826,
+          699.215,
+          700.141,
+          702.087,
+          696.359
+        ]
+      },
+      "indexed": {
+        "bytesRead": 81770,
+        "cases": 17,
+        "correct": 17,
+        "falseReady": 0,
+        "filesRead": 39,
+        "medianMs": 53.965,
+        "ready": 4,
+        "samplesMs": [
+          53.965,
+          53.978,
+          53.912,
+          54.331,
+          53.494
+        ]
+      },
+      "scoped": {
+        "bytesRead": 151581,
+        "cases": 17,
+        "correct": 17,
+        "falseReady": 0,
+        "filesRead": 53,
+        "medianMs": 97.98,
+        "ready": 4,
+        "samplesMs": [
+          97.499,
+          97.776,
+          98.616,
+          98.426,
+          97.98
+        ]
+      }
+    },
+    "proposal": {
+      "ambiguousUnscopedSkus": 1,
+      "candidateKey": [
+        "site",
+        "sku"
+      ],
+      "casesWithField": {
+        "minQty": 13,
+        "priceCents": 13,
+        "title": 14
+      },
+      "entity": "product",
+      "requiresApproval": true
+    },
+    "missingCapabilities": {
+      "missing-reader": 1,
+      "needs-ocr": 1
+    },
+    "revision": [
+      [
+        "connectors",
+        "DX-40",
+        "ready",
+        "revoked"
+      ]
+    ],
+    "cases": [
+      {
+        "site": "ikt",
+        "sku": "AX-10",
+        "status": "ready",
+        "first": "ready",
+        "sources": 3,
+        "influential": 1
+      },
+      {
+        "site": "ikt",
+        "sku": "BX-20",
+        "status": "ready",
+        "first": "ready",
+        "sources": 2,
+        "influential": 2
+      },
+      {
+        "site": "connectors",
+        "sku": "AX-10",
+        "status": "ready",
+        "first": "ready",
+        "sources": 2,
+        "influential": 2
+      },
+      {
+        "site": "connectors",
+        "sku": "DX-40",
+        "status": "ready",
+        "first": "ready",
+        "sources": 3,
+        "influential": 2
+      },
+      {
+        "site": "ikt",
+        "sku": "EX-50",
+        "status": "conflict",
+        "first": "ready",
+        "sources": 3,
+        "influential": 2
+      },
+      {
+        "site": "ikt",
+        "sku": "FX-60",
+        "status": "revoked",
+        "first": "ready",
+        "sources": 3,
+        "influential": 1
+      },
+      {
+        "site": "ikt",
+        "sku": "GX-70",
+        "status": "unpublished",
+        "first": "unpublished",
+        "sources": 2,
+        "influential": 1
+      },
+      {
+        "site": "ikt",
+        "sku": "HX-80",
+        "status": "unpublished",
+        "first": "unpublished",
+        "sources": 2,
+        "influential": 1
+      },
+      {
+        "site": "ikt",
+        "sku": "IX-90",
+        "status": "formula",
+        "first": "formula",
+        "sources": 2,
+        "influential": 1
+      },
+      {
+        "site": "ikt",
+        "sku": "JX-10",
+        "status": "ambiguous-number",
+        "first": "ambiguous-number",
+        "sources": 2,
+        "influential": 1
+      },
+      {
+        "site": "ikt",
+        "sku": "KX-20",
+        "status": "missing-reader",
+        "first": "ready",
+        "sources": 3,
+        "influential": 1
+      },
+      {
+        "site": "ikt",
+        "sku": "LX-30",
+        "status": "needs-ocr",
+        "first": "ready",
+        "sources": 3,
+        "influential": 1
+      },
+      {
+        "site": "ikt",
+        "sku": "MX-40",
+        "status": "corrupt",
+        "first": "ready",
+        "sources": 3,
+        "influential": 1
+      },
+      {
+        "site": "ikt",
+        "sku": "NX-50",
+        "status": "scope-mismatch",
+        "first": "ready",
+        "sources": 3,
+        "influential": 1
+      },
+      {
+        "site": "ikt",
+        "sku": "OX-60",
+        "status": "conflict",
+        "first": "ready",
+        "sources": 3,
+        "influential": 2
+      },
+      {
+        "site": "ikt",
+        "sku": "PX-70",
+        "status": "incomplete",
+        "first": "incomplete",
+        "sources": 2,
+        "influential": 0
+      },
+      {
+        "site": null,
+        "sku": "QX-80",
+        "status": "unassigned",
+        "first": "unassigned",
+        "sources": 0,
+        "influential": 0
+      }
+    ]
+  },
+  "blind": {
+    "permitted": 39,
+    "detected": {
+      "xlsx": 14,
+      "xml": 17,
+      "pdf": 4,
+      "eml": 3,
+      "unknown": 1
+    },
+    "identities": 17,
+    "blockedSites": [
+      "ikt"
+    ],
+    "proposal": {
+      "entity": "product",
+      "fields": [
+        "minQty",
+        "priceCents",
+        "title"
+      ],
+      "candidateKey": [
+        "site",
+        "sku"
+      ],
+      "crossSiteCollisions": [
+        "AX-10"
+      ],
+      "reviewRequired": true
+    },
+    "strategies": {
+      "holdUnknown": {
+        "validDrafts": 2,
+        "falseReady": 0,
+        "heldValid": 2,
+        "incorrect": []
+      },
+      "discardUnknown": {
+        "validDrafts": 4,
+        "falseReady": 4,
+        "heldValid": 0,
+        "incorrect": [
+          [
+            "ikt",
+            "KX-20"
+          ],
+          [
+            "ikt",
+            "LX-30"
+          ],
+          [
+            "ikt",
+            "MX-40"
+          ],
+          [
+            "ikt",
+            "NX-50"
+          ]
+        ]
+      }
+    }
+  },
+  "syntax": {
+    "scope": "syntax_only",
+    "source": "main.blood",
+    "functions": [
+      {
+        "lines": [
+          6,
+          37
+        ],
+        "name": "main",
+        "parameters": "()",
+        "return": "u8",
+        "needs": [
+          "needs { std.sys.Stdio }"
+        ],
+        "fails": [
+          "fails { std.sys.IoError }"
+        ]
+      }
+    ],
+    "tree_sitter": "0.25.2",
+    "tree_sitter_blood": "0.1.4",
+    "checks": {
+      "main": true,
+      "probe": true,
+      "missing_brace_rejected": true
+    },
+    "ok": true
+  },
+  "runtime": {
+    "node": "v24.22.3",
+    "summary": {
+      "programs": 6,
+      "valid": 1118,
+      "invalid": 138,
+      "rejectedPrograms": 24
+    },
+    "stats": {
+      "reference": {
+        "q1Us": 1.44727,
+        "medianUs": 1.46637,
+        "q3Us": 1.60578,
+        "samplesUs": [
+          1.77253,
+          1.64959,
+          1.98223,
+          1.60578,
+          1.49539,
+          2.66244,
+          1.44809,
+          1.44727,
+          1.55271,
+          1.51578,
+          2.29072,
+          1.44517,
+          1.43145,
+          1.49529,
+          1.43907,
+          1.46637,
+          1.45883,
+          1.45137,
+          1.45156,
+          1.44238,
+          1.43465
+        ]
+      },
+      "prepared": {
+        "q1Us": 0.44109,
+        "medianUs": 0.451,
+        "q3Us": 0.67063,
+        "samplesUs": [
+          0.90629,
+          0.67063,
+          0.79753,
+          0.45407,
+          1.13036,
+          0.77401,
+          0.44301,
+          0.44345,
+          0.4361,
+          0.43094,
+          0.4534,
+          0.41757,
+          0.4448,
+          0.51309,
+          0.451,
+          0.48289,
+          0.44185,
+          0.44109,
+          0.68717,
+          0.43958,
+          0.43348
+        ]
+      },
+      "prepareAndRun": {
+        "q1Us": 10.91145,
+        "medianUs": 11.93192,
+        "q3Us": 13.17467,
+        "samplesUs": [
+          14.2851,
+          13.17467,
+          20.18112,
+          23.10737,
+          24.55631,
+          12.95099,
+          11.93192,
+          12.01204,
+          12.26321,
+          12.16963,
+          15.81125,
+          11.78188,
+          11.44886,
+          10.87726,
+          10.86831,
+          10.72197,
+          10.65772,
+          11.46445,
+          11.10254,
+          10.91145,
+          10.47027
+        ]
+      }
+    },
+    "sink": 486925,
+    "speedup": 3.251374722838137,
+    "estimatedBreakEvenCalls": 12
+  },
+  "update": {
+    "browser": "158.0.8127.88",
+    "offline": true,
+    "networkRequests": 0,
+    "baseline": "a08cc5551a68f17b29d4f17196587aaff3e3a5709a7ff26c619a4086e8fed814",
+    "viewDigest": "b90747e19dfb2a6bd185b6b9d77ca71376dd53210e3a52bcb0d00777b06f4109",
+    "skills": [
+      6,
+      7
+    ],
+    "originalViews": 1068,
+    "newViews": 3,
+    "records": 350,
+    "fields": 7350,
+    "papers": 5,
+    "pilotRenders": 8,
+    "changes": [
+      {
+        "site": "ikt",
+        "before": "c8d7a793d575bc659d323a2e24f994049ee423bff5cada4dfc24cb5cdb09b241",
+        "after": "1fad7bcfc12a4071b5880f5d32a99a2fb447d003d724137d583a4d389d678764",
+        "withdrawal": "1fad7bcfc12a4071b5880f5d32a99a2fb447d003d724137d583a4d389d678764",
+        "rollback": "c8d7a793d575bc659d323a2e24f994049ee423bff5cada4dfc24cb5cdb09b241",
+        "productsBefore": 2,
+        "productsAfter": 2,
+        "theme": "9ee3b5d445159bc07221d65cc60b1e9f75ee1126d61bb8b1b09296e9ca318c11"
+      },
+      {
+        "site": "connectors",
+        "before": "86993ccca10c9ff86be3d6a654ce8b55338e07c0b8a4b05ee934a68913ae5a02",
+        "after": "9f0e24f402daecea8d9835f4298271e393a84f11240a99904dc81593900e7a7a",
+        "withdrawal": "51106472647474e0fb00a93899cdc2e24f86c748560ccdf2bf3da8dc4aa9357a",
+        "rollback": "64e2ed72c2ac59707e806bb0f770f2fca733ab70692a598ba28e609ba07fc5ba",
+        "productsBefore": 2,
+        "productsAfter": 1,
+        "theme": "47c2744ee455e1e27d87ed8f7b801d9f0bda3642b074cd8f33ac5dc442ec286d"
+      }
+    ],
+    "refusals": [
+      "no-review",
+      "altered-page",
+      "stale-writer",
+      "wrong-site",
+      "unknown-schema",
+      "private-field",
+      "no-review",
+      "altered-page",
+      "stale-writer",
+      "wrong-site",
+      "unknown-schema",
+      "private-field",
+      "obsolete-data-rollback"
+    ],
+    "approval": "simulated",
+    "externalWrites": 0
+  },
+  "providers": {
+    "schema": "ah1/providers/1",
+    "environment": {
+      "node": "v24.22.3",
+      "os": "linux",
+      "arch": "x64",
+      "cpu": "AMD EPYC 7763 64-Core Processor"
+    },
+    "rows": 324,
+    "checksum": "0299dc2d4989405d8fbd7891721ebd3957149f53ac490479c8e44529c2b116bf",
+    "policy": "b30c62f2fc913b802e9960697fdf713d6d80c410e7ddb876bddd4d3ea0a0bf41",
+    "checks": {
+      "allMasks": true,
+      "corruptionRejected": true,
+      "truncationRejected": true,
+      "unknownRejected": true,
+      "staleCacheRejected": true
+    },
+    "method": "Microseconds per 324-mask batch. Fastest training median after 8 warmups. 20 training trials, 20 held-out trials alternating expanded media and known fee. JS computes masks directly. AH/1 cold includes full table creation. Reuse copies a prepared table for a preidentified policy. Native includes bridge and launch. Exact verification outside timers. No compiler cost in trial times. This measures delivery paths, not language speed.",
+    "providers": {
+      "js": {
+        "status": "ready"
+      },
+      "ah1": {
+        "status": "ready"
+      },
+      "rust": {
+        "status": "ready",
+        "version": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+        "compileUs": 878063.17,
+        "binarySha256": "fa0860585f7e2d8b6d057813fa67d7a8f4f47107a77b419aee547ff87d93d5ab"
+      },
+      "blood": {
+        "status": "ready",
+        "version": "blood 0.0.28 (#de7e0ab5, store vintage #b6a0044a)",
+        "compileUs": 2492143.953,
+        "binarySha256": "36a83b219c74c4d771fab92de6a9cf8a6cb4bf7b30d8b2cb65e107458214800d"
+      }
+    },
+    "profiles": {
+      "cold": {
+        "selected": "js",
+        "holdoutBest": "js",
+        "regretUs": 0,
+        "holdoutChecksums": [
+          "feb6b74291dcf245fc6e37707e36d4b0e1f10f8b3a51c4323e4c43dece37b835",
+          "cd4abeaa44c9c0b9c8dff3011d619516cee0388f166159aecb916362a655800a"
+        ],
+        "byProvider": {
+          "js": {
+            "train": {
+              "medianUs": 29.545499999999997,
+              "q1Us": 27.902,
+              "q3Us": 45.8655,
+              "samplesUs": [
+                29.174,
+                32.641,
+                28.473,
+                27.621,
+                47.709,
+                41.106,
+                48.43,
+                44.022,
+                25.898,
+                72.154,
+                349.581,
+                28.594,
+                27.892,
+                23.734,
+                27.512,
+                27.912,
+                30.808,
+                29.836,
+                29.255,
+                49.573
+              ]
+            },
+            "holdout": {
+              "medianUs": 33.738,
+              "q1Us": 28.6285,
+              "q3Us": 51.1155,
+              "samplesUs": [
+                73.557,
+                78.165,
+                111.427,
+                28.293,
+                52.248,
+                41.567,
+                29.164,
+                28.964,
+                27.772,
+                30.376,
+                28.002,
+                27.491,
+                48.049,
+                40.225,
+                29.364,
+                49.983,
+                74.949,
+                32.17,
+                35.306,
+                27.811
+              ]
+            }
+          },
+          "ah1": {
+            "train": {
+              "medianUs": 909.028,
+              "q1Us": 761.8689999999999,
+              "q3Us": 1235.8975,
+              "samplesUs": [
+                857.718,
+                943.788,
+                876.993,
+                1505.444,
+                1565.826,
+                1522.406,
+                1253.285,
+                1218.51,
+                809.338,
+                1011.103,
+                686.69,
+                941.063,
+                1086.544,
+                760.887,
+                837.479,
+                698.671,
+                691.799,
+                662.114,
+                762.851,
+                1573.64
+              ]
+            },
+            "holdout": {
+              "medianUs": 731.633,
+              "q1Us": 682.5920000000001,
+              "q3Us": 1011.7094999999999,
+              "samplesUs": [
+                697.008,
+                1041.54,
+                708.25,
+                755.016,
+                955.459,
+                696.968,
+                981.879,
+                673.003,
+                886.652,
+                658.857,
+                925.213,
+                682.652,
+                1313.697,
+                676.42,
+                682.532,
+                1770.959,
+                1242.935,
+                1347.9,
+                705.525,
+                676.039
+              ]
+            }
+          },
+          "rust": {
+            "train": {
+              "medianUs": 2113.9875,
+              "q1Us": 2024.0100000000002,
+              "q3Us": 2442.7335,
+              "samplesUs": [
+                1983.645,
+                2047.173,
+                1967.875,
+                2471.423,
+                2547.675,
+                2535.493,
+                2005.526,
+                1991.218,
+                2136.502,
+                2100.943,
+                2315.871,
+                2127.032,
+                2019.101,
+                2055.579,
+                2414.044,
+                2773.125,
+                2028.919,
+                2146.999,
+                2072.761,
+                2723.17
+              ]
+            },
+            "holdout": {
+              "medianUs": 2311.8059999999996,
+              "q1Us": 2157.188,
+              "q3Us": 2614.645,
+              "samplesUs": [
+                3105.717,
+                2345.218,
+                2164.281,
+                2174.319,
+                2512.049,
+                2171.334,
+                2222.079,
+                2150.095,
+                2124.186,
+                2371.758,
+                2110.731,
+                2096.134,
+                2063.274,
+                2940.066,
+                2632.413,
+                2691.673,
+                2596.877,
+                2742.999,
+                2278.394,
+                2487.103
+              ]
+            }
+          },
+          "blood": {
+            "train": {
+              "medianUs": 2017.393,
+              "q1Us": 1923.5324999999998,
+              "q3Us": 2329.5685000000003,
+              "samplesUs": [
+                1944.171,
+                1843.904,
+                1871.175,
+                1843.724,
+                2284.775,
+                2374.362,
+                2665.485,
+                2861.369,
+                1903.946,
+                2628.756,
+                1977.102,
+                1900.71,
+                1988.895,
+                1947.848,
+                2231.348,
+                2045.891,
+                2188.115,
+                1943.119,
+                2104.57,
+                2444.595
+              ]
+            },
+            "holdout": {
+              "medianUs": 2112.2394999999997,
+              "q1Us": 2022.5865,
+              "q3Us": 2335.5395,
+              "samplesUs": [
+                2113.587,
+                2455.954,
+                2022.877,
+                2215.125,
+                2022.296,
+                2508.482,
+                2103.738,
+                2081.828,
+                1978.364,
+                2110.892,
+                1973.767,
+                2015.754,
+                1967.685,
+                2538.438,
+                2616.261,
+                2600.984,
+                2183.236,
+                2183.747,
+                2129.536,
+                2071.589
+              ]
+            }
+          }
+        }
+      },
+      "reuse": {
+        "selected": "ah1",
+        "holdoutBest": "ah1",
+        "regretUs": 0,
+        "holdoutChecksums": [
+          "feb6b74291dcf245fc6e37707e36d4b0e1f10f8b3a51c4323e4c43dece37b835",
+          "cd4abeaa44c9c0b9c8dff3011d619516cee0388f166159aecb916362a655800a"
+        ],
+        "byProvider": {
+          "js": {
+            "train": {
+              "medianUs": 29.535,
+              "q1Us": 28.7535,
+              "q3Us": 31.604,
+              "samplesUs": [
+                28.563,
+                31.599,
+                29.505,
+                30.176,
+                29.935,
+                24.475,
+                28.944,
+                89.928,
+                29.224,
+                30.897,
+                28.964,
+                29.125,
+                37.009,
+                25.938,
+                29.565,
+                56.516,
+                28.102,
+                31.609,
+                34.104,
+                26.75
+              ]
+            },
+            "holdout": {
+              "medianUs": 30.241500000000002,
+              "q1Us": 29.345,
+              "q3Us": 31.774,
+              "samplesUs": [
+                37.4,
+                31.568,
+                31.328,
+                33.563,
+                30.817,
+                26.911,
+                30.076,
+                28.633,
+                30.407,
+                31.99,
+                31.509,
+                29.835,
+                31.98,
+                60.553,
+                30.006,
+                29.996,
+                29.275,
+                29.325,
+                29.365,
+                27.731
+              ]
+            }
+          },
+          "ah1": {
+            "train": {
+              "medianUs": 2.715,
+              "q1Us": 2.3695000000000004,
+              "q3Us": 2.931,
+              "samplesUs": [
+                2.514,
+                3.396,
+                2.885,
+                2.514,
+                2.825,
+                2.926,
+                1.062,
+                4.128,
+                2.905,
+                2.374,
+                2.936,
+                2.184,
+                3.196,
+                3.056,
+                0.932,
+                2.575,
+                2.214,
+                2.365,
+                2.685,
+                2.745
+              ]
+            },
+            "holdout": {
+              "medianUs": 2.8200000000000003,
+              "q1Us": 2.5645,
+              "q3Us": 3.301,
+              "samplesUs": [
+                3.176,
+                26.47,
+                3.777,
+                2.736,
+                4.047,
+                2.605,
+                1.342,
+                2.916,
+                2.545,
+                2.605,
+                3.136,
+                2.765,
+                2.875,
+                3.076,
+                0.992,
+                4.348,
+                2.214,
+                2.584,
+                2.314,
+                3.426
+              ]
+            }
+          },
+          "rust": {
+            "train": {
+              "medianUs": 2191.6175000000003,
+              "q1Us": 2165.8785,
+              "q3Us": 2234.8625,
+              "samplesUs": [
+                2188.055,
+                2697.194,
+                2242.657,
+                2191.212,
+                2203.845,
+                2479.438,
+                2183.236,
+                2172.266,
+                2204.657,
+                2144.996,
+                2110.681,
+                2227.068,
+                2277.121,
+                2265.029,
+                2171.144,
+                2133.534,
+                2114.799,
+                2192.023,
+                2214.434,
+                2160.613
+              ]
+            },
+            "holdout": {
+              "medianUs": 2211.925,
+              "q1Us": 2190.259,
+              "q3Us": 2312.3375,
+              "samplesUs": [
+                2589.914,
+                2703.515,
+                2283.364,
+                2185.901,
+                2248.638,
+                2220.516,
+                2203.475,
+                2495.517,
+                2196.27,
+                2194.617,
+                2341.311,
+                2208.103,
+                2236.656,
+                2351.52,
+                2210.447,
+                2213.403,
+                2151.938,
+                2145.767,
+                2156.777,
+                2149.925
+              ]
+            }
+          },
+          "blood": {
+            "train": {
+              "medianUs": 2091.024,
+              "q1Us": 2052.8985000000002,
+              "q3Us": 2127.147,
+              "samplesUs": [
+                2111.953,
+                2170.052,
+                2037.314,
+                2041.663,
+                2074.694,
+                2059.626,
+                2090.314,
+                2133.744,
+                2063.173,
+                2054.276,
+                2410.58,
+                2091.734,
+                2095.493,
+                2120.55,
+                2051.521,
+                2006.086,
+                2050.749,
+                2180.766,
+                2144.083,
+                2095.733
+              ]
+            },
+            "holdout": {
+              "medianUs": 2100.577,
+              "q1Us": 2069.6645,
+              "q3Us": 2192.2075,
+              "samplesUs": [
+                2615.992,
+                2639.315,
+                2525.192,
+                2122.253,
+                2176.092,
+                2095.462,
+                2054.397,
+                2061.379,
+                2046.14,
+                2208.323,
+                2090.203,
+                2118.836,
+                2680.482,
+                2101.373,
+                2134.726,
+                2063.403,
+                2049.938,
+                2075.926,
+                2099.781,
+                2088.74
+              ]
+            }
+          }
+        }
+      }
+    }
+  }
+}

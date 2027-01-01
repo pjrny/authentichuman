@@ -1,0 +1,793 @@
+{
+  "env": {
+    "node": "v22.23.5",
+    "os": "linux",
+    "cpu": "AMD EPYC 7763 64-Core Processor",
+    "blood": "blood 0.0.28 (#de7e0ab5, store vintage #b6a0044a)",
+    "rust": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+    "compileMs": {
+      "blood": 1143.211,
+      "rustGen1": 1374.097,
+      "rustGen2": 4718.547
+    },
+    "commit": "a675563ad995ff362cc274b7db15f21f7e00bc26",
+    "run": "53192818022",
+    "browser": "158.0.8127.88"
+  },
+  "controls": [
+    "split",
+    "rustlazy"
+  ],
+  "definitions": {
+    "outcome": {
+      "contracts": [
+        {
+          "name": "compile-community",
+          "version": 1,
+          "inputs": [],
+          "outputs": [
+            "Community/1"
+          ],
+          "effects": [
+            "read-snapshot"
+          ],
+          "failure": "reject",
+          "externalEffects": []
+        },
+        {
+          "name": "evaluate-policy",
+          "version": 1,
+          "inputs": [
+            {
+              "from": "compile-community",
+              "type": "Community/1"
+            }
+          ],
+          "outputs": [
+            "DeskRuntime/1"
+          ],
+          "effects": [
+            "read-snapshot"
+          ],
+          "failure": "reject",
+          "externalEffects": []
+        },
+        {
+          "name": "generate-site",
+          "version": 1,
+          "inputs": [
+            {
+              "from": "compile-community",
+              "type": "Community/1"
+            },
+            {
+              "from": "evaluate-policy",
+              "type": "DeskRuntime/1"
+            }
+          ],
+          "outputs": [
+            "SiteFiles/1"
+          ],
+          "effects": [
+            "write-build",
+            "read-snapshot"
+          ],
+          "failure": "reject",
+          "externalEffects": []
+        },
+        {
+          "name": "deliver-research",
+          "version": 1,
+          "inputs": [
+            {
+              "from": "generate-site",
+              "type": "SiteFiles/1"
+            }
+          ],
+          "outputs": [
+            "LazySite/1"
+          ],
+          "effects": [
+            "read-build"
+          ],
+          "failure": "reject",
+          "externalEffects": []
+        }
+      ],
+      "skills": 4,
+      "interfaceBytes": 787,
+      "links": 4,
+      "changedInterfaces": 0,
+      "recomputeAtSkillGranularity": [
+        "decide",
+        "confirm",
+        "bind",
+        "render",
+        "delivery"
+      ],
+      "grantRights": [],
+      "definitionBytes": 401,
+      "resolveUs": [
+        11.95451,
+        12.00288,
+        12.13123
+      ],
+      "resolveSamplesUs": [
+        12.04561,
+        11.99826,
+        11.95273,
+        11.90981,
+        11.95451,
+        12.13213,
+        12.13123,
+        11.98038,
+        12.55522,
+        12.75167,
+        12.06354,
+        12.04967,
+        11.98565,
+        11.95365,
+        11.94719,
+        12.05165,
+        12.00288,
+        12.3798,
+        11.91372,
+        11.96792,
+        12.41694
+      ],
+      "swapMatched": true
+    },
+    "tool": {
+      "contracts": [
+        {
+          "name": "ah1",
+          "version": 1,
+          "inputs": [],
+          "outputs": [
+            "Community/1"
+          ],
+          "effects": [
+            "read-snapshot"
+          ],
+          "failure": "reject",
+          "externalEffects": []
+        },
+        {
+          "name": "blood",
+          "version": 1,
+          "inputs": [
+            {
+              "from": "ah1",
+              "type": "Community/1"
+            }
+          ],
+          "outputs": [
+            "ReasonMasks/1"
+          ],
+          "effects": [],
+          "failure": "reject",
+          "externalEffects": []
+        },
+        {
+          "name": "js-desk",
+          "version": 1,
+          "inputs": [
+            {
+              "from": "ah1",
+              "type": "Community/1"
+            },
+            {
+              "from": "blood",
+              "type": "ReasonMasks/1"
+            }
+          ],
+          "outputs": [
+            "DeskRuntime/1"
+          ],
+          "effects": [
+            "read-snapshot"
+          ],
+          "failure": "reject",
+          "externalEffects": []
+        },
+        {
+          "name": "rust",
+          "version": 1,
+          "inputs": [
+            {
+              "from": "ah1",
+              "type": "Community/1"
+            },
+            {
+              "from": "js-desk",
+              "type": "DeskRuntime/1"
+            }
+          ],
+          "outputs": [
+            "SiteFiles/1"
+          ],
+          "effects": [
+            "write-build",
+            "read-snapshot"
+          ],
+          "failure": "reject",
+          "externalEffects": []
+        },
+        {
+          "name": "browser-split",
+          "version": 1,
+          "inputs": [
+            {
+              "from": "rust",
+              "type": "SiteFiles/1"
+            }
+          ],
+          "outputs": [
+            "LazySite/1"
+          ],
+          "effects": [
+            "read-build"
+          ],
+          "failure": "reject",
+          "externalEffects": []
+        }
+      ],
+      "skills": 5,
+      "interfaceBytes": 905,
+      "links": 6,
+      "changedInterfaces": 2,
+      "recomputeAtSkillGranularity": [
+        "decide",
+        "confirm",
+        "bind",
+        "render",
+        "delivery"
+      ],
+      "grantRights": [],
+      "definitionBytes": 394,
+      "resolveUs": [
+        13.34667,
+        13.38804,
+        13.43715
+      ],
+      "resolveSamplesUs": [
+        13.45694,
+        13.76688,
+        13.43715,
+        13.39938,
+        13.42246,
+        13.44222,
+        13.38515,
+        13.36951,
+        13.39261,
+        13.34667,
+        13.3037,
+        13.58099,
+        13.36185,
+        13.38804,
+        13.46603,
+        13.31305,
+        13.33187,
+        13.40599,
+        13.38168,
+        13.3157,
+        13.29457
+      ],
+      "swapMatched": true
+    },
+    "bundle": {
+      "contracts": [
+        {
+          "name": "build-community",
+          "version": 1,
+          "inputs": [],
+          "outputs": [
+            "LazySite/1"
+          ],
+          "effects": [
+            "read-snapshot",
+            "write-build",
+            "read-build"
+          ],
+          "failure": "reject",
+          "externalEffects": []
+        }
+      ],
+      "skills": 1,
+      "interfaceBytes": 172,
+      "links": 0,
+      "changedInterfaces": 0,
+      "recomputeAtSkillGranularity": [
+        "read",
+        "lower",
+        "decide",
+        "confirm",
+        "bind",
+        "render",
+        "delivery"
+      ],
+      "grantRights": [],
+      "definitionBytes": 295,
+      "resolveUs": [
+        6.38807,
+        6.42786,
+        6.44955
+      ],
+      "resolveSamplesUs": [
+        6.38807,
+        6.50257,
+        6.40968,
+        6.33556,
+        6.35828,
+        6.63852,
+        6.42021,
+        6.39372,
+        6.37631,
+        6.36193,
+        6.4798,
+        6.42731,
+        6.68155,
+        6.42786,
+        6.44955,
+        6.43141,
+        6.43849,
+        6.38076,
+        6.43446,
+        6.45185,
+        6.43929
+      ],
+      "swapMatched": true
+    },
+    "operation": {
+      "contracts": [
+        {
+          "name": "read",
+          "version": 1,
+          "inputs": [],
+          "outputs": [
+            "PublicInputs/1"
+          ],
+          "effects": [
+            "read-snapshot"
+          ],
+          "failure": "reject",
+          "externalEffects": []
+        },
+        {
+          "name": "lower",
+          "version": 1,
+          "inputs": [
+            {
+              "from": "read",
+              "type": "PublicInputs/1"
+            }
+          ],
+          "outputs": [
+            "Community/1"
+          ],
+          "effects": [],
+          "failure": "reject",
+          "externalEffects": []
+        },
+        {
+          "name": "decide",
+          "version": 1,
+          "inputs": [
+            {
+              "from": "lower",
+              "type": "Community/1"
+            }
+          ],
+          "outputs": [
+            "ReasonMasks/1"
+          ],
+          "effects": [],
+          "failure": "reject",
+          "externalEffects": []
+        },
+        {
+          "name": "confirm",
+          "version": 1,
+          "inputs": [
+            {
+              "from": "lower",
+              "type": "Community/1"
+            },
+            {
+              "from": "decide",
+              "type": "ReasonMasks/1"
+            }
+          ],
+          "outputs": [
+            "CheckedMasks/1"
+          ],
+          "effects": [],
+          "failure": "reject",
+          "externalEffects": []
+        },
+        {
+          "name": "bind",
+          "version": 1,
+          "inputs": [
+            {
+              "from": "confirm",
+              "type": "CheckedMasks/1"
+            }
+          ],
+          "outputs": [
+            "DeskRuntime/1"
+          ],
+          "effects": [
+            "read-snapshot"
+          ],
+          "failure": "reject",
+          "externalEffects": []
+        },
+        {
+          "name": "render",
+          "version": 1,
+          "inputs": [
+            {
+              "from": "lower",
+              "type": "Community/1"
+            },
+            {
+              "from": "bind",
+              "type": "DeskRuntime/1"
+            }
+          ],
+          "outputs": [
+            "SiteFiles/1"
+          ],
+          "effects": [
+            "write-build",
+            "read-snapshot"
+          ],
+          "failure": "reject",
+          "externalEffects": []
+        },
+        {
+          "name": "delivery",
+          "version": 1,
+          "inputs": [
+            {
+              "from": "render",
+              "type": "SiteFiles/1"
+            }
+          ],
+          "outputs": [
+            "LazySite/1"
+          ],
+          "effects": [
+            "read-build"
+          ],
+          "failure": "reject",
+          "externalEffects": []
+        }
+      ],
+      "skills": 7,
+      "interfaceBytes": 1236,
+      "links": 8,
+      "changedInterfaces": 0,
+      "recomputeAtSkillGranularity": [
+        "decide",
+        "confirm",
+        "bind",
+        "render",
+        "delivery"
+      ],
+      "grantRights": [],
+      "definitionBytes": 440,
+      "resolveUs": [
+        15.7398,
+        15.79989,
+        15.8916
+      ],
+      "resolveSamplesUs": [
+        15.78767,
+        15.73321,
+        15.75961,
+        15.90257,
+        15.83099,
+        15.94773,
+        15.8804,
+        15.95412,
+        15.9124,
+        15.74974,
+        15.7398,
+        15.78327,
+        15.68969,
+        15.8916,
+        15.69413,
+        15.80647,
+        15.79989,
+        15.96688,
+        15.88003,
+        15.66585,
+        15.72049
+      ],
+      "swapMatched": true
+    }
+  },
+  "tests": {
+    "negativePlanTests": 8,
+    "changedMaskRejected": true
+  },
+  "summaryFormat": [
+    "q1",
+    "median",
+    "q3"
+  ],
+  "results": {
+    "split": {
+      "files": {
+        "index.html": {
+          "raw": 249611,
+          "gzip": 146703,
+          "sha256": "0bf0c131c7b1d73b8e968b794953777bdca5dd8aea20c28f3bc9b6c447efa152"
+        },
+        "catalog.json": {
+          "raw": 461590,
+          "gzip": 147909,
+          "sha256": "219a9119eca89fad383567316163cd8ef931a8765ce9a37b4c3b2950e17f86ad"
+        }
+      },
+      "rendererInputBytes": null,
+      "buildMs": [
+        91.70913,
+        93.5028,
+        95.44237
+      ],
+      "homeMs": [
+        61,
+        67,
+        71.5
+      ],
+      "paintMs": [
+        128,
+        140,
+        144
+      ],
+      "catalogMs": [
+        18.7,
+        20.1,
+        21.4
+      ],
+      "repeatMs": [
+        12.1,
+        13.5,
+        14.9
+      ],
+      "filterMs": [
+        0.3,
+        0.4,
+        0.4
+      ]
+    },
+    "rustlazy": {
+      "files": {
+        "index.html": {
+          "raw": 246779,
+          "gzip": 145978,
+          "sha256": "072f9fe7265c68fdb8d0e58e84700336706077892689b5de18ea34134546f252"
+        },
+        "catalog.json": {
+          "raw": 461590,
+          "gzip": 147909,
+          "sha256": "219a9119eca89fad383567316163cd8ef931a8765ce9a37b4c3b2950e17f86ad"
+        }
+      },
+      "rendererInputBytes": null,
+      "buildMs": [
+        8.38789,
+        8.66941,
+        8.97099
+      ],
+      "homeMs": [
+        60.9,
+        63.6,
+        70.3
+      ],
+      "paintMs": [
+        132,
+        140,
+        144
+      ],
+      "catalogMs": [
+        19.1,
+        20.7,
+        21.7
+      ],
+      "repeatMs": [
+        11.2,
+        13,
+        13.5
+      ],
+      "filterMs": [
+        0.3,
+        0.4,
+        0.5
+      ]
+    },
+    "outcome": {
+      "files": {
+        "index.html": {
+          "raw": 251399,
+          "gzip": 147362,
+          "sha256": "bc373997c3b90c89822aa74043b0d5f1ae9d732be041c6b13c8ccd3ff476aa6d"
+        },
+        "catalog.json": {
+          "raw": 461590,
+          "gzip": 147909,
+          "sha256": "219a9119eca89fad383567316163cd8ef931a8765ce9a37b4c3b2950e17f86ad"
+        }
+      },
+      "rendererInputBytes": 629432,
+      "buildMs": [
+        91.12166,
+        95.09466,
+        96.22561
+      ],
+      "homeMs": [
+        62.8,
+        67.8,
+        69.5
+      ],
+      "paintMs": [
+        132,
+        140,
+        144
+      ],
+      "catalogMs": [
+        18.7,
+        20.1,
+        21.4
+      ],
+      "repeatMs": [
+        11.3,
+        12.7,
+        13.6
+      ],
+      "filterMs": [
+        0.4,
+        0.4,
+        0.4
+      ]
+    },
+    "tool": {
+      "files": {
+        "index.html": {
+          "raw": 251399,
+          "gzip": 147362,
+          "sha256": "bc373997c3b90c89822aa74043b0d5f1ae9d732be041c6b13c8ccd3ff476aa6d"
+        },
+        "catalog.json": {
+          "raw": 461590,
+          "gzip": 147909,
+          "sha256": "219a9119eca89fad383567316163cd8ef931a8765ce9a37b4c3b2950e17f86ad"
+        }
+      },
+      "rendererInputBytes": 629432,
+      "buildMs": [
+        92.2306,
+        95.44365,
+        97.14921
+      ],
+      "homeMs": [
+        61.1,
+        68,
+        69.9
+      ],
+      "paintMs": [
+        132,
+        140,
+        144
+      ],
+      "catalogMs": [
+        18.5,
+        19.5,
+        21.1
+      ],
+      "repeatMs": [
+        11.5,
+        12.8,
+        15.1
+      ],
+      "filterMs": [
+        0.3,
+        0.4,
+        0.4
+      ]
+    },
+    "bundle": {
+      "files": {
+        "index.html": {
+          "raw": 251399,
+          "gzip": 147362,
+          "sha256": "bc373997c3b90c89822aa74043b0d5f1ae9d732be041c6b13c8ccd3ff476aa6d"
+        },
+        "catalog.json": {
+          "raw": 461590,
+          "gzip": 147909,
+          "sha256": "219a9119eca89fad383567316163cd8ef931a8765ce9a37b4c3b2950e17f86ad"
+        }
+      },
+      "rendererInputBytes": 629432,
+      "buildMs": [
+        93.38714,
+        96.13311,
+        97.49989
+      ],
+      "homeMs": [
+        64.1,
+        70.4,
+        73
+      ],
+      "paintMs": [
+        136,
+        136,
+        144
+      ],
+      "catalogMs": [
+        17.8,
+        19.3,
+        20.9
+      ],
+      "repeatMs": [
+        10.9,
+        13.7,
+        14.2
+      ],
+      "filterMs": [
+        0.3,
+        0.4,
+        0.6
+      ]
+    },
+    "operation": {
+      "files": {
+        "index.html": {
+          "raw": 251399,
+          "gzip": 147362,
+          "sha256": "bc373997c3b90c89822aa74043b0d5f1ae9d732be041c6b13c8ccd3ff476aa6d"
+        },
+        "catalog.json": {
+          "raw": 461590,
+          "gzip": 147909,
+          "sha256": "219a9119eca89fad383567316163cd8ef931a8765ce9a37b4c3b2950e17f86ad"
+        }
+      },
+      "rendererInputBytes": 629432,
+      "buildMs": [
+        92.46639,
+        96.49115,
+        97.57727
+      ],
+      "homeMs": [
+        62.5,
+        65.6,
+        71.9
+      ],
+      "paintMs": [
+        132,
+        140,
+        144
+      ],
+      "catalogMs": [
+        18.3,
+        19.8,
+        20.7
+      ],
+      "repeatMs": [
+        12.3,
+        14.1,
+        15.9
+      ],
+      "filterMs": [
+        0.3,
+        0.4,
+        0.4
+      ]
+    }
+  }
+}
